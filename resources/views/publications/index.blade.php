@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Publikasi Data | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Katalog berkas publikasi resmi, laporan berkala, dan dokumen infografis dari Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Publikasi Data | Kelurahan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Katalog berkas publikasi resmi, laporan berkala, dan dokumen infografis dari Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -12,7 +12,7 @@
     breadcrumb="Publikasi"
     title="Publikasi"
     highlight="Data"
-    :description="'Dokumen laporan berkala dan publikasi statistik Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Dokumen laporan berkala dan publikasi statistik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ═══════════════════════════════════════════════════════

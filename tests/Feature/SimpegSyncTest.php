@@ -133,7 +133,30 @@ class SimpegSyncTest extends TestCase
         $staf = Official::where('nip', '199202022019011004')->firstOrFail();
         $manual = Official::where('source', 'manual')->firstOrFail();
 
-        $this->assertSame('Lurah Samaenre', $lurah->position);
+        $this->assertSame('Lurah', $lurah->position);
+        $this->assertSame('Sekretaris Kelurahan', $seklur->position);
+        $this->assertSame('Kepala Seksi Pelayanan Umum', $kasi->position);
+        $simpegService = app(SimpegService::class);
+        $this->assertSame(
+            'Pengolah Data dan Informasi',
+            $simpegService->normalizePosition('Pengolah Data Dan Informasi Seksi Pembangunan Dan Pemberdayaan Kelurahan Lappa', 'Lappa')
+        );
+        $this->assertSame(
+            'Kepala Seksi Pembangunan dan Pemberdayaan Masyarakat',
+            $simpegService->normalizePosition('Kepala Seksi Pembangunan dan Pemberdayan Masyarakat Kelurahan Lamatti Rilau Kec Sinjai Utara', 'Lamatti Rilau')
+        );
+        $this->assertSame(
+            'Kepala Seksi Pelayanan Umum',
+            $simpegService->normalizePosition('Kepala Seksi Pelayanaan Umum Kantor Kelurahan Lamatti Rilau', 'Lamatti Rilau')
+        );
+        $this->assertSame(
+            'Kepala Seksi Pembangunan dan Pemberdayaan Masyarakat',
+            $simpegService->normalizePosition('Kepala Seksi Pembengunan dan Pemberdayaan Masyarakat Kelurahan Pasir Putih', 'Pasir Putih')
+        );
+        $this->assertSame(
+            'Kepala Seksi Pemerintahan',
+            $simpegService->normalizePosition('Kepala Seksi Pemerintahan Kantor Sangiasseri', 'Sangiasseri')
+        );
         $this->assertSame('Penata, III/c', $lurah->rank);
         $this->assertSame(1, $lurah->level);
         $this->assertSame('officials/existing-lurah.webp', $lurah->photo);

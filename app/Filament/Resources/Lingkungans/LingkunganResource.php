@@ -17,7 +17,7 @@ class LingkunganResource extends Resource
 {
     protected static ?string $model = Lingkungan::class;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Kependudukan';
+    protected static string|\UnitEnum|null $navigationGroup = 'Master';
 
     protected static ?string $navigationLabel = 'Lingkungan';
 

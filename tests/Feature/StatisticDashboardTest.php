@@ -21,7 +21,7 @@ class StatisticDashboardTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Statistik');
-        $response->assertSee('Desa');
+        $response->assertSee('Kelurahan');
     }
 
     public function test_statistic_service_aggregates_dusun_gender_and_secondary_breakdowns_accurately(): void

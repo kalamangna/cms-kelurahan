@@ -176,7 +176,7 @@
                     <span class="text-primary-400 text-xs font-black uppercase tracking-widest">Portal Informasi & Layanan Digital</span>
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-black text-white leading-[1.1] tracking-tight mb-6 drop-shadow-2xl">
-                    <span class="block">Desa</span><span class="block text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600">{{ $site_settings['village_name'] ?? '' }}</span>
+                    <span class="block">Kelurahan</span><span class="block text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600">{{ $site_settings['village_name'] ?? '' }}</span>
                 </h1>
                 <div class="flex flex-wrap items-center gap-2 text-slate-400 text-sm md:text-base font-medium tracking-wide mb-10">
                     Kec. {{ \Illuminate\Support\Str::title(preg_replace('/^Kecamatan\s+/i', '', $site_settings['district_name'] ?? '...')) }} 
@@ -186,7 +186,7 @@
                     Prov. {{ \Illuminate\Support\Str::title(preg_replace('/^Provinsi\s+/i', '', $site_settings['province_name'] ?? '...')) }}
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="/statistik" class="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-primary-600/30 hover:shadow-2xl hover:shadow-primary-600/40 hover:-translate-y-1 transition-all duration-300" aria-label="Lihat Dashboard Statistik Desa">
+                    <a href="/statistik" class="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-primary-600/30 hover:shadow-2xl hover:shadow-primary-600/40 hover:-translate-y-1 transition-all duration-300" aria-label="Lihat Dashboard Statistik Kelurahan">
                         <i class="fa-solid fa-chart-pie group-hover:rotate-12 transition-transform"></i>
                         Dashboard Statistik
                     </a>
@@ -396,7 +396,7 @@
     </div>
 </div>
 
-{{-- 3. SAMBUTAN KEPALA DESA --}}
+{{-- 3. SAMBUTAN LURAH --}}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 lg:py-24">
     <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-[2rem] shadow-2xl shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden border border-white/40 dark:border-slate-800 relative">
         {{-- Decorative Quote Mark in Background --}}
@@ -670,7 +670,7 @@
             <div>
                 <div class="flex items-center gap-3 mb-4">
                     <div class="h-px w-8 bg-primary-600"></div>
-                    <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Dokumentasi Desa</span>
+                    <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Dokumentasi Kelurahan</span>
                 </div>
                 <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Galeri <span class="text-primary-700 dark:text-primary-400">Foto & Video</span></h2>
             </div>
@@ -807,7 +807,7 @@
                     @else
                         <img src="{{ $item['image_url'] }}" 
                              class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl transition-all duration-300 select-none"
-                             alt="{{ $item['title'] ?? 'Galeri Desa' }}"
+                             alt="{{ $item['title'] ?? 'Galeri Kelurahan' }}"
                              loading="lazy"
                              onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
                     @endif

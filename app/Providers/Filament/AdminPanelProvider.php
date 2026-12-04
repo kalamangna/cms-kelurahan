@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\Cadangan;
+use App\Http\Middleware\ResolveKelurahan;
 use App\Http\Middleware\SyncFilamentTenantContext;
 use App\Models\Kelurahan;
 use App\Models\Setting;
@@ -74,6 +75,7 @@ class AdminPanelProvider extends PanelProvider
             )
 
             ->tenant(Kelurahan::class, slugAttribute: 'slug')
+            ->tenantMenu(fn (): bool => auth()->user()?->hasRole('super_admin') ?? false)
             ->tenantMiddleware([
                 SyncFilamentTenantContext::class,
             ], isPersistent: true)
@@ -135,6 +137,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->middleware([
+                ResolveKelurahan::class,
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,

@@ -99,7 +99,7 @@
                 $distName = $cleanDistrict;
                 $regName  = $cleanRegency;
 
-                // Koordinat presisi kantor desa (dari cache global AppServiceProvider)
+                // Koordinat presisi kantor kelurahan (dari cache global AppServiceProvider)
                 $officeFacility = $office_facility ?? null;
 
                 $spellingVariants = [];
@@ -107,7 +107,7 @@
                     // 1. Nama Asli
                     $spellingVariants[] = $vName;
 
-                    // 2. Pemisahan / penggabungan kata khusus untuk desa yang memiliki variasi ejaan resmi
+                    // 2. Pemisahan / penggabungan kata khusus untuk kelurahan yang memiliki variasi ejaan resmi
                     $vLower = strtolower($vName);
                     if ($vLower === 'tompobulu') {
                         $spellingVariants[] = 'Tompo Bulu';
@@ -129,16 +129,16 @@
                 // Generasi kombinasi alternateName dinamis lengkap
                 $alternateNames = [];
                 foreach ($spellingVariants as $variant) {
-                    $alternateNames[] = "Desa {$variant}";
-                    $alternateNames[] = "Pemerintah Desa {$variant}";
-                    $alternateNames[] = "Pemdes {$variant}";
+                    $alternateNames[] = "Kelurahan {$variant}";
+                    $alternateNames[] = "Pemerintah Kelurahan {$variant}";
+                    $alternateNames[] = "Pemkel {$variant}";
                     $alternateNames[] = "{$variant}";
                     if ($regName) {
-                        $alternateNames[] = "Desa {$variant} {$regName}";
+                        $alternateNames[] = "Kelurahan {$variant} {$regName}";
                         $alternateNames[] = "{$variant} {$regName}";
                     }
                     if ($distName) {
-                        $alternateNames[] = "Desa {$variant} {$distName}";
+                        $alternateNames[] = "Kelurahan {$variant} {$distName}";
                         $alternateNames[] = "{$variant} {$distName}";
                     }
                 }
@@ -219,9 +219,9 @@
             } elseif (strtolower($name) === 'dataset') {
                 $name = 'Open Data';
             } elseif (strtolower($name) === 'aparatur') {
-                $name = 'Aparatur Desa';
+                $name = 'Aparatur Kelurahan';
             } elseif (strtolower($name) === 'lembaga') {
-                $name = 'Lembaga Desa';
+                $name = 'Lembaga Kelurahan';
             } elseif (strtolower($name) === 'peta') {
                 $name = 'Peta Spasial';
             }
@@ -621,10 +621,10 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             :class="activeGroup === 'profil' ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'">
                             <div class="overflow-hidden min-h-0">
                                 <div class="pt-1 pl-3 space-y-1 md:pl-0 md:pt-0">
-                                    <a href="/profil" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('profil*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Profil Desa</a>
-                                    <a href="/aparatur" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('aparatur*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Aparatur Desa</a>
-                                    <a href="/lembaga" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('lembaga*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Lembaga Desa</a>
-                                    <a href="/potensi" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('potensi*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Potensi Desa</a>
+                                    <a href="/profil" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('profil*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Profil Kelurahan</a>
+                                    <a href="/aparatur" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('aparatur*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Aparatur Kelurahan</a>
+                                    <a href="/lembaga" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('lembaga*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Lembaga Kelurahan</a>
+                                    <a href="/potensi" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('potensi*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Potensi Kelurahan</a>
                                 </div>
                             </div>
                         </div>
@@ -750,7 +750,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             <img class="h-8 w-auto" src="{{ asset('img/sinjai.webp') }}" alt="Logo" width="32" height="32">
                         </div>
                         <div>
-                            <h3 class="text-lg font-heading font-bold tracking-tight">{{ $site_settings['village_name'] ?? 'Website Desa' }}</h3>
+                            <h3 class="text-lg font-heading font-bold tracking-tight">{{ $site_settings['village_name'] ?? 'Website Kelurahan' }}</h3>
                             <p class="text-[10px] uppercase tracking-widest text-primary-500 font-bold">Portal Resmi Kelurahan</p>
                         </div>
                     </div>
@@ -759,7 +759,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     </p>
                     <div class="flex gap-3">
                         @if(!empty($site_settings['social_facebook']))
-                        <a href="{{ $site_settings['social_facebook'] }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook resmi desa" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-500 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-200 active:scale-95" title="Facebook">
+                        <a href="{{ $site_settings['social_facebook'] }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook resmi kelurahan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-500 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-200 active:scale-95" title="Facebook">
                             <i class="fa-brands fa-facebook-f text-sm"></i>
                         </a>
                         @else
@@ -769,7 +769,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         @endif
 
                         @if(!empty($site_settings['social_instagram']))
-                        <a href="{{ $site_settings['social_instagram'] }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram resmi desa" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-pink-500 hover:bg-pink-600 hover:border-pink-600 hover:text-white transition-all duration-200 active:scale-95" title="Instagram">
+                        <a href="{{ $site_settings['social_instagram'] }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram resmi kelurahan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-pink-500 hover:bg-pink-600 hover:border-pink-600 hover:text-white transition-all duration-200 active:scale-95" title="Instagram">
                             <i class="fa-brands fa-instagram text-sm"></i>
                         </a>
                         @else
@@ -779,7 +779,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         @endif
 
                         @if(!empty($site_settings['social_youtube']))
-                        <a href="{{ $site_settings['social_youtube'] }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube resmi desa" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-red-500 hover:bg-red-600 hover:border-red-600 hover:text-white transition-all duration-200 active:scale-95" title="YouTube">
+                        <a href="{{ $site_settings['social_youtube'] }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube resmi kelurahan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-red-500 hover:bg-red-600 hover:border-red-600 hover:text-white transition-all duration-200 active:scale-95" title="YouTube">
                             <i class="fa-brands fa-youtube text-sm"></i>
                         </a>
                         @else

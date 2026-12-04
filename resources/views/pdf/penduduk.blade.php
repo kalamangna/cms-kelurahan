@@ -19,9 +19,9 @@
 </head>
 <body>
     <div class="header">
-        <h1>PEMERINTAH DESA {{ strtoupper($villageName ?? 'Kalamang') }}</h1>
-        <h2>{{ strtoupper($datasetTitle ?? 'DATASET KEPENDUDUKAN DESA') }}</h2>
-        <p>Portal Open Data Desa {{ $villageName ?? 'Kalamang' }} - Tanggal Unduh: {{ date('d/m/Y H:i') }} (Dianonimkan sesuai UU PDP)</p>
+        <h1>PEMERINTAH KELURAHAN {{ strtoupper($villageName ?? 'Kalamang') }}</h1>
+        <h2>{{ strtoupper($datasetTitle ?? 'DATASET KEPENDUDUKAN KELURAHAN') }}</h2>
+        <p>Portal Open Data Kelurahan {{ $villageName ?? 'Kalamang' }} - Tanggal Unduh: {{ date('d/m/Y H:i') }} (Dianonimkan sesuai UU PDP)</p>
     </div>
     
     <table>

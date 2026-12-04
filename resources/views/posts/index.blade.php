@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', (request('search') ? 'Hasil Pencarian: "' . request('search') . '"' : ($selectedCategory ? 'Kategori: ' . $selectedCategory->name : 'Berita Desa')) . ' | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', request('search') ? 'Menampilkan hasil pencarian berita dengan kata kunci "' . request('search') . '" pada portal resmi Desa ' . ($site_settings['village_name'] ?? '') . '.' : ($selectedCategory ? 'Kumpulan berita resmi Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . ' untuk kategori ' . $selectedCategory->name . '.' : 'Berita resmi kegiatan, program pembangunan, dan layanan publik Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.'))
+@section('title', (request('search') ? 'Hasil Pencarian: "' . request('search') . '"' : ($selectedCategory ? 'Kategori: ' . $selectedCategory->name : 'Berita Kelurahan')) . ' | Kelurahan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', request('search') ? 'Menampilkan hasil pencarian berita dengan kata kunci "' . request('search') . '" pada portal resmi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.' : ($selectedCategory ? 'Kumpulan berita resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk kategori ' . $selectedCategory->name . '.' : 'Berita resmi kegiatan, program pembangunan, dan layanan publik Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'))
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -12,8 +12,8 @@
 <x-page-header
     breadcrumb="Berita"
     title="Berita"
-    highlight="Desa"
-    :description="'Kabar kegiatan, pembangunan, dan informasi terkini Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+    highlight="Kelurahan"
+    :description="'Kabar kegiatan, pembangunan, dan informasi terkini Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- =========================================================
@@ -28,7 +28,7 @@
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm"></i>
                     <input type="text" name="search" value="{{ request('search') }}"
-                           placeholder="Musyawarah desa atau penyaluran BLT"
+                           placeholder="Kegiatan kelurahan atau penyaluran bantuan"
                            aria-label="Cari berita"
                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 shadow-sm text-base sm:text-sm">
                 </div>
@@ -169,7 +169,7 @@
                     <form action="/berita" method="GET">
                         <div class="relative">
                             <input type="text" name="search" value="{{ request('search') }}"
-                                   placeholder="Musyawarah desa atau penyaluran BLT"
+                                   placeholder="Kegiatan kelurahan atau penyaluran bantuan"
                                    aria-label="Cari berita"
                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-700 dark:text-slate-300 text-base sm:text-sm">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -218,7 +218,7 @@
                     </div>
                     <h3 class="font-heading font-extrabold text-lg mb-2 text-white dark:text-slate-100">Pengumuman Resmi</h3>
                     <p class="text-primary-100 dark:text-slate-400 text-sm leading-relaxed mb-4">
-                        Lihat edaran dan informasi penting dari pemerintah desa.
+                        Lihat edaran dan informasi penting dari pemerintah kelurahan.
                     </p>
                     <a href="/pengumuman"
                        class="inline-flex items-center gap-2 bg-white dark:bg-primary-600 text-primary-700 dark:text-white font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-primary-50 dark:hover:bg-primary-500 transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white dark:focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-primary-500 dark:focus:ring-offset-slate-900">

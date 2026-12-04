@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Open Data | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Kumpulan dataset publik terbuka Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . ' untuk analisis dan transparansi data.')
+@section('title', 'Open Data | Kelurahan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Kumpulan dataset publik terbuka Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk analisis dan transparansi data.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -12,7 +12,7 @@
     breadcrumb="Open Data"
     title="Open"
     highlight="Data"
-    :description="'Katalog dataset terbuka untuk transparansi dan analisis publik Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Katalog dataset terbuka untuk transparansi dan analisis publik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ═══════════════════════════════════════════════════════

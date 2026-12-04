@@ -36,7 +36,7 @@
 <x-page-header
     breadcrumb="Lembaga Kelurahan"
     title="Lembaga"
-    highlight="Desa"
+    highlight="Kelurahan"
     :description="'Daftar lembaga kemasyarakatan mitra pembangunan Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 

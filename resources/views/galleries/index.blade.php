@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Galeri Kegiatan | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Galeri dokumentasi kegiatan pembangunan, pembinaan kemasyarakatan, dan aktivitas kedinasan Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Galeri Kegiatan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Galeri dokumentasi kegiatan pembangunan, pembinaan kemasyarakatan, dan aktivitas kedinasan Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -12,7 +12,7 @@
     breadcrumb="Galeri"
     title="Galeri"
     highlight="Kegiatan"
-    :description="'Dokumentasi kegiatan, pembangunan, dan agenda Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Dokumentasi kegiatan, pembangunan, dan agenda Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ═══════════════════════════════════════════════════════════════════ --}}
@@ -280,7 +280,7 @@
                         <template x-if="item.type !== 'video'">
                             <img :src="item.image_url" 
                                  class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl transition-all duration-300 select-none"
-                                 :alt="item.title || 'Galeri Desa'"
+                                 :alt="item.title || 'Galeri Kelurahan'"
                                  loading="lazy"
                                  onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
                         </template>

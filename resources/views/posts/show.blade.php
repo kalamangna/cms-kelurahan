@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', $post->title . ' | Desa ' . ($site_settings['village_name'] ?? ''))
+@section('title', $post->title . ' | Kelurahan ' . ($site_settings['village_name'] ?? ''))
 @section('og_type', 'article')
 @section('meta_description', Str::limit(strip_tags($post->content), 160))
 @section('meta_image', $post->featured_image ? asset('storage/' . $post->featured_image) : asset('img/meta.webp'))
 @section('canonical', route('posts.show', $post->slug))
-@section('meta_keywords', $post->title . ', berita desa, ' . ($site_settings['village_name'] ?? '') . ', ' . ($site_settings['district_name'] ?? ''))
+@section('meta_keywords', $post->title . ', berita kelurahan, ' . ($site_settings['village_name'] ?? '') . ', ' . ($site_settings['district_name'] ?? ''))
 
 @push('og_extra')
     <meta property="article:published_time" content="{{ $post->published_at?->toIso8601String() }}">
     <meta property="article:modified_time" content="{{ $post->updated_at->toIso8601String() }}">
-    <meta property="article:author" content="Pemerintah Desa {{ $site_settings['village_name'] ?? '' }}">
-    <meta property="article:section" content="Berita Desa">
+    <meta property="article:author" content="Pemerintah Kelurahan {{ $site_settings['village_name'] ?? '' }}">
+    <meta property="article:section" content="Berita Kelurahan">
 @endpush
 
 @push('head')
@@ -28,7 +28,7 @@
     "author": {
         "@type": "Organization",
         "@id": "{{ url('/') }}/#organization",
-        "name": "Pemerintah Desa {{ $site_settings['village_name'] ?? '' }}"
+        "name": "Pemerintah Kelurahan {{ $site_settings['village_name'] ?? '' }}"
     },
     "publisher": {
         "@id": "{{ url('/') }}/#organization"
@@ -106,7 +106,7 @@
             <span class="w-px h-4 bg-slate-700 hidden md:block"></span>
             <span class="flex items-center gap-2">
                 <i class="fa-solid fa-user text-primary-400"></i>
-                Admin Desa
+                Admin Kelurahan
             </span>
             <span class="w-px h-4 bg-slate-700 hidden md:block"></span>
             <span class="flex items-center gap-2">

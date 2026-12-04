@@ -2,7 +2,9 @@
 
 namespace App\Filament\Pages\Auth;
 
+use App\Models\Kelurahan;
 use App\Models\Setting;
+use App\Services\TenantContext;
 use Filament\Auth\Pages\Login as BaseLogin;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
@@ -20,16 +22,21 @@ class Login extends BaseLogin
     public function getSubheading(): ?string
     {
         try {
+            $tenant = app(TenantContext::class)->get();
+            if ($tenant instanceof Kelurahan) {
+                return 'Pemerintah Kelurahan '.Str::title($tenant->name);
+            }
+
             if (\Illuminate\Support\Facades\Schema::hasTable('settings')) {
                 $name = Setting::where('key', 'village_name')->value('value');
                 if (! empty($name)) {
-                    return 'Pemerintah Desa '.Str::title($name);
+                    return 'Pemerintah Kelurahan '.Str::title($name);
                 }
             }
         } catch (\Throwable $e) {
         }
 
-        return 'Pemerintah Desa';
+        return 'Pemerintah Kelurahan';
     }
 
     public function form(Schema $schema): Schema

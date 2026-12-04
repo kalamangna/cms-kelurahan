@@ -214,7 +214,7 @@
                 @php
                     $resolvedRegency = $regencyName ?? ($settings['regency_name'] ?? '');
                     $resolvedDistrict = $districtName ?? ($settings['district_name'] ?? '');
-                    $resolvedVillage = $villageName ?? ($settings['village_name'] ?? 'Desa');
+                    $resolvedVillage = $villageName ?? ($settings['village_name'] ?? 'Kelurahan');
                     $headerContacts = array_values(array_filter([
                         trim((string) ($settings['village_address'] ?? '')),
                         trim((string) ($settings['village_email'] ?? '')),

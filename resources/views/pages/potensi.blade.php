@@ -35,7 +35,7 @@
 <x-page-header
     breadcrumb="Potensi Kelurahan"
     title="Potensi"
-    highlight="Desa"
+    highlight="Kelurahan"
     :description="'Sektor unggulan, komoditas lokal, pariwisata, dan budaya Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 

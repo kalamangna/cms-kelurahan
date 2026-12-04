@@ -110,7 +110,7 @@ class SimpegService
             $rawNik = preg_replace('/\D/', '', (string) ($row['nik'] ?? ''));
             $nik = preg_match('/^\d{16}$/', $rawNik) ? $rawNik : null;
 
-            $position = $this->normalizePosition($jabatanNama !== '' ? $jabatanNama : 'Staf Kelurahan');
+            $position = $this->normalizePosition($jabatanNama !== '' ? $jabatanNama : 'Staf Kelurahan', $keyword);
             $eselon = trim((string) ($row['jabatan_jenis_eselon'] ?? '')) ?: null;
             $statusId = (int) ($row['jabatan_status_id'] ?? 1);
             $isPlt = $statusId === 2
@@ -326,17 +326,62 @@ class SimpegService
         return $results;
     }
 
-    private function normalizePosition(string $raw): string
+    /**
+     * Menormalkan penulisan jabatan ASN dari API SIMPEG menjadi format baku yang seragam.
+     */
+    public function normalizePosition(string $raw, ?string $kelurahanKeyword = null): string
     {
         $clean = trim((string) preg_replace('/\s+/', ' ', $raw));
         if ($clean === '') {
             return 'Staf Kelurahan';
         }
 
-        $titled = Str::title(mb_strtolower($clean));
+        $mandatePrefix = '';
+        if (preg_match('/^(Plt|Plh)\.?\s+/iu', $clean, $matches)) {
+            $mandatePrefix = ucfirst(mb_strtolower($matches[1])).'. ';
+            $clean = trim((string) substr($clean, strlen($matches[0])));
+        }
 
-        return (string) preg_replace_callback('/\b(Plt|Plh|Kec|Kel)\b\.?/i', function (array $matches): string {
-            return ucfirst(mb_strtolower($matches[1])).'.';
+        $clean = trim((string) preg_replace('/\s+(?:Kec\.?|Kecamatan)\b.*$/iu', '', $clean));
+
+        if (preg_match('/^Lurah\b/iu', $clean)) {
+            $clean = 'Lurah';
+        } elseif (preg_match('/^Sekretaris\s+(?:Lurah|Kelurahan|Kel\.?)\b/iu', $clean)) {
+            $clean = 'Sekretaris Kelurahan';
+        } else {
+            $clean = trim((string) preg_replace('/\s+(?:Pada\s+)?(?:Kantor\s+)?(?:Kel\.?|Kelurahan)\b.*$/iu', '', $clean));
+
+            if (! preg_match('/^(?:Kepala\s+Seksi|Kasi)\b/iu', $clean)) {
+                $strippedSection = trim((string) preg_replace('/\s+(?:Pada\s+)?Seksi\b.*$/iu', '', $clean));
+                if ($strippedSection !== '') {
+                    $clean = $strippedSection;
+                }
+            }
+
+            $keyword = trim((string) $kelurahanKeyword);
+            if ($keyword !== '') {
+                $stripped = trim((string) preg_replace('/\s+(?:Pada\s+)?(?:Kantor\s+)?'.preg_quote($keyword, '/').'$/iu', '', $clean));
+                if ($stripped !== '') {
+                    $clean = $stripped;
+                }
+            }
+        }
+
+        $titled = Str::title(mb_strtolower($clean));
+        $titled = (string) preg_replace_callback('/(?<=\s)(Dan|Di|Pada|Atau|Untuk|Serta|Yang|Dari|Ke)(?=\s)/u', function (array $matches): string {
+            return mb_strtolower($matches[1]);
         }, $titled);
+        $titled = str_replace(
+            ['Pemberdayan', 'Pelayanaan', 'Pembengunan'],
+            ['Pemberdayaan', 'Pelayanan', 'Pembangunan'],
+            $titled
+        );
+        $titled = str_replace(
+            'Kepala Seksi Pembangunan Pemberdayaan Masyarakat',
+            'Kepala Seksi Pembangunan dan Pemberdayaan Masyarakat',
+            $titled
+        );
+
+        return trim($mandatePrefix.$titled) ?: 'Staf Kelurahan';
     }
 }

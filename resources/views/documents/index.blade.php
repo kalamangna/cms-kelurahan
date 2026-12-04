@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Arsip Dokumen | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Arsip dokumen hukum, peraturan desa, dan informasi publik resmi Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Arsip Dokumen | Kelurahan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Arsip dokumen hukum, peraturan kelurahan, dan informasi publik resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -16,7 +16,7 @@
     breadcrumb="Dokumen"
     title="Arsip"
     highlight="Dokumen"
-    :description="'Produk hukum, peraturan, keputusan, dan informasi publik Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Produk hukum, peraturan, keputusan, dan informasi publik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ═══════════════════════════════════════════════════════════════════ --}}

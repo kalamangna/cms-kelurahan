@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Pengumuman Resmi | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Daftar pengumuman resmi dan informasi kedinasan Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Pengumuman Resmi | Kelurahan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Daftar pengumuman resmi dan informasi kedinasan Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -20,7 +20,7 @@
             "category": "Government",
             "publisher": {
                 "@type": "GovernmentOrganization",
-                "name": "Pemerintah Desa {{ $site_settings['village_name'] ?? 'Website Desa' }}",
+                "name": "Pemerintah Kelurahan {{ $site_settings['village_name'] ?? 'Website Kelurahan' }}",
                 "url": "{{ url('/') }}"
             }
         }{{ $idx < count($announcements) - 1 ? ',' : '' }}
@@ -40,7 +40,7 @@
     breadcrumb="Pengumuman"
     title="Pengumuman"
     highlight="Resmi"
-    :description="'Informasi dan edaran resmi Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Informasi dan edaran resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- =========================================================

@@ -462,7 +462,7 @@
             overlayMaps["Batas Wilayah Lingkungan"] = lingkunganLayerGroup;
         }
         @if(!empty($site_settings['village_geojson']))
-        overlayMaps["Batas Luar Desa"] = boundaryLayerGroup;
+        overlayMaps["Batas Luar Kelurahan"] = boundaryLayerGroup;
         @endif
         if (facilityMarkers.length > 0) {
             overlayMaps["Fasilitas Umum"] = facilityLayerGroup;

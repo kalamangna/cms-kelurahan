@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.1] - 2026-12-05
+
+### Perbaikan
+- Memperbaiki deteksi tenant pada halaman `/admin/login` dengan menambahkan middleware `ResolveKelurahan` di `AdminPanelProvider` serta mengubah subheading login menjadi `Pemerintah Kelurahan ...`.
+- Menyembunyikan dropdown pemilih kelurahan (`tenantMenu`) bagi peran `admin_kelurahan` agar hanya tampil untuk `super_admin`, serta memindahkan menu `Lingkungan` kembali ke grup navigasi `Master`.
+- Membersihkan seluruh sisa label `Desa` dan `Pemerintah Desa` pada 20 berkas tampilan Blade publik dan templat PDF menjadi `Kelurahan`.
+- Menyempurnakan normalisasi jabatan ASN SIMPEG pada `SimpegService::normalizePosition()` (penyeragaman `Lurah`, `Sekretaris Kelurahan`, penghapusan akhiran kecamatan/kelurahan/`Kantor`, penghapusan akhiran `Seksi` pada jabatan pelaksana, kata hubung huruf kecil, serta perbaikan typo `Pemberdayan`, `Pelayanaan`, dan `Pembengunan`).
+
 ## [1.0.0] - 2026-12-04
 
 ### Fitur

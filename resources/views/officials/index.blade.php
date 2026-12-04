@@ -174,7 +174,7 @@
 <x-page-header
     breadcrumb="Aparatur Kelurahan"
     title="Aparatur"
-    highlight="Desa"
+    highlight="Kelurahan"
     :description="'Susunan kepala kelurahan dan perangkat Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 >
     @if($officials->isNotEmpty())
@@ -624,7 +624,7 @@ document.addEventListener('alpine:init', function () {
                 t2.style.color = '#000';
                 
                 var t3 = document.createElement('div');
-                t3.textContent = 'DESA ' + (this.villageName || '...').toUpperCase();
+                t3.textContent = 'KELURAHAN ' + (this.villageName || '...').toUpperCase();
                 t3.style.fontSize = '34px';
                 t3.style.fontWeight = 'bold';
                 t3.style.color = '#000';
@@ -664,7 +664,7 @@ document.addEventListener('alpine:init', function () {
                 st1.style.marginBottom = '8px';
                 
                 var st2 = document.createElement('div');
-                st2.textContent = 'PEMERINTAH DESA ' + (this.villageName || '').toUpperCase();
+                st2.textContent = 'PEMERINTAH KELURAHAN ' + (this.villageName || '').toUpperCase();
                 st2.style.fontSize = '20px';
                 st2.style.fontWeight = 'bold';
                 st2.style.color = '#000';
@@ -771,7 +771,7 @@ document.addEventListener('alpine:init', function () {
                     
                     doc.addImage(imgData, 'JPEG', padding, padding, imgWidth / scale, imgHeight / scale, undefined, 'FAST');
                     
-                    var fileName = 'Struktur_Organisasi_' + (this.villageName ? this.villageName.replace(/\s+/g, '_') : 'Desa');
+                    var fileName = 'Struktur_Organisasi_' + (this.villageName ? this.villageName.replace(/\s+/g, '_') : 'Kelurahan');
                     if (this.villagePeriodStart || this.villagePeriodEnd) {
                         fileName += '_Periode_' + (this.villagePeriodStart || '') + '-' + (this.villagePeriodEnd || '');
                     }

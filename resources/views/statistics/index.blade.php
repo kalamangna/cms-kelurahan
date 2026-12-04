@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Statistik Desa | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Data statistik kependudukan, pekerjaan, pendidikan, dan kesehatan Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Statistik Kelurahan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Data statistik kependudukan, pekerjaan, pendidikan, dan kesehatan Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -12,8 +12,8 @@
 <x-page-header
     breadcrumb="Statistik"
     title="Statistik"
-    highlight="Desa"
-    :description="'Data kependudukan, sosial, dan ekonomi Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+    highlight="Kelurahan"
+    :description="'Data kependudukan, sosial, dan ekonomi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 >
     <x-slot:aside>
         {{-- Live indicator --}}
@@ -1153,7 +1153,7 @@ function exportTableCSV(tableId, categoryName, villageName) {
     const lines = [];
 
     if (villageName) {
-        lines.push(escape('PEMERINTAH DESA ' + villageName.toUpperCase()));
+        lines.push(escape('PEMERINTAH KELURAHAN ' + villageName.toUpperCase()));
     }
     lines.push(escape('TABEL STATISTIK ' + (categoryName || '').toUpperCase()));
     lines.push(escape('Diekspor: ' + new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })));
@@ -1182,7 +1182,7 @@ async function exportTableExcel(tableId, categoryName, villageName) {
     const headerRows = [];
 
     if (villageName) {
-        headerRows.push(['PEMERINTAH DESA ' + villageName.toUpperCase()]);
+        headerRows.push(['PEMERINTAH KELURAHAN ' + villageName.toUpperCase()]);
     }
     headerRows.push(['TABEL STATISTIK ' + (categoryName || '').toUpperCase()]);
     headerRows.push(['Diekspor: ' + new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })]);
@@ -1221,7 +1221,7 @@ async function exportTablePDF(tableId, categoryName, villageName) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10);
         doc.setTextColor(100, 116, 139);
-        doc.text('PEMERINTAH DESA ' + villageName.toUpperCase(), 14, currentY);
+        doc.text('PEMERINTAH KELURAHAN ' + villageName.toUpperCase(), 14, currentY);
         currentY += 6;
     }
 
