@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.5] - 2026-12-05
+
+### Perbaikan
+- Mengubah warna primer bawaan website publik (`resources/css/app.css`, `SettingSeeder`, `DefaultDataSeeder`, `InitKelurahanCommand`) dan panel admin Filament (`AdminPanelProvider`, `ManageSettings`) menjadi Royal Blue (`#3b82f6`) sebagai pembeda identitas visual dari CMS Desa.
+
 ## [1.0.4] - 2026-12-05
 
 ### Perbaikan

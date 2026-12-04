@@ -19,7 +19,7 @@ class SettingSeeder extends Seeder
             ['key' => 'village_area_unit', 'value' => 'Hektar'],
 
             // Tampilan bawaan
-            ['key' => 'primary_color', 'value' => '#10b981'],
+            ['key' => 'primary_color', 'value' => '#3b82f6'],
 
             // Pengaturan awal surat dan TTE
             ['key' => 'tte_village_code', 'value' => 'KEL'],

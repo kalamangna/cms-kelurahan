@@ -102,7 +102,7 @@ class AdminPanelProvider extends PanelProvider
             ->favicon('/img/sinjai.png')
             ->font('Poppins') // Menyelaraskan dengan font-heading Frontend
             ->colors([
-                'primary' => Color::Emerald,
+                'primary' => Color::Blue,
                 'danger' => Color::Rose,
                 'info' => Color::Blue,
                 'success' => Color::Emerald,

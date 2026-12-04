@@ -59,7 +59,7 @@ class InitKelurahanCommand extends Command
                     'regency_name' => 'Kabupaten Sinjai',
                     'province_name' => 'Sulawesi Selatan',
                     'village_area_unit' => 'Hektar',
-                    'primary_color' => '#10b981',
+                    'primary_color' => '#3b82f6',
                     'tte_village_code' => $defaultCode,
                     'tte_letter_number_format' => LetterNumberService::DEFAULT_FORMAT,
                 ];
