@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.2] - 2026-12-05
+
+### Perbaikan
+- Memperbaiki `TelegramHelper::getAppName()` agar footer notifikasi Telegram menampilkan nama kelurahan aktif berdasarkan `Filament::getTenant()` atau `TenantContext` dengan awalan `Kelurahan`, alih-alih selalu menampilkan `Desa Alehanuae`.
+
 ## [1.0.1] - 2026-12-05
 
 ### Perbaikan

@@ -2,22 +2,27 @@
 
 namespace App\Helpers;
 
-use Illuminate\Support\Facades\DB;
+use App\Models\Kelurahan;
+use App\Services\TenantContext;
+use Filament\Facades\Filament;
+use Illuminate\Support\Str;
 
 class TelegramHelper
 {
     /**
-     * Get the village/app name from settings table.
+     * Mengambil nama kelurahan aktif atau nama aplikasi untuk footer notifikasi Telegram.
      */
     public static function getAppName(): string
     {
         try {
-            $name = DB::table('settings')->where('key', 'village_name')->value('value');
-
-            return $name ? "Desa {$name}" : config('app.name', 'Website Desa');
-        } catch (\Exception $e) {
-            return config('app.name', 'Website Desa');
+            $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
+            if ($tenant instanceof Kelurahan && filled($tenant->name)) {
+                return 'Kelurahan '.Str::title($tenant->name);
+            }
+        } catch (\Throwable $e) {
         }
+
+        return (string) config('app.name', 'CMS Kelurahan Kabupaten Sinjai');
     }
 
     /**
