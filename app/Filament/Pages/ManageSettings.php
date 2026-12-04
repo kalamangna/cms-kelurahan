@@ -221,28 +221,19 @@ class ManageSettings extends Page implements HasForms
                                     ->placeholder(LetterNumberService::DEFAULT_FORMAT)
                                     ->default(LetterNumberService::DEFAULT_FORMAT)
                                     ->helperText('Token tersedia: {kode_klasifikasi}, {nomor_urut}, {kode_kelurahan}, {bulan_romawi}, {tahun}.'),
-                                Select::make('tte_default_signer_official_id')
+                                Placeholder::make('tte_default_signer_info')
                                     ->label('Pejabat Penanda Tangan')
-                                    ->placeholder('Pilih Pejabat Kelurahan')
-                                    ->options(fn () => Official::query()->orderBy('order')->get()->mapWithKeys(fn (Official $official) => [
-                                        $official->id => $official->name.' - '.$official->position,
-                                    ])->all())
-                                    ->searchable()
-                                    ->preload()
-                                    ->live()
-                                    ->afterStateUpdated(function (?string $state, callable $set): void {
-                                        if (blank($state)) {
-                                            return;
-                                        }
+                                    ->content(function (): string {
+                                        $lurah = Official::where('level', 1)->orderBy('order')->first()
+                                            ?? Official::whereNull('parent_id')->orderBy('order')->first()
+                                            ?? Official::orderBy('order')->first();
 
-                                        $official = Official::find($state);
-                                        $nik = preg_replace('/\D/', '', (string) ($official?->nik ?? ''));
-                                        if (strlen($nik) === 16) {
-                                            $set('tte_default_signer_nik', $nik);
-                                        }
+                                        return $lurah
+                                            ? $lurah->name.' - '.$lurah->position
+                                            : 'Belum ada data Lurah. Lengkapi di menu Aparatur Kelurahan atau Sinkronkan SIMPEG.';
                                     }),
                                 TextInput::make('tte_default_signer_nik')
-                                    ->label('NIK Penanda Tangan')
+                                    ->label('NIK Lurah Penanda Tangan')
                                     ->placeholder('16 digit NIK')
                                     ->helperText('NIK pejabat yang terdaftar pada layanan BSrE BSSN.')
                                     ->maxLength(16)
@@ -375,7 +366,7 @@ class ManageSettings extends Page implements HasForms
             ]);
         }
 
-        unset($data['simpeg_unit_id'], $data['simpeg_keyword']);
+        unset($data['simpeg_unit_id'], $data['simpeg_keyword'], $data['tte_default_signer_official_id']);
 
         foreach ($data as $key => $value) {
             $valueToStore = is_array($value) ? json_encode($value) : $value;

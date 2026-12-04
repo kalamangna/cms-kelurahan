@@ -72,11 +72,9 @@ class SimpegService
      * @param  list<array<string, mixed>>  $rows
      * @return list<array{
      *     nip: string,
-     *     nik: ?string,
      *     name: string,
      *     position: string,
      *     rank: ?string,
-     *     eselon: ?string,
      *     is_plt: bool,
      *     level: int,
      *     simpeg_jabatan_id: ?string,
@@ -102,13 +100,10 @@ class SimpegService
             }
 
             $nip = preg_replace('/\D/', '', (string) ($row['nip'] ?? ''));
-            $name = trim((string) ($row['nama'] ?? ''));
+            $name = $this->normalizeName((string) ($row['nama'] ?? ''));
             if ($nip === '' || $name === '') {
                 continue;
             }
-
-            $rawNik = preg_replace('/\D/', '', (string) ($row['nik'] ?? ''));
-            $nik = preg_match('/^\d{16}$/', $rawNik) ? $rawNik : null;
 
             $position = $this->normalizePosition($jabatanNama !== '' ? $jabatanNama : 'Staf Kelurahan', $keyword);
             $eselon = trim((string) ($row['jabatan_jenis_eselon'] ?? '')) ?: null;
@@ -117,17 +112,16 @@ class SimpegService
                 || str_starts_with(mb_strtolower($position), 'plt')
                 || str_starts_with(mb_strtolower($position), 'plh');
 
-            $pangkatNama = trim((string) ($row['pangkat_nama'] ?? ''));
-            $pangkatGol = trim((string) ($row['pangkat_golruang'] ?? ''));
-            $rank = implode(', ', array_values(array_filter([$pangkatNama, $pangkatGol], fn ($v) => $v !== ''))) ?: null;
+            $rank = $this->normalizeRank(
+                (string) ($row['pangkat_nama'] ?? ''),
+                (string) ($row['pangkat_golruang'] ?? '')
+            );
 
             $filtered[] = [
                 'nip' => $nip,
-                'nik' => $nik,
                 'name' => $name,
                 'position' => $position,
                 'rank' => $rank,
-                'eselon' => $eselon,
                 'is_plt' => $isPlt,
                 'level' => $this->determineLevel($position, $eselon),
                 'simpeg_jabatan_id' => isset($row['jabatan_id']) ? (string) $row['jabatan_id'] : null,
@@ -206,7 +200,6 @@ class SimpegService
                     'name' => $item['name'],
                     'position' => $item['position'],
                     'rank' => $item['rank'],
-                    'eselon' => $item['eselon'],
                     'is_plt' => $item['is_plt'],
                     'level' => $item['level'],
                     'order' => $order++,
@@ -214,10 +207,6 @@ class SimpegService
                     'simpeg_jabatan_id' => $item['simpeg_jabatan_id'],
                     'synced_at' => now(),
                 ];
-
-                if ($item['nik'] !== null) {
-                    $attributes['nik'] = $item['nik'];
-                }
 
                 if ($official) {
                     $official->fill($attributes);
@@ -383,5 +372,111 @@ class SimpegService
         );
 
         return trim($mandatePrefix.$titled) ?: 'Staf Kelurahan';
+    }
+
+    /**
+     * Menormalkan penulisan nama pegawai dan gelar akademik dari API SIMPEG.
+     */
+    public function normalizeName(string $raw): string
+    {
+        $clean = trim((string) preg_replace('/\s+/', ' ', $raw));
+        $clean = trim((string) preg_replace('/\.{2,}/', '.', $clean));
+        if ($clean === '') {
+            return '';
+        }
+
+        // Sisipkan koma jika gelar menempel di akhir nama tanpa koma (mis. "NAMA.SE", "NAMA S.IP.")
+        if (! str_contains($clean, ',')) {
+            $clean = (string) preg_replace(
+                '/^(.+?)(?:\s+|\.)((?:S\.[A-Za-z.]+|SE\.?|SH\.?|SP\.?|ST\.?|M\.[A-Za-z.]+|MM\.?|A\.?Md(?:\.[A-Za-z.]+)?|AMK\.?|Ns\.?))$/iu',
+                '$1, $2',
+                $clean
+            );
+        }
+
+        $segments = array_values(array_filter(array_map('trim', explode(',', $clean)), fn (string $s): bool => $s !== ''));
+        $rawName = array_shift($segments) ?? '';
+
+        // Pisahkan inisial satu huruf yang menempel pada kata berikutnya (mis. "A.OJA" -> "A. OJA")
+        $rawName = (string) preg_replace('/\b([A-Za-z])\.([A-Za-z]{2,})/u', '$1. $2', $rawName);
+
+        // Hapus titik nyasar di akhir kata nama lengkap (> 2 huruf, kecuali singkatan baku)
+        $abbreviations = ['muh', 'st', 'drs', 'dra', 'dr', 'ir', 'hj', 'is', 'abd', 'mhd'];
+        $words = preg_split('/\s+/', trim($rawName)) ?: [];
+        $normalizedWords = [];
+        foreach ($words as $word) {
+            if (preg_match('/^([A-Za-z]{3,})\.$/u', $word, $match)) {
+                if (! in_array(mb_strtolower($match[1]), $abbreviations, true)) {
+                    $word = $match[1];
+                }
+            }
+            $normalizedWords[] = mb_strtoupper($word);
+        }
+        $formattedName = implode(' ', array_filter($normalizedWords, fn (string $w): bool => $w !== ''));
+
+        if ($segments === []) {
+            return $formattedName;
+        }
+
+        $degreeMap = [
+            'se' => 'S.E.',
+            'sh' => 'S.H.',
+            'sp' => 'S.P.',
+            'st' => 'S.T.',
+            'sip' => 'S.IP.',
+            'ssos' => 'S.Sos.',
+            'sstp' => 'S.STP.',
+            'spd' => 'S.Pd.',
+            'spdi' => 'S.Pd.I.',
+            'spsi' => 'S.Psi.',
+            'sap' => 'S.AP.',
+            'skep' => 'S.Kep.',
+            'skepns' => 'S.Kep., Ns.',
+            'ns' => 'Ns.',
+            'skom' => 'S.Kom.',
+            'skm' => 'S.KM.',
+            'sag' => 'S.Ag.',
+            'spi' => 'S.Pi.',
+            'spt' => 'S.Pt.',
+            'ssi' => 'S.Si.',
+            'strip' => 'S.Tr.IP.',
+            'mm' => 'M.M.',
+            'msi' => 'M.Si.',
+            'mh' => 'M.H.',
+            'mpd' => 'M.Pd.',
+            'map' => 'M.A.P.',
+            'amd' => 'A.Md.',
+            'amdkep' => 'A.Md.Kep.',
+            'amdkom' => 'A.Md.Kom.',
+            'amk' => 'AMK.',
+            'km' => 'KM.',
+        ];
+
+        $formattedDegrees = [];
+        foreach ($segments as $segment) {
+            $compactKey = mb_strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $segment));
+            if ($compactKey !== '' && isset($degreeMap[$compactKey])) {
+                $formattedDegrees[] = $degreeMap[$compactKey];
+            } else {
+                $formattedDegrees[] = trim($segment);
+            }
+        }
+
+        return $formattedName.', '.implode(', ', $formattedDegrees);
+    }
+
+    /**
+     * Menormalkan penulisan pangkat dan golongan ASN (mengubah "Tk. 1" menjadi "Tk. I").
+     */
+    public function normalizeRank(?string $pangkatNama, ?string $pangkatGol): ?string
+    {
+        $nama = trim((string) preg_replace('/\s+/', ' ', (string) $pangkatNama));
+        $gol = trim((string) preg_replace('/\s+/', ' ', (string) $pangkatGol));
+
+        if ($nama !== '') {
+            $nama = (string) preg_replace('/\bTk\.?\s*1\b/iu', 'Tk. I', $nama);
+        }
+
+        return implode(', ', array_values(array_filter([$nama, $gol], fn (string $v): bool => $v !== ''))) ?: null;
     }
 }

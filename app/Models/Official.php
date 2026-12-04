@@ -53,6 +53,21 @@ class Official extends Model
         return $this->hasMany(Official::class, 'parent_id')->orderBy('order', 'asc');
     }
 
+    /**
+     * Mengembalikan NIP 18 digit terformat baku BKN (8-6-1-3) untuk tampilan publik.
+     */
+    public function getFormattedNipAttribute(): ?string
+    {
+        $raw = (string) ($this->nip ?? '');
+        $digits = preg_replace('/\D/', '', $raw);
+
+        if (strlen($digits) === 18) {
+            return substr($digits, 0, 8).' '.substr($digits, 8, 6).' '.substr($digits, 14, 1).' '.substr($digits, 15, 3);
+        }
+
+        return $raw !== '' ? $raw : null;
+    }
+
     protected static function booted(): void
     {
         static::saving(function (Official $official): void {

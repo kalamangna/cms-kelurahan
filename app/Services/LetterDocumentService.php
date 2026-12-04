@@ -604,17 +604,10 @@ class LetterDocumentService
         return (string) preg_replace('/^www\./i', '', trim((string) $host));
     }
 
-    private function resolveDefaultSigner(): ?Official
+    public function resolveDefaultSigner(): ?Official
     {
-        $defaultOfficialId = Setting::where('key', 'tte_default_signer_official_id')->value('value');
-        if ($defaultOfficialId) {
-            $official = Official::find($defaultOfficialId);
-            if ($official) {
-                return $official;
-            }
-        }
-
-        return Official::whereNull('parent_id')->orderBy('order')->first()
+        return Official::where('level', 1)->orderBy('order')->first()
+            ?? Official::whereNull('parent_id')->orderBy('order')->first()
             ?? Official::orderBy('order')->first();
     }
 

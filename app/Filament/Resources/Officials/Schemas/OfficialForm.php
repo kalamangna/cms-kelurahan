@@ -34,16 +34,6 @@ class OfficialForm
                             ->placeholder('Penata, III/c')
                             ->helperText('Pangkat dan golongan ASN untuk tampilan profil dan surat.')
                             ->maxLength(120),
-                        TextInput::make('eselon')->label('Eselon')
-                            ->placeholder('IV.a')
-                            ->maxLength(20),
-                        TextInput::make('nik')->label('NIK Penanda Tangan TTE')
-                            ->placeholder('16 digit NIK')
-                            ->helperText('Tersimpan terenkripsi untuk TTE BSrE dan tidak ditampilkan di halaman publik.')
-                            ->maxLength(16)
-                            ->rule('digits:16')
-                            ->nullable()
-                            ->extraInputAttributes(['inputmode' => 'numeric']),
                         Toggle::make('is_plt')->label('Pelaksana Tugas atau Plh')
                             ->default(false)
                             ->columnSpanFull(),

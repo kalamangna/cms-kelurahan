@@ -5,7 +5,6 @@ namespace App\Filament\Resources\ServiceRequests\Pages;
 use App\Exceptions\BsreException;
 use App\Filament\Resources\ServiceRequests\ServiceRequestResource;
 use App\Models\Citizen;
-use App\Models\Official;
 use App\Models\Service;
 use App\Models\ServiceRequest;
 use App\Models\Setting;
@@ -96,10 +95,9 @@ class EditServiceRequest extends EditRecord
                         ->visible(fn (): bool => (bool) config('bsre.mock')),
                     Placeholder::make('signer_info')
                         ->label('Pejabat Penanda Tangan')
-                        ->content(function (): string {
-                            $officialId = Setting::where('key', 'tte_default_signer_official_id')->value('value');
+                        ->content(function (LetterDocumentService $letterService): string {
                             $nik = preg_replace('/\D/', '', (string) Setting::where('key', 'tte_default_signer_nik')->value('value'));
-                            $official = $officialId ? Official::find($officialId) : null;
+                            $official = $letterService->resolveDefaultSigner();
 
                             if (! $official || strlen($nik) !== 16) {
                                 return 'Belum diatur pada menu Pengaturan.';
@@ -118,15 +116,14 @@ class EditServiceRequest extends EditRecord
                 ->action(function (array $data, LetterDocumentService $letterService): void {
                     $this->save(shouldRedirect: false, shouldSendSavedNotification: false);
 
-                    $officialId = Setting::where('key', 'tte_default_signer_official_id')->value('value');
                     $signerNik = preg_replace('/\D/', '', (string) Setting::where('key', 'tte_default_signer_nik')->value('value'));
-                    $official = $officialId ? Official::find($officialId) : null;
+                    $official = $letterService->resolveDefaultSigner();
 
                     if (! $official || strlen($signerNik) !== 16) {
                         Notification::make()
                             ->danger()
                             ->title('Konfigurasi penanda tangan belum lengkap')
-                            ->body('Pejabat penanda tangan dan NIK 16 digit wajib diatur di menu Pengaturan.')
+                            ->body('Data Lurah di Aparatur Kelurahan dan NIK 16 digit di Pengaturan wajib dilengkapi terlebih dahulu.')
                             ->send();
 
                         return;

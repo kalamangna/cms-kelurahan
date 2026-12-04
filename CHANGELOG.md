@@ -2,6 +2,13 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.4] - 2026-12-05
+
+### Perbaikan
+- Menambahkan normalisasi nama pegawai UPPERCASE beserta gelar akademik baku, penulisan pangkat `Tk. I` (Romawi), serta tampilan NIP 18 digit berformat BKN (`8-6-1-3`) pada `/aparatur`.
+- Menghapus field `eselon` dan `nik` dari `OfficialForm` serta menghentikan penyimpanan keduanya pada sinkronisasi SIMPEG sehingga NIK penanda tangan dikelola khusus di `Pengaturan → Surat dan TTE`.
+- Menghapus dropdown manual Pejabat Penanda Tangan (`tte_default_signer_official_id`) sehingga penanda tangan TTE otomatis diarahkan ke Lurah aktif (`level = 1`).
+
 ## [1.0.3] - 2026-12-05
 
 ### Perbaikan

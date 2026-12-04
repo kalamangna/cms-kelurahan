@@ -153,18 +153,24 @@ class SimpegSyncTest extends TestCase
             'Kepala Seksi Pembangunan dan Pemberdayaan Masyarakat',
             $simpegService->normalizePosition('Kepala Seksi Pembengunan dan Pemberdayaan Masyarakat Kelurahan Pasir Putih', 'Pasir Putih')
         );
-        $this->assertSame(
-            'Kepala Seksi Pemerintahan',
-            $simpegService->normalizePosition('Kepala Seksi Pemerintahan Kantor Sangiasseri', 'Sangiasseri')
-        );
+        $this->assertSame('Kepala Seksi Pemerintahan', $simpegService->normalizePosition('Kepala Seksi Pemerintahan Kantor Sangiasseri', 'Sangiasseri'));
+
+        // Uji normalisasi nama (uppercase), gelar, dan pangkat ASN
+        $this->assertSame('SUPARMI, S.E.', $simpegService->normalizeName('SUPARMI, SE.'));
+        $this->assertSame('SURIANI', $simpegService->normalizeName('SURIANI.'));
+        $this->assertSame('A. OJA INDRAWATI, S.Pd., M.Si.', $simpegService->normalizeName('A.OJA INDRAWATI, S.Pd.,M.Si'));
+        $this->assertSame('ANDI ADE MULAWANSYAH, S.E.', $simpegService->normalizeName('ANDI ADE MULAWANSYAH.SE'));
+        $this->assertSame('WAHID NASRUM, S.Sos.', $simpegService->normalizeName('WAHID NASRUM.S.Sos'));
+        $this->assertSame('RATNAWATI, S.IP.', $simpegService->normalizeName('RATNAWATI S.IP.'));
+        $this->assertSame('FIRMAN, S.Kep., Ns.', $simpegService->normalizeName('FIRMAN, S.Kep. Ns'));
+        $this->assertSame('Penata Muda Tk. I, III/b', $simpegService->normalizeRank('Penata Muda Tk. 1', 'III/b'));
+
         $this->assertSame('Penata, III/c', $lurah->rank);
         $this->assertSame(1, $lurah->level);
         $this->assertSame('officials/existing-lurah.webp', $lurah->photo);
-        $this->assertSame('7307050101800001', $lurah->nik);
+        $this->assertNull($lurah->nik);
         $this->assertArrayNotHasKey('nik', $lurah->toArray());
-
-        $rawNik = DB::table('officials')->where('id', $lurah->id)->value('nik');
-        $this->assertNotSame('7307050101800001', $rawNik);
+        $this->assertNull(DB::table('officials')->where('id', $lurah->id)->value('nik'));
 
         $this->assertSame($lurah->id, $seklur->parent_id);
         $this->assertSame($lurah->id, $kasi->parent_id);
@@ -176,9 +182,9 @@ class SimpegSyncTest extends TestCase
 
         $this->get('http://samaenre.sinjaikab.go.id/aparatur')
             ->assertOk()
-            ->assertSee('Andi Lurah, S.STP')
+            ->assertSee('ANDI LURAH, S.STP.')
             ->assertSee('Penata, III/c')
-            ->assertSee('198001012005011001')
+            ->assertSee('19800101 200501 1 001')
             ->assertDontSee('7307050101800001');
     }
 

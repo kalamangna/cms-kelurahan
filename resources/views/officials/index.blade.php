@@ -271,9 +271,9 @@
                                 <span>{{ $official->rank }}</span>
                             @endif
                             @if(filled($official->rank) && filled($official->nip))
-                                <span class="block">NIP {{ $official->nip }}</span>
+                                <span class="block">NIP {{ $official->formatted_nip }}</span>
                             @elseif(filled($official->nip))
-                                <span>NIP {{ $official->nip }}</span>
+                                <span>NIP {{ $official->formatted_nip }}</span>
                             @endif
                         </p>
                     @endif
