@@ -18,7 +18,6 @@ use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
@@ -61,11 +60,6 @@ class ManageSettings extends Page implements HasForms
                     $settings[$key] = $decoded;
                 }
             }
-        }
-        if (isset($settings['enable_a11y_widget'])) {
-            $settings['enable_a11y_widget'] = filter_var($settings['enable_a11y_widget'], FILTER_VALIDATE_BOOLEAN);
-        } else {
-            $settings['enable_a11y_widget'] = true;
         }
 
         $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
@@ -112,7 +106,7 @@ class ManageSettings extends Page implements HasForms
                                         Select::make('regency_name')
                                             ->label('Kabupaten atau Kota')
                                             ->placeholder('Pilih Kabupaten atau Kota')
-                                            ->helperText('Pilih kabupaten atau kota desa.')
+                                            ->helperText('Pilih kabupaten atau kota kelurahan.')
                                             ->options(function (Get $get) {
                                                 $opts = $get('province_name') ? self::getRegencies($get('province_name')) : [];
                                                 if ($val = $get('regency_name')) {
@@ -128,7 +122,7 @@ class ManageSettings extends Page implements HasForms
                                         Select::make('district_name')
                                             ->label('Kecamatan')
                                             ->placeholder('Pilih Kecamatan')
-                                            ->helperText('Pilih kecamatan desa.')
+                                            ->helperText('Pilih kecamatan kelurahan.')
                                             ->options(function (Get $get) {
                                                 $opts = $get('regency_name') && $get('province_name') ? self::getDistricts($get('province_name'), $get('regency_name')) : [];
                                                 if ($val = $get('district_name')) {
@@ -147,16 +141,6 @@ class ManageSettings extends Page implements HasForms
                             ->icon('heroicon-o-users')
                             ->columns(2)
                             ->components([
-                                TextInput::make('village_period_start')
-                                    ->label('Tahun Mulai Jabatan')
-                                    ->placeholder('2022')
-                                    ->helperText('Tahun awal masa bhakti pemerintahan.')
-                                    ->numeric(),
-                                TextInput::make('village_period_end')
-                                    ->label('Tahun Akhir Jabatan')
-                                    ->placeholder('2028')
-                                    ->helperText('Tahun akhir masa bhakti pemerintahan.')
-                                    ->numeric(),
                                 RichEditor::make('village_head_greeting')->label('Isi Sambutan Lurah')
                                     ->helperText('Pesan Lurah kepada warga.')
                                     ->columnSpanFull(),
@@ -187,15 +171,15 @@ class ManageSettings extends Page implements HasForms
                                 TextInput::make('social_facebook')
                                     ->label('Facebook URL')
                                     ->placeholder('https://facebook.com/pemdes.tompobulu')
-                                    ->helperText('Tautan halaman Facebook resmi desa.'),
+                                    ->helperText('Tautan halaman Facebook resmi kelurahan.'),
                                 TextInput::make('social_instagram')
                                     ->label('Instagram URL')
                                     ->placeholder('https://instagram.com/pemdes.tompobulu')
-                                    ->helperText('Tautan akun Instagram resmi desa.'),
+                                    ->helperText('Tautan akun Instagram resmi kelurahan.'),
                                 TextInput::make('social_youtube')
                                     ->label('YouTube URL')
                                     ->placeholder('https://youtube.com/@pemdes.tompobulu')
-                                    ->helperText('Tautan channel YouTube resmi desa.'),
+                                    ->helperText('Tautan channel YouTube resmi kelurahan.'),
                             ]),
                         Tabs\Tab::make('Tampilan & Tema')
                             ->icon('heroicon-o-paint-brush')
@@ -217,20 +201,6 @@ class ManageSettings extends Page implements HasForms
                                     ])
                                     ->default('#10b981')
                                     ->required(),
-                                Toggle::make('enable_a11y_widget')
-                                    ->label('Widget Aksesibilitas Sinjai')
-                                    ->default(true)
-                                    ->helperText('Menampilkan widget aksesibilitas mandiri Pemerintah Kabupaten Sinjai untuk mempermudah penyandang disabilitas.'),
-                                Select::make('a11y_widget_position')
-                                    ->label('Posisi Tombol Aksesibilitas')
-                                    ->options([
-                                        'bottom-left' => 'Kiri Bawah',
-                                        'bottom-right' => 'Kanan Bawah',
-                                        'top-left' => 'Kiri Atas',
-                                        'top-right' => 'Kanan Atas',
-                                    ])
-                                    ->default('bottom-left')
-                                    ->visible(fn (Get $get) => (bool) $get('enable_a11y_widget')),
                             ]),
                         Tabs\Tab::make('Surat dan TTE')
                             ->icon('heroicon-o-document-check')

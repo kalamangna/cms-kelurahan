@@ -163,7 +163,7 @@ class ServiceRequestForm
                                         TextInput::make('letter_payload.address')
                                             ->label('Alamat')
                                             ->placeholder(fn (Get $get, $record): string => self::findCitizenByNik($get('nik') ?? $record?->nik) !== null
-                                                ? 'Jl. Poros Desa No. 12'
+                                                ? 'Jl. Poros Kelurahan No. 12'
                                                 : 'Jl. Persatuan Raya No. 5, Kel. Biringere, Kec. Sinjai Utara')
                                             ->maxLength(255)
                                             ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false)
@@ -287,7 +287,7 @@ class ServiceRequestForm
                                     ->schema([
                                         TextInput::make('letter_number')
                                             ->label('Nomor Surat')
-                                            ->placeholder('400.12.2/001/DESA/2026')
+                                            ->placeholder('400.12.2/001/SMR/2026')
                                             ->helperText('Kosongkan untuk penomoran otomatis.')
                                             ->unique(table: 'service_requests', column: 'letter_number', ignoreRecord: true)
                                             ->validationMessages([

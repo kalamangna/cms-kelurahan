@@ -18,7 +18,7 @@ class PublicFacilityForm
                     ->schema([
                         TextInput::make('name')->label('Nama Fasilitas')
                             ->placeholder('Puskesmas Pembantu Lingkungan Karawa')
-                            ->helperText('Nama resmi fasilitas umum desa.')
+                            ->helperText('Nama resmi fasilitas umum kelurahan.')
                             ->required(),
                         Select::make('type')->label('Kategori Fasilitas')
                             ->placeholder('Pilih Kategori')

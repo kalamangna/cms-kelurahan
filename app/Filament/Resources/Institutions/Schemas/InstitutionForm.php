@@ -19,8 +19,8 @@ class InstitutionForm
                     ->schema([
                         TextInput::make('name')
                             ->label('Nama Lembaga')
-                            ->placeholder('Badan Permusyawaratan Desa')
-                            ->helperText('Nama resmi lembaga kemasyarakatan desa.')
+                            ->placeholder('Lembaga Pemberdayaan Masyarakat Kelurahan')
+                            ->helperText('Nama resmi lembaga kemasyarakatan kelurahan.')
                             ->required(),
                         FileUpload::make('logo')
                             ->label('Logo Lembaga')
@@ -36,7 +36,7 @@ class InstitutionForm
                     ->columnSpanFull(),
                 RichEditor::make('description')
                     ->label('Profil Lembaga')
-                    ->helperText('Jelaskan profil, visi, misi, atau peran lembaga ini di desa.')
+                    ->helperText('Jelaskan profil, visi, misi, atau peran lembaga ini di kelurahan.')
                     ->nullable()
                     ->columnSpanFull(),
                 Repeater::make('management')

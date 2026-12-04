@@ -35,7 +35,7 @@ class GuestBookForm
                             ->columnSpanFull(),
                         Textarea::make('purpose')
                             ->label('Keperluan Kunjungan')
-                            ->placeholder('Koordinasi pengelolaan website desa')
+                            ->placeholder('Koordinasi pengelolaan website kelurahan')
                             ->rows(4)
                             ->required()
                             ->columnSpanFull(),

@@ -903,15 +903,13 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
         </div>
     </footer>
 
-    @if(filter_var($site_settings['enable_a11y_widget'] ?? true, FILTER_VALIDATE_BOOLEAN))
     <!-- Widget Aksesibilitas Sinjai (a11y-sinjaikab) -->
-    <script 
-        src="https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js" 
-        data-position="{{ $site_settings['a11y_widget_position'] ?? 'bottom-left' }}" 
-        data-lang="id" 
+    <script
+        src="https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js"
+        data-position="bottom-left"
+        data-lang="id"
         defer>
     </script>
-    @endif
 
     @stack('scripts')
 </body>

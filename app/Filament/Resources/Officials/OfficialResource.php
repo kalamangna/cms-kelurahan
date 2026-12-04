@@ -21,13 +21,13 @@ class OfficialResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Profil';
 
-    protected static ?string $navigationLabel = 'Aparatur Desa';
+    protected static ?string $navigationLabel = 'Aparatur Kelurahan';
 
     protected static ?int $navigationSort = 2;
 
     public static function getModelLabel(): string
     {
-        return 'Aparatur Desa';
+        return 'Aparatur Kelurahan';
     }
 
     public static function getPluralModelLabel(): string

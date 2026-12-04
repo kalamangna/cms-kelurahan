@@ -12,7 +12,7 @@ class CategoryForm
         return $schema
             ->components([
                 TextInput::make('name')->label('Nama Kategori')
-                    ->placeholder('Berita Utama atau Program Desa')
+                    ->placeholder('Berita Utama atau Program Kelurahan')
                     ->helperText('Nama kelompok kategori artikel berita.')
                     ->required()
                     ->columnSpanFull(),

@@ -48,6 +48,7 @@ class TopPagesTableWidget extends BaseWidget
                     ->badge()
                     ->color('info'),
             ])
+            ->defaultKeySort(false)
             ->paginated(false);
     }
 }

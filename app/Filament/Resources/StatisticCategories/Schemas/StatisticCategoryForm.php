@@ -26,7 +26,7 @@ class StatisticCategoryForm
                                     ->label('Nama Kategori')
                                     ->required()
                                     ->placeholder('Pendidikan atau Pekerjaan')
-                                    ->helperText('Nama unik kategori statistik desa.'),
+                                    ->helperText('Nama unik kategori statistik kelurahan.'),
                                 Select::make('mapping_table')
                                     ->label('Sumber Data Kuesioner')
                                     ->placeholder('Pilih Sumber Data')

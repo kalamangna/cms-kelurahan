@@ -175,14 +175,11 @@
     breadcrumb="Aparatur Kelurahan"
     title="Aparatur"
     highlight="Kelurahan"
-    :description="'Susunan kepala kelurahan dan perangkat Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Susunan Lurah dan perangkat Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
 >
     @if($officials->isNotEmpty())
         <button type="button" @click="open()" class="sotk-trigger-btn focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-slate-900" aria-haspopup="dialog">
             Struktur Organisasi
-            @if(!empty($site_settings['village_period_start']) || !empty($site_settings['village_period_end']))
-                <span class="opacity-75 font-normal ml-1">| Periode {{ $site_settings['village_period_start'] ?? '...' }} - {{ $site_settings['village_period_end'] ?? '...' }}</span>
-            @endif
         </button>
     @endif
 </x-page-header>
@@ -395,9 +392,6 @@
                 <div class="sotk-modal-header" @mousedown="isDragging = false">
                     <h3 class="font-heading font-bold text-lg text-slate-800 dark:text-slate-100">
                         Struktur Organisasi
-                        @if(!empty($site_settings['village_period_start']) || !empty($site_settings['village_period_end']))
-                            <span class="text-slate-500 dark:text-slate-400 font-normal ml-2 text-sm">| Periode {{ $site_settings['village_period_start'] ?? '...' }} - {{ $site_settings['village_period_end'] ?? '...' }}</span>
-                        @endif
                     </h3>
                     <div class="sotk-modal-actions">
                         <span class="text-xs font-bold text-slate-400 dark:text-slate-500 tabular-nums mr-1" x-text="Math.round(scale * 100) + '%'"></span>
@@ -480,8 +474,6 @@ document.addEventListener('alpine:init', function () {
             scrollLeft: 0,
             scrollTop: 0,
             villageName: '{{ $site_settings["village_name"] ?? "" }}',
-            villagePeriodStart: '{{ $site_settings["village_period_start"] ?? "" }}',
-            villagePeriodEnd: '{{ $site_settings["village_period_end"] ?? "" }}',
             districtName: '{{ $site_settings["district_name"] ?? "" }}',
             regencyName: '{{ $site_settings["regency_name"] ?? "" }}',
             villageAddress: '{{ $site_settings["village_address"] ?? "" }}',
@@ -672,17 +664,6 @@ document.addEventListener('alpine:init', function () {
                 titleContent.appendChild(st1);
                 titleContent.appendChild(st2);
                 
-                if (this.villagePeriodStart || this.villagePeriodEnd) {
-                    var periodText = (this.villagePeriodStart || '...') + ' - ' + (this.villagePeriodEnd || '...');
-                    var st3 = document.createElement('div');
-                    st3.textContent = 'PERIODE ' + periodText;
-                    st3.style.fontSize = '18px';
-                    st3.style.fontWeight = 'bold';
-                    st3.style.color = '#000';
-                    st3.style.marginTop = '8px';
-                    titleContent.appendChild(st3);
-                }
-                
                 var headerContainer = document.createElement('div');
                 headerContainer.appendChild(kopSurat);
                 headerContainer.appendChild(titleContent);
@@ -772,9 +753,6 @@ document.addEventListener('alpine:init', function () {
                     doc.addImage(imgData, 'JPEG', padding, padding, imgWidth / scale, imgHeight / scale, undefined, 'FAST');
                     
                     var fileName = 'Struktur_Organisasi_' + (this.villageName ? this.villageName.replace(/\s+/g, '_') : 'Kelurahan');
-                    if (this.villagePeriodStart || this.villagePeriodEnd) {
-                        fileName += '_Periode_' + (this.villagePeriodStart || '') + '-' + (this.villagePeriodEnd || '');
-                    }
                     
                     doc.save(fileName + '.pdf');
                     

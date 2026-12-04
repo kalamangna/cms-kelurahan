@@ -60,8 +60,6 @@ class InitKelurahanCommand extends Command
                     'province_name' => 'Sulawesi Selatan',
                     'village_area_unit' => 'Hektar',
                     'primary_color' => '#10b981',
-                    'enable_a11y_widget' => '1',
-                    'a11y_widget_position' => 'bottom-left',
                     'tte_village_code' => $defaultCode,
                     'tte_letter_number_format' => LetterNumberService::DEFAULT_FORMAT,
                 ];

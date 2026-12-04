@@ -25,8 +25,8 @@ class PublicationForm
                             ->placeholder('Pilih Tipe')
                             ->helperText('Kelompok tipe buku data.')
                             ->options([
-                                'Desa Dalam Angka' => 'Desa Dalam Angka',
-                                'Profil Statistik Desa' => 'Profil Statistik Desa',
+                                'Kelurahan Dalam Angka' => 'Kelurahan Dalam Angka',
+                                'Profil Statistik Kelurahan' => 'Profil Statistik Kelurahan',
                                 'Infografis' => 'Infografis',
                             ])
                             ->required(),

@@ -37,7 +37,7 @@ class DatasetForm
                             ->required(),
 
                         TextInput::make('title')->label('Judul Dataset')
-                            ->placeholder('Data Sebaran Pendidikan Warga Desa')
+                            ->placeholder('Data Sebaran Pendidikan Warga Kelurahan')
                             ->helperText('Nama resmi kelompok data terbuka.')
                             ->required()
                             ->columnSpanFull(),
@@ -53,9 +53,9 @@ class DatasetForm
                             ->columnSpan(6),
 
                         TextInput::make('source')->label('Instansi Sumber Data')
-                            ->placeholder('Pemerintah Desa')
+                            ->placeholder('Pemerintah Kelurahan')
                             ->helperText('Nama instansi penyedia atau pemilik data.')
-                            ->default('Pemerintah Desa')
+                            ->default('Pemerintah Kelurahan')
                             ->columnSpan(6),
 
                         Textarea::make('description')->label('Deskripsi Ringkas Dataset')

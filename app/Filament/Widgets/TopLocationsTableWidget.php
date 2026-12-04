@@ -97,6 +97,7 @@ class TopLocationsTableWidget extends BaseWidget
                     ->badge()
                     ->color('success'),
             ])
+            ->defaultKeySort(false)
             ->paginated(false);
     }
 }

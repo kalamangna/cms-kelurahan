@@ -19,13 +19,13 @@ class InstitutionResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Profil';
 
-    protected static ?string $navigationLabel = 'Lembaga Desa';
+    protected static ?string $navigationLabel = 'Lembaga Kelurahan';
 
     protected static ?int $navigationSort = 3;
 
     public static function getModelLabel(): string
     {
-        return 'Lembaga Desa';
+        return 'Lembaga Kelurahan';
     }
 
     public static function getPluralModelLabel(): string

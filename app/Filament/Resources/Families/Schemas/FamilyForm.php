@@ -80,7 +80,7 @@ class FamilyForm
                                                     ->formatStateUsing(fn ($state) => $state ? 1 : 0),
                                             ]),
                                         Textarea::make('address')->label('Alamat Lengkap')
-                                            ->placeholder('Jl. Poros Desa No. 12, Lingkungan Karawa')
+                                            ->placeholder('Jl. Poros Kelurahan No. 12, Lingkungan Karawa')
                                             ->helperText('Alamat rumah tempat tinggal keluarga.')
                                             ->columnSpanFull(),
                                     ]),

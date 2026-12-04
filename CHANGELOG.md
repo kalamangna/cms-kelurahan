@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.3] - 2026-12-05
+
+### Perbaikan
+- Menambahkan `->defaultKeySort(false)` pada `TopLocationsTableWidget` dan `TopPagesTableWidget` untuk mengatasi error MySQL 8 `only_full_group_by` pada kolom `visitor_logs.id`.
+- Membersihkan seluruh sisa label, judul halaman, placeholder, dan teks bantuan `Desa` pada 17 berkas Filament menjadi `Kelurahan`.
+- Menghapus pengaturan switch dan posisi Widget Aksesibilitas Sinjai (`enable_a11y_widget`, `a11y_widget_position`) sehingga widget dimuat statis di posisi `bottom-left`.
+- Menghapus input `Tahun Mulai Jabatan` dan `Tahun Akhir Jabatan` (`village_period_start`, `village_period_end`) dari `ManageSettings` serta tampilan atau ekspor periode jabatan pada halaman `/aparatur`.
+
 ## [1.0.2] - 2026-12-05
 
 ### Perbaikan

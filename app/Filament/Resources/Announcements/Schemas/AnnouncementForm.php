@@ -14,7 +14,7 @@ class AnnouncementForm
         return $schema
             ->components([
                 TextInput::make('title')->label('Judul')
-                    ->placeholder('Himbauan Kebersihan Lingkungan dan Kerja Bakti Desa')
+                    ->placeholder('Himbauan Kebersihan Lingkungan dan Kerja Bakti Kelurahan')
                     ->helperText('Judul ringkas pengumuman resmi.')
                     ->required()
                     ->columnSpanFull(),

@@ -24,11 +24,11 @@ class DocumentForm
                 Select::make('category')->label('Jenis Dokumen')
                     ->options(Document::CATEGORY_OPTIONS)
                     ->placeholder('Pilih jenis dokumen')
-                    ->helperText('Kategori produk hukum atau arsip administrasi desa.'),
+                    ->helperText('Kategori produk hukum atau arsip administrasi kelurahan.'),
                 Select::make('information_classification')->label('Klasifikasi Informasi Publik')
                     ->options(Document::INFORMATION_CLASSIFICATION_OPTIONS)
                     ->placeholder('Pilih klasifikasi informasi')
-                    ->helperText('Klasifikasi keterbukaan informasi publik sesuai prinsip PPID Desa.'),
+                    ->helperText('Klasifikasi keterbukaan informasi publik sesuai prinsip PPID Kelurahan.'),
                 TextInput::make('document_number')->label('Nomor Dokumen')
                     ->placeholder('03 Tahun 2026')
                     ->maxLength(100),

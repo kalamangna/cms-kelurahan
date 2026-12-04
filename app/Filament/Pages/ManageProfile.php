@@ -25,9 +25,9 @@ class ManageProfile extends Page implements HasForms
 
     protected static string|\UnitEnum|null $navigationGroup = 'Profil';
 
-    protected static ?string $title = 'Profil Desa';
+    protected static ?string $title = 'Profil Kelurahan';
 
-    protected static ?string $navigationLabel = 'Profil Desa';
+    protected static ?string $navigationLabel = 'Profil Kelurahan';
 
     protected static ?int $navigationSort = 1;
 
@@ -49,14 +49,14 @@ class ManageProfile extends Page implements HasForms
                             ->icon('heroicon-o-book-open')
                             ->columns(2)
                             ->components([
-                                RichEditor::make('village_history')->label('Sejarah Desa')
-                                    ->helperText('Uraian riwayat terbentuknya desa.')
+                                RichEditor::make('village_history')->label('Sejarah Kelurahan')
+                                    ->helperText('Uraian riwayat terbentuknya kelurahan.')
                                     ->columnSpanFull(),
-                                TextInput::make('village_vision')->label('Visi Desa')
-                                    ->placeholder('Terwujudnya Desa Tompobulu yang Mandiri, Sejahtera, dan Berbudaya')
-                                    ->helperText('Rumusan cita-cita utama pembangunan desa.')
+                                TextInput::make('village_vision')->label('Visi Kelurahan')
+                                    ->placeholder('Terwujudnya Kelurahan Samaenre yang Mandiri, Sejahtera, dan Berbudaya')
+                                    ->helperText('Rumusan cita-cita utama pembangunan kelurahan.')
                                     ->columnSpanFull(),
-                                RichEditor::make('village_mission')->label('Misi Desa')
+                                RichEditor::make('village_mission')->label('Misi Kelurahan')
                                     ->helperText('Langkah-langkah strategis pencapaian visi.')
                                     ->columnSpanFull(),
                             ]),
@@ -67,7 +67,7 @@ class ManageProfile extends Page implements HasForms
                                 TextInput::make('village_area')
                                     ->label('Luas Wilayah')
                                     ->placeholder('12,5')
-                                    ->helperText('Luas total wilayah desa.'),
+                                    ->helperText('Luas total wilayah kelurahan.'),
                                 Select::make('village_area_unit')
                                     ->label('Satuan Luas')
                                     ->placeholder('Pilih Satuan')
@@ -81,7 +81,7 @@ class ManageProfile extends Page implements HasForms
                                 Select::make('village_topography')
                                     ->label('Topografi Wilayah')
                                     ->placeholder('Pilih Topografi')
-                                    ->helperText('Bentuk bentang alam wilayah desa.')
+                                    ->helperText('Bentuk bentang alam wilayah kelurahan.')
                                     ->options([
                                         'Dataran Rendah' => 'Dataran Rendah',
                                         'Dataran Tinggi' => 'Dataran Tinggi',
@@ -136,7 +136,7 @@ class ManageProfile extends Page implements HasForms
         Notification::make()
             ->success()
             ->title('Berhasil')
-            ->body('Profil, sejarah, dan karakteristik wilayah desa berhasil disimpan.')
+            ->body('Profil, sejarah, dan karakteristik wilayah kelurahan berhasil disimpan.')
             ->send();
     }
 }

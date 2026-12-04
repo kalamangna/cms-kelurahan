@@ -52,7 +52,7 @@ class GalleryForm
                     ->required(fn ($get) => $get('type') === 'video')
                     ->columnSpanFull(),
                 Textarea::make('description')->label('Deskripsi')
-                    ->placeholder('Dokumentasi foto kegiatan gotong royong warga desa')
+                    ->placeholder('Dokumentasi foto kegiatan gotong royong warga kelurahan')
                     ->helperText('Keterangan singkat mengenai dokumentasi ini.')
                     ->columnSpanFull(),
             ]);

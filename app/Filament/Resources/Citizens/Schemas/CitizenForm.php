@@ -348,7 +348,7 @@ class CitizenForm
                                                     ]),
                                             ]),
                                         Textarea::make('address')->label('Alamat Domisili')
-                                            ->placeholder('Jl. Poros Desa No. 12, Lingkungan Karawa')
+                                            ->placeholder('Jl. Poros Kelurahan No. 12, Lingkungan Karawa')
                                             ->helperText('Alamat domisili lengkap warga saat ini.')
                                             ->columnSpanFull(),
                                     ]),
@@ -372,7 +372,7 @@ class CitizenForm
                                                     ->searchable(),
                                                 Select::make('status')->label('Status Keaktifan')
                                                     ->placeholder('Pilih Status Keaktifan')
-                                                    ->helperText('Status keaktifan dalam database desa.')
+                                                    ->helperText('Status keaktifan dalam database kelurahan.')
                                                     ->options([
                                                         'Aktif' => 'Aktif',
                                                         'Pindah' => 'Pindah',
