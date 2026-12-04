@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Dark mode berbasis class (toggle manual). Tailwind v4 default-nya prefers-color-scheme;
+   directive ini mengalihkan varian `dark:` agar mengikuti class `.dark` pada <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-primary-50: var(--color-emerald-50);
+    --color-primary-100: var(--color-emerald-100);
+    --color-primary-200: var(--color-emerald-200);
+    --color-primary-300: var(--color-emerald-300);
+    --color-primary-400: var(--color-emerald-400);
+    --color-primary-500: var(--color-emerald-500);
+    --color-primary-600: var(--color-emerald-600);
+    --color-primary-700: var(--color-emerald-700);
+    --color-primary-800: var(--color-emerald-800);
+    --color-primary-900: var(--color-emerald-900);
+    --color-primary-950: var(--color-emerald-950);
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-heading: 'Poppins', sans-serif;
+}
+
+/* Custom Typography system for rich text elements */
+.prose {
+    max-width: 65ch;
+    color: #475569; /* text-slate-600 */
+}
+.prose p {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    line-height: 1.75;
+}
+.prose h1, .prose h2, .prose h3, .prose h4 {
+    color: #0f172a; /* text-slate-900 */
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    margin-top: 1.6em;
+    margin-bottom: 0.6em;
+    line-height: 1.25;
+}
+.prose h1 { font-size: 2.25em; }
+.prose h2 { font-size: 1.5em; }
+.prose h3 { font-size: 1.25em; }
+.prose a {
+    color: var(--color-primary-600);
+    text-decoration: underline;
+    font-weight: 600;
+}
+.prose a:hover {
+    color: var(--color-primary-700);
+}
+.prose strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+.prose blockquote {
+    font-style: italic;
+    border-left: 4px solid var(--color-primary-500);
+    padding-left: 1rem;
+    margin: 1.5em 0;
+    color: #334155;
+    background-color: color-mix(in srgb, var(--color-primary-500) 5%, transparent);
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+}
+.prose ul, .prose ol {
+    display: block !important;
+    padding-left: 2rem !important;
+    margin-top: 1.25em !important;
+    margin-bottom: 1.25em !important;
+}
+.prose ul {
+    list-style: disc outside !important;
+    list-style-type: disc !important;
+}
+.prose ol {
+    list-style: decimal outside !important;
+    list-style-type: decimal !important;
+}
+.prose li {
+    display: list-item !important;
+    list-style: inherit !important;
+    margin-top: 0.5em !important;
+    margin-bottom: 0.5em !important;
+    padding-left: 0.375em !important;
+}
+.prose li p {
+    display: inline !important;
+    margin: 0 !important;
+}
+.prose ul > li::marker {
+    color: var(--color-primary-500);
+}
+.prose ol > li::marker {
+    color: #64748b; /* slate-500 marker */
+    font-weight: 600;
+}
+
+/* Padanan .prose untuk mode gelap (menyesuaikan warna hex hardcode di atas) */
+.dark .prose {
+    color: #cbd5e1; /* slate-300 */
+}
+.dark .prose h1,
+.dark .prose h2,
+.dark .prose h3,
+.dark .prose h4 {
+    color: #f1f5f9; /* slate-100 */
+}
+.dark .prose strong {
+    color: #f1f5f9; /* slate-100 */
+}
+.dark .prose a {
+    color: var(--color-primary-400);
+}
+.dark .prose a:hover {
+    color: var(--color-primary-300);
+}
+.dark .prose blockquote {
+    color: #cbd5e1; /* slate-300 */
+}
+.dark .prose ol > li::marker {
+    color: #94a3b8; /* slate-400 marker */
+}

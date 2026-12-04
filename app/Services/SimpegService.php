@@ -1,0 +1,342 @@
+<?php
+
+namespace App\Services;
+
+use App\Exceptions\SimpegException;
+use App\Models\Kelurahan;
+use App\Models\Official;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
+use Throwable;
+
+class SimpegService
+{
+    public function __construct(
+        private TenantContext $tenantContext,
+    ) {}
+
+    /**
+     * Mengambil seluruh daftar pegawai pada satu unit kerja kecamatan dari API SIMPEG.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function fetchByUnit(string $unitId): array
+    {
+        $cleanUnitId = trim($unitId);
+        if ($cleanUnitId === '') {
+            throw new SimpegException('Kode unit kerja SIMPEG belum diatur untuk kelurahan ini.');
+        }
+
+        $baseUrl = rtrim((string) config('services.simpeg.base_url', 'https://apps.sinjaikab.go.id/api/pegawai'), '/');
+        $timeout = max(5, (int) config('services.simpeg.timeout', 15));
+        $verifySsl = (bool) config('services.simpeg.verify_ssl', true);
+
+        try {
+            $response = Http::timeout($timeout)
+                ->withOptions(['verify' => $verifySsl])
+                ->acceptJson()
+                ->get("{$baseUrl}/get_pegawai", ['unit_id' => $cleanUnitId]);
+        } catch (Throwable $e) {
+            throw new SimpegException('Gagal terhubung ke API SIMPEG: '.$e->getMessage(), 0, $e);
+        }
+
+        $body = $response->body();
+
+        if (
+            $response->status() === 429
+            || stripos($body, 'Too Many Requests') !== false
+            || stripos($body, 'Rate Limit') !== false
+        ) {
+            throw new SimpegException('Batas permintaan API SIMPEG terlampaui (Rate Limit). Coba beberapa saat lagi.');
+        }
+
+        if (! $response->successful()) {
+            throw new SimpegException("API SIMPEG mengembalikan status {$response->status()}.");
+        }
+
+        $decoded = $response->json();
+        if (! is_array($decoded)) {
+            throw new SimpegException('Respons API SIMPEG tidak valid.');
+        }
+
+        if (isset($decoded['error'])) {
+            throw new SimpegException((string) $decoded['error']);
+        }
+
+        return array_values(array_filter($decoded, 'is_array'));
+    }
+
+    /**
+     * Menyaring pegawai milik kelurahan tertentu dan hanya mengambil field yang diizinkan.
+     *
+     * @param  list<array<string, mixed>>  $rows
+     * @return list<array{
+     *     nip: string,
+     *     nik: ?string,
+     *     name: string,
+     *     position: string,
+     *     rank: ?string,
+     *     eselon: ?string,
+     *     is_plt: bool,
+     *     level: int,
+     *     simpeg_jabatan_id: ?string,
+     *     simpeg_atasan_id: ?string,
+     * }>
+     */
+    public function filterForKelurahan(array $rows, string $keyword): array
+    {
+        $needle = mb_strtolower(trim($keyword));
+        if ($needle === '') {
+            return [];
+        }
+
+        $filtered = [];
+
+        foreach ($rows as $row) {
+            $jabatanNama = trim((string) ($row['jabatan_nama'] ?? $row['jabatan'] ?? ''));
+            $jabatanGrup = trim((string) ($row['jabatan_grup'] ?? ''));
+            $haystack = mb_strtolower($jabatanNama.' '.$jabatanGrup);
+
+            if (! str_contains($haystack, $needle)) {
+                continue;
+            }
+
+            $nip = preg_replace('/\D/', '', (string) ($row['nip'] ?? ''));
+            $name = trim((string) ($row['nama'] ?? ''));
+            if ($nip === '' || $name === '') {
+                continue;
+            }
+
+            $rawNik = preg_replace('/\D/', '', (string) ($row['nik'] ?? ''));
+            $nik = preg_match('/^\d{16}$/', $rawNik) ? $rawNik : null;
+
+            $position = $this->normalizePosition($jabatanNama !== '' ? $jabatanNama : 'Staf Kelurahan');
+            $eselon = trim((string) ($row['jabatan_jenis_eselon'] ?? '')) ?: null;
+            $statusId = (int) ($row['jabatan_status_id'] ?? 1);
+            $isPlt = $statusId === 2
+                || str_starts_with(mb_strtolower($position), 'plt')
+                || str_starts_with(mb_strtolower($position), 'plh');
+
+            $pangkatNama = trim((string) ($row['pangkat_nama'] ?? ''));
+            $pangkatGol = trim((string) ($row['pangkat_golruang'] ?? ''));
+            $rank = implode(', ', array_values(array_filter([$pangkatNama, $pangkatGol], fn ($v) => $v !== ''))) ?: null;
+
+            $filtered[] = [
+                'nip' => $nip,
+                'nik' => $nik,
+                'name' => $name,
+                'position' => $position,
+                'rank' => $rank,
+                'eselon' => $eselon,
+                'is_plt' => $isPlt,
+                'level' => $this->determineLevel($position, $eselon),
+                'simpeg_jabatan_id' => isset($row['jabatan_id']) ? (string) $row['jabatan_id'] : null,
+                'simpeg_atasan_id' => isset($row['jabatan_atasan_id']) ? (string) $row['jabatan_atasan_id'] : null,
+            ];
+        }
+
+        usort($filtered, fn (array $a, array $b) => [$a['level'], $a['name']] <=> [$b['level'], $b['name']]);
+
+        return $filtered;
+    }
+
+    /**
+     * Menentukan tingkat hierarki jabatan di kelurahan berdasarkan jabatan dan eselon.
+     */
+    public function determineLevel(string $position, ?string $eselon): int
+    {
+        $lower = mb_strtolower($position);
+
+        if ((preg_match('/\blurah\b/', $lower) && ! str_contains($lower, 'sekretaris')) || $eselon === 'IV.a') {
+            return 1;
+        }
+
+        if (str_contains($lower, 'sekretaris')) {
+            return 2;
+        }
+
+        if (str_contains($lower, 'kepala seksi') || preg_match('/\bkasi\b/', $lower) || $eselon === 'IV.b') {
+            return 3;
+        }
+
+        if (str_contains($lower, 'kepala lingkungan')) {
+            return 4;
+        }
+
+        return 5;
+    }
+
+    /**
+     * Menyinkronkan data ASN satu kelurahan dari API SIMPEG ke tabel officials.
+     *
+     * @param  list<array<string, mixed>>|null  $prefetchedUnitRows
+     * @return array{synced: int, deactivated: int, total_unit: int}
+     */
+    public function syncForKelurahan(Kelurahan $kelurahan, ?array $prefetchedUnitRows = null): array
+    {
+        $unitId = trim((string) $kelurahan->simpeg_unit_id);
+        if ($unitId === '') {
+            throw new SimpegException("Kode unit SIMPEG untuk Kelurahan {$kelurahan->name} masih kosong.");
+        }
+
+        $keyword = trim((string) ($kelurahan->simpeg_keyword ?: $kelurahan->name));
+        $unitRows = $prefetchedUnitRows ?? $this->fetchByUnit($unitId);
+        $items = $this->filterForKelurahan($unitRows, $keyword);
+
+        $previousTenant = $this->tenantContext->get();
+        $this->tenantContext->set($kelurahan);
+
+        try {
+            $activeNips = [];
+            $officialsByJabatanId = [];
+            $atasanMap = [];
+            $order = 1;
+
+            foreach ($items as $item) {
+                $activeNips[] = $item['nip'];
+
+                $official = Official::withTrashed()
+                    ->where('kelurahan_id', $kelurahan->id)
+                    ->where('nip', $item['nip'])
+                    ->first();
+
+                $attributes = [
+                    'kelurahan_id' => $kelurahan->id,
+                    'nip' => $item['nip'],
+                    'name' => $item['name'],
+                    'position' => $item['position'],
+                    'rank' => $item['rank'],
+                    'eselon' => $item['eselon'],
+                    'is_plt' => $item['is_plt'],
+                    'level' => $item['level'],
+                    'order' => $order++,
+                    'source' => 'simpeg',
+                    'simpeg_jabatan_id' => $item['simpeg_jabatan_id'],
+                    'synced_at' => now(),
+                ];
+
+                if ($item['nik'] !== null) {
+                    $attributes['nik'] = $item['nik'];
+                }
+
+                if ($official) {
+                    $official->fill($attributes);
+                    if ($official->trashed()) {
+                        $official->deleted_at = null;
+                    }
+                    $official->save();
+                } else {
+                    $official = Official::create($attributes);
+                }
+
+                if (! empty($item['simpeg_jabatan_id'])) {
+                    $officialsByJabatanId[$item['simpeg_jabatan_id']] = $official;
+                }
+                if (! empty($item['simpeg_atasan_id'])) {
+                    $atasanMap[$official->id] = $item['simpeg_atasan_id'];
+                }
+            }
+
+            $deactivated = Official::query()
+                ->where('kelurahan_id', $kelurahan->id)
+                ->where('source', 'simpeg')
+                ->when($activeNips !== [], fn ($q) => $q->whereNotIn('nip', $activeNips))
+                ->delete();
+
+            // Susun relasi atasan-bawahan otomatis setelah seluruh pegawai tersimpan
+            $syncedOfficials = Official::query()
+                ->where('kelurahan_id', $kelurahan->id)
+                ->where('source', 'simpeg')
+                ->orderBy('level')
+                ->orderBy('order')
+                ->get();
+
+            $lurah = $syncedOfficials->firstWhere('level', 1);
+            $seklur = $syncedOfficials->firstWhere('level', 2);
+
+            foreach ($syncedOfficials as $official) {
+                $parentId = null;
+
+                if ($official->level === 2 || $official->level === 3) {
+                    $parentId = $lurah?->id;
+                } elseif ($official->level >= 4) {
+                    $atasanJabatanId = $atasanMap[$official->id] ?? null;
+                    if ($atasanJabatanId && isset($officialsByJabatanId[$atasanJabatanId])) {
+                        $candidate = $officialsByJabatanId[$atasanJabatanId];
+                        if ($candidate->id !== $official->id) {
+                            $parentId = $candidate->id;
+                        }
+                    }
+                    $parentId ??= $seklur?->id ?? $lurah?->id;
+                }
+
+                if ($official->parent_id !== $parentId) {
+                    $official->parent_id = $parentId;
+                    $official->save();
+                }
+            }
+
+            return [
+                'synced' => count($items),
+                'deactivated' => $deactivated,
+                'total_unit' => count($unitRows),
+            ];
+        } finally {
+            $this->tenantContext->set($previousTenant);
+        }
+    }
+
+    /**
+     * Menyinkronkan seluruh kelurahan aktif dengan mengelompokkan request per unit kecamatan.
+     *
+     * @return array<string, array{synced: int, deactivated: int, total_unit: int}|array{error: string}>
+     */
+    public function syncAllKelurahans(): array
+    {
+        $kelurahans = Kelurahan::query()
+            ->where('is_active', true)
+            ->whereNotNull('simpeg_unit_id')
+            ->where('simpeg_unit_id', '!=', '')
+            ->orderBy('name')
+            ->get();
+
+        $results = [];
+        $grouped = $kelurahans->groupBy('simpeg_unit_id');
+
+        foreach ($grouped as $unitId => $group) {
+            try {
+                $unitRows = $this->fetchByUnit((string) $unitId);
+            } catch (SimpegException $e) {
+                foreach ($group as $kelurahan) {
+                    $results[$kelurahan->slug] = ['error' => $e->getMessage()];
+                }
+
+                continue;
+            }
+
+            foreach ($group as $kelurahan) {
+                try {
+                    $results[$kelurahan->slug] = $this->syncForKelurahan($kelurahan, $unitRows);
+                } catch (Throwable $e) {
+                    $results[$kelurahan->slug] = ['error' => $e->getMessage()];
+                }
+            }
+        }
+
+        return $results;
+    }
+
+    private function normalizePosition(string $raw): string
+    {
+        $clean = trim((string) preg_replace('/\s+/', ' ', $raw));
+        if ($clean === '') {
+            return 'Staf Kelurahan';
+        }
+
+        $titled = Str::title(mb_strtolower($clean));
+
+        return (string) preg_replace_callback('/\b(Plt|Plh|Kec|Kel)\b\.?/i', function (array $matches): string {
+            return ucfirst(mb_strtolower($matches[1])).'.';
+        }, $titled);
+    }
+}

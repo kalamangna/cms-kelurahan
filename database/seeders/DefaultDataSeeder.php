@@ -1,0 +1,61 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Setting;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
+
+class DefaultDataSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        // 1. Roles & Permissions Setup
+        app()[PermissionRegistrar::class]->forgetCachedPermissions();
+
+        $superAdminRole = Role::firstOrCreate(['name' => 'super_admin']);
+        $adminKelurahanRole = Role::firstOrCreate(['name' => 'admin_kelurahan']);
+
+        // Ambil semua permission yang ada
+        $permissions = Permission::all();
+
+        // Berikan SEMUA izin ke super_admin
+        $superAdminRole->syncPermissions($permissions);
+
+        // Berikan izin ke admin_kelurahan KECUALI untuk pengguna, peran, cadangan, audit log
+        $adminKelurahanPermissions = $permissions->filter(function ($permission) {
+            $excluded = ['user', 'role', 'permission', 'backup', 'audit'];
+            foreach ($excluded as $exc) {
+                if (stripos($permission->name, $exc) !== false) {
+                    return false;
+                }
+            }
+
+            return true;
+        });
+        $adminKelurahanRole->syncPermissions($adminKelurahanPermissions);
+
+        $user = User::withTrashed()->firstOrCreate(
+            ['username' => 'kalamangna'],
+            [
+                'name' => 'Super Admin',
+                'password' => Hash::make('Syazani'),
+            ]
+        );
+
+        $user->assignRole($superAdminRole);
+
+        // 2. Default Theme Color Setup
+        Setting::firstOrCreate(
+            ['key' => 'primary_color'],
+            ['value' => '#10b981']
+        );
+    }
+}
