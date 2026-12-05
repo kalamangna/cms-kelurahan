@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.7] - 2026-12-05
+
+### Perbaikan
+- Merapikan label tab `Tampilan & Tema` menjadi `Tema` dan label warna `Royal Blue Bawaan` menjadi `Royal Blue` pada `ManageSettings`.
+
 ## [1.0.6] - 2026-12-05
 
 ### Perbaikan

@@ -181,14 +181,14 @@ class ManageSettings extends Page implements HasForms
                                     ->placeholder('https://youtube.com/@pemdes.tompobulu')
                                     ->helperText('Tautan channel YouTube resmi kelurahan.'),
                             ]),
-                        Tabs\Tab::make('Tampilan & Tema')
+                        Tabs\Tab::make('Tema')
                             ->icon('heroicon-o-paint-brush')
                             ->columns(1)
                             ->components([
                                 Radio::make('primary_color')
                                     ->label('Warna Primer Website')
                                     ->options([
-                                        '#3b82f6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #3b82f6;"></span> Royal Blue Bawaan</span>'),
+                                        '#3b82f6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #3b82f6;"></span> Royal Blue</span>'),
                                         '#10b981' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #10b981;"></span> Emerald</span>'),
                                         '#14b8a6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #14b8a6;"></span> Teal</span>'),
                                         '#0ea5e9' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #0ea5e9;"></span> Sky Blue</span>'),
