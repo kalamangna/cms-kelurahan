@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Setting;
 use App\Notifications\Backup\BackupHasFailedNotification;
 use App\Notifications\Backup\BackupWasSuccessfulNotification;
 use App\Notifications\Backup\CleanupHasFailedNotification;
@@ -8,23 +7,11 @@ use App\Notifications\Backup\CleanupWasSuccessfulNotification;
 use App\Notifications\Backup\HealthyBackupWasFoundNotification;
 use App\Notifications\Backup\UnhealthyBackupWasFoundNotification;
 use App\Services\Backup\CustomCleanupStrategy;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
 use Spatie\Backup\Notifications\Notifiable;
 use Spatie\Backup\Tasks\Monitor\HealthChecks\MaximumAgeInDays;
 use Spatie\Backup\Tasks\Monitor\HealthChecks\MaximumStorageInMegabytes;
 
-$villageName = 'desa';
-try {
-    if (class_exists(Setting::class) && Schema::hasTable('settings')) {
-        $villageName = Setting::where('key', 'village_name')->value('value') ?: env('APP_NAME', 'desa');
-    } else {
-        $villageName = env('APP_NAME', 'desa');
-    }
-} catch (Throwable $e) {
-    $villageName = env('APP_NAME', 'desa');
-}
-$dynamicBackupName = Str::slug($villageName ?: 'desa');
+$dynamicBackupName = 'cms-kelurahan';
 
 return [
 

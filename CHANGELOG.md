@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.2] - 2026-12-05
+
+### Perbaikan
+- **Penamaan Arsip Backup (`config/backup.php`)**: Menggunakan prefix tetap `cms-kelurahan` sebagai nama arsip backup alih-alih mengambil nama kelurahan baris pertama dari tabel `settings` saat dijalankan via CLI.
+
 ## [1.1.1] - 2026-12-05
 
 ### Perbaikan
