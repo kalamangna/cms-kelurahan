@@ -25,12 +25,6 @@ Schedule::call(fn () => Artisan::call('backup:run', ['--only-db' => true]))
     ->daily()
     ->at('02:00');
 
-Schedule::call(fn () => Artisan::call('backup:run', ['--only-files' => true]))
-    ->name('backup-run-files')
-    ->weekly()
-    ->sundays()
-    ->at('03:00');
-
 Schedule::call(fn () => Artisan::call('model:prune'))
     ->name('model-prune')
     ->daily()

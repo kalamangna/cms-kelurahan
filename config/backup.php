@@ -41,8 +41,7 @@ return [
                  * The list of directories and files that will be included in the backup.
                  */
                 'include' => [
-                    base_path(),
-                    // storage_path(),  // Include if you use zero downtime deployments and don't follow symlinks
+                    // Hanya backup database
                 ],
 
                 /*
@@ -183,10 +182,7 @@ return [
             /*
              * The disk names on which the backups will be stored.
              */
-            'disks' => array_values(array_filter([
-                'local',
-                (env('GOOGLE_DRIVE_CLIENT_ID') && env('GOOGLE_DRIVE_REFRESH_TOKEN')) ? 'google' : null,
-            ])),
+            'disks' => ['local'],
 
             /*
              * Determines whether to allow backups to continue when some targets fail instead of failing completely.
@@ -245,7 +241,7 @@ return [
             BackupHasFailedNotification::class => ['mail', 'telegram'],
             UnhealthyBackupWasFoundNotification::class => ['mail', 'telegram'],
             CleanupHasFailedNotification::class => ['mail', 'telegram'],
-            BackupWasSuccessfulNotification::class => [],
+            BackupWasSuccessfulNotification::class => ['telegram'],
             HealthyBackupWasFoundNotification::class => [],
             CleanupWasSuccessfulNotification::class => [],
         ],
@@ -318,10 +314,7 @@ return [
     'monitor_backups' => [
         [
             'name' => $dynamicBackupName,
-            'disks' => array_values(array_filter([
-                'local',
-                (env('GOOGLE_DRIVE_CLIENT_ID') && env('GOOGLE_DRIVE_REFRESH_TOKEN')) ? 'google' : null,
-            ])),
+            'disks' => ['local'],
             'health_checks' => [
                 MaximumAgeInDays::class => 1,
                 MaximumStorageInMegabytes::class => 5000,

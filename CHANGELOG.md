@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.1] - 2026-12-05
+
+### Perbaikan
+- **Konfigurasi Backup Database Lokal (`config/backup.php`, `routes/console.php`)**: Membatasi target backup hanya untuk database ke disk `local`, menghapus jadwal mingguan `backup:run --only-files`, serta mengaktifkan notifikasi Telegram saat backup berhasil.
+
 ## [1.1.0] - 2026-12-05
 
 ### Keamanan
