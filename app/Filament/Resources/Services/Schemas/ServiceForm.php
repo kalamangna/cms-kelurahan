@@ -177,6 +177,7 @@ class ServiceForm
                                     ->columnSpanFull(),
 
                                 Section::make('Variabel Placeholder')
+                                    ->contained(false)
                                     ->collapsible()
                                     ->collapsed()
                                     ->visible(fn (Get $get): bool => (bool) $get('is_tte_enabled'))

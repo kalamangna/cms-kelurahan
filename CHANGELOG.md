@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.0.6] - 2026-12-05
+
+### Perbaikan
+- Menyeragamkan tata letak card form pada 17 berkas Filament (membungkus form polos dengan `Section::make(...)->columnSpanFull()`, menambahkan `->columnSpanFull()` pada `LingkunganForm` dan `StatisticCategoryForm`, serta menonaktifkan card bersarang di dalam `Tabs` menggunakan `->contained(false)` pada `CitizenForm`, `FamilyForm`, `ServiceRequestForm`, dan `ServiceForm`).
+
 ## [1.0.5] - 2026-12-05
 
 ### Perbaikan

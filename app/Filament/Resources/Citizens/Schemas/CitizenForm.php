@@ -27,6 +27,7 @@ class CitizenForm
                         Tab::make('Identitas Warga')
                             ->schema([
                                 Section::make('Data Kartu Keluarga')
+                                    ->contained(false)
                                     ->description('Keterkaitan warga dengan Kartu Keluarga')
                                     ->schema([
                                         Grid::make(3)
@@ -50,6 +51,7 @@ class CitizenForm
                                     ]),
 
                                 Section::make('Data Pribadi')
+                                    ->contained(false)
                                     ->description('Informasi dasar kependudukan warga')
                                     ->schema([
                                         Grid::make(2)
@@ -100,6 +102,7 @@ class CitizenForm
                         Tab::make('Pendidikan & Pekerjaan')
                             ->schema([
                                 Section::make('Pendidikan')
+                                    ->contained(false)
                                     ->description('Riwayat dan capaian pendidikan')
                                     ->schema([
                                         Grid::make(2)
@@ -129,6 +132,7 @@ class CitizenForm
                                     ]),
 
                                 Section::make('Pekerjaan')
+                                    ->contained(false)
                                     ->description('Informasi pekerjaan utama')
                                     ->schema([
                                         Grid::make(2)
@@ -158,6 +162,7 @@ class CitizenForm
                         Tab::make('Pendapatan & Keuangan')
                             ->schema([
                                 Section::make('Status Pendapatan & Keuangan')
+                                    ->contained(false)
                                     ->description('Informasi umum keuangan warga')
                                     ->schema([
                                         Grid::make(2)
@@ -179,6 +184,7 @@ class CitizenForm
                                     ]),
 
                                 Section::make('Rincian Pendapatan Sebulan')
+                                    ->contained(false)
                                     ->description('Sumber pendapatan per bulan dalam rupiah.')
                                     ->schema([
                                         Grid::make(4)
@@ -223,6 +229,7 @@ class CitizenForm
                         Tab::make('Kesehatan & Disabilitas')
                             ->schema([
                                 Section::make('Jaminan Kesehatan & Bantuan')
+                                    ->contained(false)
                                     ->description('Status kepesertaan jaminan sosial')
                                     ->schema([
                                         Grid::make(2)
@@ -245,6 +252,7 @@ class CitizenForm
                                     ]),
 
                                 Section::make('Disabilitas')
+                                    ->contained(false)
                                     ->description('Ragam disabilitas warga apabila ada.')
                                     ->schema([
                                         CheckboxList::make('disabilities')
@@ -292,6 +300,7 @@ class CitizenForm
                                     ]),
 
                                 Section::make('Keluhan Penyakit Kronis')
+                                    ->contained(false)
                                     ->description('Penyakit kronis yang diderita warga.')
                                     ->schema([
                                         Grid::make(3)
@@ -321,6 +330,7 @@ class CitizenForm
                         Tab::make('Kependudukan')
                             ->schema([
                                 Section::make('Lokasi Domisili')
+                                    ->contained(false)
                                     ->description('Tempat tinggal warga saat ini')
                                     ->schema([
                                         Grid::make(4)
@@ -354,6 +364,7 @@ class CitizenForm
                                     ]),
 
                                 Section::make('Status Kependudukan')
+                                    ->contained(false)
                                     ->description('Status keberadaan dan keaktifan warga')
                                     ->schema([
                                         Grid::make(2)

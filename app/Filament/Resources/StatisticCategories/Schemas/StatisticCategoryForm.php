@@ -135,7 +135,8 @@ class StatisticCategoryForm
                             ->helperText('Keterangan tambahan mengenai kategori ini.')
                             ->rows(3),
                     ])
-                    ->columns(1),
+                    ->columns(1)
+                    ->columnSpanFull(),
             ])
             ->columns(1);
     }

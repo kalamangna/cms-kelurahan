@@ -92,6 +92,7 @@ class ServiceRequestForm
                                     ]),
 
                                 Section::make('Data Kependudukan')
+                                    ->contained(false)
                                     ->collapsible()
                                     ->collapsed(function ($record): bool {
                                         if (self::findCitizenByNik($record?->nik) !== null) {
@@ -306,6 +307,7 @@ class ServiceRequestForm
                                     ]),
 
                                 Section::make('Isian Tambahan')
+                                    ->contained(false)
                                     ->compact()
                                     ->columns(['default' => 1, 'md' => 2])
                                     ->visible(function ($record, Get $get): bool {

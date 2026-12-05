@@ -29,6 +29,7 @@ class FamilyForm
                         Tab::make('Identitas Keluarga')
                             ->schema([
                                 Section::make('Data Kartu Keluarga')
+                                    ->contained(false)
                                     ->description('Informasi utama kepala dan anggota keluarga')
                                     ->schema([
                                         Grid::make(2)
@@ -54,6 +55,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Lokasi Keluarga')
+                                    ->contained(false)
                                     ->description('Domisili dan alamat tempat tinggal.')
                                     ->schema([
                                         Grid::make(4)
@@ -90,6 +92,7 @@ class FamilyForm
                         Tab::make('Karakteristik Rumah')
                             ->schema([
                                 Section::make('Info & Kepemilikan Bangunan')
+                                    ->contained(false)
                                     ->description('Jenis, legalitas, dan luas hunian.')
                                     ->schema([
                                         Grid::make(2)
@@ -127,6 +130,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Biaya Sewa dan Kontrak')
+                                    ->contained(false)
                                     ->description('Estimasi biaya sewa atau kontrak.')
                                     ->schema([
                                         Grid::make(3)
@@ -147,6 +151,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Material Bangunan Utama')
+                                    ->contained(false)
                                     ->description('Bahan konstruksi lantai, dinding, atap.')
                                     ->schema([
                                         Grid::make(3)
@@ -185,6 +190,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Kondisi Fisik Bangunan')
+                                    ->contained(false)
                                     ->description('Kondisi kelayakan lantai, dinding, atap.')
                                     ->schema([
                                         Grid::make(3)
@@ -209,6 +215,7 @@ class FamilyForm
                         Tab::make('Sanitasi & Utilitas')
                             ->schema([
                                 Section::make('Sanitasi & Air Bersih')
+                                    ->contained(false)
                                     ->description('Fasilitas MCK dan sumber air minum')
                                     ->schema([
                                         Grid::make(2)
@@ -255,6 +262,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Listrik')
+                                    ->contained(false)
                                     ->description('Sumber penerangan dan daya listrik.')
                                     ->schema([
                                         Grid::make(3)
@@ -320,6 +328,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Pengeluaran Utilitas')
+                                    ->contained(false)
                                     ->description('Biaya listrik dan pulsa atau internet.')
                                     ->schema([
                                         Grid::make(2)
@@ -340,6 +349,7 @@ class FamilyForm
                         Tab::make('Aset & Bantuan')
                             ->schema([
                                 Section::make('Aset Rumah Tangga')
+                                    ->contained(false)
                                     ->description('Barang berharga yang dimiliki keluarga')
                                     ->schema([
                                         Grid::make(3)
@@ -354,6 +364,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Kendaraan')
+                                    ->contained(false)
                                     ->description('Kepemilikan dan nilai kendaraan')
                                     ->schema([
                                         Grid::make(2)
@@ -366,6 +377,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Properti')
+                                    ->contained(false)
                                     ->description('Tanah dan bangunan lain.')
                                     ->schema([
                                         Grid::make(2)
@@ -378,6 +390,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Hewan Ternak')
+                                    ->contained(false)
                                     ->description('Jumlah hewan ternak.')
                                     ->schema([
                                         Grid::make(3)
@@ -389,6 +402,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Bantuan Sosial')
+                                    ->contained(false)
                                     ->description('Program bansos yang diterima.')
                                     ->schema([
                                         CheckboxList::make('assistance_type')->label('Jenis Bantuan Sosial Diterima')
@@ -427,6 +441,7 @@ class FamilyForm
                         Tab::make('Foto & Berkas')
                             ->schema([
                                 Section::make('Lihat Foto')
+                                    ->contained(false)
                                     ->description('Pratinjau foto yang sudah tersimpan')
                                     ->schema([
                                         Grid::make(2)
@@ -490,6 +505,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Unggah atau Ganti Foto')
+                                    ->contained(false)
                                     ->description('Upload foto baru pengganti.')
                                     ->schema([
                                         Grid::make(2)
@@ -518,6 +534,7 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Catatan')
+                                    ->contained(false)
                                     ->schema([
                                         Textarea::make('notes')->label('Catatan Lainnya')
                                             ->placeholder('Catatan khusus kondisi sosial atau ekonomi keluarga...')

@@ -56,7 +56,8 @@ class LingkunganForm
                             ->default(0)
                             ->required(),
                     ])
-                    ->columns(2),
+                    ->columns(2)
+                    ->columnSpanFull(),
 
                 Section::make('Pengurus RW dan RT')
                     ->description('Daftar ketua RW dan RT di lingkungan ini untuk direktori pelayanan warga.')
@@ -84,7 +85,8 @@ class LingkunganForm
                             ->defaultItems(0)
                             ->collapsible(),
                     ])
-                    ->columns(1),
+                    ->columns(1)
+                    ->columnSpanFull(),
 
                 Section::make('Peta Spasial Batas Wilayah')
                     ->description('Masukkan koordinat GeoJSON; warna area akan diacak otomatis.')
@@ -96,7 +98,8 @@ class LingkunganForm
                             ->rows(6)
                             ->nullable(),
                     ])
-                    ->columns(1),
+                    ->columns(1)
+                    ->columnSpanFull(),
             ])
             ->columns(1);
     }
