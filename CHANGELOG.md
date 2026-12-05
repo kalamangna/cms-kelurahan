@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.5] - 2026-12-06
+
+### Diperbaiki
+- **Footer Default Notifikasi Telegram (`TelegramHelper`)**: Menggunakan label ringkas `CMS Kelurahan` saat notifikasi dikirim di luar konteks kelurahan tertentu.
+
 ## [1.1.4] - 2026-12-06
 
 ### Perbaikan

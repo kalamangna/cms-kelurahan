@@ -22,7 +22,7 @@ class TelegramHelper
         } catch (\Throwable $e) {
         }
 
-        return (string) config('app.name', 'CMS Kelurahan Kabupaten Sinjai');
+        return 'CMS Kelurahan';
     }
 
     /**
