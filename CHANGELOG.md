@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.3] - 2026-12-05
+
+### Perbaikan
+- **Isolasi Tenant API Telemetri (`bootstrap/app.php`, `TelemetryController`)**: Menambahkan middleware `ResolveKelurahan` pada rute API sehingga endpoint `/api/v1/internal/telemetry` mengembalikan data konten, layanan, dan identitas kelurahan sesuai subdomain masing-masing.
+
 ## [1.1.2] - 2026-12-05
 
 ### Perbaikan

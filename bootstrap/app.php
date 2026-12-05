@@ -35,6 +35,10 @@ return Application::configure(basePath: dirname(__DIR__))
             ResolveKelurahan::class,
         ]);
 
+        $middleware->api(prepend: [
+            ResolveKelurahan::class,
+        ]);
+
         $middleware->web(append: [
             SecurityHeaders::class,
             TrackVisitor::class,

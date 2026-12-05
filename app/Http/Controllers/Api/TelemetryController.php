@@ -10,6 +10,7 @@ use App\Models\Family;
 use App\Models\Post;
 use App\Models\ServiceRequest;
 use App\Models\Setting;
+use App\Services\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -40,7 +41,9 @@ class TelemetryController extends Controller
      */
     protected function getAppInfo(): array
     {
+        $tenant = app(TenantContext::class)->get();
         $villageName = null;
+
         try {
             $villageName = Setting::where('key', 'village_name')->value('value');
         } catch (Throwable) {
@@ -48,8 +51,8 @@ class TelemetryController extends Controller
         }
 
         return [
-            'name' => $villageName ?: config('app.name'),
-            'village_slug' => config('backup.backup.name'),
+            'name' => $villageName ?: $tenant?->name ?: config('app.name'),
+            'village_slug' => $tenant?->slug ?: config('backup.backup.name'),
             'cms_version' => config('app.version', '1.0.0'),
             'laravel_version' => app()->version(),
             'php_version' => PHP_VERSION,
