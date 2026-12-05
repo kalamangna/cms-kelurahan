@@ -411,7 +411,7 @@
                 <div class="h-px w-8 bg-primary-600"></div>
             </div>
             <div class="prose prose-slate prose-p:mb-6 prose-p:last:mb-0 text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed italic mb-12 max-w-3xl text-center mx-auto font-medium">
-                {!! $site_settings['village_head_greeting'] ?? 'Selamat datang di portal resmi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.' !!}
+                {!! \App\Support\HtmlSanitizer::sanitize($site_settings['village_head_greeting'] ?? 'Selamat datang di portal resmi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.') !!}
             </div>
             <div class="flex flex-col items-center gap-3">
                 <div class="w-12 h-12 rounded-full bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 shadow-xs">

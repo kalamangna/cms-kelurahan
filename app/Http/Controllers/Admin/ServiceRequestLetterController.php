@@ -52,7 +52,12 @@ class ServiceRequestLetterController extends Controller
     {
         $user = $request->user();
 
-        $allowed = $user !== null && (
+        $sameTenant = $user !== null && (
+            $user->hasRole('super_admin')
+            || ((int) $user->kelurahan_id > 0 && (int) $user->kelurahan_id === (int) $serviceRequest->kelurahan_id)
+        );
+
+        $allowed = $sameTenant && (
             $user->hasRole('super_admin')
             || $user->can('view', $serviceRequest)
             || $user->can('update', $serviceRequest)

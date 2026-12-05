@@ -133,7 +133,7 @@
                          x-transition:enter-start="opacity-0 transform -translate-y-1"
                          x-transition:enter-end="opacity-100 transform translate-y-0"
                          class="prose prose-sm sm:prose-base prose-emerald dark:prose-invert max-w-prose text-slate-700 dark:text-slate-300 mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 leading-relaxed">
-                        {!! $announcement->content !!}
+                        {!! \App\Support\HtmlSanitizer::sanitize($announcement->content) !!}
                     </div>
                 </div>
 

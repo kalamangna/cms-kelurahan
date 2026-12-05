@@ -22,7 +22,7 @@
         </div>
         <div class="prose prose-slate dark:prose-invert max-w-prose text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
             @if(!empty(trim(strip_tags($site_settings['village_history'] ?? ''))))
-                {!! $site_settings['village_history'] !!}
+                {!! \App\Support\HtmlSanitizer::sanitize($site_settings['village_history']) !!}
             @else
                 <x-empty-state 
                     icon="fa-solid fa-clock-rotate-left" 
@@ -84,7 +84,7 @@
             </div>
             <div class="prose prose-slate dark:prose-invert max-w-prose text-slate-600 dark:text-slate-300 font-medium">
                 @if(!empty(trim(strip_tags($site_settings['village_mission'] ?? ''))))
-                    {!! $site_settings['village_mission'] !!}
+                    {!! \App\Support\HtmlSanitizer::sanitize($site_settings['village_mission']) !!}
                 @else
                     <x-empty-state 
                         icon="fa-solid fa-list-check" 

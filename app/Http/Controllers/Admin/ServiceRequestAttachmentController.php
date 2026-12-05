@@ -51,8 +51,14 @@ class ServiceRequestAttachmentController extends Controller
         $user = $request->user();
         $serviceRequest = $attachment->serviceRequest;
 
-        $allowed = $user !== null
+        $sameTenant = $user !== null
             && $serviceRequest !== null
+            && (
+                $user->hasRole('super_admin')
+                || ((int) $user->kelurahan_id > 0 && (int) $user->kelurahan_id === (int) $serviceRequest->kelurahan_id)
+            );
+
+        $allowed = $sameTenant
             && (
                 $user->hasRole('super_admin')
                 || $user->can('view', $serviceRequest)

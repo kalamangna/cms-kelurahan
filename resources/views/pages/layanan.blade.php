@@ -303,7 +303,7 @@
                                 x-cloak>
                                 @if($service->requirements)
                                     <div class="prose prose-sm dark:prose-invert max-w-none text-slate-600 dark:text-slate-300">
-                                        {!! $service->requirements !!}
+                                        {!! \App\Support\HtmlSanitizer::sanitize($service->requirements) !!}
                                     </div>
                                 @endif
 

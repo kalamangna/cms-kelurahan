@@ -6,6 +6,7 @@ use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -42,13 +43,22 @@ class DefaultDataSeeder extends Seeder
         });
         $adminKelurahanRole->syncPermissions($adminKelurahanPermissions);
 
-        $user = User::withTrashed()->firstOrCreate(
-            ['username' => 'kalamangna'],
-            [
+        $adminUsername = trim((string) env('SEED_ADMIN_USERNAME', 'kalamangna')) ?: 'kalamangna';
+        $envPassword = trim((string) env('SEED_ADMIN_PASSWORD', ''));
+        $generatedPassword = $envPassword !== '' ? $envPassword : Str::password(16);
+
+        $user = User::withTrashed()->where('username', $adminUsername)->first();
+        if (! $user) {
+            $user = User::create([
                 'name' => 'Super Admin',
-                'password' => Hash::make('Syazani'),
-            ]
-        );
+                'username' => $adminUsername,
+                'password' => Hash::make($generatedPassword),
+            ]);
+
+            if ($envPassword === '' && $this->command) {
+                $this->command->warn("Akun super_admin '{$adminUsername}' dibuat dengan kata sandi acak: {$generatedPassword}");
+            }
+        }
 
         $user->assignRole($superAdminRole);
 

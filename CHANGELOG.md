@@ -2,6 +2,15 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.0] - 2026-12-05
+
+### Keamanan
+- **Isolasi IDOR Lintas Tenant**: Memvalidasi kecocokan `kelurahan_id` pengguna pada `ServiceRequestAttachmentController`, `ServiceRequestLetterController`, `ServiceRequestPolicy`, dan rute `/livewire/preview-file/{filename}`, serta menambahkan test regresi di `TenantIsolationTest`.
+- **Isolasi Cache Layanan**: Menggunakan `TenantContext::cacheKey('services_list')` pada `ServiceRequestController::track()`.
+- **Penguatan Header & Proxy**: Menghapus header CSP duplikat yang mengizinkan dev Vite dari `public/.htaccess`, menerapkan header keamanan non-CSP (`HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) pada `/admin*` dan `/livewire*` di `SecurityHeaders`, serta menambahkan konfigurasi `TRUSTED_PROXIES` di `bootstrap/app.php`.
+- **Pembaruan Dependensi & Kredensial Seeder**: Memperbarui `filament/*` (`4.17.4`), `dompdf/dompdf` (`3.1.6`), `laravel/framework` (`12.75.0`), `ueberdosis/tiptap-php`, dan `symfony/*` hingga 0 advisori `composer audit`, serta menghapus kata sandi bawaan hardcoded di `DefaultDataSeeder`.
+- **Sanitasi HTML Server-Side**: Menambahkan `App\Support\HtmlSanitizer` berbasis `symfony/html-sanitizer` dan menerapkannya pada seluruh tampilan publik yang merender konten `RichEditor`, serta merapikan daftar tabel pada rute `/init`.
+
 ## [1.0.7] - 2026-12-05
 
 ### Perbaikan

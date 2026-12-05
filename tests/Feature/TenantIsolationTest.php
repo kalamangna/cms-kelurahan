@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\Kelurahan;
 use App\Models\Post;
+use App\Models\Service;
+use App\Models\ServiceRequest;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\TenantContext;
@@ -12,6 +14,8 @@ use Database\Seeders\KelurahanSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
@@ -99,5 +103,52 @@ class TenantIsolationTest extends TestCase
         $this->assertCount(1, $adminSamaenre->getTenants($panel));
         $this->assertTrue($adminSamaenre->canAccessTenant($samaenre));
         $this->assertFalse($adminSamaenre->canAccessTenant($balangnipa));
+    }
+
+    public function test_admin_kelurahan_cannot_download_letter_belonging_to_another_kelurahan(): void
+    {
+        Storage::fake('local');
+
+        $samaenre = Kelurahan::where('slug', 'samaenre')->firstOrFail();
+        $balangnipa = Kelurahan::where('slug', 'balangnipa')->firstOrFail();
+
+        $permission = Permission::firstOrCreate(['name' => 'View:ServiceRequest', 'guard_name' => 'web']);
+        $role = Role::firstOrCreate(['name' => 'admin_kelurahan', 'guard_name' => 'web']);
+        $role->givePermissionTo($permission);
+
+        $adminBalangnipa = User::create([
+            'name' => 'Admin Balangnipa',
+            'username' => 'admin_balangnipa_idor',
+            'password' => Hash::make('password123'),
+            'kelurahan_id' => $balangnipa->id,
+        ]);
+        $adminBalangnipa->assignRole('admin_kelurahan');
+
+        $tenantContext = app(TenantContext::class);
+        $tenantContext->set($samaenre);
+
+        $service = Service::create([
+            'title' => 'Surat Keterangan Domisili',
+            'slug' => 'surat-keterangan-domisili-idor',
+            'is_active' => true,
+        ]);
+
+        Storage::disk('local')->put('service-requests/samaenre/1/draft.pdf', '%PDF-1.4 test');
+
+        $serviceRequest = ServiceRequest::create([
+            'service_id' => $service->id,
+            'ticket_number' => 'LAY-IDOR-001',
+            'name' => 'Warga Samaenre',
+            'nik' => '7307050101900001',
+            'phone' => '081234567890',
+            'status' => 'Diproses',
+            'draft_pdf_path' => 'service-requests/samaenre/1/draft.pdf',
+        ]);
+
+        $tenantContext->reset();
+
+        $this->actingAs($adminBalangnipa)
+            ->get("http://samaenre.sinjaikab.go.id/admin/service-request-letters/{$serviceRequest->id}/draft/download")
+            ->assertForbidden();
     }
 }

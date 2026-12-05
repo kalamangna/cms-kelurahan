@@ -6,6 +6,7 @@ use App\Models\Service;
 use App\Models\ServiceRequest;
 use App\Services\LetterDocumentService;
 use App\Services\ServiceAttachmentService;
+use App\Services\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -175,7 +176,7 @@ class ServiceRequestController extends Controller
             return response()->json($this->buildTrackPayload($serviceRequest));
         }
 
-        $services = Cache::remember('services_list', 3600, function () {
+        $services = Cache::remember(app(TenantContext::class)->cacheKey('services_list'), 3600, function () {
             return Service::with('requirementItems')->active()->ordered()->get();
         });
 

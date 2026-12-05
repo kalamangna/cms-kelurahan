@@ -19,6 +19,7 @@ use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\ServiceRequestController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StatisticController;
+use App\Services\TenantContext;
 use Filament\Http\Middleware\Authenticate as FilamentAuthenticate;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -140,9 +141,10 @@ Route::get('/init', function () {
         'popup_infographics' => ['image'],
         'galleries' => ['image'],
         'village_potentials' => ['image'],
+        'kelurahan_potentials' => ['image'],
         'institutions' => ['logo'],
         'publications' => ['cover'],
-        'site_settings' => ['value'],
+        'settings' => ['value'],
     ];
 
     $revertedCount = 0;
@@ -232,8 +234,15 @@ Route::get('/livewire/preview-file/{filename}', function (string $filename) {
 
     abort_unless($storage->exists($path), 404);
 
-    // Izinkan akses hanya jika URL bertanda tangan sah ATAU pengguna sedang login di sesi web
-    $isAuthorized = request()->hasValidSignature() || auth()->check();
+    // Izinkan akses hanya jika URL bertanda tangan sah ATAU pengguna terautentikasi pada kelurahan yang sesuai
+    $user = auth()->user();
+    $activeTenant = app(TenantContext::class)->get();
+    $isTenantAuthorized = $user !== null && (
+        ! $activeTenant
+        || (int) $user->kelurahan_id === (int) $activeTenant->id
+        || (Schema::hasTable('roles') && $user->hasRole('super_admin'))
+    );
+    $isAuthorized = request()->hasValidSignature() || $isTenantAuthorized;
 
     abort_unless($isAuthorized, 401);
 

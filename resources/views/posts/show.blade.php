@@ -148,7 +148,7 @@
                             prose-blockquote:border-primary-500 prose-blockquote:bg-primary-50/50 dark:prose-blockquote:bg-primary-950/30 prose-blockquote:rounded-r-2xl prose-blockquote:py-1
                             prose-code:text-primary-700 dark:prose-code:text-primary-300 prose-code:bg-primary-50 dark:prose-code:bg-primary-950/40 prose-code:rounded prose-code:px-1
                             prose-strong:text-slate-800 dark:prose-strong:text-slate-100">
-                    {!! $post->content !!}
+                    {!! \App\Support\HtmlSanitizer::sanitize($post->content) !!}
                 </div>
             </div>
 

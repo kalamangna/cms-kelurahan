@@ -238,7 +238,7 @@ class ServiceRequestAttachmentTest extends TestCase
         // 3. Operator admin_kelurahan dengan izin View:ServiceRequest diizinkan
         Role::firstOrCreate(['name' => 'admin_kelurahan', 'guard_name' => 'web']);
         Permission::firstOrCreate(['name' => 'View:ServiceRequest', 'guard_name' => 'web']);
-        $operator = User::factory()->create();
+        $operator = User::factory()->create(['kelurahan_id' => $serviceRequest->kelurahan_id]);
         $operator->assignRole('admin_kelurahan');
         $operator->givePermissionTo('View:ServiceRequest');
 

@@ -25,7 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->trustProxies(at: '*');
+        $rawProxies = trim((string) env('TRUSTED_PROXIES', '*'));
+        $trustedProxies = $rawProxies === '*' || $rawProxies === ''
+            ? '*'
+            : array_values(array_filter(array_map('trim', explode(',', $rawProxies))));
+        $middleware->trustProxies(at: $trustedProxies);
 
         $middleware->web(prepend: [
             ResolveKelurahan::class,
