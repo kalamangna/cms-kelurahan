@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.4] - 2026-12-06
+
+### Perbaikan
+- **Format Bulan Notifikasi Telegram (`TelegramHelper`)**: Menggunakan `locale('id')->translatedFormat('d M Y, H:i')` pada footer notifikasi Telegram agar nama bulan tampil dalam bahasa Indonesia.
+
 ## [1.1.3] - 2026-12-05
 
 ### Perbaikan
