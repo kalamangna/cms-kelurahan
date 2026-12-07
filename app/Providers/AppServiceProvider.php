@@ -30,7 +30,6 @@ use App\Notifications\SystemMonitorNotification;
 use App\Services\Backup\PdoMySqlDumper;
 use App\Services\Backup\PdoSqliteDumper;
 use App\Services\GoogleDriveAdapterWrapper;
-use App\Services\SettingChangeNotifier;
 use App\Services\StatisticService;
 use App\Services\TenantContext;
 use Filament\Forms\Components\Select;
@@ -63,7 +62,6 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(TenantContext::class);
-        $this->app->scoped(SettingChangeNotifier::class);
     }
 
     /**
@@ -236,33 +234,6 @@ class AppServiceProvider extends ServiceProvider
                        ."🎭 {$roles}";
                 Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('AKUN ADMIN DIHAPUS', $msg, 'danger'));
             } catch (\Throwable $e) {
-            }
-        });
-
-        // 3. Perubahan Pengaturan Krusial (dirangkum satu notifikasi per request)
-        Setting::updated(function (Setting $setting): void {
-            try {
-                if (app()->runningUnitTests() || app()->environment('testing') || app()->runningInConsole()) {
-                    return;
-                }
-
-                if (auth()->check() && auth()->user()->hasRole('super_admin')) {
-                    return;
-                }
-
-                app(SettingChangeNotifier::class)->record($setting);
-            } catch (\Throwable) {
-            }
-        });
-
-        app()->terminating(function (): void {
-            try {
-                if (app()->runningUnitTests() || app()->environment('testing') || app()->runningInConsole()) {
-                    return;
-                }
-
-                app(SettingChangeNotifier::class)->flush(auth()->user()?->name);
-            } catch (\Throwable) {
             }
         });
 

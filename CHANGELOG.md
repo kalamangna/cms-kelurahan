@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.8] - 2026-12-07
+
+### Diubah
+- **Penghapusan Notifikasi Perubahan Pengaturan (`AppServiceProvider`, `SettingChangeNotifier`)**: Menghapus pengiriman notifikasi Telegram `PENGATURAN DIUBAH` beserta layanan `SettingChangeNotifier` dan listener `Setting::updated`.
+
 ## [1.1.7] - 2026-12-07
 
 ### Diubah
