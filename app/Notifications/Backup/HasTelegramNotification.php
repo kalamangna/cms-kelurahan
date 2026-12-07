@@ -38,7 +38,7 @@ trait HasTelegramNotification
             $emoji = $isSuccess ? '🩺' : '⚠️';
             $title = $isSuccess ? 'BACKUP SEHAT' : 'BACKUP KRITIS';
         } else {
-            $type = 'Backup Data';
+            $type = null;
             $emoji = $isSuccess ? '✅' : '❌';
             $title = $isSuccess ? 'BACKUP SUKSES' : 'BACKUP GAGAL';
         }
@@ -47,7 +47,9 @@ trait HasTelegramNotification
         $content = "{$emoji} <b>{$title}</b>\n\n";
 
         // ── Konten ────────────────────────────────────────────
-        $content .= "📌 {$type}\n";
+        if ($type !== null) {
+            $content .= "📌 {$type}\n";
+        }
 
         $diskName = $this->event->diskName ?? null;
         $backupName = $this->event->backupName ?? null;
