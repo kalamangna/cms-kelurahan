@@ -277,7 +277,7 @@
                         </p>
                     @endif
                 </div>
-                <span class="inline-flex items-center bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-200/80 dark:border-primary-900 rounded-full px-2.5 sm:px-3.5 py-1 text-[10px] sm:text-xs font-black uppercase tracking-wide">
+                <span class="inline-flex items-center justify-center text-center bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-200/80 dark:border-primary-900 rounded-xl px-2.5 sm:px-3.5 py-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-normal sm:tracking-wide leading-snug max-w-full break-words">
                     {{ $official->position }}
                 </span>
             </div>

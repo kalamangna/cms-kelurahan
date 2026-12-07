@@ -375,8 +375,8 @@ class SimpegService
             return mb_strtolower($matches[1]);
         }, $titled);
         $titled = str_replace(
-            ['Pemberdayan', 'Pelayanaan', 'Pembengunan', 'Tehnis', 'Pengelolah', 'Kesejahtraan', 'Ketentraman'],
-            ['Pemberdayaan', 'Pelayanan', 'Pembangunan', 'Teknis', 'Pengolah', 'Kesejahteraan', 'Ketenteraman'],
+            ['Pemberdayan', 'Pelayanaan', 'Pembengunan', 'Tehnis', 'Pengelolah', 'Kesejahtraan', 'Ketentraman', 'Masayarakat'],
+            ['Pemberdayaan', 'Pelayanan', 'Pembangunan', 'Teknis', 'Pengolah', 'Kesejahteraan', 'Ketenteraman', 'Masyarakat'],
             $titled
         );
         $titled = str_replace(
@@ -399,10 +399,10 @@ class SimpegService
             return '';
         }
 
-        // Sisipkan koma jika gelar menempel di akhir nama tanpa koma (mis. "NAMA.SE", "NAMA S.IP.")
+        // Sisipkan koma jika gelar menempel di akhir nama tanpa koma (mis. "NAMA.SE", "NAMA S.IP.", "NAMA S. Ak")
         if (! str_contains($clean, ',')) {
             $clean = (string) preg_replace(
-                '/^(.+?)(?:\s+|\.)((?:S\.[A-Za-z.]+|SE\.?|SH\.?|SP\.?|ST\.?|M\.[A-Za-z.]+|MM\.?|A\.?Md(?:\.[A-Za-z.]+)?|AMK\.?|Ns\.?))$/iu',
+                '/^(.+?)(?:\s+|\.)((?:(?:S\.\s*[A-Za-z.]+|SE\.?|SH\.?|SP\.?|ST\.?|M\.\s*[A-Za-z.]+|MM\.?|A\.?\s*Md(?:\.[A-Za-z.]+)?|AMK\.?|Ns\.?)(?:\s+(?:S\.\s*[A-Za-z.]+|M\.\s*[A-Za-z.]+|MM\.?|A\.?\s*Md(?:\.[A-Za-z.]+)?|AMK\.?|Ns\.?))*))$/iu',
                 '$1, $2',
                 $clean
             );
@@ -411,8 +411,8 @@ class SimpegService
         $segments = array_values(array_filter(array_map('trim', explode(',', $clean)), fn (string $s): bool => $s !== ''));
         $rawName = array_shift($segments) ?? '';
 
-        // Pisahkan inisial satu huruf yang menempel pada kata berikutnya (mis. "A.OJA" -> "A. OJA")
-        $rawName = (string) preg_replace('/\b([A-Za-z])\.([A-Za-z]{2,})/u', '$1. $2', $rawName);
+        // Pisahkan inisial atau singkatan gelar depan yang menempel pada kata berikutnya (mis. "A.OJA", "Hj.andi")
+        $rawName = (string) preg_replace('/\b(Muh|Drs|Dra|Dr|Ir|Hj|St|Abd|Mhd|[A-Za-z])\.([A-Za-z]{2,})/iu', '$1. $2', $rawName);
 
         // Hapus titik nyasar di akhir kata nama lengkap (> 2 huruf, kecuali singkatan baku)
         $abbreviations = ['muh', 'st', 'drs', 'dra', 'dr', 'ir', 'hj', 'is', 'abd', 'mhd'];
@@ -464,6 +464,8 @@ class SimpegService
             'mh' => 'M.H.',
             'mpd' => 'M.Pd.',
             'map' => 'M.A.P.',
+            'madmkp' => 'M.Adm.KP.',
+            'ap' => 'AP.',
             'amd' => 'A.Md.',
             'amdkep' => 'A.Md.Kep.',
             'amdkom' => 'A.Md.Kom.',
@@ -476,6 +478,19 @@ class SimpegService
             $compactKey = mb_strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $segment));
             if ($compactKey !== '' && isset($degreeMap[$compactKey])) {
                 $formattedDegrees[] = $degreeMap[$compactKey];
+
+                continue;
+            }
+
+            // Pecah beberapa gelar yang dipisahkan spasi atau titik tanpa koma (mis. "S.Pd M.Si", "S.Pi.M.Si", "AP.MH")
+            $subParts = preg_split('/(?:\s+|\.)(?=(?:S\.|M\.|A\.?Md|Ns\b|AMK\b|SE\b|SH\b|SP\b|ST\b|MM\b|MH\b))/iu', trim($segment)) ?: [];
+            if (count($subParts) > 1) {
+                foreach ($subParts as $subPart) {
+                    $subKey = mb_strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $subPart));
+                    $formattedDegrees[] = ($subKey !== '' && isset($degreeMap[$subKey]))
+                        ? $degreeMap[$subKey]
+                        : trim($subPart);
+                }
             } else {
                 $formattedDegrees[] = trim($segment);
             }

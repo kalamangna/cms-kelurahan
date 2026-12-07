@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.22] - 2026-12-08
+
+### Diperbaiki
+- **Badge Jabatan & Edge Case Normalisasi SIMPEG (`officials/index.blade.php`, `SimpegService`, `SimpegSyncTest`)**: Memperbaiki badge jabatan panjang agar rapi multi-baris (`rounded-xl`, `leading-snug`, `break-words`), menangani `Hj.` menempel dan gelar ganda bertitik/spasi tanpa koma, serta menambahkan `M.Adm.KP.` dan `AP.`.
+
 ## [1.1.21] - 2026-12-08
 
 ### Diperbaiki

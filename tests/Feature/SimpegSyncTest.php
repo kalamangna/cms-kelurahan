@@ -166,6 +166,11 @@ class SimpegSyncTest extends TestCase
         $this->assertSame('Wahid Nasrum, S.Sos.', $simpegService->normalizeName('WAHID NASRUM.S.Sos'));
         $this->assertSame('Ratnawati, S.IP.', $simpegService->normalizeName('RATNAWATI S.IP.'));
         $this->assertSame('Firman, S.Kep., Ns.', $simpegService->normalizeName('FIRMAN, S.Kep. Ns'));
+        $this->assertSame('Ahmad Zulfikar, S.Ak.', $simpegService->normalizeName('AHMAD ZULFIKAR S. Ak'));
+        $this->assertSame('Budi, S.Pd., M.Si.', $simpegService->normalizeName('BUDI S.Pd M.Si'));
+        $this->assertSame('Hj. Andi Kurniati, S.Pi., M.Si.', $simpegService->normalizeName('Hj.andi Kurniati, S.Pi.M.Si'));
+        $this->assertSame('Drs. Muh. Akbar Juhamran, AP., M.H.', $simpegService->normalizeName('Drs. Muh. Akbar Juhamran, AP.MH'));
+        $this->assertSame('A. Adityawarman Atma Poetra, S.STP., M.Adm.KP.', $simpegService->normalizeName('A. ADITYAWARMAN ATMA POETRA, S.STP., M.Adm.KP'));
         $this->assertSame('Penata Muda Tk. I, III/b', $simpegService->normalizeRank('Penata Muda Tk. 1', 'III/b'));
 
         $this->assertSame('Penata Tk. I, III/d', $lurah->rank);
