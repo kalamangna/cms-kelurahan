@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.10] - 2026-12-07
+
+### Ditambahkan
+- **Standar 18 Layanan Kelurahan (`LetterTemplatePresets`, `ServiceSeeder`, `InitKelurahanCommand`)**: Menambahkan preset layanan *Surat Keterangan Riwayat Tanah* (`500.17`) dan *Surat Keterangan Belum Memiliki Rumah* (`400.9`) ke dalam katalog layanan standar kelurahan.
+
+### Diperbaiki
+- **Diksi Template Surat (`LetterTemplatePresets`)**: Mengganti sisa frasa `"pemerintah desa"` menjadi `"pemerintah kelurahan"` pada template *Surat Keterangan Domisili* dan *Surat Keterangan Tidak Mampu*.
+
 ## [1.1.9] - 2026-12-07
 
 ### Diperbaiki

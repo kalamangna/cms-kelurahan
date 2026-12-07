@@ -5,7 +5,7 @@ namespace App\Support;
 class LetterTemplatePresets
 {
     /**
-     * Katalog 10 layanan standar inti kelurahan beserta template surat dan berkas persyaratan.
+     * Katalog 18 layanan standar inti kelurahan beserta template surat dan berkas persyaratan.
      *
      * @return array<string, array{
      *     label: string,
@@ -44,7 +44,7 @@ class LetterTemplatePresets
     <tr><td>Pekerjaan</td><td>:</td><td>{{job}}</td></tr>
     <tr><td>Alamat</td><td>:</td><td>{{full_address}}</td></tr>
 </table>
-<p>Berdasarkan catatan pemerintah desa, orang tersebut di atas benar berdomisili di wilayah Kelurahan {{village_name}} hingga surat ini diterbitkan.</p>
+<p>Berdasarkan catatan pemerintah kelurahan, orang tersebut di atas benar berdomisili di wilayah Kelurahan {{village_name}} hingga surat ini diterbitkan.</p>
 <p>Surat keterangan ini diterbitkan untuk keperluan: <strong>{{keperluan}}</strong>.</p>
 <p>Demikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.</p>',
                 'form_fields' => [
@@ -349,7 +349,7 @@ class LetterTemplatePresets
     <tr><td>Pekerjaan</td><td>:</td><td>{{job}}</td></tr>
     <tr><td>Alamat</td><td>:</td><td>{{full_address}}</td></tr>
 </table>
-<p>Berdasarkan catatan pemerintah desa, yang bersangkutan tergolong keluarga kurang mampu secara ekonomi.</p>
+<p>Berdasarkan catatan pemerintah kelurahan, yang bersangkutan tergolong keluarga kurang mampu secara ekonomi.</p>
 <p>Surat keterangan ini diterbitkan untuk keperluan: <strong>{{keperluan}}</strong>.</p>
 <p>Demikian surat keterangan ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.</p>',
                 'form_fields' => [
@@ -580,6 +580,68 @@ class LetterTemplatePresets
                 ],
                 'aliases' => [],
             ],
+            'riwayat_tanah' => [
+                'label' => 'Surat Keterangan Riwayat Tanah',
+                'title' => 'Surat Keterangan Riwayat Tanah',
+                'category' => 'Perizinan dan Umum',
+                'sort_order' => 17,
+                'description' => 'Surat keterangan penguasaan fisik atau riwayat kepemilikan bidang tanah di wilayah kelurahan untuk pengurusan sertifikat atau PBB.',
+                'requirements' => '<ol><li>Pengantar RT atau RW dan Kepala Lingkungan</li><li>KTP dan Kartu Keluarga pemohon</li><li>Bukti alas hak dan bukti bayar PBB terakhir</li></ol>',
+                'letter_code' => '500.17',
+                'letter_title' => 'SURAT KETERANGAN RIWAYAT TANAH',
+                'letter_template' => '<p>Yang bertanda tangan di bawah ini {{signer_position}} {{village_name}}, Kecamatan {{district_name}}, Kabupaten {{regency_name}}, menerangkan bahwa:</p>
+<table>
+    <tr><td style="width: 170px;">Nama Pemohon</td><td style="width: 14px;">:</td><td><strong>{{applicant_name}}</strong></td></tr>
+    <tr><td>NIK</td><td>:</td><td>{{applicant_nik}}</td></tr>
+    <tr><td>Alamat Pemohon</td><td>:</td><td>{{full_address}}</td></tr>
+    <tr><td>Lokasi Bidang Tanah</td><td>:</td><td>{{lokasi_tanah}}</td></tr>
+    <tr><td>Luas Tanah Perkiraan</td><td>:</td><td>{{luas_tanah}}</td></tr>
+    <tr><td>Batas Bidang Tanah</td><td>:</td><td>{{batas_tanah}}</td></tr>
+</table>
+<p>Berdasarkan catatan register pertanahan pemerintah kelurahan, bidang tanah tersebut benar dikuasai oleh yang bersangkutan dan tidak dalam sengketa untuk keperluan: <strong>{{keperluan}}</strong>.</p>
+<p>Demikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.</p>',
+                'form_fields' => [
+                    ['label' => 'Lokasi Bidang Tanah', 'key' => 'lokasi_tanah', 'type' => 'textarea', 'placeholder' => 'Nama jalan dan lingkungan lokasi tanah', 'is_required' => true],
+                    ['label' => 'Perkiraan Luas Tanah', 'key' => 'luas_tanah', 'type' => 'text', 'placeholder' => '250 meter persegi', 'is_required' => true],
+                    ['label' => 'Batas Bidang Tanah', 'key' => 'batas_tanah', 'type' => 'textarea', 'placeholder' => 'Utara, Selatan, Timur, dan Barat berbatasan dengan...', 'is_required' => true],
+                    ['label' => 'Keperluan Surat', 'key' => 'keperluan', 'type' => 'textarea', 'placeholder' => 'Pengurusan sertifikat BPN atau balik nama PBB', 'is_required' => true],
+                ],
+                'requirement_items' => [
+                    ['name' => 'Foto KTP dan KK Pemohon', 'description' => 'Foto KTP dan Kartu Keluarga yang masih berlaku', 'is_required' => true],
+                    ['name' => 'Bukti Alas Hak Tanah', 'description' => 'Salinan AJB, hibah, waris, atau bukti penguasaan fisik tanah', 'is_required' => true],
+                    ['name' => 'SPPT dan Bukti Lunas PBB', 'description' => 'Bukti pelunasan PBB tahun berjalan', 'is_required' => false],
+                ],
+                'aliases' => ['Surat Keterangan Penguasaan Tanah', 'Sporadik'],
+            ],
+            'belum_memiliki_rumah' => [
+                'label' => 'Surat Keterangan Belum Memiliki Rumah',
+                'title' => 'Surat Keterangan Belum Memiliki Rumah',
+                'category' => 'Sosial dan Bantuan',
+                'sort_order' => 18,
+                'description' => 'Surat keterangan resmi yang menyatakan pemohon belum memiliki rumah tempat tinggal sendiri untuk pengajuan KPR bersubsidi atau bantuan perumahan.',
+                'requirements' => '<ol><li>KTP asli pemohon</li><li>Kartu Keluarga</li><li>Pengantar Kepala Lingkungan</li></ol>',
+                'letter_code' => '400.9',
+                'letter_title' => 'SURAT KETERANGAN BELUM MEMILIKI RUMAH',
+                'letter_template' => '<p>Yang bertanda tangan di bawah ini {{signer_position}} {{village_name}}, Kecamatan {{district_name}}, Kabupaten {{regency_name}}, menerangkan bahwa:</p>
+<table>
+    <tr><td style="width: 170px;">Nama Lengkap</td><td style="width: 14px;">:</td><td><strong>{{applicant_name}}</strong></td></tr>
+    <tr><td>NIK</td><td>:</td><td>{{applicant_nik}}</td></tr>
+    <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>{{birth_place_date}}</td></tr>
+    <tr><td>Pekerjaan</td><td>:</td><td>{{job}}</td></tr>
+    <tr><td>Alamat</td><td>:</td><td>{{full_address}}</td></tr>
+</table>
+<p>Berdasarkan catatan pemerintah kelurahan, orang tersebut di atas hingga saat ini benar belum memiliki rumah tempat tinggal milik sendiri.</p>
+<p>Surat keterangan ini diterbitkan untuk keperluan: <strong>{{keperluan}}</strong>.</p>
+<p>Demikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.</p>',
+                'form_fields' => [
+                    ['label' => 'Keperluan Surat', 'key' => 'keperluan', 'type' => 'textarea', 'placeholder' => 'Pengajuan KPR bersubsidi atau bantuan perumahan', 'is_required' => true],
+                ],
+                'requirement_items' => [
+                    ['name' => 'Foto KTP Pemohon', 'description' => 'Foto KTP asli yang terbaca jelas', 'is_required' => true],
+                    ['name' => 'Foto Kartu Keluarga', 'description' => 'Foto Kartu Keluarga yang masih berlaku', 'is_required' => true],
+                ],
+                'aliases' => [],
+            ],
         ];
     }
 
@@ -595,7 +657,7 @@ class LetterTemplatePresets
             'label' => 'Surat Pengantar Umum',
             'title' => 'Surat Pengantar Umum',
             'category' => 'Perizinan dan Umum',
-            'sort_order' => 17,
+            'sort_order' => 19,
             'description' => 'Surat pengantar umum untuk keperluan administrasi warga.',
             'requirements' => '<ol><li>KTP pemohon</li><li>Kartu Keluarga</li></ol>',
             'letter_code' => '400.12.2',

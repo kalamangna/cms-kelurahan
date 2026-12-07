@@ -73,9 +73,9 @@ class ServiceStandardizationTest extends TestCase
         $result = app(ServiceStandardizationService::class)->standardize();
 
         $this->assertSame(6, $result['updated']);
-        $this->assertSame(10, $result['created']);
+        $this->assertSame(12, $result['created']);
         $this->assertSame(2, $result['preserved_custom']);
-        $this->assertSame(18, Service::count());
+        $this->assertSame(20, Service::count());
 
         $domisili->refresh();
         $this->assertSame('Surat Keterangan Domisili', $domisili->title);
@@ -107,9 +107,9 @@ class ServiceStandardizationTest extends TestCase
 
         // Idempotent saat dijalankan ulang
         $secondRun = app(ServiceStandardizationService::class)->standardize();
-        $this->assertSame(16, $secondRun['updated']);
+        $this->assertSame(18, $secondRun['updated']);
         $this->assertSame(0, $secondRun['created']);
-        $this->assertSame(18, Service::count());
+        $this->assertSame(20, Service::count());
     }
 
     public function test_artisan_command_standardizes_empty_database(): void
@@ -117,9 +117,9 @@ class ServiceStandardizationTest extends TestCase
         $this->artisan('app:standardize-services')
             ->assertSuccessful();
 
-        $this->assertSame(16, Service::count());
-        $this->assertSame(16, Service::where('is_tte_enabled', true)->count());
-        $this->assertSame(16, Service::where('is_active', true)->count());
+        $this->assertSame(18, Service::count());
+        $this->assertSame(18, Service::where('is_tte_enabled', true)->count());
+        $this->assertSame(18, Service::where('is_active', true)->count());
     }
 
     public function test_inactive_services_are_hidden_from_layanan_and_rejected_on_submission(): void

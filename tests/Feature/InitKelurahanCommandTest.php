@@ -35,7 +35,7 @@ class InitKelurahanCommandTest extends TestCase
         $this->assertSame('Samaenre', Setting::where('key', 'village_name')->value('value'));
         $this->assertSame('Sinjai Tengah', Setting::where('key', 'district_name')->value('value'));
         $this->assertSame(2, Category::count());
-        $this->assertSame(16, Service::count());
+        $this->assertSame(18, Service::count());
 
         $tenantContext->set($balangnipa);
         $this->assertNull(Setting::where('key', 'village_name')->value('value'));
@@ -54,7 +54,7 @@ class InitKelurahanCommandTest extends TestCase
         $this->artisan('kelurahan:init', ['--all' => true])
             ->assertSuccessful();
 
-        $this->assertSame(13 * 16, Service::withoutGlobalScope('kelurahan')->whereNotNull('kelurahan_id')->count());
+        $this->assertSame(13 * 18, Service::withoutGlobalScope('kelurahan')->whereNotNull('kelurahan_id')->count());
         $this->assertSame(13 * 2, Category::withoutGlobalScope('kelurahan')->whereNotNull('kelurahan_id')->count());
     }
 }

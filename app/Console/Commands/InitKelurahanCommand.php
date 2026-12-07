@@ -17,7 +17,7 @@ class InitKelurahanCommand extends Command
         {slug? : Slug kelurahan tertentu yang akan diinisialisasi}
         {--all : Inisialisasi seluruh kelurahan aktif}';
 
-    protected $description = 'Menyiapkan pengaturan dasar, kategori berita, dan 16 layanan standar untuk kelurahan';
+    protected $description = 'Menyiapkan pengaturan dasar, kategori berita, dan 18 layanan standar untuk kelurahan';
 
     public function handle(
         TenantContext $tenantContext,

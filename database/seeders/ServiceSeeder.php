@@ -9,7 +9,7 @@ class ServiceSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->command->info('Menyiapkan 16 Layanan Kelurahan standar...');
+        $this->command->info('Menyiapkan 18 Layanan Kelurahan standar...');
 
         $result = app(ServiceStandardizationService::class)->standardize();
 

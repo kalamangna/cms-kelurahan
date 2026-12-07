@@ -28,14 +28,14 @@ class KelurahanLetterAndRegisterTest extends TestCase
         $this->seed(KelurahanSeeder::class);
     }
 
-    public function test_seeds_16_kelurahan_services_without_desa_terminology(): void
+    public function test_seeds_18_kelurahan_services_without_desa_terminology(): void
     {
         $samaenre = Kelurahan::where('slug', 'samaenre')->firstOrFail();
         app(TenantContext::class)->set($samaenre);
 
         $this->seed(ServiceSeeder::class);
 
-        $this->assertSame(16, Service::count());
+        $this->assertSame(18, Service::count());
 
         foreach (LetterTemplatePresets::standardCatalog() as $preset) {
             $this->assertStringNotContainsString('Kepala Desa', $preset['letter_template']);

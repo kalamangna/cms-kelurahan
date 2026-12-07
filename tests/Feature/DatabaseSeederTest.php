@@ -28,8 +28,8 @@ class DatabaseSeederTest extends TestCase
         $this->assertTrue(Role::where('name', 'super_admin')->exists());
         $this->assertTrue(Role::where('name', 'admin_kelurahan')->exists());
 
-        $this->assertSame(16, Service::count());
-        $this->assertSame(16, Service::where('is_active', true)->where('is_tte_enabled', true)->count());
+        $this->assertSame(18, Service::count());
+        $this->assertSame(18, Service::where('is_active', true)->where('is_tte_enabled', true)->count());
         $this->assertSame(2, Category::count());
         $this->assertDatabaseHas('categories', ['name' => 'Berita Utama', 'slug' => 'berita-utama']);
         $this->assertDatabaseHas('categories', ['name' => 'Program Kelurahan', 'slug' => 'program-kelurahan']);
