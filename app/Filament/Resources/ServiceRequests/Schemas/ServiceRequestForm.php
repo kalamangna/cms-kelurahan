@@ -121,8 +121,6 @@ class ServiceRequestForm
                                                 DatePicker::make('letter_payload.date_of_birth')
                                                     ->label('Tanggal Lahir')
                                                     ->placeholder('Pilih tanggal lahir')
-                                                    ->native(false)
-                                                    ->displayFormat('d F Y')
                                                     ->format('Y-m-d')
                                                     ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false),
                                                 Select::make('letter_payload.gender')
@@ -299,8 +297,6 @@ class ServiceRequestForm
                                         DatePicker::make('letter_date')
                                             ->label('Tanggal Surat')
                                             ->default(now()->toDateString())
-                                            ->native(false)
-                                            ->displayFormat('d F Y')
                                             ->format('Y-m-d')
                                             ->helperText('Kosongkan untuk tanggal hari ini otomatis.')
                                             ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false),
@@ -345,8 +341,6 @@ class ServiceRequestForm
                                                     ->maxLength(1000)
                                                     ->columnSpanFull(),
                                                 'date' => DatePicker::make($fieldPath)
-                                                    ->native(false)
-                                                    ->displayFormat('d F Y')
                                                     ->format('Y-m-d'),
                                                 'number' => TextInput::make($fieldPath)
                                                     ->numeric(),

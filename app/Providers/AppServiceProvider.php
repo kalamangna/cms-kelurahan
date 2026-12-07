@@ -32,6 +32,7 @@ use App\Services\Backup\PdoSqliteDumper;
 use App\Services\GoogleDriveAdapterWrapper;
 use App\Services\StatisticService;
 use App\Services\TenantContext;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Google\Client;
 use Google\Service\Drive;
@@ -433,6 +434,11 @@ class AppServiceProvider extends ServiceProvider
         // Globally configure all Select components to use custom/searchable dropdown (Choices.js) instead of native
         Select::configureUsing(function (Select $select): void {
             $select->native(false);
+        });
+
+        // Gunakan datetime-local bawaan browser tanpa input detik agar ringkas
+        DateTimePicker::configureUsing(function (DateTimePicker $picker): void {
+            $picker->seconds(false);
         });
     }
 }

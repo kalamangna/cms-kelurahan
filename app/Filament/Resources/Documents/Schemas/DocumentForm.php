@@ -61,8 +61,6 @@ class DocumentForm
                             ->maxValue((int) date('Y') + 1)
                             ->placeholder((string) date('Y')),
                         DatePicker::make('published_date')->label('Tanggal Penetapan')
-                            ->native(false)
-                            ->displayFormat('d F Y')
                             ->columnSpanFull(),
                         FileUpload::make('file')->label('Berkas')
                             ->helperText('Unggah berkas PDF, Word, atau Excel maksimal 10 MB. Pastikan berkas tidak memuat NIK atau data pribadi warga.')

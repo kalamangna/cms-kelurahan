@@ -56,11 +56,9 @@ class ListServiceRequests extends ListRecords
     {
         return [
             DatePicker::make('start_date')
-                ->label('Tanggal Mulai')
-                ->native(false),
+                ->label('Tanggal Mulai'),
             DatePicker::make('end_date')
-                ->label('Tanggal Selesai')
-                ->native(false),
+                ->label('Tanggal Selesai'),
             Select::make('service_id')
                 ->label('Jenis Layanan')
                 ->placeholder('Semua Layanan')

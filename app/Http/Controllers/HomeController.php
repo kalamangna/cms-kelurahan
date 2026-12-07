@@ -26,13 +26,13 @@ class HomeController extends Controller
 
         $data = Cache::remember($cacheKey, $ttl, function () {
             $allPosts = Post::with('category:id,name,slug')
-                ->latest()
                 ->where('published_at', '<=', now())
+                ->latest('published_at')
                 ->take(4)
                 ->get();
 
-            $announcements = Announcement::latest()
-                ->where('published_at', '<=', now())
+            $announcements = Announcement::where('published_at', '<=', now())
+                ->latest('published_at')
                 ->take(5)
                 ->get();
 

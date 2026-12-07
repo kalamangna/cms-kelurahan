@@ -20,7 +20,7 @@ class PostController extends Controller
             }])->get();
         });
 
-        $query = Post::with('category:id,name,slug')->where('published_at', '<=', now())->latest();
+        $query = Post::with('category:id,name,slug')->where('published_at', '<=', now())->latest('published_at');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {

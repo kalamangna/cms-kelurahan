@@ -8,8 +8,8 @@ class AnnouncementController extends Controller
 {
     public function index()
     {
-        $announcements = Announcement::latest()
-            ->where('published_at', '<=', now())
+        $announcements = Announcement::where('published_at', '<=', now())
+            ->latest('published_at')
             ->paginate(10);
 
         return view('announcements.index', compact('announcements'));

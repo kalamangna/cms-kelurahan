@@ -25,8 +25,22 @@ class AnnouncementsTable
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('published_at')->label('Tanggal Publikasi')
-                    ->dateTime('d/m/Y H:i')
-                    ->sortable(),
+                    ->dateTime('d M Y H:i')
+                    ->sortable()
+                    ->placeholder('Belum dipublikasi'),
+                TextColumn::make('publish_status')
+                    ->label('Status')
+                    ->state(fn ($record): string => match (true) {
+                        blank($record->published_at) => 'Draft',
+                        $record->published_at->isFuture() => 'Terjadwal',
+                        default => 'Tayang',
+                    })
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'Tayang' => 'success',
+                        'Terjadwal' => 'warning',
+                        default => 'gray',
+                    }),
                 TextColumn::make('created_at')->label('Dibuat')
                     ->dateTime('d/m/Y H:i')
                     ->sortable()
