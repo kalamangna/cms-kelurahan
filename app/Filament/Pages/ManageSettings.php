@@ -16,7 +16,6 @@ use Filament\Facades\Filament;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -25,7 +24,6 @@ use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Form;
-use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
@@ -77,71 +75,12 @@ class ManageSettings extends Page implements HasForms
             ->components([
                 Tabs::make('Pengaturan')
                     ->tabs([
-                        Tabs\Tab::make('Identitas Kelurahan')
-                            ->icon('heroicon-o-building-library')
-                            ->columns(2)
-                            ->components([
-                                TextInput::make('village_name')
-                                    ->label('Nama Kelurahan')
-                                    ->placeholder('Nama Kelurahan')
-                                    ->helperText('Nama resmi kelurahan, tanpa kata "Kelurahan".')
-                                    ->columnSpanFull(),
-                                Grid::make(3)
-                                    ->schema([
-                                        Select::make('province_name')
-                                            ->label('Provinsi')
-                                            ->placeholder('Pilih Provinsi')
-                                            ->helperText('Pilih lokasi provinsi kelurahan.')
-                                            ->options(function (Get $get) {
-                                                $opts = self::getProvinces();
-                                                if ($val = $get('province_name')) {
-                                                    $opts[$val] = $val;
-                                                }
-
-                                                return $opts;
-                                            })
-                                            ->searchable()
-                                            ->preload()
-                                            ->live(),
-                                        Select::make('regency_name')
-                                            ->label('Kabupaten atau Kota')
-                                            ->placeholder('Pilih Kabupaten atau Kota')
-                                            ->helperText('Pilih kabupaten atau kota kelurahan.')
-                                            ->options(function (Get $get) {
-                                                $opts = $get('province_name') ? self::getRegencies($get('province_name')) : [];
-                                                if ($val = $get('regency_name')) {
-                                                    $opts[$val] = $val;
-                                                }
-
-                                                return $opts;
-                                            })
-                                            ->disabled(fn (Get $get) => ! $get('province_name'))
-                                            ->searchable()
-                                            ->preload()
-                                            ->live(),
-                                        Select::make('district_name')
-                                            ->label('Kecamatan')
-                                            ->placeholder('Pilih Kecamatan')
-                                            ->helperText('Pilih kecamatan kelurahan.')
-                                            ->options(function (Get $get) {
-                                                $opts = $get('regency_name') && $get('province_name') ? self::getDistricts($get('province_name'), $get('regency_name')) : [];
-                                                if ($val = $get('district_name')) {
-                                                    $opts[$val] = $val;
-                                                }
-
-                                                return $opts;
-                                            })
-                                            ->disabled(fn (Get $get) => ! $get('regency_name'))
-                                            ->searchable()
-                                            ->preload(),
-                                    ])
-                                    ->columnSpanFull(),
-                            ]),
                         Tabs\Tab::make('Pemerintahan')
                             ->icon('heroicon-o-users')
                             ->columns(2)
                             ->components([
                                 RichEditor::make('village_head_greeting')->label('Isi Sambutan Lurah')
+                                    ->placeholder('Selamat datang di portal resmi Kelurahan. Mari bersama mewujudkan pelayanan publik yang cepat, transparan, dan akuntabel.')
                                     ->helperText('Pesan Lurah kepada warga.')
                                     ->columnSpanFull(),
                             ]),
