@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.15] - 2026-12-07
+
+### Diperbaiki
+- **Empty State Indikator Statistik (`statistics/index.blade.php`)**: Menampilkan `x-empty-state` (`Indikator Statistik Belum Tersedia`) ketika kategori statistik belum tersedia alih-alih merender dropdown dan sidebar kategori kosong.
+
 ## [1.1.14] - 2026-12-07
 
 ### Diubah

@@ -101,7 +101,8 @@
                 </div>
             </div>
 
-    {{-- Mobile & Tablet: Dropdown Category & Lingkungan Selector --}}
+        @if($categories->isNotEmpty())
+        {{-- Mobile & Tablet: Dropdown Category & Lingkungan Selector --}}
     <div class="lg:hidden mb-6 grid grid-cols-1 {{ $lingkungans->count() > 0 ? 'sm:grid-cols-2' : '' }} gap-4">
         <div>
             <label for="stat-category-select" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Pilih Kategori</label>
@@ -450,6 +451,15 @@
 
         </div>{{-- /main panel --}}
     </div>{{-- /layout --}}
+        @else
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 max-w-2xl mx-auto">
+                <x-empty-state
+                    icon="fa-solid fa-chart-pie"
+                    title="Indikator Statistik Belum Tersedia"
+                    description="Tambahkan kategori dan indikator statistik melalui panel admin."
+                />
+            </div>
+        @endif
 
     @endif
 </div>{{-- /alpine wrapper --}}
