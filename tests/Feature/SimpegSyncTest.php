@@ -159,13 +159,13 @@ class SimpegSyncTest extends TestCase
         $this->assertSame('Pengolah Data dan Informasi', $simpegService->normalizePosition('Pengelolah data dan informasi'));
 
         // Uji normalisasi nama (uppercase), gelar, dan pangkat ASN
-        $this->assertSame('SUPARMI, S.E.', $simpegService->normalizeName('SUPARMI, SE.'));
-        $this->assertSame('SURIANI', $simpegService->normalizeName('SURIANI.'));
-        $this->assertSame('A. OJA INDRAWATI, S.Pd., M.Si.', $simpegService->normalizeName('A.OJA INDRAWATI, S.Pd.,M.Si'));
-        $this->assertSame('ANDI ADE MULAWANSYAH, S.E.', $simpegService->normalizeName('ANDI ADE MULAWANSYAH.SE'));
-        $this->assertSame('WAHID NASRUM, S.Sos.', $simpegService->normalizeName('WAHID NASRUM.S.Sos'));
-        $this->assertSame('RATNAWATI, S.IP.', $simpegService->normalizeName('RATNAWATI S.IP.'));
-        $this->assertSame('FIRMAN, S.Kep., Ns.', $simpegService->normalizeName('FIRMAN, S.Kep. Ns'));
+        $this->assertSame('Suparmi, S.E.', $simpegService->normalizeName('SUPARMI, SE.'));
+        $this->assertSame('Suriani', $simpegService->normalizeName('SURIANI.'));
+        $this->assertSame('A. Oja Indrawati, S.Pd., M.Si.', $simpegService->normalizeName('A.OJA INDRAWATI, S.Pd.,M.Si'));
+        $this->assertSame('Andi Ade Mulawansyah, S.E.', $simpegService->normalizeName('ANDI ADE MULAWANSYAH.SE'));
+        $this->assertSame('Wahid Nasrum, S.Sos.', $simpegService->normalizeName('WAHID NASRUM.S.Sos'));
+        $this->assertSame('Ratnawati, S.IP.', $simpegService->normalizeName('RATNAWATI S.IP.'));
+        $this->assertSame('Firman, S.Kep., Ns.', $simpegService->normalizeName('FIRMAN, S.Kep. Ns'));
         $this->assertSame('Penata Muda Tk. I, III/b', $simpegService->normalizeRank('Penata Muda Tk. 1', 'III/b'));
 
         $this->assertSame('Penata Tk. I, III/d', $lurah->rank);
@@ -186,7 +186,7 @@ class SimpegSyncTest extends TestCase
 
         $this->get('http://samaenre.sinjaikab.go.id/aparatur')
             ->assertOk()
-            ->assertSee('ANDI LURAH, S.STP.')
+            ->assertSee('Andi Lurah, S.STP.')
             ->assertSee('Penata Tk. I, III/d')
             ->assertSee('19800101 200501 1 001')
             ->assertDontSee('7307050101800001');

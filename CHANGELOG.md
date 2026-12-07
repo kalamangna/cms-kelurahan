@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.21] - 2026-12-08
+
+### Diperbaiki
+- **Normalisasi Nama dan Gelar SIMPEG (`SimpegService`, `SimpegSyncTest`)**: Mengubah format nama aparatur dari huruf kapital semua menjadi Title Case serta menambahkan pemetaan gelar baku `S.Ak.`, `S.AN.`, `S.Kom.I.`, `S.I.Pust.`, dan `S.Tr.P.`.
+
 ## [1.1.20] - 2026-12-08
 
 ### Diperbaiki
