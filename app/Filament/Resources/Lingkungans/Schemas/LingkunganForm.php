@@ -31,7 +31,7 @@ class LingkunganForm
                         TextInput::make('head_name')
                             ->label('Nama Kepala Lingkungan')
                             ->placeholder('Andi Amran')
-                            ->helperText('Nama pejabat Kepala Lingkungan.'),
+                            ->helperText('Nama pejabat Kepala Lingkungan. Otomatis tampil pada daftar dan bagan Aparatur Kelurahan.'),
                         TextInput::make('head_phone')
                             ->label('Kontak Dinas Kepala Lingkungan')
                             ->placeholder('081234567890')

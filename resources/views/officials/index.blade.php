@@ -43,10 +43,10 @@
     .sotk-modal-btn.btn-close:hover { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
     .sotk-modal-body { flex: 1; min-height: 0; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
     .sotk-hint { font-size: 11px; color: #94a3b8; font-weight: 500; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .sotk-zoom-wrapper { flex: 1; min-height: 0; overflow: auto; border: 1px solid #e2e8f0; border-radius: 16px; background: #f8fafc; display: block; padding: 20px 16px; cursor: grab; -webkit-overflow-scrolling: touch; }
+    .sotk-zoom-wrapper { flex: 1; min-height: 0; overflow: auto; border: 1px solid #e2e8f0; border-radius: 16px; background: #f8fafc; display: flex; padding: 20px 16px; cursor: grab; -webkit-overflow-scrolling: touch; }
 
     .sotk-zoom-wrapper:active { cursor: grabbing; }
-    .sotk-zoom-content { width: max-content; margin: 0 auto; transform-origin: top left; transition: transform 0.15s ease; }
+    .sotk-zoom-content { width: max-content; margin: auto; transform-origin: top center; transition: transform 0.15s ease; }
     .sotk-trigger-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--color-primary-600); font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 999px; border: 1.5px solid var(--color-primary-600); cursor: pointer; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
     .sotk-trigger-btn:hover { background: var(--color-primary-600); color: #fff; box-shadow: 0 4px 16px color-mix(in srgb, var(--color-primary-600) 25%, transparent); }
     .sotk-trigger-btn:active { transform: scale(0.97); }
@@ -519,6 +519,9 @@ document.addEventListener('alpine:init', function () {
                 var fit = Math.min(wW / cW, wH / cH, 1);
                 window._ocFitScale = Math.max(+(fit.toFixed(2)), 0.2);
                 this.scale = window._ocFitScale;
+                this.$nextTick(function () {
+                    wrapper.scrollLeft = Math.max(0, (wrapper.scrollWidth - wrapper.clientWidth) / 2);
+                });
             },
             downloadChart: function () {
                 var content = document.querySelector('.sotk-zoom-content');

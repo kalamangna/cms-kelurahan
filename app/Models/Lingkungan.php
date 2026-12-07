@@ -29,6 +29,95 @@ class Lingkungan extends Model
         'show_public_contacts' => 'boolean',
     ];
 
+    protected static function booted(): void
+    {
+        static::saved(function (Lingkungan $lingkungan): void {
+            $lingkungan->syncHeadToOfficial();
+        });
+
+        static::deleted(function (Lingkungan $lingkungan): void {
+            $lingkungan->removeSyncedHeadOfficial();
+        });
+    }
+
+    /**
+     * Menyinkronkan data Kepala Lingkungan ke tabel officials agar tidak perlu input ganda.
+     */
+    public function syncHeadToOfficial(): void
+    {
+        $headName = trim((string) ($this->head_name ?? ''));
+        $currentPosition = "Kepala Lingkungan {$this->name}";
+        $originalName = $this->getOriginal('name');
+        $oldPosition = is_string($originalName) && $originalName !== '' && $originalName !== $this->name
+            ? "Kepala Lingkungan {$originalName}"
+            : null;
+
+        if ($headName === '') {
+            $this->removeSyncedHeadOfficial();
+
+            return;
+        }
+
+        $lurahId = Official::withoutGlobalScope('kelurahan')
+            ->where('kelurahan_id', $this->kelurahan_id)
+            ->where('level', 1)
+            ->orderBy('order')
+            ->value('id');
+
+        $official = Official::withoutGlobalScope('kelurahan')
+            ->withTrashed()
+            ->where('kelurahan_id', $this->kelurahan_id)
+            ->where('level', 4)
+            ->where(function ($query) use ($currentPosition, $oldPosition, $headName): void {
+                $query->where('position', $currentPosition)
+                    ->orWhere('name', $headName);
+
+                if ($oldPosition !== null) {
+                    $query->orWhere('position', $oldPosition);
+                }
+            })
+            ->first();
+
+        if ($official) {
+            if ($official->trashed()) {
+                $official->deleted_at = null;
+            }
+            $official->fill([
+                'name' => $headName,
+                'position' => $currentPosition,
+                'level' => 4,
+                'source' => 'lingkungan',
+                'parent_id' => $official->parent_id ?? $lurahId,
+            ]);
+            $official->save();
+
+            return;
+        }
+
+        Official::withoutGlobalScope('kelurahan')->create([
+            'kelurahan_id' => $this->kelurahan_id,
+            'parent_id' => $lurahId,
+            'name' => $headName,
+            'position' => $currentPosition,
+            'level' => 4,
+            'order' => 0,
+            'source' => 'lingkungan',
+        ]);
+    }
+
+    /**
+     * Menghapus entri Kepala Lingkungan yang disinkronkan otomatis saat nama dikosongkan atau lingkungan dihapus.
+     */
+    public function removeSyncedHeadOfficial(): void
+    {
+        Official::withoutGlobalScope('kelurahan')
+            ->where('kelurahan_id', $this->kelurahan_id)
+            ->where('level', 4)
+            ->where('source', 'lingkungan')
+            ->where('position', "Kepala Lingkungan {$this->name}")
+            ->delete();
+    }
+
     public function citizens(): HasMany
     {
         return $this->hasMany(Citizen::class);

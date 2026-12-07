@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.11] - 2026-12-07
+
+### Ditambahkan
+- **Sinkronisasi Otomatis Kepala Lingkungan (`Lingkungan`, `LingkunganForm`, `OfficialsTable`)**: Menyinkronkan otomatis nama Kepala Lingkungan dari modul Lingkungan ke tabel `officials` (`level = 4`, `source = 'lingkungan'`, terhubung ke Lurah di bagan SOTK) tanpa duplikasi entri manual.
+
+### Diperbaiki
+- **Perataan Bagan SOTK (`officials/index.blade.php`)**: Mengubah `.sotk-zoom-wrapper` ke `display: flex`, `.sotk-zoom-content` ke `margin: auto` dengan `transform-origin: top center`, serta memusatkan posisi gulir horizontal saat modal bagan struktur organisasi dibuka.
+
 ## [1.1.10] - 2026-12-07
 
 ### Ditambahkan

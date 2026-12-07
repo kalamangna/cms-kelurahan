@@ -45,8 +45,16 @@ class OfficialsTable
                     ->sortable(),
                 TextColumn::make('source')->label('Sumber')
                     ->badge()
-                    ->formatStateUsing(fn (?string $state): string => $state === 'simpeg' ? 'SIMPEG' : 'Manual')
-                    ->color(fn (?string $state): string => $state === 'simpeg' ? 'info' : 'gray')
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'simpeg' => 'SIMPEG',
+                        'lingkungan' => 'Lingkungan',
+                        default => 'Manual',
+                    })
+                    ->color(fn (?string $state): string => match ($state) {
+                        'simpeg' => 'info',
+                        'lingkungan' => 'success',
+                        default => 'gray',
+                    })
                     ->sortable(),
                 TextColumn::make('order')->label('Urutan')
                     ->sortable(),
