@@ -2,9 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Documents\Pages\CreateDocument;
 use App\Models\Document;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class DocumentClassificationAndPrivacyTest extends TestCase
@@ -94,5 +98,21 @@ class DocumentClassificationAndPrivacyTest extends TestCase
         $response = $this->get('/sitemap.xml');
         $response->assertStatus(200);
         $response->assertSee(url('/kebijakan-privasi'), false);
+    }
+
+    public function test_document_form_auto_selects_information_classification_from_category(): void
+    {
+        Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
+        $superAdmin = User::factory()->create();
+        $superAdmin->assignRole('super_admin');
+
+        $this->actingAs($superAdmin);
+
+        Livewire::test(CreateDocument::class)
+            ->assertFormSet(['information_classification' => 'setiap_saat'])
+            ->fillForm(['category' => 'laporan'])
+            ->assertFormSet(['information_classification' => 'berkala'])
+            ->fillForm(['category' => 'sk_lurah'])
+            ->assertFormSet(['information_classification' => 'setiap_saat']);
     }
 }

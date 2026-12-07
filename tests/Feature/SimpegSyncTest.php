@@ -42,6 +42,7 @@ class SimpegSyncTest extends TestCase
             'nip' => '198001012005011001',
             'name' => 'Lurah Lama',
             'position' => 'Lurah Samaenre',
+            'rank' => 'Penata Tk. I, III/d',
             'photo' => 'officials/existing-lurah.webp',
             'level' => 1,
             'order' => 1,
@@ -154,6 +155,8 @@ class SimpegSyncTest extends TestCase
             $simpegService->normalizePosition('Kepala Seksi Pembengunan dan Pemberdayaan Masyarakat Kelurahan Pasir Putih', 'Pasir Putih')
         );
         $this->assertSame('Kepala Seksi Pemerintahan', $simpegService->normalizePosition('Kepala Seksi Pemerintahan Kantor Sangiasseri', 'Sangiasseri'));
+        $this->assertSame('Penelaah Teknis Kebijakan', $simpegService->normalizePosition('Penelaah tehnis Kebijakan'));
+        $this->assertSame('Pengolah Data dan Informasi', $simpegService->normalizePosition('Pengelolah data dan informasi'));
 
         // Uji normalisasi nama (uppercase), gelar, dan pangkat ASN
         $this->assertSame('SUPARMI, S.E.', $simpegService->normalizeName('SUPARMI, SE.'));
@@ -165,7 +168,8 @@ class SimpegSyncTest extends TestCase
         $this->assertSame('FIRMAN, S.Kep., Ns.', $simpegService->normalizeName('FIRMAN, S.Kep. Ns'));
         $this->assertSame('Penata Muda Tk. I, III/b', $simpegService->normalizeRank('Penata Muda Tk. 1', 'III/b'));
 
-        $this->assertSame('Penata, III/c', $lurah->rank);
+        $this->assertSame('Penata Tk. I, III/d', $lurah->rank);
+        $this->assertNull($seklur->rank);
         $this->assertSame(1, $lurah->level);
         $this->assertSame('officials/existing-lurah.webp', $lurah->photo);
         $this->assertNull($lurah->nik);
@@ -183,7 +187,7 @@ class SimpegSyncTest extends TestCase
         $this->get('http://samaenre.sinjaikab.go.id/aparatur')
             ->assertOk()
             ->assertSee('ANDI LURAH, S.STP.')
-            ->assertSee('Penata, III/c')
+            ->assertSee('Penata Tk. I, III/d')
             ->assertSee('19800101 200501 1 001')
             ->assertDontSee('7307050101800001');
     }

@@ -48,11 +48,13 @@ class OfficialsTable
                     ->formatStateUsing(fn (?string $state): string => match ($state) {
                         'simpeg' => 'SIMPEG',
                         'lingkungan' => 'Lingkungan',
+                        'kecamatan' => 'Kecamatan',
                         default => 'Manual',
                     })
                     ->color(fn (?string $state): string => match ($state) {
                         'simpeg' => 'info',
                         'lingkungan' => 'success',
+                        'kecamatan' => 'warning',
                         default => 'gray',
                     })
                     ->sortable(),

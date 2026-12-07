@@ -3,9 +3,11 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Services\TenantContext;
 use App\Traits\Auditable;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasDefaultTenant;
 use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,7 +19,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements FilamentUser, HasTenants
+class User extends Authenticatable implements FilamentUser, HasDefaultTenant, HasTenants
 {
     /** @use HasFactory<UserFactory> */
     use Auditable, HasFactory, HasRoles, Notifiable, SoftDeletes;
@@ -39,6 +41,16 @@ class User extends Authenticatable implements FilamentUser, HasTenants
         }
 
         return $this->kelurahan ? collect([$this->kelurahan]) : collect();
+    }
+
+    public function getDefaultTenant(Panel $panel): ?Model
+    {
+        $domainTenant = app(TenantContext::class)->get();
+        if ($domainTenant && $this->canAccessTenant($domainTenant)) {
+            return $domainTenant;
+        }
+
+        return $this->getTenants($panel)->first();
     }
 
     public function canAccessTenant(Model $tenant): bool

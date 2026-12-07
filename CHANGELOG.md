@@ -2,6 +2,16 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.12] - 2026-12-07
+
+### Ditambahkan
+- **Endpoint Pemindahan Aparatur dari Kecamatan (`OfficialTransferController`, `routes/api.php`, `OfficialsTable`)**: Menambahkan endpoint internal `/api/v1/internal/officials/transfer` dan `/api/v1/internal/officials/revoke` dengan autentikasi `X-Monitoring-Key` serta badge sumber `Kecamatan` pada tabel Aparatur.
+- **Pengaman Klasifikasi Informasi Publik (`DocumentForm`)**: Mengisi otomatis `information_classification` saat `category` dipilih (`perencanaan` dan `laporan` ke `berkala`, lainnya ke `setiap_saat`), menetapkan default `setiap_saat`, serta menampilkan panduan dinamis di bawah kolom.
+
+### Diperbaiki
+- **Tenant Default Login Super Admin (`User`)**: Mengimplementasikan `HasDefaultTenant` agar `super_admin` diarahkan ke tenant sesuai subdomain yang dibuka alih-alih tenant pertama secara alfabetis.
+- **Sinkronisasi SIMPEG (`SimpegService`)**: Mengecualikan pangkat dan golongan (`rank`) dari sinkronisasi SIMPEG, memprioritaskan jabatan definitif atas jabatan `Plt.`/`Plh.` saat NIP muncul ganda, serta menormalisasi typo jabatan (`Tehnis`, `Pengelolah`, `Kesejahtraan`, `Ketentraman`).
+
 ## [1.1.11] - 2026-12-07
 
 ### Ditambahkan
