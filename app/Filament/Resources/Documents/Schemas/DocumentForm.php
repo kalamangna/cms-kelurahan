@@ -48,6 +48,7 @@ class DocumentForm
                             ->helperText('Unggah berkas PDF, Word, atau Excel maksimal 10 MB. Pastikan berkas tidak memuat NIK atau data pribadi warga.')
                             ->disk('public')
                             ->directory('documents')
+                            ->maxSize(10240)
                             ->acceptedFileTypes(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
                             ->required()
                             ->columnSpanFull(),

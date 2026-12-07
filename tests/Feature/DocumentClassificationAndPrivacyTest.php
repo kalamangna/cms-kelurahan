@@ -14,10 +14,10 @@ class DocumentClassificationAndPrivacyTest extends TestCase
     public function test_documents_can_be_filtered_by_category_classification_year_and_search(): void
     {
         Document::create([
-            'title' => 'Peraturan Desa tentang APBDes 2026',
-            'file' => 'documents/perdes-apbdes-2026.pdf',
-            'description' => 'Anggaran Pendapatan dan Belanja Desa tahun anggaran 2026.',
-            'category' => 'perdes',
+            'title' => 'Standar Pelayanan Kelurahan 2026',
+            'file' => 'documents/standar-pelayanan-2026.pdf',
+            'description' => 'Standar pelayanan administrasi kependudukan kelurahan tahun 2026.',
+            'category' => 'standar_pelayanan',
             'information_classification' => 'berkala',
             'document_number' => '03 Tahun 2026',
             'year' => 2026,
@@ -25,38 +25,38 @@ class DocumentClassificationAndPrivacyTest extends TestCase
         ]);
 
         Document::create([
-            'title' => 'Keputusan Kepala Desa tentang Satgas Bencana',
+            'title' => 'Keputusan Lurah tentang Satgas Bencana',
             'file' => 'documents/sk-satgas-2025.pdf',
-            'description' => 'Penetapan tim tanggap darurat bencana desa.',
-            'category' => 'sk_kades',
+            'description' => 'Penetapan tim tanggap darurat bencana kelurahan.',
+            'category' => 'sk_lurah',
             'information_classification' => 'serta_merta',
             'document_number' => '12 Tahun 2025',
             'year' => 2025,
             'published_date' => '2025-11-10',
         ]);
 
-        $byCategory = $this->get('/dokumen?category=perdes');
+        $byCategory = $this->get('/dokumen?category=standar_pelayanan');
         $byCategory->assertStatus(200);
-        $byCategory->assertSee('Peraturan Desa tentang APBDes 2026');
-        $byCategory->assertSee('Peraturan Desa');
+        $byCategory->assertSee('Standar Pelayanan Kelurahan 2026');
+        $byCategory->assertSee('Standar Pelayanan');
         $byCategory->assertSee('Informasi Berkala');
         $byCategory->assertSee('Nomor 03 Tahun 2026');
-        $byCategory->assertDontSee('Keputusan Kepala Desa tentang Satgas Bencana');
+        $byCategory->assertDontSee('Keputusan Lurah tentang Satgas Bencana');
 
         $byClassification = $this->get('/dokumen?classification=serta_merta');
         $byClassification->assertStatus(200);
-        $byClassification->assertSee('Keputusan Kepala Desa tentang Satgas Bencana');
-        $byClassification->assertDontSee('Peraturan Desa tentang APBDes 2026');
+        $byClassification->assertSee('Keputusan Lurah tentang Satgas Bencana');
+        $byClassification->assertDontSee('Standar Pelayanan Kelurahan 2026');
 
         $byYear = $this->get('/dokumen?year=2025');
         $byYear->assertStatus(200);
-        $byYear->assertSee('Keputusan Kepala Desa tentang Satgas Bencana');
-        $byYear->assertDontSee('Peraturan Desa tentang APBDes 2026');
+        $byYear->assertSee('Keputusan Lurah tentang Satgas Bencana');
+        $byYear->assertDontSee('Standar Pelayanan Kelurahan 2026');
 
         $byNumber = $this->get('/dokumen?search=03+Tahun+2026');
         $byNumber->assertStatus(200);
-        $byNumber->assertSee('Peraturan Desa tentang APBDes 2026');
-        $byNumber->assertDontSee('Keputusan Kepala Desa tentang Satgas Bencana');
+        $byNumber->assertSee('Standar Pelayanan Kelurahan 2026');
+        $byNumber->assertDontSee('Keputusan Lurah tentang Satgas Bencana');
     }
 
     public function test_documents_filter_ignores_invalid_parameters_safely(): void

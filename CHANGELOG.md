@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.9] - 2026-12-07
+
+### Diperbaiki
+- **Perapian Modul Dokumen (`Document`, `DocumentForm`, `documents/index.blade.php`)**: Menyesuaikan `CATEGORY_OPTIONS` ke kategori dokumen kelurahan (`Keputusan Lurah`, `Surat Edaran Lurah`, `Standar Pelayanan`, `Dokumen Perencanaan`, `Laporan Penyelenggaraan`, `Dokumen Lainnya`), menambahkan batas unggahan `->maxSize(10240)` (10 MB) pada form dokumen, serta menambahkan `->locale('id')` pada tanggal dan `text-base sm:text-sm` pada form filter publik.
+
 ## [1.1.8] - 2026-12-07
 
 ### Diubah

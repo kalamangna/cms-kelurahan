@@ -49,14 +49,14 @@
                            name="search"
                            value="{{ $search }}"
                            placeholder="Keputusan Lurah Tahun 2026"
-                           class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm transition">
+                           class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-sm transition">
                 </div>
 
                 <div class="lg:col-span-3">
                     <label for="doc-category" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Jenis Dokumen</label>
                     <select id="doc-category"
                             name="category"
-                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-sm transition">
+                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-base sm:text-sm transition">
                         <option value="">Semua Jenis</option>
                         @foreach($categories as $key => $label)
                             <option value="{{ $key }}" @selected($selectedCategory === $key)>{{ $label }}</option>
@@ -68,7 +68,7 @@
                     <label for="doc-classification" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Klasifikasi Informasi</label>
                     <select id="doc-classification"
                             name="classification"
-                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-sm transition">
+                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-base sm:text-sm transition">
                         <option value="">Semua Klasifikasi</option>
                         @foreach($classifications as $key => $label)
                             <option value="{{ $key }}" @selected($selectedClassification === $key)>{{ $label }}</option>
@@ -80,7 +80,7 @@
                     <label for="doc-year" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tahun</label>
                     <select id="doc-year"
                             name="year"
-                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-sm transition">
+                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-base sm:text-sm transition">
                         <option value="">Semua Tahun</option>
                         @foreach($availableYears as $yearOption)
                             <option value="{{ $yearOption }}" @selected($selectedYear === (int) $yearOption)>{{ $yearOption }}</option>
@@ -170,9 +170,9 @@
                 <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium">
                     <i class="fa-regular fa-calendar text-slate-400 dark:text-slate-500 text-[11px]"></i>
                     @if($doc->published_date)
-                        <span>Ditetapkan {{ $doc->published_date->translatedFormat('d F Y') }}</span>
+                        <span>Ditetapkan {{ $doc->published_date->locale('id')->translatedFormat('d F Y') }}</span>
                     @else
-                        <span>Diunggah {{ $doc->created_at->translatedFormat('d F Y') }}</span>
+                        <span>Diunggah {{ $doc->created_at->locale('id')->translatedFormat('d F Y') }}</span>
                     @endif
                 </div>
             </div>

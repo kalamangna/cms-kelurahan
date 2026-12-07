@@ -12,9 +12,9 @@ class Document extends Model
     use BelongsToKelurahan, HasSlug, SoftDeletes;
 
     public const CATEGORY_OPTIONS = [
-        'perdes' => 'Peraturan Desa',
-        'perkades' => 'Peraturan Kepala Desa',
-        'sk_kades' => 'Keputusan Kepala Desa',
+        'sk_lurah' => 'Keputusan Lurah',
+        'se_lurah' => 'Surat Edaran Lurah',
+        'standar_pelayanan' => 'Standar Pelayanan',
         'perencanaan' => 'Dokumen Perencanaan',
         'laporan' => 'Laporan Penyelenggaraan',
         'lainnya' => 'Dokumen Lainnya',
