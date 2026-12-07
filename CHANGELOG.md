@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.20] - 2026-12-08
+
+### Diperbaiki
+- **Tata Letak Direktori Lingkungan (`pages/profil.blade.php`)**: Menghapus subjudul ekstra di bawah judul section agar konsisten dengan section lain, serta menambahkan `items-start` dan grid 2 kolom saat jumlah lingkungan tepat 4 agar kartu tidak meregang tidak rata.
+
 ## [1.1.19] - 2026-12-08
 
 ### Diperbaiki

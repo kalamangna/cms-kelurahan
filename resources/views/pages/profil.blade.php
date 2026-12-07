@@ -151,11 +151,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12 text-center">
             <h2 class="text-3xl md:text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mb-2">Direktori Lingkungan, RW, dan RT</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Daftar wilayah lingkungan beserta Kepala Lingkungan dan pengurus RW serta RT.</p>
         </div>
 
         @if(($lingkungans ?? collect())->isNotEmpty())
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 {{ $lingkungans->count() === 4 ? '' : 'lg:grid-cols-3' }} gap-6 items-start">
                 @foreach($lingkungans as $lingkungan)
                     @php
                         $lingkunganDisplayName = trim((string) preg_replace('/^lingkungan\s+/i', '', (string) $lingkungan->name)) ?: $lingkungan->name;
