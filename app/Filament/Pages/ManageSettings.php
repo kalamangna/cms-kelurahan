@@ -16,6 +16,7 @@ use Filament\Facades\Filament;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -24,8 +25,10 @@ use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Form;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -75,6 +78,71 @@ class ManageSettings extends Page implements HasForms
             ->components([
                 Tabs::make('Pengaturan')
                     ->tabs([
+                        Tabs\Tab::make('Identitas Kelurahan')
+                            ->icon('heroicon-o-building-library')
+                            ->columns(2)
+                            ->components([
+                                TextInput::make('village_name')
+                                    ->label('Nama Kelurahan')
+                                    ->placeholder('Mekarsari')
+                                    ->helperText('Nama resmi kelurahan, tanpa kata "Kelurahan".')
+                                    ->columnSpanFull(),
+                                Grid::make(3)
+                                    ->schema([
+                                        Select::make('province_name')
+                                            ->label('Provinsi')
+                                            ->placeholder('Pilih Provinsi')
+                                            ->helperText('Pilih lokasi provinsi kelurahan.')
+                                            ->options(function (Get $get) {
+                                                $opts = self::getProvinces();
+                                                if ($val = $get('province_name')) {
+                                                    $opts[$val] = $val;
+                                                }
+
+                                                return $opts;
+                                            })
+                                            ->searchable()
+                                            ->preload()
+                                            ->live()
+                                            ->afterStateUpdated(function (Set $set): void {
+                                                $set('regency_name', null);
+                                                $set('district_name', null);
+                                            }),
+                                        Select::make('regency_name')
+                                            ->label('Kabupaten atau Kota')
+                                            ->placeholder('Pilih Kabupaten atau Kota')
+                                            ->helperText('Pilih kabupaten atau kota kelurahan.')
+                                            ->options(function (Get $get) {
+                                                $opts = $get('province_name') ? self::getRegencies($get('province_name')) : [];
+                                                if ($val = $get('regency_name')) {
+                                                    $opts[$val] = $val;
+                                                }
+
+                                                return $opts;
+                                            })
+                                            ->disabled(fn (Get $get) => ! $get('province_name'))
+                                            ->searchable()
+                                            ->preload()
+                                            ->live()
+                                            ->afterStateUpdated(fn (Set $set) => $set('district_name', null)),
+                                        Select::make('district_name')
+                                            ->label('Kecamatan')
+                                            ->placeholder('Pilih Kecamatan')
+                                            ->helperText('Pilih kecamatan kelurahan.')
+                                            ->options(function (Get $get) {
+                                                $opts = $get('regency_name') && $get('province_name') ? self::getDistricts($get('province_name'), $get('regency_name')) : [];
+                                                if ($val = $get('district_name')) {
+                                                    $opts[$val] = $val;
+                                                }
+
+                                                return $opts;
+                                            })
+                                            ->disabled(fn (Get $get) => ! $get('regency_name'))
+                                            ->searchable()
+                                            ->preload(),
+                                    ])
+                                    ->columnSpanFull(),
+                            ]),
                         Tabs\Tab::make('Pemerintahan')
                             ->icon('heroicon-o-users')
                             ->columns(2)
@@ -90,7 +158,7 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_email')
                                     ->label('Email Kelurahan')
-                                    ->placeholder('kontak@kelurahan.sinjaikab.go.id')
+                                    ->placeholder('kontak@kelurahan.go.id')
                                     ->helperText('Email resmi kantor kelurahan.')
                                     ->email(),
                                 TextInput::make('village_phone')
@@ -99,7 +167,7 @@ class ManageSettings extends Page implements HasForms
                                     ->helperText('Nomor kontak resmi atau WhatsApp kantor kelurahan.'),
                                 TextInput::make('village_address')
                                     ->label('Alamat Kantor')
-                                    ->placeholder('Jl. Persatuan Raya No. 1')
+                                    ->placeholder('Jl. Poros Kelurahan No. 1')
                                     ->helperText('Alamat lengkap lokasi Kantor Kelurahan.')
                                     ->columnSpanFull(),
                             ]),
@@ -218,12 +286,12 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('simpeg_unit_id')
                                     ->label('Kode Unit Kerja SIMPEG')
-                                    ->placeholder('7307xx')
+                                    ->placeholder('123401')
                                     ->helperText('Kode unit_id kecamatan induk pada API SIMPEG Pemkab Sinjai.')
                                     ->maxLength(20),
                                 TextInput::make('simpeg_keyword')
                                     ->label('Kata Kunci Filter Kelurahan')
-                                    ->placeholder('Nama Kelurahan')
+                                    ->placeholder('Opsional')
                                     ->helperText('Kata kunci nama kelurahan pada kolom jabatan atau jabatan_grup di SIMPEG.')
                                     ->maxLength(100)
                                     ->suffixAction(
@@ -328,7 +396,7 @@ class ManageSettings extends Page implements HasForms
     {
         return Cache::remember('provinces_list', 86400, function () {
             try {
-                $response = Http::get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+                $response = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
                 if ($response->successful()) {
                     $options = [];
                     foreach ($response->json() as $item) {
@@ -354,7 +422,7 @@ class ManageSettings extends Page implements HasForms
 
         return Cache::remember('regencies_list_'.md5($provinceName), 86400, function () use ($provinceName) {
             try {
-                $provResponse = Http::get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+                $provResponse = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
                 $provId = '73'; // Default Sulsel
                 if ($provResponse->successful()) {
                     foreach ($provResponse->json() as $p) {
@@ -365,7 +433,7 @@ class ManageSettings extends Page implements HasForms
                     }
                 }
 
-                $response = Http::get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
+                $response = Http::timeout(5)->get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
                 if ($response->successful()) {
                     $options = [];
                     foreach ($response->json() as $item) {
@@ -391,7 +459,7 @@ class ManageSettings extends Page implements HasForms
 
         return Cache::remember('districts_list_'.md5($provinceName.'_'.$regencyName), 86400, function () use ($provinceName, $regencyName) {
             try {
-                $provResponse = Http::get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+                $provResponse = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
                 $provId = '73';
                 if ($provResponse->successful()) {
                     foreach ($provResponse->json() as $p) {
@@ -402,7 +470,7 @@ class ManageSettings extends Page implements HasForms
                     }
                 }
 
-                $regResponse = Http::get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
+                $regResponse = Http::timeout(5)->get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
                 $regId = '7307';
                 if ($regResponse->successful()) {
                     foreach ($regResponse->json() as $r) {
@@ -415,7 +483,7 @@ class ManageSettings extends Page implements HasForms
                     }
                 }
 
-                $response = Http::get("https://www.emsifa.com/api-wilayah-indonesia/api/districts/{$regId}.json");
+                $response = Http::timeout(5)->get("https://www.emsifa.com/api-wilayah-indonesia/api/districts/{$regId}.json");
                 if ($response->successful()) {
                     $options = [];
                     foreach ($response->json() as $item) {

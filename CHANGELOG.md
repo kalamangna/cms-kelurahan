@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.18] - 2026-12-08
+
+### Ditambahkan
+- **Tab Identitas Kelurahan (`ManageSettings`)**: Menampilkan kembali tab `Identitas Kelurahan` di halaman Pengaturan lengkap dengan `afterStateUpdated` untuk wilayah turunan, timeout request `emsifa.com`, dan placeholder umum.
+
+### Diperbaiki
+- **Sambutan Lurah, Empty State, Dropdown Dokumen, & Sinkronisasi Aparatur (`home.blade.php`, `documents/index.blade.php`, `Lingkungan`, `buku_tamu.blade.php`)**: Memperbaiki fallback sambutan lurah di beranda, menghapus deskripsi empty state statistik yang mengulang judul, memperbaiki panah dropdown `/dokumen`, membatasi kueri `syncHeadToOfficial()` agar tidak menimpa aparatur lain yang bernama sama, serta menyeragamkan placeholder umum di pengaturan dan buku tamu.
+
 ## [1.1.17] - 2026-12-08
 
 ### Diubah

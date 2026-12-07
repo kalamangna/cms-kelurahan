@@ -416,7 +416,9 @@
                 <div class="h-px w-8 bg-primary-600"></div>
             </div>
             <div class="prose prose-slate prose-p:mb-6 prose-p:last:mb-0 text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed italic mb-12 max-w-3xl text-center mx-auto font-medium">
-                {!! \App\Support\HtmlSanitizer::sanitize($site_settings['village_head_greeting'] ?? 'Selamat datang di portal resmi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.') !!}
+                {!! filled(trim(strip_tags((string) ($site_settings['village_head_greeting'] ?? ''))))
+                    ? \App\Support\HtmlSanitizer::sanitize($site_settings['village_head_greeting'])
+                    : 'Selamat datang di portal resmi Kelurahan.' !!}
             </div>
             <div class="flex flex-col items-center gap-3">
                 <div class="w-12 h-12 rounded-full bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 shadow-xs">
@@ -473,8 +475,7 @@
                         <div id="populationEmptyState" class="{{ ($lakiLakiCount == 0 && $perempuanCount == 0) ? '' : 'hidden' }} w-full">
                             <x-empty-state
                                 icon="fa-solid fa-chart-pie"
-                                title="Data Belum Tersedia"
-                                description="Belum ada data demografi aktif untuk kategori ini."
+                                title="Data Demografi Belum Tersedia"
                                 :compact="true"
                             />
                         </div>
@@ -942,12 +943,6 @@ document.addEventListener('DOMContentLoaded', function () {
             elPop.classList.add('hidden');
             if (elEmpty) {
                 elEmpty.classList.remove('hidden');
-                const desc = elEmpty.querySelector('p');
-                if (desc) {
-                    desc.innerText = type === 'job'
-                        ? 'Belum ada data status pekerjaan warga yang tercatat.'
-                        : (type === 'education' ? 'Belum ada data tingkat pendidikan warga yang tercatat.' : 'Belum ada data demografi aktif.');
-                }
             }
             return;
         }

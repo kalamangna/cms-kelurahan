@@ -54,38 +54,53 @@
 
                 <div class="lg:col-span-3">
                     <label for="doc-category" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Jenis Dokumen</label>
-                    <select id="doc-category"
-                            name="category"
-                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-base sm:text-sm transition">
-                        <option value="">Semua Jenis</option>
-                        @foreach($categories as $key => $label)
-                            <option value="{{ $key }}" @selected($selectedCategory === $key)>{{ $label }}</option>
-                        @endforeach
-                    </select>
+                    <div class="relative">
+                        <select id="doc-category"
+                                name="category"
+                                class="w-full h-11 appearance-none pl-4 pr-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-base sm:text-sm transition">
+                            <option value="">Semua Jenis</option>
+                            @foreach($categories as $key => $label)
+                                <option value="{{ $key }}" @selected($selectedCategory === $key)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="lg:col-span-3">
                     <label for="doc-classification" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Klasifikasi Informasi</label>
-                    <select id="doc-classification"
-                            name="classification"
-                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-base sm:text-sm transition">
-                        <option value="">Semua Klasifikasi</option>
-                        @foreach($classifications as $key => $label)
-                            <option value="{{ $key }}" @selected($selectedClassification === $key)>{{ $label }}</option>
-                        @endforeach
-                    </select>
+                    <div class="relative">
+                        <select id="doc-classification"
+                                name="classification"
+                                class="w-full h-11 appearance-none pl-4 pr-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-base sm:text-sm transition">
+                            <option value="">Semua Klasifikasi</option>
+                            @foreach($classifications as $key => $label)
+                                <option value="{{ $key }}" @selected($selectedClassification === $key)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="lg:col-span-2">
                     <label for="doc-year" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tahun</label>
-                    <select id="doc-year"
-                            name="year"
-                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-base sm:text-sm transition">
-                        <option value="">Semua Tahun</option>
-                        @foreach($availableYears as $yearOption)
-                            <option value="{{ $yearOption }}" @selected($selectedYear === (int) $yearOption)>{{ $yearOption }}</option>
-                        @endforeach
-                    </select>
+                    <div class="relative">
+                        <select id="doc-year"
+                                name="year"
+                                class="w-full h-11 appearance-none pl-4 pr-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 text-base sm:text-sm transition">
+                            <option value="">Semua Tahun</option>
+                            @foreach($availableYears as $yearOption)
+                                <option value="{{ $yearOption }}" @selected($selectedYear === (int) $yearOption)>{{ $yearOption }}</option>
+                            @endforeach
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
                 </div>
             </div>
 

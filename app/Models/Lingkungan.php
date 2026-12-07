@@ -68,9 +68,8 @@ class Lingkungan extends Model
             ->withTrashed()
             ->where('kelurahan_id', $this->kelurahan_id)
             ->where('level', 4)
-            ->where(function ($query) use ($currentPosition, $oldPosition, $headName): void {
-                $query->where('position', $currentPosition)
-                    ->orWhere('name', $headName);
+            ->where(function ($query) use ($currentPosition, $oldPosition): void {
+                $query->where('position', $currentPosition);
 
                 if ($oldPosition !== null) {
                     $query->orWhere('position', $oldPosition);
