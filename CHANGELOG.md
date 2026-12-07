@@ -2,6 +2,12 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.13] - 2026-12-07
+
+### Diperbaiki
+- **Pengaman Kata Sandi Seeder Production (`DefaultDataSeeder`)**: Mewajibkan `SEED_ADMIN_PASSWORD` pada `.env` saat membuat akun `super_admin` baru di lingkungan `production` agar tidak menggunakan kata sandi acak yang tidak terduga.
+- **Pesan Error Gagal Login (`Login`)**: Memperbarui pesan error kegagalan autentikasi menjadi `Username atau kata sandi salah.` karena key translasi `filament-panels::pages/auth/login.messages.failed` tidak tersedia di Filament v4.
+
 ## [1.1.12] - 2026-12-07
 
 ### Ditambahkan

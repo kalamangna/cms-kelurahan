@@ -45,10 +45,15 @@ class DefaultDataSeeder extends Seeder
 
         $adminUsername = trim((string) env('SEED_ADMIN_USERNAME', 'kalamangna')) ?: 'kalamangna';
         $envPassword = trim((string) env('SEED_ADMIN_PASSWORD', ''));
-        $generatedPassword = $envPassword !== '' ? $envPassword : Str::password(16);
 
         $user = User::withTrashed()->where('username', $adminUsername)->first();
         if (! $user) {
+            if ($envPassword === '' && app()->isProduction()) {
+                throw new \RuntimeException('SEED_ADMIN_PASSWORD wajib diisi di .env sebelum menjalankan DefaultDataSeeder di lingkungan production.');
+            }
+
+            $generatedPassword = $envPassword !== '' ? $envPassword : Str::password(16);
+
             $user = User::create([
                 'name' => 'Super Admin',
                 'username' => $adminUsername,
