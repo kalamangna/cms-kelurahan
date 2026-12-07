@@ -33,7 +33,7 @@ class SEOTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Pemerintah Kelurahan</title>', false);
-        $response->assertSee('<meta name="description" content="Website resmi Pemerintah Kelurahan. Akses layanan mandiri, statistik, dan berita kelurahan.">', false);
+        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Pemerintah Kelurahan.">', false);
         $response->assertSee('<meta property="og:title" content="Pemerintah Kelurahan">', false);
         $response->assertDontSee('&amp;amp;', false);
         $response->assertDontSee('Kelurahan  |', false);
@@ -50,7 +50,7 @@ class SEOTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Kelurahan Alenangka | Kabupaten Sinjai</title>', false);
-        $response->assertSee('<meta name="description" content="Website resmi Kelurahan Alenangka, Kecamatan Sinjai Selatan, Kabupaten Sinjai. Akses layanan mandiri, statistik, dan berita kelurahan.">', false);
+        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Kelurahan Alenangka, Kecamatan Sinjai Selatan, Kabupaten Sinjai.">', false);
         $response->assertDontSee('Kabupaten Kabupaten', false);
     }
 

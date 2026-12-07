@@ -17,7 +17,7 @@
         $homeRegency !== '' ? "Kabupaten {$homeRegency}" : null,
     ]));
     $homeLocation = $locationParts !== [] ? implode(', ', $locationParts) : 'Pemerintah Kelurahan';
-    $homeDescription = "Website resmi {$homeLocation}. Akses layanan mandiri, statistik, dan berita kelurahan.";
+    $homeDescription = "Portal Informasi dan Layanan Digital {$homeLocation}.";
 @endphp
 
 @section('title', $homeTitle)

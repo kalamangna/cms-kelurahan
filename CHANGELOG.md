@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.16] - 2026-12-08
+
+### Diubah
+- **Meta Description Beranda (`home.blade.php`, `SEOTest`)**: Mengubah `meta_description` beranda menjadi `Portal Informasi dan Layanan Digital Kelurahan ..., Kecamatan ..., Kabupaten ....` serta memperbarui pengujian `SEOTest`.
+
 ## [1.1.15] - 2026-12-07
 
 ### Diperbaiki
