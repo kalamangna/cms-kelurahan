@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', (request('search') ? 'Hasil Pencarian: "' . request('search') . '"' : ($selectedCategory ? 'Kategori: ' . $selectedCategory->name : 'Berita Kelurahan')) . ' | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', request('search') ? 'Menampilkan hasil pencarian berita dengan kata kunci "' . request('search') . '" pada portal resmi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.' : ($selectedCategory ? 'Kumpulan berita resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk kategori ' . $selectedCategory->name . '.' : 'Berita resmi kegiatan, program pembangunan, dan layanan publik Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'))
+@section('meta_description', request('search') ? 'Menampilkan hasil pencarian berita dengan kata kunci "' . request('search') . '" pada portal resmi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.' : ($selectedCategory ? 'Kumpulan berita resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk kategori ' . $selectedCategory->name . '.' : 'Kabar kegiatan, pembangunan, dan informasi terkini Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'))
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -144,7 +144,6 @@
                 <x-empty-state
                     icon="fa-solid fa-newspaper"
                     title="Belum Ada Artikel Berita"
-                    description="Belum ada berita yang diterbitkan."
                 />
                 @endforelse
 

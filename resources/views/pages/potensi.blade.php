@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Potensi Kelurahan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Katalog potensi unggulan, komoditas, kebudayaan, dan pariwisata pada Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Sektor unggulan, komoditas lokal, pariwisata, dan budaya Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -126,7 +126,6 @@
                 <x-empty-state
                     icon="fa-solid fa-box-open"
                     title="Belum Ada Potensi Kelurahan"
-                    description="Belum ada data potensi yang diinput."
                 />
             </div>
         @endforelse
@@ -138,7 +137,6 @@
              <x-empty-state
                  icon="fa-solid fa-box-open"
                  title="Tidak Ada di Kategori Ini"
-                 description="Belum ada data untuk kategori ini."
              />
          </div>
      </div>

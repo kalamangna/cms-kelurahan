@@ -22,6 +22,11 @@
         $cleanVillage = trim((string) preg_replace('/^(?:Desa|Kelurahan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
         $cleanDistrict = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', trim((string) ($site_settings['district_name'] ?? '')))));
         $cleanRegency = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', trim((string) ($site_settings['regency_name'] ?? '')))));
+        $footerLocation = implode(', ', array_values(array_filter([
+            $cleanVillage !== '' ? "Kelurahan {$cleanVillage}" : null,
+            $cleanDistrict !== '' ? "Kecamatan {$cleanDistrict}" : null,
+            $cleanRegency !== '' ? "Kabupaten {$cleanRegency}" : null,
+        ]))) ?: 'Pemerintah Kelurahan';
 
         $rawTitle = trim(html_entity_decode(strip_tags((string) $__env->yieldContent('title')), ENT_QUOTES, 'UTF-8'));
         $rawDescription = trim(html_entity_decode(strip_tags((string) $__env->yieldContent('meta_description')), ENT_QUOTES, 'UTF-8'));
@@ -755,7 +760,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         </div>
                     </div>
                     <p class="text-slate-300 text-sm leading-relaxed mb-8 font-medium max-w-sm">
-                        Portal resmi Kelurahan {{ $site_settings['village_name'] ?? '' }} untuk keterbukaan informasi dan pelayanan publik.
+                        Portal Informasi dan Layanan Digital {{ $footerLocation }}.
                     </p>
                     <div class="flex gap-3">
                         @if(!empty($site_settings['social_facebook']))

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Open Data | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Kumpulan dataset publik terbuka Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk analisis dan transparansi data.')
+@section('meta_description', 'Katalog dataset terbuka untuk transparansi dan analisis publik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -86,7 +86,6 @@
                                 <x-empty-state
                                     icon="fa-solid fa-database"
                                     title="Belum Ada Dataset Publik"
-                                    description="Belum ada dataset publik yang tersedia."
                                 />
                             </td>
                         </tr>

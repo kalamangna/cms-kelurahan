@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kontak Kami | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Informasi kontak pelayanan publik dan alamat kantor sekretariat Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk pengaduan dan koordinasi.')
+@section('meta_description', 'Alamat kantor dan saluran komunikasi resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')

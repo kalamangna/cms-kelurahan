@@ -296,10 +296,15 @@
 </div>
 
 {{-- 2.5 MENU LAYANAN CEPAT --}}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 md:mt-20">
-    <div class="text-center mb-10">
-        <h2 class="text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100">Akses <span class="text-primary-700 dark:text-primary-400">Layanan Cepat</span></h2>
-        <p class="text-slate-500 dark:text-slate-400 text-sm mt-2 font-medium">Pilih layanan yang Anda butuhkan di bawah ini</p>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 md:mt-24">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 lg:mb-16 gap-6">
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="h-px w-8 bg-primary-600"></div>
+                <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Layanan Publik</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Akses <span class="text-primary-700 dark:text-primary-400">Layanan Cepat</span></h2>
+        </div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         <a href="/layanan" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 hover:-translate-y-1.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">

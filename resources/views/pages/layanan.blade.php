@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Layanan Mandiri | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Panduan prosedur, persyaratan berkas, dan pengajuan layanan administrasi pada Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Panduan persyaratan dan pengajuan surat administrasi warga Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')

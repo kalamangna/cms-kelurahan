@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Peta Spasial | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Peta interaktif batas wilayah, pembagian lingkungan, dan sebaran fasilitas publik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Peta interaktif batas lingkungan, fasilitas umum, dan sebaran penduduk Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @php

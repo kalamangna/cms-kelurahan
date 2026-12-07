@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Statistik Kelurahan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Data statistik kependudukan, pekerjaan, pendidikan, dan kesehatan Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Data kependudukan, sosial, dan ekonomi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -42,7 +42,7 @@
                 <x-empty-state
                     icon="fa-solid fa-users-slash"
                     title="Data Kependudukan Belum Tersedia"
-                    description="Impor data warga via panel admin untuk mengaktifkan statistik."
+                    description="Impor data warga melalui panel admin."
                 />
             </div>
         @else

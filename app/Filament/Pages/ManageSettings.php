@@ -80,7 +80,7 @@ class ManageSettings extends Page implements HasForms
                             ->columns(2)
                             ->components([
                                 RichEditor::make('village_head_greeting')->label('Isi Sambutan Lurah')
-                                    ->placeholder('Selamat datang di portal resmi Kelurahan. Mari bersama mewujudkan pelayanan publik yang cepat, transparan, dan akuntabel.')
+                                    ->placeholder('Selamat datang di portal resmi Kelurahan.')
                                     ->helperText('Pesan Lurah kepada warga.')
                                     ->columnSpanFull(),
                             ]),

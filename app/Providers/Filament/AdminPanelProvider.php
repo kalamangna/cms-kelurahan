@@ -124,8 +124,6 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make()
                     ->label('Layanan'),
                 NavigationGroup::make()
-                    ->label('Peta'),
-                NavigationGroup::make()
                     ->label('Master'),
                 NavigationGroup::make()
                     ->label('Sistem'),

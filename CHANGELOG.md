@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.17] - 2026-12-08
+
+### Diubah
+- **Penataan Menu & Teks Publik (`PublicFacilityResource`, `AdminPanelProvider`, `home.blade.php`, `layouts/app.blade.php`, `components/page-header.blade.php`)**: Memindahkan `Fasilitas Umum` ke grup `Master`, menyamakan deskripsi footer dengan `meta_description`, menyelaraskan styling section `Akses Layanan Cepat`, memperlebar kontainer judul hero (`max-w-5xl`), serta menyamakan `meta_description` subhalaman dengan subjudul hero.
+
+### Diperbaiki
+- **Empty State, Placeholder Sambutan, & Uji SEO (`ManageSettings`, `SEOTest`, view publik)**: Mempersingkat teks empty state statistik, menghapus subjudul empty state yang mengulang judul, mempersingkat placeholder sambutan lurah, dan menyesuaikan data uji `SEOTest` dengan `Kelurahan Bongki`.
+
 ## [1.1.16] - 2026-12-08
 
 ### Diubah

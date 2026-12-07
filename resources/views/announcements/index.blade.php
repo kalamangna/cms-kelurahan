@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Pengumuman Resmi | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Daftar pengumuman resmi dan informasi kedinasan Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Informasi dan edaran resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -146,7 +146,6 @@
             <x-empty-state
                 icon="fa-solid fa-bullhorn"
                 title="Belum Ada Pengumuman Resmi"
-                description="Belum ada pengumuman resmi yang diterbitkan untuk saat ini. Silakan periksa kembali di lain waktu."
             />
         </div>
         @endforelse

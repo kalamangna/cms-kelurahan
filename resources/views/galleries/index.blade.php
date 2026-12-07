@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Galeri Kegiatan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Galeri dokumentasi kegiatan pembangunan, pembinaan kemasyarakatan, dan aktivitas kedinasan Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Dokumentasi kegiatan, pembangunan, dan agenda Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -131,7 +131,6 @@
         <x-empty-state
             icon="fa-solid fa-images"
             title="Galeri Foto & Video Belum Tersedia"
-            description="Belum ada foto atau video kegiatan yang diunggah."
         />
     @else
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -185,7 +184,6 @@
              <x-empty-state
                  icon="fa-solid fa-images"
                  title="Tidak Ada di Kategori Ini"
-                 description="Belum ada foto atau video untuk kategori filter yang dipilih."
              />
          </div>
     @endif
