@@ -83,7 +83,7 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_name')
                                     ->label('Nama Kelurahan')
-                                    ->placeholder('Samaenre')
+                                    ->placeholder('Nama Kelurahan')
                                     ->helperText('Nama resmi kelurahan, tanpa kata "Kelurahan".')
                                     ->columnSpanFull(),
                                 Grid::make(3)
@@ -151,7 +151,7 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_email')
                                     ->label('Email Kelurahan')
-                                    ->placeholder('kontak@samaenre.sinjaikab.go.id')
+                                    ->placeholder('kontak@kelurahan.sinjaikab.go.id')
                                     ->helperText('Email resmi kantor kelurahan.')
                                     ->email(),
                                 TextInput::make('village_phone')
@@ -160,7 +160,7 @@ class ManageSettings extends Page implements HasForms
                                     ->helperText('Nomor kontak resmi atau WhatsApp kantor kelurahan.'),
                                 TextInput::make('village_address')
                                     ->label('Alamat Kantor')
-                                    ->placeholder('Jl. Persatuan Raya No. 1, Kelurahan Samaenre')
+                                    ->placeholder('Jl. Persatuan Raya No. 1')
                                     ->helperText('Alamat lengkap lokasi Kantor Kelurahan.')
                                     ->columnSpanFull(),
                             ]),
@@ -170,15 +170,15 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('social_facebook')
                                     ->label('Facebook URL')
-                                    ->placeholder('https://facebook.com/pemdes.tompobulu')
+                                    ->placeholder('https://facebook.com/namakelurahan')
                                     ->helperText('Tautan halaman Facebook resmi kelurahan.'),
                                 TextInput::make('social_instagram')
                                     ->label('Instagram URL')
-                                    ->placeholder('https://instagram.com/pemdes.tompobulu')
+                                    ->placeholder('https://instagram.com/namakelurahan')
                                     ->helperText('Tautan akun Instagram resmi kelurahan.'),
                                 TextInput::make('social_youtube')
                                     ->label('YouTube URL')
-                                    ->placeholder('https://youtube.com/@pemdes.tompobulu')
+                                    ->placeholder('https://youtube.com/@namakelurahan')
                                     ->helperText('Tautan channel YouTube resmi kelurahan.'),
                             ]),
                         Tabs\Tab::make('Tema')
@@ -213,7 +213,7 @@ class ManageSettings extends Page implements HasForms
                                     ->columnSpanFull(),
                                 TextInput::make('tte_village_code')
                                     ->label('Kode Kelurahan pada Nomor Surat')
-                                    ->placeholder('SMR')
+                                    ->placeholder('KLR')
                                     ->helperText('Kode singkat kelurahan yang muncul di format nomor surat.')
                                     ->maxLength(30),
                                 TextInput::make('tte_letter_number_format')
@@ -279,12 +279,12 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('simpeg_unit_id')
                                     ->label('Kode Unit Kerja SIMPEG')
-                                    ->placeholder('730735')
+                                    ->placeholder('7307xx')
                                     ->helperText('Kode unit_id kecamatan induk pada API SIMPEG Pemkab Sinjai.')
                                     ->maxLength(20),
                                 TextInput::make('simpeg_keyword')
                                     ->label('Kata Kunci Filter Kelurahan')
-                                    ->placeholder('Samaenre')
+                                    ->placeholder('Nama Kelurahan')
                                     ->helperText('Kata kunci nama kelurahan pada kolom jabatan atau jabatan_grup di SIMPEG.')
                                     ->maxLength(100)
                                     ->suffixAction(

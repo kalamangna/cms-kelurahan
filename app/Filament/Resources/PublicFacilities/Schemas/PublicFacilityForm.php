@@ -20,7 +20,7 @@ class PublicFacilityForm
                         Grid::make(2)
                             ->schema([
                                 TextInput::make('name')->label('Nama Fasilitas')
-                                    ->placeholder('Puskesmas Pembantu Lingkungan Karawa')
+                                    ->placeholder('Puskesmas Pembantu Lingkungan Selatan')
                                     ->helperText('Nama resmi fasilitas umum kelurahan.')
                                     ->required(),
                                 Select::make('type')->label('Kategori Fasilitas')
@@ -102,7 +102,7 @@ class PublicFacilityForm
                             ])
                             ->columnSpanFull(),
                         TextInput::make('address')->label('Alamat')
-                            ->placeholder('Lingkungan Karawa, RT 003 RW 001')
+                            ->placeholder('Lingkungan Selatan, RT 003 RW 001')
                             ->helperText('Alamat lengkap lokasi fasilitas.')
                             ->columnSpanFull(),
                         Textarea::make('description')->label('Catatan Fasilitas')

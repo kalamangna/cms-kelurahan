@@ -124,7 +124,7 @@
 
                     <div>
                         <label for="title" class="block text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2.5 ml-1">Judul Laporan</label>
-                        <input type="text" id="title" name="title" value="{{ old('title') }}" placeholder="Lampu jalan rusak di Dusun Selatan" required
+                        <input type="text" id="title" name="title" value="{{ old('title') }}" placeholder="Lampu jalan rusak di Lingkungan Selatan" required
                                class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('title') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
                         @error('title')
                             <p class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>

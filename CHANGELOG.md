@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.7] - 2026-12-07
+
+### Diubah
+- **Generalisasi Placeholder Formulir (`ManageSettings`, `ManageProfile`, `LingkunganForm`, `ServiceRequestForm`, `FamilyForm`, `CitizenForm`, `PublicFacilityForm`, `pengaduan.blade.php`)**: Mengganti seluruh placeholder yang menyebut nama kelurahan, kode wilayah, atau dusun tertentu (`pemdes.tompobulu`, `Samaenre`, `SMR`, `730735`, `Karawa`, `Dusun Selatan`) menjadi contoh umum.
+
 ## [1.1.6] - 2026-12-07
 
 ### Diperbaiki

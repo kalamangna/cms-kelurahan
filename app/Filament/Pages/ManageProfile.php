@@ -53,7 +53,7 @@ class ManageProfile extends Page implements HasForms
                                     ->helperText('Uraian riwayat terbentuknya kelurahan.')
                                     ->columnSpanFull(),
                                 TextInput::make('village_vision')->label('Visi Kelurahan')
-                                    ->placeholder('Terwujudnya Kelurahan Samaenre yang Mandiri, Sejahtera, dan Berbudaya')
+                                    ->placeholder('Terwujudnya kelurahan yang mandiri, sejahtera, dan berbudaya')
                                     ->helperText('Rumusan cita-cita utama pembangunan kelurahan.')
                                     ->columnSpanFull(),
                                 RichEditor::make('village_mission')->label('Misi Kelurahan')

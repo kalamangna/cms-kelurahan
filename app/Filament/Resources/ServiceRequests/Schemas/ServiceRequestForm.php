@@ -288,7 +288,7 @@ class ServiceRequestForm
                                     ->schema([
                                         TextInput::make('letter_number')
                                             ->label('Nomor Surat')
-                                            ->placeholder('400.12.2/001/SMR/2026')
+                                            ->placeholder('400.12.2/001/KODE/2026')
                                             ->helperText('Kosongkan untuk penomoran otomatis.')
                                             ->unique(table: 'service_requests', column: 'letter_number', ignoreRecord: true)
                                             ->validationMessages([

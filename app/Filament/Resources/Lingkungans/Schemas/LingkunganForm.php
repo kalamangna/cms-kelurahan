@@ -21,7 +21,7 @@ class LingkunganForm
                     ->schema([
                         TextInput::make('name')
                             ->label('Nama Lingkungan')
-                            ->placeholder('Samaenre')
+                            ->placeholder('Lingkungan Selatan')
                             ->helperText('Tulis nama tanpa kata "Lingkungan".')
                             ->required()
                             ->unique(
