@@ -28,8 +28,8 @@
                  'content' => $complaint->content,
                  'status' => $complaint->status,
                  'response' => $complaint->response,
-                 'created_at' => $complaint->created_at->translatedFormat('d M Y, H:i'),
-                 'updated_at' => $complaint->updated_at->translatedFormat('d M Y, H:i'),
+                 'created_at' => $complaint->created_at->locale('id')->translatedFormat('d M Y, H:i'),
+                 'updated_at' => $complaint->updated_at->locale('id')->translatedFormat('d M Y, H:i'),
              ]) : 'null' }},
              async fetchStatus(ticketNum = null) {
                  if (ticketNum) this.ticket = ticketNum;

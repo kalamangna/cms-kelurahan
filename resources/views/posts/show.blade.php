@@ -101,7 +101,7 @@
         <div class="flex flex-wrap items-center gap-4 md:gap-6 text-slate-400 text-xs font-bold uppercase tracking-widest">
             <span class="flex items-center gap-2">
                 <i class="fa-regular fa-calendar text-primary-400"></i>
-                {{ $post->published_at->translatedFormat('d F Y') }}
+                {{ $post->published_at->locale('id')->translatedFormat('d F Y') }}
             </span>
             <span class="w-px h-4 bg-slate-700 hidden md:block"></span>
             <span class="flex items-center gap-2">
@@ -253,7 +253,7 @@
                     </div>
                     <div class="p-4 flex flex-col flex-grow">
                         <time class="text-primary-600 dark:text-primary-400 font-bold text-[9px] uppercase tracking-widest mb-1.5 block">
-                            {{ $related->published_at->translatedFormat('d M Y') }}
+                            {{ $related->published_at->locale('id')->translatedFormat('d M Y') }}
                         </time>
                         <h3 class="text-sm font-heading font-bold text-slate-800 dark:text-slate-100 line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                             {{ $related->title }}

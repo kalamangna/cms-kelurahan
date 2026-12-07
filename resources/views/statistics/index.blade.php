@@ -23,7 +23,7 @@
                 <span class="relative inline-flex rounded-full h-3 w-3 bg-primary-500"></span>
             </span>
             <span class="text-primary-400 text-xs font-black uppercase tracking-widest">Live Data</span>
-            <span class="text-slate-400 text-xs font-medium">{{ date('d M Y') }}</span>
+            <span class="text-slate-400 text-xs font-medium">{{ now()->locale('id')->translatedFormat('d M Y') }}</span>
         </div>
     </x-slot:aside>
 </x-page-header>
@@ -247,24 +247,6 @@
                  }"
                  x-init="setTimeout(() => { if (activeTab === '{{ $category->slug }}') renderChart(); }, 150)"
                  x-cloak>
-
-                {{-- Section header --}}
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
-                    <div>
-                        <div class="flex items-center gap-3 mb-2">
-                            <div class="h-px w-6 bg-primary-600"></div>
-                            <span class="text-primary-700 font-black text-[10px] uppercase tracking-[0.25em]">Visualisasi Data</span>
-                        </div>
-                        <h2 class="text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100" x-text="'{{ addslashes($category->name) }}' + getLingkunganTitleSuffix()">{{ $category->name }}</h2>
-                        @if($category->description)
-                        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1 leading-relaxed">{{ $category->description }}</p>
-                        @endif
-                    </div>
-                    <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-semibold">
-                        <i class="fa-regular fa-calendar-check text-primary-600"></i>
-                        Diperbarui {{ date('d M Y') }}
-                    </div>
-                </div>
 
                 {{-- ── CHART CONTAINER ───────────────────────────────────── --}}
                 <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden p-5 sm:p-6 xl:p-8 mb-6">

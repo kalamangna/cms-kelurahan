@@ -250,12 +250,12 @@ class ServiceRequestController extends Controller
             'admin_response' => filled($serviceRequest->admin_response) ? trim((string) $serviceRequest->admin_response) : null,
             'tte_status' => $serviceRequest->tte_status ?? ServiceRequest::TTE_NONE,
             'letter_number' => $serviceRequest->letter_number,
-            'signed_at' => $serviceRequest->signed_at?->translatedFormat('d M Y, H:i'),
+            'signed_at' => $serviceRequest->signed_at?->locale('id')->translatedFormat('d M Y, H:i'),
             'can_download_letter' => $canDownload,
             'verification_url' => $serviceRequest->verification_token && ($canDownload || $serviceRequest->isTteRevoked())
                 ? route('letters.verify', $serviceRequest->verification_token)
                 : null,
-            'created_at' => $serviceRequest->created_at->translatedFormat('d M Y, H:i'),
+            'created_at' => $serviceRequest->created_at->locale('id')->translatedFormat('d M Y, H:i'),
             'attachments' => $serviceRequest->attachments->pluck('requirement_name')->values()->all(),
         ];
     }

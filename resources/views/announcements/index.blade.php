@@ -73,7 +73,7 @@
         @if($index === 0 || $announcement->published_at->format('Ym') !== $announcements[$index - 1]->published_at->format('Ym'))
         <div class="flex items-center gap-4 mb-8 {{ $index > 0 ? 'mt-14 md:mt-16' : '' }}">
             <div class="bg-slate-900 text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full shadow-sm">
-                {{ $announcement->published_at->translatedFormat('F Y') }}
+                {{ $announcement->published_at->locale('id')->translatedFormat('F Y') }}
             </div>
             <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div>
         </div>
@@ -98,7 +98,7 @@
                 {{-- Meta Info: Date Badge --}}
                 <div class="mb-4">
                     <span class="inline-flex items-center gap-1.5 bg-primary-600 text-white text-xs font-bold px-3 py-1 rounded-xl shadow-xs">
-                        {{ $announcement->published_at->translatedFormat('d F Y') }}
+                        {{ $announcement->published_at->locale('id')->translatedFormat('d F Y') }}
                     </span>
                 </div>
 

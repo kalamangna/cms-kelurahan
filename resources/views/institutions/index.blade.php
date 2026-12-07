@@ -118,13 +118,13 @@
          @keydown.escape.window="closeModal()"
          @click="closeModal()"
          x-effect="document.body.classList.toggle('overflow-hidden', selectedInstitution !== null)"
-         class="fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 md:p-10 cursor-pointer select-none"
+         class="fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-10 cursor-pointer"
          role="dialog"
          aria-modal="true"
          aria-labelledby="institution-modal-title">
          
          <!-- Modal Box -->
-         <div class="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh] cursor-default"
+         <div class="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90dvh] cursor-default"
               x-show="selectedInstitution !== null"
               @click.stop
               x-transition:enter="transition ease-out duration-300"
@@ -138,26 +138,26 @@
                   type="button"
                   @click.stop="closeModal()"
                   aria-label="Tutup detail lembaga"
-                  class="absolute top-3 right-3 z-20 text-slate-500 hover:text-slate-800 dark:text-slate-300 dark:hover:text-white bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 w-10 h-10 rounded-full flex items-center justify-center transition border border-slate-200 dark:border-slate-700 shadow-sm cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                  class="absolute top-3 right-3 z-20 text-slate-500 hover:text-slate-800 dark:text-slate-300 dark:hover:text-white bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 w-11 h-11 rounded-full flex items-center justify-center transition border border-slate-200 dark:border-slate-700 shadow-sm cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500">
                   <i class="fa-solid fa-xmark text-base"></i>
               </button>
 
               <!-- Modal Header (Logo + Title) -->
-              <div class="p-6 sm:p-8 bg-slate-50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 flex-shrink-0">
-                  <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden ring-4 ring-white dark:ring-slate-800 shadow-lg flex-shrink-0 bg-white dark:bg-slate-900">
+              <div class="p-5 sm:p-8 bg-slate-50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-4 sm:gap-8 flex-shrink-0">
+                  <div class="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-4 ring-white dark:ring-slate-800 shadow-lg flex-shrink-0 bg-white dark:bg-slate-900">
                       <img :src="selectedInstitution?.logo"
                            :alt="selectedInstitution?.name"
                            class="w-full h-full object-cover">
                   </div>
-                  <div class="text-center sm:text-left flex-1">
-                      <h2 id="institution-modal-title" class="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100 leading-tight"
+                  <div class="text-center sm:text-left flex-1 min-w-0">
+                      <h2 id="institution-modal-title" class="text-xl sm:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100 leading-tight break-words"
                           x-text="selectedInstitution?.name"></h2>
                   </div>
               </div>
 
               <!-- Modal Content (Description + Management) -->
-              <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 overflow-y-auto custom-scrollbar flex-1">
-                  <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 leading-relaxed"
+              <div class="p-5 sm:p-8 bg-white dark:bg-slate-900 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+                  <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 leading-relaxed break-words"
                        x-html="selectedInstitution?.description">
                   </div>
 

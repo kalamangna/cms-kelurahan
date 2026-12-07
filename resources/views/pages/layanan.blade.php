@@ -108,12 +108,12 @@
             'admin_response' => filled($serviceRequest->admin_response) ? trim((string) $serviceRequest->admin_response) : null,
             'tte_status' => $serviceRequest->tte_status ?? \App\Models\ServiceRequest::TTE_NONE,
             'letter_number' => $serviceRequest->letter_number,
-            'signed_at' => $serviceRequest->signed_at?->translatedFormat('d M Y, H:i'),
+            'signed_at' => $serviceRequest->signed_at?->locale('id')->translatedFormat('d M Y, H:i'),
             'can_download_letter' => $serviceRequest->isTteSigned(),
             'verification_url' => $serviceRequest->verification_token && ($serviceRequest->isTteSigned() || $serviceRequest->isTteRevoked())
                 ? route('letters.verify', $serviceRequest->verification_token)
                 : null,
-            'created_at' => $serviceRequest->created_at->translatedFormat('d M Y, H:i'),
+            'created_at' => $serviceRequest->created_at->locale('id')->translatedFormat('d M Y, H:i'),
             'attachments' => $serviceRequest->attachments->pluck('requirement_name')->values()->all(),
         ]) : 'null' }},
         get activeFormFields() {
@@ -535,7 +535,7 @@
          x-transition:leave="transition ease-in duration-200"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
-         class="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md cursor-pointer select-none"
+         class="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-slate-950/90 backdrop-blur-md cursor-pointer"
          role="dialog"
          aria-modal="true"
          aria-labelledby="apply-service-modal-title"
@@ -550,7 +550,7 @@
              x-transition:leave="transition ease-in duration-200 transform"
              x-transition:leave-start="opacity-100 translate-y-0 scale-100"
              x-transition:leave-end="opacity-0 translate-y-8 scale-95"
-             class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-5 sm:p-8 md:p-10 max-w-lg w-full max-h-[90vh] overflow-y-auto border border-slate-100 dark:border-slate-800 relative cursor-default">
+             class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-5 sm:p-8 md:p-10 max-w-lg w-full max-h-[90dvh] overflow-y-auto border border-slate-100 dark:border-slate-800 relative cursor-default">
 
             <div class="flex items-start justify-between gap-4 mb-6">
                 <div class="min-w-0">
@@ -561,7 +561,7 @@
                     type="button"
                     @click.stop="if (!submitting) showApplyModal = false"
                     aria-label="Tutup formulir pengajuan"
-                    class="shrink-0 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 w-10 h-10 rounded-full flex items-center justify-center transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    class="shrink-0 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 w-11 h-11 rounded-full flex items-center justify-center transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>

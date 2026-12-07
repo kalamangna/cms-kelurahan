@@ -32,7 +32,7 @@
             'description' => $g->description ?? '',
             'youtube_url' => $g->type === 'video' ? $g->youtube_url : '',
             'youtube_embed' => $embedUrl,
-            'created_at' => $g->created_at->translatedFormat('d M Y')
+            'created_at' => $g->created_at->locale('id')->translatedFormat('d M Y')
         ];
     })->values()->toArray();
 @endphp
@@ -167,7 +167,7 @@
                 {{-- Hover Overlay Gradient & Info --}}
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6 md:p-7 text-white">
                     <span class="text-[10px] font-black uppercase tracking-widest text-primary-400 mb-1">
-                        {{ $item->created_at->translatedFormat('d M Y') }}
+                        {{ $item->created_at->locale('id')->translatedFormat('d M Y') }}
                     </span>
                     <h3 class="text-base md:text-lg font-heading font-extrabold text-white leading-snug line-clamp-2">
                         {{ $item->title }}

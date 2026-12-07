@@ -137,7 +137,7 @@ class LetterRegisterExportService
         $rows = $records->map(fn (ServiceRequest $record, int $index): array => [
             'no' => $index + 1,
             'letter_number' => $record->letter_number ?: '-',
-            'letter_date' => ($record->letter_date ?? $record->created_at)?->translatedFormat('d/m/Y') ?? '-',
+            'letter_date' => ($record->letter_date ?? $record->created_at)?->locale('id')->translatedFormat('d/m/Y') ?? '-',
             'service_title' => $record->service?->title ?? '-',
             'applicant_name' => $record->name ?: '-',
             'applicant_nik_masked' => $this->maskNik($record->nik),
@@ -152,7 +152,7 @@ class LetterRegisterExportService
             'periodLabel' => $periodLabel,
             'rows' => $rows,
             'summary' => $summary,
-            'printedAt' => now()->translatedFormat('d F Y H:i'),
+            'printedAt' => now()->locale('id')->translatedFormat('d F Y H:i'),
         ])->setPaper('a4', 'landscape')->output();
     }
 
@@ -257,8 +257,8 @@ class LetterRegisterExportService
      */
     private function formatPeriodLabel(array $filters): string
     {
-        $start = ! empty($filters['start_date']) ? Carbon::parse($filters['start_date'])->translatedFormat('d M Y') : null;
-        $end = ! empty($filters['end_date']) ? Carbon::parse($filters['end_date'])->translatedFormat('d M Y') : null;
+        $start = ! empty($filters['start_date']) ? Carbon::parse($filters['start_date'])->locale('id')->translatedFormat('d M Y') : null;
+        $end = ! empty($filters['end_date']) ? Carbon::parse($filters['end_date'])->locale('id')->translatedFormat('d M Y') : null;
 
         if ($start && $end) {
             return "{$start} s.d. {$end}";

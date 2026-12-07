@@ -153,12 +153,12 @@
           @keydown.escape.window="closeModal()"
           @click="closeModal()"
           x-effect="document.body.classList.toggle('overflow-hidden', selectedPotential !== null)"
-          class="fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 md:p-10 cursor-pointer select-none"
+          class="fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-10 cursor-pointer"
           role="dialog"
           aria-modal="true">
           
           <!-- Modal Box -->
-          <div class="relative w-full max-w-2xl lg:max-w-3xl bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh] cursor-default"
+          <div class="relative w-full max-w-2xl lg:max-w-3xl bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90dvh] cursor-default"
                x-show="selectedPotential !== null"
                @click.stop
                x-transition:enter="transition ease-out duration-300"
@@ -172,19 +172,19 @@
                    type="button"
                    @click.stop="closeModal()"
                    aria-label="Tutup detail potensi"
-                   class="absolute top-3 right-3 z-20 text-white bg-slate-900/75 hover:bg-slate-900 w-10 h-10 rounded-full flex items-center justify-center transition backdrop-blur-md border border-white/20 shadow-lg cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                   class="absolute top-3 right-3 z-20 text-white bg-slate-900/75 hover:bg-slate-900 w-11 h-11 rounded-full flex items-center justify-center transition backdrop-blur-md border border-white/20 shadow-lg cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500">
                    <i class="fa-solid fa-xmark text-base"></i>
                </button>
 
                <!-- Modal Image -->
-               <div class="relative w-full h-48 sm:h-60 lg:h-72 bg-slate-100 dark:bg-slate-800 flex-shrink-0 flex items-center justify-center overflow-hidden">
+               <div class="relative w-full h-40 sm:h-56 lg:h-72 bg-slate-100 dark:bg-slate-800 flex-shrink-0 flex items-center justify-center overflow-hidden">
                    <img :src="selectedPotential?.image"
                         :alt="selectedPotential?.title"
                         class="w-full h-full object-cover">
                </div>
 
                <!-- Modal Content -->
-               <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 overflow-y-auto custom-scrollbar">
+               <div class="flex-1 min-h-0 p-5 sm:p-8 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 overflow-y-auto custom-scrollbar">
                    <span class="inline-flex items-center text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border mb-4"
                          :class="{
                             'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900': selectedPotential?.category === 'Pariwisata',
@@ -196,10 +196,10 @@
                          }"
                          x-text="selectedPotential?.category">
                    </span>
-                   <h2 class="text-xl sm:text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mb-4 sm:mb-5 leading-tight"
+                   <h2 class="text-xl sm:text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mb-4 sm:mb-5 leading-tight break-words"
                        x-text="selectedPotential?.title"></h2>
 
-                   <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 leading-relaxed"
+                   <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 leading-relaxed break-words"
                         x-html="selectedPotential?.description">
                    </div>
                </div>

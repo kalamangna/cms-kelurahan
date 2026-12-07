@@ -38,7 +38,7 @@ class VisitorChartWidget extends ChartWidget
                     ->count('ip_hash');
 
                 return [
-                    'date' => now()->subDays($i)->translatedFormat('d M'),
+                    'date' => now()->subDays($i)->locale('id')->translatedFormat('d M'),
                     'views' => $pageViews,
                     'visitors' => $uniqueVisitors,
                 ];

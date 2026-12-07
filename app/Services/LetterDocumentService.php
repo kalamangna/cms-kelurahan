@@ -140,7 +140,7 @@ class LetterDocumentService
             'birth_place_date' => $this->formatBirthPlaceDate($payload),
             'full_address' => $this->formatFullAddress($payload, $villageName, $isRegisteredCitizen),
             'letter_number' => $resolvedLetterNumber,
-            'letter_date' => $letterDate->translatedFormat('d F Y'),
+            'letter_date' => $letterDate->locale('id')->translatedFormat('d F Y'),
             'village_name' => $villageName,
             'district_name' => $districtName,
             'regency_name' => $regencyName,
@@ -177,7 +177,7 @@ class LetterDocumentService
             'regencyName' => $regencyName,
             'letterTitle' => $request->service?->letter_title ?: strtoupper((string) ($request->service?->title ?? 'SURAT KETERANGAN')),
             'letterNumber' => $resolvedLetterNumber,
-            'letterDateFormatted' => $letterDate->translatedFormat('d F Y'),
+            'letterDateFormatted' => $letterDate->locale('id')->translatedFormat('d F Y'),
             'bodyHtml' => $bodyHtml,
             'signerName' => $signerName,
             'signerPosition' => $signerPosition,
@@ -504,7 +504,7 @@ class LetterDocumentService
             $stringValue = trim((string) $value);
             if ($stringValue !== '' && isset($dateFieldKeys[$key])) {
                 try {
-                    $formatted[$key] = Carbon::parse($stringValue)->translatedFormat('d F Y');
+                    $formatted[$key] = Carbon::parse($stringValue)->locale('id')->translatedFormat('d F Y');
 
                     continue;
                 } catch (Throwable) {

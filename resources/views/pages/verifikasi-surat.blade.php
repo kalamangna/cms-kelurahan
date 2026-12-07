@@ -28,7 +28,7 @@
 
                 @if(! $isValid)
                     <p class="mt-3 text-xs text-rose-700 dark:text-rose-300">
-                        Dicabut pada {{ $serviceRequest->revoked_at?->translatedFormat('d M Y, H:i') ?? '-' }}.
+                        Dicabut pada {{ $serviceRequest->revoked_at?->locale('id')->translatedFormat('d M Y, H:i') ?? '-' }}.
                         @if($serviceRequest->revocation_reason)
                             Alasan: {{ $serviceRequest->revocation_reason }}
                         @endif
@@ -60,7 +60,7 @@
                 </div>
                 <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
                     <dt class="text-slate-500 dark:text-slate-400">Waktu TTE</dt>
-                    <dd class="font-medium text-slate-900 dark:text-slate-100 sm:text-right">{{ $serviceRequest->signed_at?->translatedFormat('d F Y, H:i') ?? '-' }}</dd>
+                    <dd class="font-medium text-slate-900 dark:text-slate-100 sm:text-right">{{ $serviceRequest->signed_at?->locale('id')->translatedFormat('d F Y, H:i') ?? '-' }}</dd>
                 </div>
                 <div class="py-3.5 space-y-1">
                     <dt class="text-slate-500 dark:text-slate-400">Hash SHA-256</dt>

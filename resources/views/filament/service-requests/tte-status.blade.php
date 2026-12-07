@@ -28,7 +28,7 @@
                 <span style="font-size: 13px; font-weight: 500; opacity: 0.85;">
                     {{ $record->signer_name }}
                     @if($record->signed_at)
-                        &bull; {{ $record->signed_at->translatedFormat('d M Y, H:i') }}
+                        &bull; {{ $record->signed_at->locale('id')->translatedFormat('d M Y, H:i') }}
                     @endif
                 </span>
             @endif

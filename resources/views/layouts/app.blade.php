@@ -540,7 +540,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     <!-- Peta Spasial (Top-Level Link) -->
                     <a href="/peta" class="relative py-2 px-1 text-sm font-bold whitespace-nowrap transition-all duration-300 flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 rounded-lg {{ request()->is('peta*') ? 'text-primary-700 dark:text-primary-400' : 'text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400' }}">
                         Peta Spasial
-                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-600 dark:bg-primary-400 transition-all duration-300 origin-left {{ request()->is('peta*') ? 'scale-x-100' : 'scale-x-0' }}"></span>
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-700 dark:bg-primary-400 transition-all duration-300 origin-left {{ request()->is('peta*') ? 'scale-x-100' : 'scale-x-0' }}"></span>
                     </a>
 
                     <!-- Theme Toggle (Desktop) -->
@@ -617,7 +617,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         <button type="button"
                             @click="activeGroup = activeGroup === 'profil' ? '' : 'profil'"
                             :aria-expanded="activeGroup === 'profil'"
-                            class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold {{ request()->is('profil*') || request()->is('aparatur*') || request()->is('lembaga*') || request()->is('potensi*') ? 'text-primary-700 bg-primary-50/70 dark:text-primary-400 dark:bg-primary-950/40' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">
+                            class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                             <span>Profil</span>
                             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'profil' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
                         </button>
@@ -626,10 +626,10 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             :class="activeGroup === 'profil' ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'">
                             <div class="overflow-hidden min-h-0">
                                 <div class="pt-1 pl-3 space-y-1 md:pl-0 md:pt-0">
-                                    <a href="/profil" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('profil*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Profil Kelurahan</a>
-                                    <a href="/aparatur" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('aparatur*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Aparatur Kelurahan</a>
-                                    <a href="/lembaga" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('lembaga*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Lembaga Kelurahan</a>
-                                    <a href="/potensi" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('potensi*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Potensi Kelurahan</a>
+                                    <a href="/profil" {{ request()->is('profil*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('profil*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Profil Kelurahan</a>
+                                    <a href="/aparatur" {{ request()->is('aparatur*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('aparatur*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Aparatur Kelurahan</a>
+                                    <a href="/lembaga" {{ request()->is('lembaga*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('lembaga*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Lembaga Kelurahan</a>
+                                    <a href="/potensi" {{ request()->is('potensi*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('potensi*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Potensi Kelurahan</a>
                                 </div>
                             </div>
                         </div>
@@ -640,7 +640,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         <button type="button"
                             @click="activeGroup = activeGroup === 'info' ? '' : 'info'"
                             :aria-expanded="activeGroup === 'info'"
-                            class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold {{ request()->is('berita*') || request()->is('pengumuman*') || request()->is('galeri*') || request()->is('dokumen*') ? 'text-primary-700 bg-primary-50/70 dark:text-primary-400 dark:bg-primary-950/40' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">
+                            class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                             <span>Informasi</span>
                             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'info' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
                         </button>
@@ -649,10 +649,10 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             :class="activeGroup === 'info' ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'">
                             <div class="overflow-hidden min-h-0">
                                 <div class="pt-1 pl-3 space-y-1 md:pl-0 md:pt-0">
-                                    <a href="/berita" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('berita*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Berita</a>
-                                    <a href="/pengumuman" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('pengumuman*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Pengumuman</a>
-                                    <a href="/galeri" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('galeri*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Galeri</a>
-                                    <a href="/dokumen" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('dokumen*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Dokumen</a>
+                                    <a href="/berita" {{ request()->is('berita*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('berita*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Berita</a>
+                                    <a href="/pengumuman" {{ request()->is('pengumuman*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('pengumuman*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Pengumuman</a>
+                                    <a href="/galeri" {{ request()->is('galeri*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('galeri*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Galeri</a>
+                                    <a href="/dokumen" {{ request()->is('dokumen*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('dokumen*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Dokumen</a>
                                 </div>
                             </div>
                         </div>
@@ -663,7 +663,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         <button type="button"
                             @click="activeGroup = activeGroup === 'transparansi' ? '' : 'transparansi'"
                             :aria-expanded="activeGroup === 'transparansi'"
-                            class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold {{ request()->is('statistik*') || request()->is('dataset*') || request()->is('publikasi*') ? 'text-primary-700 bg-primary-50/70 dark:text-primary-400 dark:bg-primary-950/40' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">
+                            class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                             <span>Transparansi</span>
                             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'transparansi' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
                         </button>
@@ -672,9 +672,9 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             :class="activeGroup === 'transparansi' ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'">
                             <div class="overflow-hidden min-h-0">
                                 <div class="pt-1 pl-3 space-y-1 md:pl-0 md:pt-0">
-                                    <a href="/statistik" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('statistik*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Statistik</a>
-                                    <a href="/dataset" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('dataset*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Open Data</a>
-                                    <a href="/publikasi" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('publikasi*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Publikasi Data</a>
+                                    <a href="/statistik" {{ request()->is('statistik*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('statistik*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Statistik</a>
+                                    <a href="/dataset" {{ request()->is('dataset*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('dataset*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Open Data</a>
+                                    <a href="/publikasi" {{ request()->is('publikasi*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('publikasi*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Publikasi Data</a>
                                 </div>
                             </div>
                         </div>
@@ -685,7 +685,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         <button type="button"
                             @click="activeGroup = activeGroup === 'layanan' ? '' : 'layanan'"
                             :aria-expanded="activeGroup === 'layanan'"
-                            class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold {{ request()->is('layanan*') || request()->is('pengaduan*') || request()->is('buku-tamu*') || request()->is('kontak*') ? 'text-primary-700 bg-primary-50/70 dark:text-primary-400 dark:bg-primary-950/40' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">
+                            class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                             <span>Layanan</span>
                             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'layanan' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
                         </button>
@@ -694,10 +694,10 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             :class="activeGroup === 'layanan' ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'">
                             <div class="overflow-hidden min-h-0">
                                 <div class="pt-1 pl-3 space-y-1 md:pl-0 md:pt-0">
-                                    <a href="/layanan" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('layanan*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Layanan Mandiri</a>
-                                    <a href="/pengaduan" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('pengaduan*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Pengaduan</a>
-                                    <a href="/buku-tamu" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('buku-tamu*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Buku Tamu</a>
-                                    <a href="/kontak" class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm font-semibold {{ request()->is('kontak*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Kontak</a>
+                                    <a href="/layanan" {{ request()->is('layanan*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('layanan*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Layanan Mandiri</a>
+                                    <a href="/pengaduan" {{ request()->is('pengaduan*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('pengaduan*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Pengaduan</a>
+                                    <a href="/buku-tamu" {{ request()->is('buku-tamu*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('buku-tamu*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Buku Tamu</a>
+                                    <a href="/kontak" {{ request()->is('kontak*') ? 'aria-current="page"' : '' }} class="flex items-center px-4 min-h-11 py-2.5 rounded-xl text-sm {{ request()->is('kontak*') ? 'font-bold text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">Kontak</a>
                                 </div>
                             </div>
                         </div>

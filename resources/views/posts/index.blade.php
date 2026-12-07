@@ -75,7 +75,7 @@
                             {{-- Content overlay --}}
                             <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8">
                                 <time class="text-slate-300 text-[10px] font-black uppercase tracking-widest mb-2 sm:mb-3 block">
-                                    {{ $post->published_at->translatedFormat('d F Y') }}
+                                    {{ $post->published_at->locale('id')->translatedFormat('d F Y') }}
                                 </time>
                                 <h2 class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-heading font-extrabold text-white leading-tight group-hover:text-primary-300 transition-colors duration-300 line-clamp-2 mb-2 sm:mb-3">
                                     {{ $post->title }}
@@ -118,7 +118,7 @@
                         {{-- Body --}}
                         <div class="p-5 flex flex-col flex-grow">
                             <time class="text-primary-600 font-bold text-[10px] uppercase tracking-widest mb-2.5 block">
-                                {{ $post->published_at->translatedFormat('d M Y') }}
+                                {{ $post->published_at->locale('id')->translatedFormat('d M Y') }}
                             </time>
                             <h2 class="text-base font-heading font-bold text-slate-900 dark:text-slate-100 leading-snug mb-3 group-hover:text-primary-600 transition-colors line-clamp-2 flex-grow">
                                 {{ $post->title }}

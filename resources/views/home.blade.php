@@ -520,7 +520,7 @@
                             <span class="bg-primary-600/90 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md border border-primary-500">Berita Utama</span>
                         </div>
                         <div class="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8">
-                            <p class="text-slate-300 text-xs font-bold uppercase tracking-widest mb-2 sm:mb-3 drop-shadow-md">{{ $featuredPost->published_at->translatedFormat('d M Y') }}</p>
+                            <p class="text-slate-300 text-xs font-bold uppercase tracking-widest mb-2 sm:mb-3 drop-shadow-md">{{ $featuredPost->published_at->locale('id')->translatedFormat('d M Y') }}</p>
                             <h3 class="text-white font-heading font-black tracking-tight text-lg sm:text-2xl md:text-4xl leading-tight line-clamp-2 group-hover:text-primary-300 transition-colors mb-2 sm:mb-3 drop-shadow-lg">{{ $featuredPost->title }}</h3>
                             <p class="text-white/80 text-sm md:text-base line-clamp-2 hidden md:block font-medium drop-shadow-md">{!! Str::limit(strip_tags($featuredPost->content), 120) !!}</p>
                         </div>
@@ -542,7 +542,7 @@
                                  onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
                         </div>
                         <div class="flex-1 min-w-0">
-                            <p class="text-primary-700 dark:text-primary-400 text-[10px] font-bold uppercase tracking-widest mb-1.5">{{ $post->published_at->translatedFormat('d M Y') }}</p>
+                            <p class="text-primary-700 dark:text-primary-400 text-[10px] font-bold uppercase tracking-widest mb-1.5">{{ $post->published_at->locale('id')->translatedFormat('d M Y') }}</p>
                             <h4 class="font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 text-base md:text-lg leading-snug group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2 mb-1.5">{{ $post->title }}</h4>
                             <p class="text-slate-500 dark:text-slate-400 text-xs md:text-sm line-clamp-2 font-medium">{!! Str::limit(strip_tags($post->content), 100) !!}</p>
                         </div>
@@ -577,7 +577,7 @@
                                     <i class="fa-solid fa-bullhorn text-xs"></i>
                                 </div>
                                 <div class="min-w-0">
-                                    <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{{ $ann->published_at->translatedFormat('d M Y') }}</p>
+                                    <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{{ $ann->published_at->locale('id')->translatedFormat('d M Y') }}</p>
                                     <h4 class="font-extrabold text-slate-900 dark:text-slate-100 text-sm leading-snug line-clamp-2">{{ $ann->title }}</h4>
                                 </div>
                             </div>
@@ -616,7 +616,7 @@
             'description' => $g->description ?? '',
             'youtube_url' => $g->type === 'video' ? $g->youtube_url : '',
             'youtube_embed' => $embedUrl,
-            'created_at' => $g->created_at->translatedFormat('d M Y')
+            'created_at' => $g->created_at->locale('id')->translatedFormat('d M Y')
         ];
     })->values()->toArray();
 @endphp
@@ -715,7 +715,7 @@
                 {{-- Hover Overlay Gradient & Info --}}
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-4 sm:p-5 text-white">
                     <span class="text-[9px] font-black uppercase tracking-widest text-primary-400 mb-0.5">
-                        {{ $gallery->created_at->translatedFormat('d M Y') }}
+                        {{ $gallery->created_at->locale('id')->translatedFormat('d M Y') }}
                     </span>
                     <h3 class="text-xs sm:text-sm font-heading font-extrabold text-white leading-snug line-clamp-2">
                         {{ $gallery->title }}

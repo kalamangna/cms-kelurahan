@@ -64,7 +64,7 @@ class CustomBackupDestinationListRecords extends BaseComponent
 
                         return Carbon::parse($state, 'UTC')
                             ->setTimezone(config('app.timezone', 'Asia/Makassar'))
-                            ->translatedFormat('d M Y, H:i:s \W\I\T\A');
+                            ->locale('id')->translatedFormat('d M Y, H:i:s \W\I\T\A');
                     })
                     ->searchable()
                     ->sortable(),

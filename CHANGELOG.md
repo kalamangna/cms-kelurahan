@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.19] - 2026-12-08
+
+### Diperbaiki
+- **Responsivitas Modal, Navigasi Mobile, & Format Tanggal (`profil.blade.php`, `potensi.blade.php`, `institutions/index.blade.php`, `layanan.blade.php`, `layouts/app.blade.php`, `statistics/index.blade.php`, serta pemanggilan `translatedFormat`)**: Menyamakan section Direktori Lingkungan di `/profil`, memperbaiki responsivitas modal (`max-h-[90dvh]`, `min-h-0`, `break-words`, tombol tutup `w-11 h-11`), menghapus sorotan aktif pada tombol induk menu mobile, menghapus header ganda di luar card grafik `/statistik`, serta menambahkan `->locale('id')` pada seluruh pemformatan tanggal Indonesia.
+
 ## [1.1.18] - 2026-12-08
 
 ### Ditambahkan

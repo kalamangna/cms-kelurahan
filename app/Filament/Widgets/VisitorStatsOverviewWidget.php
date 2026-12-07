@@ -40,7 +40,7 @@ class VisitorStatsOverviewWidget extends BaseWidget
             Stat::make('Pengunjung Kemarin', number_format($yesterday, 0, ',', '.')),
 
             Stat::make('Pengunjung Bulan Ini', number_format($thisMonth, 0, ',', '.'))
-                ->description(now()->translatedFormat('F Y'))
+                ->description(now()->locale('id')->translatedFormat('F Y'))
                 ->color('info'),
 
             Stat::make('Total Pengunjung Unik', number_format($totalUnique, 0, ',', '.'))
