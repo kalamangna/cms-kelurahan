@@ -168,6 +168,40 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->registerErrorNotification(
+                title: 'Permintaan gagal diproses',
+                body: 'Terjadi kendala saat mengirim data ke server. Muat ulang halaman lalu coba kembali.',
+            )
+            ->registerErrorNotification(
+                title: 'Akses permintaan ditolak',
+                body: 'Permintaan diblokir oleh aturan keamanan server atau izin akun Anda tidak mencukupi.',
+                statusCode: 403,
+            )
+            ->registerErrorNotification(
+                title: 'Data atau endpoint tidak ditemukan',
+                body: 'Halaman atau data yang diminta sudah dihapus, dipindahkan, atau diblokir oleh firewall server.',
+                statusCode: 404,
+            )
+            ->registerErrorNotification(
+                title: 'Ukuran data terlalu besar',
+                body: 'Berkas atau isi formulir melebihi batas unggahan server. Perkecil ukuran berkas lalu coba lagi.',
+                statusCode: 413,
+            )
+            ->registerErrorNotification(
+                title: 'Sesi halaman telah berakhir',
+                body: 'Token keamanan kedaluwarsa karena halaman terlalu lama terbuka. Muat ulang halaman lalu login atau simpan ulang.',
+                statusCode: 419,
+            )
+            ->registerErrorNotification(
+                title: 'Terjadi gangguan pada server',
+                body: 'Server gagal memproses permintaan ini. Coba beberapa saat lagi atau hubungi administrator.',
+                statusCode: 500,
+            )
+            ->registerErrorNotification(
+                title: 'Layanan sedang tidak tersedia',
+                body: 'Server sedang sibuk atau dalam pemeliharaan. Tunggu beberapa saat lalu coba kembali.',
+                statusCode: 503,
+            );
     }
 }
