@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.2.1] - 2026-12-08
+
+### Diperbaiki
+- **Skala Tipografi Heading & Subjudul Pencarian (`home.blade.php`, `page-header.blade.php`, `cari.blade.php`)**: Menyeragamkan ukuran heading section beranda ke `text-3xl sm:text-4xl md:text-5xl`, menurunkan header `h1` halaman dalam ke `text-3xl sm:text-4xl lg:text-5xl`, serta meringkas subjudul hero halaman `/cari`.
+
 ## [1.2.0] - 2026-12-08
 
 ### Ditambahkan

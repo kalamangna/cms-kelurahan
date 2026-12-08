@@ -310,7 +310,7 @@
                 <div class="h-px w-8 bg-primary-600"></div>
                 <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Layanan Publik</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Akses <span class="text-primary-700 dark:text-primary-400">Layanan Cepat</span></h2>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Akses <span class="text-primary-700 dark:text-primary-400">Layanan Cepat</span></h2>
         </div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
@@ -449,7 +449,7 @@
                     <div class="h-px w-8 bg-primary-600"></div>
                     <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Transparansi Data</span>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Statistik <span class="text-primary-700 dark:text-primary-400">Wilayah</span></h2>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Statistik <span class="text-primary-700 dark:text-primary-400">Wilayah</span></h2>
             </div>
         </div>
 
@@ -505,7 +505,7 @@
                     <div class="h-px w-8 bg-primary-600"></div>
                     <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Informasi Terbaru</span>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Berita & <span class="text-primary-700 dark:text-primary-400">Pengumuman</span></h2>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Berita & <span class="text-primary-700 dark:text-primary-400">Pengumuman</span></h2>
             </div>
         </div>
 
@@ -685,7 +685,7 @@
                     <div class="h-px w-8 bg-primary-600"></div>
                     <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Dokumentasi Kelurahan</span>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Galeri <span class="text-primary-700 dark:text-primary-400">Foto & Video</span></h2>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Galeri <span class="text-primary-700 dark:text-primary-400">Foto & Video</span></h2>
             </div>
         </div>
 

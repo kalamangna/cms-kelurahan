@@ -9,7 +9,7 @@
         breadcrumb="Pencarian"
         title="Cari"
         highlight="Informasi"
-        :description="'Temukan berita, layanan administrasi, dokumen publik, pengumuman, dan potensi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
+        :description="'Cari berita, layanan, dan dokumen Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
     />
 
     <div class="bg-slate-50 dark:bg-slate-950 min-h-screen">

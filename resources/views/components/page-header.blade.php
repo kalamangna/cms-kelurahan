@@ -29,7 +29,7 @@
         @isset($aside)
             <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
                 <div class="max-w-5xl">
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-black tracking-tight text-white leading-tight mb-4 sm:mb-6 drop-shadow-2xl">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white leading-tight mb-4 sm:mb-6 drop-shadow-2xl">
                         {{ $title }}@if($highlight) <span class="text-primary-500 italic">{{ $highlight }}</span>@endif
                     </h1>
                     @if($description)
@@ -45,7 +45,7 @@
             </div>
         @else
             <div class="max-w-5xl">
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-black tracking-tight text-white leading-tight mb-4 sm:mb-6 drop-shadow-2xl">
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white leading-tight mb-4 sm:mb-6 drop-shadow-2xl">
                     {{ $title }}@if($highlight) <span class="text-primary-500 italic">{{ $highlight }}</span>@endif
                 </h1>
                 @if($description)
