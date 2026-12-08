@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.25] - 2026-12-08
+
+### Diperbaiki
+- **Penulisan Tellulimpoe (`KelurahanSeeder`)**: Menyeragamkan penulisan kecamatan untuk Kelurahan Mannanti menjadi `Tellulimpoe`.
+
 ## [1.1.24] - 2026-12-08
 
 ### Diperbaiki

@@ -37,8 +37,8 @@ class KelurahanSeeder extends Seeder
             // Kecamatan Sinjai Borong (730738)
             ['name' => 'Pasir Putih', 'slug' => 'pasir-putih', 'district_name' => 'Sinjai Borong', 'domain' => 'pasirputih.sinjaikab.go.id', 'simpeg_unit_id' => '730738', 'simpeg_keyword' => 'Pasir Putih'],
 
-            // Kecamatan Tellu Limpoe (730739)
-            ['name' => 'Mannanti', 'slug' => 'mannanti', 'district_name' => 'Tellu Limpoe', 'domain' => 'mannanti.sinjaikab.go.id', 'simpeg_unit_id' => '730739', 'simpeg_keyword' => 'Mannanti'],
+            // Kecamatan Tellulimpoe (730739)
+            ['name' => 'Mannanti', 'slug' => 'mannanti', 'district_name' => 'Tellulimpoe', 'domain' => 'mannanti.sinjaikab.go.id', 'simpeg_unit_id' => '730739', 'simpeg_keyword' => 'Mannanti'],
         ];
 
         foreach ($kelurahans as $item) {
