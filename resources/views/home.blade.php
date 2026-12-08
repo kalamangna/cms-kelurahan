@@ -219,12 +219,19 @@
                     </div>
 
                     {{-- Badge nama kepala kelurahan --}}
+                    @php
+                        $headPosition = trim((string) ($villageHead?->position ?: 'Lurah'));
+                        $villageName = trim((string) ($site_settings['village_name'] ?? ''));
+                        $headTitle = ($villageName !== '' && ! str_contains(mb_strtolower($headPosition), mb_strtolower($villageName)))
+                            ? "{$headPosition} {$villageName}"
+                            : $headPosition;
+                    @endphp
                     <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-4 text-center shadow-xl">
                         <p class="text-white font-heading font-bold text-base leading-tight">
                             {{ $villageHead?->name ?? 'Lurah' }}
                         </p>
                         <p class="text-primary-400 text-xs font-bold uppercase tracking-widest mt-1">
-                            Lurah {{ $site_settings['village_name'] ?? '' }}
+                            {{ $headTitle }}
                         </p>
                     </div>
 
@@ -412,7 +419,7 @@
         <div class="p-6 sm:p-8 md:p-10 lg:p-16 xl:p-20 relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
             <div class="flex items-center gap-3 mb-10 justify-center">
                 <div class="h-px w-8 bg-primary-600"></div>
-                <h2 class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Sambutan Lurah</h2>
+                <h2 class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Sambutan {{ $headPosition }}</h2>
                 <div class="h-px w-8 bg-primary-600"></div>
             </div>
             <div class="prose prose-slate prose-p:mb-6 prose-p:last:mb-0 text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed italic mb-12 max-w-3xl text-center mx-auto font-medium">
@@ -426,7 +433,7 @@
                 </div>
                 <div>
                     <p class="font-heading font-extrabold text-lg text-slate-900 dark:text-slate-100">{{ $villageHead?->name ?? 'Nama Lurah' }}</p>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Lurah {{ $site_settings['village_name'] ?? '' }}</p>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">{{ $headTitle }}</p>
                 </div>
             </div>
         </div>

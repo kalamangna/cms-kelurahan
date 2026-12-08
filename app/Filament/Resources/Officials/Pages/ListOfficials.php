@@ -24,9 +24,11 @@ class ListOfficials extends ListRecords
                 ->label('Sinkronkan SIMPEG')
                 ->icon('heroicon-o-arrow-path')
                 ->color('info')
+                ->visible(fn (): bool => auth()->user()?->hasRole('super_admin') ?? false)
                 ->requiresConfirmation()
                 ->modalHeading('Sinkronkan Data Pegawai SIMPEG?')
                 ->modalDescription('Data ASN kelurahan akan diperbarui dari API SIMPEG. Data manual dan foto yang sudah diunggah tetap dipertahankan.')
+                ->modalSubmitActionLabel('Sinkronkan Pegawai')
                 ->action(function (SimpegService $simpegService): void {
                     $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
 

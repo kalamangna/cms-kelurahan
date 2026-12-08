@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.1.24] - 2026-12-08
+
+### Diperbaiki
+- **Jabatan Kepala Wilayah Dinamis & Akses Sync SIMPEG (`home.blade.php`, `ListOfficials`)**: Menampilkan jabatan kepala kelurahan secara dinamis dari `Official->position` (seperti `Plt. Lurah`) di hero dan sambutan beranda, serta membatasi tombol `Sinkronkan SIMPEG` hanya untuk `super_admin`.
+
 ## [1.1.23] - 2026-12-08
 
 ### Diperbaiki
