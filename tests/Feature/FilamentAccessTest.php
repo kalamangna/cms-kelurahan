@@ -78,6 +78,30 @@ class FilamentAccessTest extends TestCase
             ->assertRedirect('/admin/samaenre');
     }
 
+    public function test_lihat_website_button_points_to_active_tenant_domain(): void
+    {
+        $alehanuae = Kelurahan::create([
+            'name' => 'Alehanuae',
+            'slug' => 'alehanuae',
+            'district_name' => 'Sinjai Utara',
+            'domain' => 'alehanuae.sinjaikab.go.id',
+            'is_active' => true,
+        ]);
+
+        $user = User::factory()->create([
+            'username' => 'superadmin_view_site',
+            'password' => Hash::make('password123'),
+        ]);
+        Role::firstOrCreate(['name' => 'super_admin']);
+        $user->assignRole('super_admin');
+
+        $this->actingAs($user)
+            ->get('http://samaenre.sinjaikab.go.id/admin/'.$alehanuae->slug)
+            ->assertOk()
+            ->assertSee('href="http://alehanuae.sinjaikab.go.id/"', false)
+            ->assertSee('Lihat Website');
+    }
+
     public function test_home_page_is_accessible(): void
     {
         $response = $this->get('/');

@@ -109,6 +109,7 @@ class EditServiceRequest extends EditRecord
                         }),
                     TextInput::make('passphrase')
                         ->label('Passphrase BSrE')
+                        ->placeholder('Passphrase TTE')
                         ->password()
                         ->revealable()
                         ->required(),

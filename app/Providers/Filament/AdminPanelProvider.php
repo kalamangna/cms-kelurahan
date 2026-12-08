@@ -58,20 +58,28 @@ class AdminPanelProvider extends PanelProvider
             )
             ->renderHook(
                 PanelsRenderHook::USER_MENU_BEFORE,
-                fn (): string => Blade::render('
-                    <x-filament::button
-                        href="/"
-                        tag="a"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        icon="heroicon-m-arrow-top-right-on-square"
-                        color="gray"
-                        size="sm"
-                        outlined
-                    >
-                        Lihat Website
-                    </x-filament::button>
-                '),
+                function (): string {
+                    $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
+                    $url = ($tenant instanceof Kelurahan && filled($tenant->domain))
+                        ? request()->getScheme().'://'.$tenant->domain.'/'
+                        : '/';
+
+                    return Blade::render(
+                        '<x-filament::button
+                            :href="$url"
+                            tag="a"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            icon="heroicon-m-arrow-top-right-on-square"
+                            color="gray"
+                            size="sm"
+                            outlined
+                        >
+                            Lihat Website
+                        </x-filament::button>',
+                        ['url' => $url],
+                    );
+                },
             )
 
             ->tenant(Kelurahan::class, slugAttribute: 'slug')

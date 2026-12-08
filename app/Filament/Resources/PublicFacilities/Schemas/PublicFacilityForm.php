@@ -40,6 +40,7 @@ class PublicFacilityForm
                             ->schema([
                                 TextInput::make('latitude')
                                     ->label('Latitude')
+                                    ->placeholder('-5.1010335')
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(function ($state, $set) {
                                         if (empty($state)) {
@@ -73,6 +74,7 @@ class PublicFacilityForm
                                     ->helperText('-5.1010335. Bisa tempel link Maps.'),
                                 TextInput::make('longitude')
                                     ->label('Longitude')
+                                    ->placeholder('120.2567890')
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(function ($state, $set) {
                                         if (empty($state)) {

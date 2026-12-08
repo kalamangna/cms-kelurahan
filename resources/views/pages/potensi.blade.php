@@ -45,7 +45,7 @@
         activeCategory: 'Semua',
         selectedPotential: null,
         modalOpen: false,
-        categoriesWithData: {{ json_encode($potentials->pluck('category')->unique()->values()->toArray()) }},
+        categoriesWithData: {{ json_encode(array_values(array_intersect(array_keys(\App\Models\KelurahanPotential::CATEGORIES), $potentials->pluck('category')->unique()->all()))) }},
         openModal(potential) {
             this.selectedPotential = potential;
             this.modalOpen = true;
@@ -58,8 +58,8 @@
      }">
      
      <!-- Category Tabs Filter -->
-     <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
-        <template x-for="cat in ['Semua', 'Pariwisata', 'Pertanian & Perkebunan', 'Peternakan', 'Industri Kreatif', 'UMKM', 'Seni & Budaya']">
+     <div x-show="categoriesWithData.length > 0" class="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <template x-for="cat in ['Semua', ...categoriesWithData]" :key="cat">
             <button type="button"
                     @click="activeCategory = cat"
                     :class="activeCategory === cat ? 'bg-primary-600 text-white shadow-xl shadow-primary-600/20' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'"
@@ -86,13 +86,7 @@
                          onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
                     
                     <!-- Floating category badge -->
-                    <span class="absolute top-4 left-4 inline-flex items-center text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border backdrop-blur-md shadow-sm
-                        @if($pot->category === 'Pariwisata') bg-blue-50/90 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900
-                        @elseif($pot->category === 'Pertanian & Perkebunan') bg-emerald-50/90 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900
-                        @elseif($pot->category === 'Peternakan') bg-amber-50/90 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border-amber-100 dark:border-amber-900
-                        @elseif($pot->category === 'Industri Kreatif') bg-violet-50/90 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border-violet-100 dark:border-violet-900
-                        @elseif($pot->category === 'UMKM') bg-orange-50/90 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border-orange-100 dark:border-orange-900
-                        @else bg-rose-50/90 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-100 dark:border-rose-900 @endif">
+                    <span class="absolute top-4 left-4 inline-flex items-center text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border backdrop-blur-md shadow-sm {{ \App\Models\KelurahanPotential::badgeClasses($pot->category) }}">
                         {{ $pot->category }}
                     </span>
                  </div>
@@ -190,9 +184,9 @@
                             'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900': selectedPotential?.category === 'Pariwisata',
                             'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900': selectedPotential?.category === 'Pertanian & Perkebunan',
                             'bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border-amber-100 dark:border-amber-900': selectedPotential?.category === 'Peternakan',
-                            'bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border-violet-100 dark:border-violet-900': selectedPotential?.category === 'Industri Kreatif',
-                            'bg-orange-50 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border-orange-100 dark:border-orange-900': selectedPotential?.category === 'UMKM',
-                            'bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-100 dark:border-rose-900': selectedPotential?.category !== 'Pariwisata' && selectedPotential?.category !== 'Pertanian & Perkebunan' && selectedPotential?.category !== 'Peternakan' && selectedPotential?.category !== 'Industri Kreatif' && selectedPotential?.category !== 'UMKM'
+                            'bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border-cyan-100 dark:border-cyan-900': selectedPotential?.category === 'Perikanan & Kelautan',
+                            'bg-orange-50 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border-orange-100 dark:border-orange-900': selectedPotential?.category === 'UMKM & Ekonomi Kreatif',
+                            'bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-100 dark:border-rose-900': !['Pariwisata', 'Pertanian & Perkebunan', 'Peternakan', 'Perikanan & Kelautan', 'UMKM & Ekonomi Kreatif'].includes(selectedPotential?.category)
                          }"
                          x-text="selectedPotential?.category">
                    </span>

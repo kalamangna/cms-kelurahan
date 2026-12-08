@@ -2,6 +2,17 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.3.0] - 2026-12-08
+
+### Diubah
+- **Standarisasi Kategori Potensi Kelurahan (`KelurahanPotential`, `KelurahanPotentialForm`, `potensi.blade.php`, migrasi `merge_umkm_potential_categories_in_kelurahan_potentials_table`)**: Menggabungkan kategori `UMKM` dan `Industri Kreatif` menjadi `UMKM & Ekonomi Kreatif`, menambahkan kategori `Perikanan & Kelautan`, serta menampilkan tab kategori secara dinamis berdasarkan data yang tersedia.
+- **Penghapusan Urutan Form Layanan (`ServiceForm`)**: Menghapus kolom `sort_order` yang tidak diperlukan pada form layanan.
+
+### Diperbaiki
+- **Sinkronisasi Kepala Lingkungan Terpisah dari Pegawai Pindahan (`Lingkungan`, `OfficialTest`)**: Memastikan `syncHeadToOfficial()` hanya mencocokkan data `level = 4` dengan jabatan `Kepala Lingkungan`, sehingga tidak menimpa pegawai pindahan dari kecamatan yang kebetulan memiliki nama sama.
+- **Tautan Lihat Website Multi-Tenant (`AdminPanelProvider`, `FilamentAccessTest`)**: Menyesuaikan tautan `Lihat Website` pada panel admin agar mengarah ke domain tenant kelurahan yang sedang aktif.
+- **Placeholder Formulir Admin (`Login`, `PublicFacilityForm`, `EditServiceRequest`)**: Menambahkan contoh placeholder riil pada kolom kata sandi login, alamat fasilitas umum, dan alasan penolakan permohonan layanan.
+
 ## [1.2.1] - 2026-12-08
 
 ### Diperbaiki

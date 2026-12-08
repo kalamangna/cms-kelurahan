@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\Kelurahan;
+use App\Models\KelurahanPotential;
 use App\Models\Post;
 use App\Models\Service;
 use App\Services\TenantContext;
@@ -95,5 +96,38 @@ class GlobalSearchAndComplianceTest extends TestCase
             ->assertSee('Waktu Penyelesaian Layanan')
             ->assertSee('30 menit')
             ->assertSee('Gratis');
+    }
+
+    public function test_potensi_page_renders_standardized_categories(): void
+    {
+        $kelurahan = Kelurahan::firstOrCreate(
+            ['domain' => 'samaenre.sinjaikab.go.id'],
+            [
+                'name' => 'Samaenre',
+                'slug' => 'samaenre',
+                'district_name' => 'Sinjai Tengah',
+                'is_active' => true,
+            ]
+        );
+        app(TenantContext::class)->set($kelurahan);
+
+        KelurahanPotential::create([
+            'title' => 'Tambak Udang Vaname',
+            'category' => 'Perikanan & Kelautan',
+            'description' => 'Budidaya udang vaname pesisir.',
+            'is_active' => true,
+        ]);
+
+        KelurahanPotential::create([
+            'title' => 'Produksi Gula Aren',
+            'category' => 'UMKM & Ekonomi Kreatif',
+            'description' => 'Olahan gula aren khas kelurahan.',
+            'is_active' => true,
+        ]);
+
+        $this->get('http://samaenre.sinjaikab.go.id/potensi')
+            ->assertOk()
+            ->assertSee('Perikanan & Kelautan')
+            ->assertSee('UMKM & Ekonomi Kreatif');
     }
 }

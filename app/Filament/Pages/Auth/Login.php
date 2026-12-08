@@ -53,6 +53,7 @@ class Login extends BaseLogin
     {
         return TextInput::make('login')
             ->label('Username')
+            ->placeholder('admin')
             ->required()
             ->autocomplete()
             ->autofocus()

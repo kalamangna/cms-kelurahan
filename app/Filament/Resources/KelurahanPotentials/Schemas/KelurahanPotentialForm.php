@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\KelurahanPotentials\Schemas;
 
+use App\Models\KelurahanPotential;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -28,14 +29,7 @@ class KelurahanPotentialForm
                                 Select::make('category')->label('Kategori')
                                     ->placeholder('Pilih Kategori')
                                     ->helperText('Kelompok sektor potensi kelurahan.')
-                                    ->options([
-                                        'Pariwisata' => 'Pariwisata',
-                                        'Pertanian & Perkebunan' => 'Pertanian & Perkebunan',
-                                        'Peternakan' => 'Peternakan',
-                                        'Industri Kreatif' => 'Industri Kreatif',
-                                        'UMKM' => 'UMKM',
-                                        'Seni & Budaya' => 'Seni & Budaya',
-                                    ])
+                                    ->options(KelurahanPotential::CATEGORIES)
                                     ->required(),
                             ])
                             ->columnSpanFull(),
