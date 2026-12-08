@@ -242,6 +242,13 @@
 
             {{-- PANEL: DAFTAR LAYANAN --}}
             <div x-show="!showLacak" class="space-y-6">
+                <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/50 p-4 sm:p-5 flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0"></i>
+                    <div class="text-sm text-emerald-950 dark:text-emerald-100">
+                        <p class="font-bold">Seluruh layanan administrasi kelurahan tidak dipungut biaya.</p>
+                        <p class="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">Waktu penyelesaian dihitung setelah berkas lengkap.</p>
+                    </div>
+                </div>
                 @if(count($serviceCategories) > 1)
                     <div class="flex flex-wrap items-center justify-center gap-2">
                         <button type="button"
@@ -277,9 +284,19 @@
                         <h3 class="text-xl sm:text-2xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mb-3">{{ $service->title }}</h3>
 
                         {{-- Description --}}
-                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-medium mb-6">
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-medium mb-4">
                             {{ Str::limit($service->description, 120) }}
                         </p>
+
+                        <div class="flex flex-wrap items-center gap-2 mb-5 text-xs font-semibold">
+                            <span class="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1">
+                                <i class="fa-regular fa-clock text-[11px] text-primary-600 dark:text-primary-400"></i>
+                                {{ $service->estimated_time ?: '1 hari kerja' }}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-2.5 py-1">
+                                Gratis
+                            </span>
+                        </div>
 
                         {{-- Collapsible Requirements Preview --}}
                         <div x-data="{ open: false }">
@@ -355,6 +372,37 @@
                 </div>
                 @endforelse
                 </div>
+
+                @if($services->isNotEmpty())
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden mt-8">
+                        <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800">
+                            <h3 class="text-lg font-heading font-black text-slate-900 dark:text-slate-100">Waktu Penyelesaian Layanan</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Standar waktu penyelesaian setelah berkas lengkap.</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm text-left">
+                                <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3.5">Jenis Layanan</th>
+                                        <th scope="col" class="px-6 py-3.5">Kategori</th>
+                                        <th scope="col" class="px-6 py-3.5">Waktu Penyelesaian</th>
+                                        <th scope="col" class="px-6 py-3.5">Biaya</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    @foreach($services as $service)
+                                        <tr>
+                                            <td class="px-6 py-3.5 font-semibold text-slate-900 dark:text-slate-100">{{ $service->title }}</td>
+                                            <td class="px-6 py-3.5 text-slate-600 dark:text-slate-300">{{ $service->category ?? 'Layanan Lainnya' }}</td>
+                                            <td class="px-6 py-3.5 text-slate-700 dark:text-slate-200 font-medium">{{ $service->estimated_time ?: '1 hari kerja' }}</td>
+                                            <td class="px-6 py-3.5 text-emerald-700 dark:text-emerald-400 font-bold">Gratis</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                @endif
             </div>
 
             {{-- PANEL: LACAK PERMOHONAN --}}

@@ -37,13 +37,18 @@ class ServiceForm
                                     ->placeholder('Surat Keterangan Usaha')
                                     ->required()
                                     ->columnSpanFull(),
-                                Grid::make(['default' => 1, 'md' => 3])
+                                Grid::make(['default' => 1, 'md' => 4])
                                     ->schema([
                                         Select::make('category')
                                             ->label('Kategori')
                                             ->options(Service::CATEGORIES)
                                             ->default('Layanan Lainnya')
                                             ->required()
+                                            ->columnSpan(1),
+                                        TextInput::make('estimated_time')
+                                            ->label('Estimasi Waktu')
+                                            ->placeholder('1 hari kerja')
+                                            ->maxLength(60)
                                             ->columnSpan(1),
                                         TextInput::make('sort_order')
                                             ->label('Urutan')

@@ -16,6 +16,7 @@ use App\Http\Controllers\OfficialController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ServiceRequestController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StatisticController;
@@ -61,6 +62,7 @@ Route::middleware(FilamentAuthenticate::class)->prefix('admin')->group(function 
 });
 
 Route::get('/kontak', [PageController::class, 'kontak'])->name('kontak');
+Route::get('/cari', [SearchController::class, 'index'])->name('search.index');
 Route::get('/kebijakan-privasi', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
 Route::get('/potensi', [PageController::class, 'potensi'])->name('potensi');
 Route::get('/peta', [MapController::class, 'index'])->name('peta.index');

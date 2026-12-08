@@ -32,6 +32,7 @@ class ServicesTable
                     })
                     ->sortable(),
                 IconColumn::make('is_active')->label('Aktif')->boolean()->sortable(),
+                TextColumn::make('estimated_time')->label('Estimasi Waktu')->placeholder('1 hari kerja')->toggleable(),
                 IconColumn::make('is_tte_enabled')->label('TTE')->boolean()->sortable(),
                 TextColumn::make('slug')->label('Slug')->searchable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('description')->label('Deskripsi')->limit(50)->toggleable(isToggledHiddenByDefault: true),

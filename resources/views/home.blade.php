@@ -738,6 +738,53 @@
         @endif
     </div>
 
+    {{-- 7. SINERGI PROGRAM LAYANAN PEMERINTAH --}}
+    @php
+        $govServices = [
+            ['name' => 'Pemkab Sinjai', 'desc' => 'Portal Resmi Pemkab Sinjai', 'url' => 'https://sinjaikab.go.id'],
+            ['name' => 'Kemendagri', 'desc' => 'Kementerian Dalam Negeri', 'url' => 'https://kemendagri.go.id'],
+            ['name' => 'Kemensos', 'desc' => 'Cek Bantuan Sosial', 'url' => 'https://cekbansos.kemensos.go.id'],
+            ['name' => 'BPS Kabupaten Sinjai', 'desc' => 'Data Statistik Sinjai', 'url' => 'https://sinjaikab.bps.go.id'],
+            ['name' => 'Komdigi', 'desc' => 'Kementerian Komdigi', 'url' => 'https://komdigi.go.id'],
+            ['name' => 'BSSN', 'desc' => 'Keamanan Siber Nasional', 'url' => 'https://bssn.go.id'],
+            ['name' => 'BPJS Kesehatan', 'desc' => 'Jaminan Kesehatan Nasional', 'url' => 'https://bpjs-kesehatan.go.id'],
+            ['name' => 'Cek DPT Online', 'desc' => 'Daftar Pemilih Tetap KPU', 'url' => 'https://cekdptonline.kpu.go.id'],
+            ['name' => 'Cek PBB Sinjai', 'desc' => 'Pajak Bumi dan Bangunan', 'url' => 'https://bapenda.sinjaikab.go.id'],
+        ];
+    @endphp
+    <div class="bg-slate-50 dark:bg-slate-950 py-16 md:py-20 lg:py-24 border-t border-slate-200/70 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 lg:mb-12">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="h-px w-8 bg-primary-600"></div>
+                    <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Integrasi Layanan</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">
+                    Sinergi <span class="text-primary-700 dark:text-primary-400">Program</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 xl:gap-6">
+                @foreach($govServices as $gov)
+                    <a href="{{ $gov['url'] }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="group flex items-center justify-between gap-4 rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-lg hover:border-primary-300 dark:hover:border-primary-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                        <div class="min-w-0">
+                            <p class="font-heading font-extrabold text-sm sm:text-base text-slate-900 dark:text-slate-100 group-hover:text-primary-700 dark:group-hover:text-primary-400 transition">
+                                {{ $gov['name'] }}
+                            </p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
+                                {{ $gov['desc'] }}
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-primary-600 dark:group-hover:text-primary-400 shrink-0 transition"></i>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
     {{-- LIGHTBOX MODAL WITH SLIDER --}}
     {{-- ═══════════════════════════════════════════════════════════════════ --}}

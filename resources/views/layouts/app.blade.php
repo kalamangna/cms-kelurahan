@@ -543,6 +543,14 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-700 dark:bg-primary-400 transition-all duration-300 origin-left {{ request()->is('peta*') ? 'scale-x-100' : 'scale-x-0' }}"></span>
                     </a>
 
+                    <!-- Pencarian Global (Desktop) -->
+                    <a href="{{ route('search.index') }}"
+                       aria-label="Cari informasi kelurahan"
+                       title="Cari Informasi"
+                       class="h-11 w-11 inline-flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 active:scale-95 transition-all duration-200 {{ request()->is('cari*') ? 'text-primary-700 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40' : '' }}">
+                        <i class="fa-solid fa-magnifying-glass text-base"></i>
+                    </a>
+
                     <!-- Theme Toggle (Desktop) -->
                     <button type="button"
                         x-data="{ dark: document.documentElement.classList.contains('dark') }"
@@ -556,6 +564,13 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
 
                 <!-- Mobile Menu Button -->
                 <div class="flex items-center gap-1 lg:hidden shrink-0">
+                    <!-- Pencarian Global (Mobile) -->
+                    <a href="{{ route('search.index') }}"
+                       aria-label="Cari informasi kelurahan"
+                       title="Cari Informasi"
+                       class="h-11 w-11 inline-flex items-center justify-center rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 active:scale-95 transition-all duration-200 {{ request()->is('cari*') ? 'text-primary-700 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40' : '' }}">
+                        <i class="fa-solid fa-magnifying-glass text-base"></i>
+                    </a>
                     <!-- Theme Toggle (Mobile) -->
                     <button type="button"
                         x-data="{ dark: document.documentElement.classList.contains('dark') }"
