@@ -130,4 +130,73 @@ class GlobalSearchAndComplianceTest extends TestCase
             ->assertSee('Perikanan & Kelautan')
             ->assertSee('UMKM & Ekonomi Kreatif');
     }
+
+    public function test_faq_page_renders_with_schema_and_is_searchable(): void
+    {
+        $kelurahan = Kelurahan::firstOrCreate(
+            ['domain' => 'samaenre.sinjaikab.go.id'],
+            [
+                'name' => 'Samaenre',
+                'slug' => 'samaenre',
+                'district_name' => 'Sinjai Tengah',
+                'is_active' => true,
+            ]
+        );
+        app(TenantContext::class)->set($kelurahan);
+
+        $this->get('http://samaenre.sinjaikab.go.id/faq')
+            ->assertOk()
+            ->assertSee('Tanya')
+            ->assertSee('FAQPage')
+            ->assertSee('Layanan Administrasi');
+
+        $this->get('http://samaenre.sinjaikab.go.id/cari?q=tiket')
+            ->assertOk()
+            ->assertSee('Tanya Jawab')
+            ->assertSee('Bagaimana cara melacak status permohonan layanan yang sudah dikirim?');
+    }
+
+    public function test_peta_situs_and_rss_feed_render_properly(): void
+    {
+        $kelurahan = Kelurahan::firstOrCreate(
+            ['domain' => 'samaenre.sinjaikab.go.id'],
+            [
+                'name' => 'Samaenre',
+                'slug' => 'samaenre',
+                'district_name' => 'Sinjai Tengah',
+                'is_active' => true,
+            ]
+        );
+        app(TenantContext::class)->set($kelurahan);
+
+        $category = Category::create(['name' => 'Berita Kelurahan', 'slug' => 'berita-kelurahan']);
+
+        Post::create([
+            'category_id' => $category->id,
+            'title' => 'Penyaluran Bantuan Sosial Kelurahan',
+            'slug' => 'penyaluran-bantuan-sosial-kelurahan',
+            'content' => 'Kegiatan penyaluran bantuan sosial warga kelurahan.',
+            'published_at' => now()->subHour(),
+        ]);
+
+        $this->get('http://samaenre.sinjaikab.go.id/peta-situs')
+            ->assertOk()
+            ->assertSee('Peta')
+            ->assertSee('Layanan Mandiri')
+            ->assertSee('Tanya Jawab');
+
+        $this->get('http://samaenre.sinjaikab.go.id/feed')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8')
+            ->assertSee('<rss version="2.0"', false)
+            ->assertSee('Penyaluran Bantuan Sosial Kelurahan');
+
+        $this->get('http://samaenre.sinjaikab.go.id/ppid')
+            ->assertOk()
+            ->assertSee('PPID')
+            ->assertSee('Informasi Berkala')
+            ->assertSee('Informasi Serta-Merta')
+            ->assertSee('Informasi Setiap Saat')
+            ->assertSee('Informasi yang Dikecualikan');
+    }
 }

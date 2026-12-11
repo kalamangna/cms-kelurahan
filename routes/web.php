@@ -32,6 +32,7 @@ use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 // Route untuk SEO & Robots
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
 Route::get('/robots.txt', [SitemapController::class, 'robots']);
+Route::get('/feed', [SitemapController::class, 'feed'])->name('feed');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -62,6 +63,9 @@ Route::middleware(FilamentAuthenticate::class)->prefix('admin')->group(function 
 });
 
 Route::get('/kontak', [PageController::class, 'kontak'])->name('kontak');
+Route::get('/faq', [PageController::class, 'faq'])->name('faq.index');
+Route::get('/peta-situs', [PageController::class, 'sitemap'])->name('sitemap.page');
+Route::get('/ppid', [PageController::class, 'ppid'])->name('ppid.index');
 Route::get('/cari', [SearchController::class, 'index'])->name('search.index');
 Route::get('/kebijakan-privasi', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
 Route::get('/potensi', [PageController::class, 'potensi'])->name('potensi');

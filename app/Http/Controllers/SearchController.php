@@ -7,15 +7,18 @@ use App\Models\Document;
 use App\Models\KelurahanPotential;
 use App\Models\Post;
 use App\Models\Service;
+use App\Support\FaqData;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Str;
+use Illuminate\View\View as ViewResponse;
 
 class SearchController extends Controller
 {
     /**
      * Menampilkan hasil pencarian global lintas berita, pengumuman, layanan, dokumen, dan potensi kelurahan.
      */
-    public function index(Request $request): View
+    public function index(Request $request): ViewResponse
     {
         $query = trim((string) $request->query('q', ''));
         $results = [
@@ -24,6 +27,7 @@ class SearchController extends Controller
             'documents' => collect(),
             'announcements' => collect(),
             'potentials' => collect(),
+            'faqs' => collect(),
         ];
 
         if ($query !== '') {
@@ -76,6 +80,13 @@ class SearchController extends Controller
                 ->latest()
                 ->take(6)
                 ->get();
+
+            $siteSettings = View::shared('site_settings', []);
+            $needle = Str::lower($query);
+            $results['faqs'] = collect(FaqData::all(is_array($siteSettings) ? $siteSettings : []))
+                ->filter(fn (array $item): bool => Str::contains(Str::lower($item['question'].' '.$item['answer'].' '.$item['category']), $needle))
+                ->take(6)
+                ->values();
         }
 
         $totalResults = collect($results)->sum(fn ($items) => $items->count());

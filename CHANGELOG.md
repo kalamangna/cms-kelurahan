@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.0] - 2026-12-11
+
+### Ditambahkan
+- **Halaman Tanya Jawab, Peta Situs, RSS Feed, dan PPID Pelaksana (`FaqData`, `faq.blade.php`, `peta_situs.blade.php`, `feed.blade.php`, `ppid.blade.php`, `PageController`, `SearchController`, `SitemapController`, `AppServiceProvider`, `layouts/app.blade.php`, `sitemap.blade.php`, `GlobalSearchAndComplianceTest`)**: Menambahkan halaman `/faq` dengan skema `FAQPage` dan integrasi pencarian global `/cari`, halaman `/peta-situs` untuk navigasi pengunjung, endpoint `/feed` berformat RSS 2.0 per tenant, serta halaman `/ppid` untuk klasifikasi informasi publik dan alur permohonan informasi.
+
 ## [1.3.1] - 2026-12-09
 
 ### Diperbaiki

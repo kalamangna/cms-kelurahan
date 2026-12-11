@@ -136,6 +136,20 @@
                             </div>
                         </section>
                     @endif
+
+                    @if($results['faqs']->isNotEmpty())
+                        <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
+                            <h2 class="text-lg font-heading font-black text-slate-900 dark:text-white mb-4">Tanya Jawab</h2>
+                            <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                                @foreach($results['faqs'] as $faq)
+                                    <a href="{{ route('faq.index') }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition">
+                                        <p class="font-bold text-slate-900 dark:text-slate-100">{{ $faq['question'] }}</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">{{ $faq['category'] }}</p>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </section>
+                    @endif
                 </div>
             @endif
         </div>

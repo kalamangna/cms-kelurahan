@@ -250,6 +250,7 @@ class AppServiceProvider extends ServiceProvider
             Cache::forget($cacheKey('posts_categories_with_count'));
             Cache::forget($cacheKey('sitemap_posts'));
             Cache::forget($cacheKey('sitemap_xml_content'));
+            Cache::forget($cacheKey('rss_feed_xml'));
         };
         Post::saved($clearPostCache);
         Post::deleted($clearPostCache);
@@ -259,6 +260,7 @@ class AppServiceProvider extends ServiceProvider
         $clearAnnouncementCache = function () use ($clearHomeData, $cacheKey): void {
             $clearHomeData();
             Cache::forget($cacheKey('sitemap_xml_content'));
+            Cache::forget($cacheKey('rss_feed_xml'));
         };
         Announcement::saved($clearAnnouncementCache);
         Announcement::deleted($clearAnnouncementCache);
@@ -288,6 +290,7 @@ class AppServiceProvider extends ServiceProvider
 
         $clearSitemapCache = function () use ($cacheKey): void {
             Cache::forget($cacheKey('sitemap_xml_content'));
+            Cache::forget($cacheKey('rss_feed_xml'));
         };
         Publication::saved($clearSitemapCache);
         Publication::deleted($clearSitemapCache);
