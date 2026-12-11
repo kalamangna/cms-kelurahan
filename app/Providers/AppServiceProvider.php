@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Filament\Components\CustomBackupDestinationListRecords;
+use App\Filament\Resources\AuditLogs\AuditLogResource;
 use App\Models\Announcement;
 use App\Models\AuditLog;
 use App\Models\Category;
@@ -169,7 +170,7 @@ class AppServiceProvider extends ServiceProvider
 
                 $ip = request()->ip();
                 $ua = request()->userAgent() ?? '-';
-                $browser = strlen($ua) > 60 ? substr($ua, 0, 60).'…' : $ua;
+                $browser = AuditLogResource::parseUserAgent($ua);
                 $roles = $event->user->getRoleNames()->implode(', ') ?: 'Tanpa role';
                 $msg = "👤 {$event->user->name}\n"
                          ."🔑 {$event->user->username}\n"
@@ -189,7 +190,7 @@ class AppServiceProvider extends ServiceProvider
 
                 $ip = request()->ip();
                 $ua = request()->userAgent() ?? '-';
-                $browser = strlen($ua) > 60 ? substr($ua, 0, 60).'…' : $ua;
+                $browser = AuditLogResource::parseUserAgent($ua);
                 $username = $event->credentials['username'] ?? 'tidak diketahui';
                 $msg = "🔑 {$username}\n"
                          ."🌐 {$ip}\n"

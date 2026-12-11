@@ -120,14 +120,14 @@ class AuditLogResource extends Resource
 
         $browser = match (true) {
             str_contains($userAgent, 'Edg/') => 'Edge',
-            str_contains($userAgent, 'Chrome/') => 'Chrome',
-            str_contains($userAgent, 'Firefox/') => 'Firefox',
-            str_contains($userAgent, 'Safari/') => 'Safari',
             str_contains($userAgent, 'Opera/') || str_contains($userAgent, 'OPR/') => 'Opera',
+            str_contains($userAgent, 'CriOS/') || str_contains($userAgent, 'Chrome/') => 'Chrome',
+            str_contains($userAgent, 'FxiOS/') || str_contains($userAgent, 'Firefox/') => 'Firefox',
+            str_contains($userAgent, 'Safari/') => 'Safari',
             default => 'Browser Web',
         };
 
-        return "{$browser} ({$platform})";
+        return "{$browser} di {$platform}";
     }
 
     public static function getPages(): array

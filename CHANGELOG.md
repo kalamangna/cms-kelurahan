@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.2] - 2026-12-11
+
+### Diperbaiki
+- **Pemetaan Perangkat Notifikasi Login Telegram (`AuditLogResource`, `AppServiceProvider`, `AuditLogTest`)**: Menggunakan `AuditLogResource::parseUserAgent()` pada notifikasi Telegram login berhasil dan gagal agar menampilkan nama browser dan platform secara ringkas (`Browser di Platform`), termasuk deteksi `Opera`, `CriOS`, dan `FxiOS`.
+
 ## [1.4.1] - 2026-12-11
 
 ### Diperbaiki

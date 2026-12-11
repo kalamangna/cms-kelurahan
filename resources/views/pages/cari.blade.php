@@ -45,7 +45,7 @@
                 </div>
             @elseif($totalResults === 0)
                 <x-empty-state
-                    icon="fa-magnifying-glass"
+                    icon="fa-solid fa-magnifying-glass"
                     title="Informasi tidak ditemukan"
                     :description="'Tidak ada hasil yang cocok dengan kata kunci ' . $query . '.'"
                 />
