@@ -22,7 +22,7 @@
                 1. Komitmen Perlindungan Data Pribadi
             </h2>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-                Pemerintah Kelurahan {{ $site_settings['village_name'] ?? '' }} mengelola portal informasi dan layanan publik ini dengan berpedoman pada Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi serta Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik. Keterbukaan penyelenggaraan pemerintahan dijalankan secara seimbang tanpa mengorbankan privasi warga.
+                Pemerintah Kelurahan {{ $site_settings['village_name'] ?? '' }} mengelola portal ini sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi dan Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.
             </p>
         </section>
 
@@ -31,9 +31,9 @@
                 2. Jenis Data yang Dikelola
             </h2>
             <ul class="space-y-2.5 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed list-disc pl-5">
-                <li>Data identitas dan berkas persyaratan yang dikirimkan secara sukarela melalui formulir Layanan Mandiri Administrasi Kelurahan.</li>
-                <li>Data pelapor dan rincian laporan pada kanal Pengaduan Masyarakat serta isian pada Buku Tamu digital.</li>
-                <li>Data statistik kunjungan portal secara agregat tanpa menyimpan identitas pribadi pengunjung.</li>
+                <li>Data identitas dan berkas persyaratan pada formulir Layanan Mandiri.</li>
+                <li>Data pelapor dan rincian laporan pada Pengaduan serta isian Buku Tamu.</li>
+                <li>Statistik kunjungan portal secara agregat tanpa menyimpan identitas pribadi pengunjung.</li>
             </ul>
         </section>
 
@@ -42,7 +42,7 @@
                 3. Larangan Publikasi Data Sensitif
             </h2>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-                Portal kelurahan tidak mempublikasikan Nomor Induk Kependudukan, nomor Kartu Keluarga, nomor telepon pribadi, alamat detail rumah warga, maupun pindaian dokumen identitas pribadi pada halaman berita, pengumuman, galeri foto, maupun arsip dokumen publik. Dokumen publik yang tersedia pada halaman <a href="{{ route('documents.index') }}" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Arsip Dokumen</a> hanya memuat regulasi dan informasi publik yang telah disaring dari data pribadi sensitif.
+                Portal kelurahan tidak mempublikasikan NIK, nomor Kartu Keluarga, nomor telepon pribadi, alamat detail rumah, maupun pindaian dokumen identitas warga pada berita, pengumuman, galeri, atau <a href="{{ route('documents.index') }}" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Arsip Dokumen</a>.
             </p>
         </section>
 
@@ -51,9 +51,9 @@
                 4. Keamanan dan Penyimpanan Data
             </h2>
             <ul class="space-y-2.5 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed list-disc pl-5">
-                <li>Seluruh pertukaran data pada portal dilindungi menggunakan enkripsi koneksi HTTPS dan header keamanan aplikasi web.</li>
-                <li>Akses terhadap data permohonan surat, lampiran persyaratan, dan pengaduan dibatasi hanya kepada operator kelurahan yang berwenang sesuai peran masing-masing.</li>
-                <li>Setiap perubahan data penting dan akses administratif tercatat dalam log audit sistem guna menjaga akuntabilitas pengelolaan data.</li>
+                <li>Pertukaran data dilindungi enkripsi HTTPS dan header keamanan.</li>
+                <li>Akses data permohonan surat dan pengaduan dibatasi hanya untuk petugas berwenang.</li>
+                <li>Perubahan data dan aktivitas administratif dicatat dalam log audit sistem.</li>
             </ul>
         </section>
 
@@ -62,7 +62,7 @@
                 5. Hak Warga dan Kanal Permintaan
             </h2>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-                Warga berhak mengajukan klarifikasi, perbaikan, atau permintaan penghapusan apabila menemukan data pribadi yang keliru tercantum pada konten publik portal kelurahan. Permintaan dapat disampaikan melalui saluran resmi berikut:
+                Warga berhak meminta klarifikasi, perbaikan, atau penghapusan data pribadi yang keliru tercantum pada konten publik melalui saluran resmi berikut:
             </p>
             <div class="space-y-2 text-sm text-slate-700 dark:text-slate-200 font-medium mb-6">
                 @if(!empty($site_settings['village_email']))

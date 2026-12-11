@@ -58,8 +58,9 @@
                     id="faq-search-input"
                     type="search"
                     x-model="search"
+                    @input="openIndex = 0"
                     placeholder="biaya surat, lacak tiket, pengaduan"
-                    class="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    class="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary-500"
                 >
             </div>
 

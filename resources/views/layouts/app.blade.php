@@ -916,14 +916,16 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
             </div>
 
             <!-- Bottom bar -->
-            <div class="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-                <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2 text-slate-400 text-xs font-semibold">
+            <div class="mt-16 pt-8 border-t border-white/5 flex flex-col lg:flex-row justify-between items-center gap-4 text-center lg:text-left">
+                <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-slate-400 text-xs font-semibold">
                     <p>&copy; {{ date('Y') }} Pemerintah Kelurahan {{ $site_settings['village_name'] ?? 'Website Kelurahan' }}.</p>
-                    <a href="{{ route('privacy-policy') }}" class="text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Kebijakan Privasi</a>
-                    <a href="{{ route('faq.index') }}" class="text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Tanya Jawab</a>
-                    <a href="{{ route('sitemap.page') }}" class="text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Peta Situs</a>
+                    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                        <a href="{{ route('privacy-policy') }}" class="inline-flex items-center py-1 text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Kebijakan Privasi</a>
+                        <a href="{{ route('faq.index') }}" class="inline-flex items-center py-1 text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Tanya Jawab</a>
+                        <a href="{{ route('sitemap.page') }}" class="inline-flex items-center py-1 text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Peta Situs</a>
+                    </div>
                 </div>
-                <p class="text-slate-300 text-[10px] font-bold uppercase tracking-widest">
+                <p class="text-slate-300 text-[10px] font-bold uppercase tracking-widest shrink-0">
                     Dikembangkan oleh <a href="https://github.com/kalamangna" target="_blank" rel="noopener noreferrer" class="text-primary-400 hover:text-primary-300 underline underline-offset-2 transition">kalamangna</a> &bull; v{{ config('app.version', '1.28.1') }}
                 </p>
             </div>

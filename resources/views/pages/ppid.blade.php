@@ -20,7 +20,7 @@
                 Pejabat Pengelola Informasi dan Dokumentasi
             </h2>
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Pemerintah Kelurahan {{ $site_settings['village_name'] ?? '' }} menyelenggarakan pelayanan informasi publik berdasarkan Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik, Peraturan Pemerintah Nomor 61 Tahun 2010, serta Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.
+                Pemerintah Kelurahan {{ $site_settings['village_name'] ?? '' }} menyelenggarakan layanan informasi publik sesuai Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik, Peraturan Pemerintah Nomor 61 Tahun 2010, dan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.
             </p>
         </section>
 
@@ -38,7 +38,7 @@
                             Informasi Berkala
                         </h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Informasi yang wajib disediakan dan diumumkan secara berkala paling sedikit setiap enam bulan sekali, seperti profil kelurahan, publikasi data, dan ringkasan kegiatan.
+                            Informasi yang diumumkan berkala paling sedikit setiap enam bulan, meliputi profil kelurahan, publikasi data, dan ringkasan kegiatan.
                         </p>
                     </div>
                     <a href="{{ route('documents.index', ['classification' => 'berkala']) }}" class="inline-flex items-center gap-2 min-h-10 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
@@ -56,7 +56,7 @@
                             Informasi Serta-Merta
                         </h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Informasi yang dapat mengancam hajat hidup orang banyak dan ketertiban umum, seperti peringatan dini bencana, kondisi darurat, dan gangguan layanan mendesak.
+                            Informasi mendesak yang menyangkut hajat hidup orang banyak dan ketertiban umum, seperti peringatan bencana dan gangguan layanan.
                         </p>
                     </div>
                     <a href="{{ route('documents.index', ['classification' => 'serta_merta']) }}" class="inline-flex items-center gap-2 min-h-10 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
@@ -74,7 +74,7 @@
                             Informasi Setiap Saat
                         </h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Informasi yang wajib tersedia setiap saat bagi pemohon informasi publik, mencakup daftar peraturan, keputusan lurah, data statistik, dan rencana kerja.
+                            Informasi yang wajib tersedia setiap saat bagi pemohon, meliputi peraturan, keputusan lurah, data statistik, dan rencana kerja.
                         </p>
                     </div>
                     <a href="{{ route('documents.index', ['classification' => 'setiap_saat']) }}" class="inline-flex items-center gap-2 min-h-10 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
@@ -92,7 +92,7 @@
                             Informasi yang Dikecualikan
                         </h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Informasi yang tidak dibuka untuk umum berdasarkan uji konsekuensi dan ketentuan hukum, meliputi data pribadi sensitif warga seperti NIK, nomor Kartu Keluarga, catatan medis, serta dokumen rahasia sesuai peraturan.
+                            Informasi yang tidak dibuka untuk umum berdasarkan uji konsekuensi, meliputi NIK, nomor Kartu Keluarga, rekam medis, dan dokumen rahasia sesuai ketentuan hukum.
                         </p>
                     </div>
                     <a href="{{ route('privacy-policy') }}" class="inline-flex items-center gap-2 min-h-10 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
@@ -109,7 +109,7 @@
                     Tata Cara Permohonan Informasi dan Keberatan
                 </h2>
                 <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Pemohon berhak mengajukan permohonan informasi publik secara tertulis maupun daring. Petugas PPID memberikan tanggapan paling lambat sepuluh hari kerja sejak permohonan diterima lengkap dan dapat diperpanjang paling lama tujuh hari kerja. Apabila permohonan ditolak atau tidak ditanggapi, pemohon berhak mengajukan keberatan.
+                    Pemohon dapat mengajukan permintaan informasi secara tertulis atau daring. Petugas PPID menanggapi paling lambat sepuluh hari kerja sejak permohonan lengkap diterima dan dapat diperpanjang tujuh hari kerja. Jika ditolak atau tidak ditanggapi, pemohon berhak mengajukan keberatan.
                 </p>
             </div>
 
