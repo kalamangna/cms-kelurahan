@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.3] - 2026-12-11
+
+### Diubah
+- **Pengalihan Global Form Admin (`AdminPanelProvider`)**: Menetapkan pengalihan otomatis ke halaman tabel (`index`) setelah membuat atau mengubah data di seluruh resource Filament melalui `resourceCreatePageRedirect('index')` dan `resourceEditPageRedirect('index')`.
+
+### Diperbaiki
+- **Ikon & Format Perangkat Notifikasi Telegram (`AuditLogResource`, `AppServiceProvider`, `AuditLogTest`)**: Menambahkan `AuditLogResource::deviceIcon()` agar notifikasi Telegram menampilkan ikon `📱` untuk perangkat seluler (`Android`, `iPhone`, `iPad`) dan `🖥` untuk desktop, serta memperbarui format `parseUserAgent()` menjadi `OS • Browser`.
+
 ## [1.4.2] - 2026-12-11
 
 ### Diperbaiki

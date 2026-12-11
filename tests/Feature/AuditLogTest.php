@@ -73,9 +73,9 @@ class AuditLogTest extends TestCase
         $firefoxWin = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/119.0';
         $safariIos = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
-        $this->assertEquals('Chrome di macOS', AuditLogResource::parseUserAgent($chromeMac));
-        $this->assertEquals('Firefox di Windows', AuditLogResource::parseUserAgent($firefoxWin));
-        $this->assertEquals('Safari di iOS', AuditLogResource::parseUserAgent($safariIos));
+        $this->assertEquals('macOS • Chrome', AuditLogResource::parseUserAgent($chromeMac));
+        $this->assertEquals('Windows • Firefox', AuditLogResource::parseUserAgent($firefoxWin));
+        $this->assertEquals('iOS • Safari', AuditLogResource::parseUserAgent($safariIos));
         $this->assertEquals('-', AuditLogResource::parseUserAgent(null));
     }
 }

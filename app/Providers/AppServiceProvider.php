@@ -170,13 +170,14 @@ class AppServiceProvider extends ServiceProvider
 
                 $ip = request()->ip();
                 $ua = request()->userAgent() ?? '-';
+                $deviceIcon = AuditLogResource::deviceIcon($ua);
                 $browser = AuditLogResource::parseUserAgent($ua);
                 $roles = $event->user->getRoleNames()->implode(', ') ?: 'Tanpa role';
                 $msg = "👤 {$event->user->name}\n"
                          ."🔑 {$event->user->username}\n"
                          ."🎭 {$roles}\n"
                          ."🌐 {$ip}\n"
-                         ."🖥 <code>{$browser}</code>";
+                         ."{$deviceIcon} <code>{$browser}</code>";
                 Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('LOGIN BERHASIL', $msg, 'success'));
             } catch (\Throwable $e) {
             }
@@ -190,11 +191,12 @@ class AppServiceProvider extends ServiceProvider
 
                 $ip = request()->ip();
                 $ua = request()->userAgent() ?? '-';
+                $deviceIcon = AuditLogResource::deviceIcon($ua);
                 $browser = AuditLogResource::parseUserAgent($ua);
                 $username = $event->credentials['username'] ?? 'tidak diketahui';
                 $msg = "🔑 {$username}\n"
                          ."🌐 {$ip}\n"
-                         ."🖥 <code>{$browser}</code>";
+                         ."{$deviceIcon} <code>{$browser}</code>";
                 Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('LOGIN GAGAL', $msg, 'danger'));
             } catch (\Throwable $e) {
             }

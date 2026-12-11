@@ -120,6 +120,8 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->maxContentWidth('full')
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
+            ->resourceCreatePageRedirect('index')
+            ->resourceEditPageRedirect('index')
             ->navigationGroups([
                 NavigationGroup::make()
                     ->label('Kependudukan'),

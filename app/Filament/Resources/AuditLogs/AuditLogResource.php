@@ -127,7 +127,23 @@ class AuditLogResource extends Resource
             default => 'Browser Web',
         };
 
-        return "{$browser} di {$platform}";
+        return "{$platform} • {$browser}";
+    }
+
+    /**
+     * Menentukan ikon perangkat berdasarkan user agent.
+     */
+    public static function deviceIcon(?string $userAgent): string
+    {
+        if (! $userAgent) {
+            return '🖥';
+        }
+
+        if (str_contains($userAgent, 'Android') || str_contains($userAgent, 'iPhone') || str_contains($userAgent, 'iPad')) {
+            return '📱';
+        }
+
+        return '🖥';
     }
 
     public static function getPages(): array
