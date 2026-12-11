@@ -2,6 +2,12 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.4] - 2026-12-11
+
+### Diperbaiki
+- **Modal Struktur Organisasi (`officials/index.blade.php`)**: Mengaktifkan tombol bagan di layar mobile, memasang handler *drag-to-pan*, melengkapi `aria-labelledby`, menambahkan state `isExporting` pencegah klik ganda ekspor PDF, serta merapikan tata letak header modal mobile.
+- **Filter FAQ & Halaman 404 (`faq.blade.php`, `404.blade.php`)**: Mengubah filter kategori `/faq` menjadi 1 baris geser horizontal di mobile dan menyederhanakan halaman 404 agar ringkas tanpa ikon Pro yang rusak.
+
 ## [1.4.3] - 2026-12-11
 
 ### Diubah

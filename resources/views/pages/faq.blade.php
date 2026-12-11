@@ -64,7 +64,7 @@
                 >
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 mt-4">
+            <div class="flex items-center gap-2 mt-4 overflow-x-auto py-1 sm:flex-wrap sm:overflow-visible sm:py-0">
                 <template x-for="category in categories" :key="category">
                     <button
                         type="button"
@@ -72,7 +72,7 @@
                         :class="activeCategory === category
                             ? 'bg-primary-600 text-white shadow-xl shadow-primary-600/20'
                             : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'"
-                        class="px-4 sm:px-5 py-2.5 min-h-10 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+                        class="shrink-0 whitespace-nowrap px-4 sm:px-5 py-2.5 min-h-10 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
                         x-text="category"
                     ></button>
                 </template>

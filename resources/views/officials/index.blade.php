@@ -36,12 +36,20 @@
     .sotk-modal:fullscreen, .sotk-modal:-webkit-full-screen { border-radius: 0; max-width: none; max-height: 100vh; height: 100vh; }
     .sotk-modal-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #e2e8f0; flex-shrink: 0; background: #fff; border-radius: 28px 28px 0 0; }
     .sotk-modal:fullscreen .sotk-modal-header, .sotk-modal:-webkit-full-screen .sotk-modal-header { border-radius: 0; }
-    .sotk-modal-actions { display: flex; align-items: center; gap: 6px; }
+    .sotk-modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .sotk-modal-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #64748b; font-size: 13px; flex-shrink: 0; transition: background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.1s; }
     .sotk-modal-btn:hover { background: color-mix(in srgb, var(--color-primary-50) 100%, transparent); color: var(--color-primary-600); border-color: var(--color-primary-300); box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary-600) 15%, transparent); }
     .sotk-modal-btn:active { transform: scale(0.92); }
     .sotk-modal-btn.btn-close:hover { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
     .sotk-modal-body { flex: 1; min-height: 0; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+    @media (max-width: 639px) {
+        .sotk-modal-backdrop { padding: 8px; }
+        .sotk-modal { border-radius: 20px; height: 94dvh; max-height: 94dvh; }
+        .sotk-modal-header { padding: 12px 14px; gap: 10px; border-radius: 20px 20px 0 0; }
+        .sotk-modal-actions { width: 100%; justify-content: flex-end; }
+        .sotk-modal-body { padding: 12px 14px 14px; }
+        .sotk-zoom-wrapper { padding: 12px; border-radius: 12px; }
+    }
     .sotk-hint { font-size: 11px; color: #94a3b8; font-weight: 500; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .sotk-zoom-wrapper { flex: 1; min-height: 0; overflow: auto; border: 1px solid #e2e8f0; border-radius: 16px; background: #f8fafc; display: flex; padding: 20px 16px; cursor: grab; -webkit-overflow-scrolling: touch; }
 
@@ -50,9 +58,6 @@
     .sotk-trigger-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--color-primary-600); font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 999px; border: 1.5px solid var(--color-primary-600); cursor: pointer; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
     .sotk-trigger-btn:hover { background: var(--color-primary-600); color: #fff; box-shadow: 0 4px 16px color-mix(in srgb, var(--color-primary-600) 25%, transparent); }
     .sotk-trigger-btn:active { transform: scale(0.97); }
-    @media (max-width: 767px) {
-        .sotk-trigger-btn { display: none !important; }
-    }
     body.sotk-modal-open { overflow: hidden; }
 
     /* ─── Padanan mode gelap untuk kerangka modal ───
@@ -378,7 +383,7 @@
              @click="close()"
              class="sotk-modal-backdrop cursor-pointer"
              role="dialog" aria-modal="true" aria-labelledby="sotk-modal-title">
-            <div x-ref="modal" class="sotk-modal cursor-default" @click.stop
+            <div x-ref="modal" class="sotk-modal text-left cursor-default" @click.stop
                  x-transition:enter="transition ease-out duration-300"
                  x-transition:enter-start="opacity-0 scale-95 translate-y-4"
                  x-transition:enter-end="opacity-100 scale-100 translate-y-0"
@@ -389,7 +394,7 @@
                 {{-- Header --}}
 
                 <div class="sotk-modal-header" @mousedown="isDragging = false">
-                    <h3 class="font-heading font-bold text-lg text-slate-800 dark:text-slate-100">
+                    <h3 id="sotk-modal-title" class="font-heading font-bold text-base sm:text-lg text-slate-800 dark:text-slate-100 leading-snug">
                         Struktur Organisasi
                     </h3>
                     <div class="sotk-modal-actions">
@@ -400,8 +405,8 @@
                         <button type="button" class="sotk-modal-btn focus:outline-none focus:ring-2 focus:ring-primary-500 active:scale-95 disabled:opacity-50" @click="toggleFullscreen()" aria-label="Layar penuh" title="Layar penuh">
                             <i :class="isFullscreen ? 'fa-solid fa-compress' : 'fa-solid fa-expand'"></i>
                         </button>
-                        <button type="button" class="sotk-modal-btn text-rose-600 hover:text-rose-700 hover:bg-rose-50 hover:border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-500 active:scale-95 disabled:opacity-50" @click="downloadChart()" aria-label="Unduh PDF struktur organisasi" title="Unduh PDF Struktur Organisasi">
-                            <i class="fa-solid fa-file-pdf text-sm"></i>
+                        <button type="button" class="sotk-modal-btn text-rose-600 hover:text-rose-700 hover:bg-rose-50 hover:border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-500 active:scale-95 disabled:opacity-50" :disabled="isExporting" @click="downloadChart()" aria-label="Unduh PDF struktur organisasi" title="Unduh PDF Struktur Organisasi">
+                            <i :class="isExporting ? 'fa-solid fa-spinner fa-spin text-sm' : 'fa-solid fa-file-pdf text-sm'"></i>
                         </button>
                         <button type="button" class="sotk-modal-btn btn-close focus:outline-none focus:ring-2 focus:ring-rose-500 active:scale-95 disabled:opacity-50" @click="close()" aria-label="Tutup struktur organisasi" title="Tutup">
                             <i class="fa-solid fa-xmark"></i>
@@ -416,9 +421,9 @@
                 <div class="sotk-modal-body">
                     <p class="sotk-hint">
                         <i class="fa-solid fa-hand-pointer"></i>
-                        Scroll untuk zoom &bull; Tombol +/&minus; untuk mengatur ukuran
+                        <span>Geser untuk melihat &bull; +/&minus; untuk zoom</span>
                     </p>
-                    <div class="sotk-zoom-wrapper" @wheel.prevent="onWheel($event)">
+                    <div x-ref="zoomWrapper" class="sotk-zoom-wrapper" @wheel.prevent="onWheel($event)" @mousedown="startDrag($event)" @mousemove.window="onDrag($event)" @mouseup.window="stopDrag()" @mouseleave="stopDrag()">
                         <div class="sotk-zoom-content" :style="'transform: scale(' + scale + ')'">
                             <div class="oc-tree">
                                 <ul id="oc-container"></ul>
@@ -466,6 +471,7 @@ document.addEventListener('alpine:init', function () {
             isOpen: false,
             searchQuery: '',
             isFullscreen: false,
+            isExporting: false,
             scale: 1,
             isDragging: false,
             startX: 0,
@@ -506,6 +512,28 @@ document.addEventListener('alpine:init', function () {
                 var delta = e.deltaY > 0 ? -0.1 : 0.1;
                 this.scale = Math.min(Math.max(+(this.scale + delta).toFixed(2), 0.2), 3);
             },
+            startDrag: function (e) {
+                var wrapper = this.$refs.zoomWrapper;
+                if (!wrapper) return;
+                this.isDragging = true;
+                this.startX = e.pageX - wrapper.offsetLeft;
+                this.startY = e.pageY - wrapper.offsetTop;
+                this.scrollLeft = wrapper.scrollLeft;
+                this.scrollTop = wrapper.scrollTop;
+            },
+            onDrag: function (e) {
+                if (!this.isDragging) return;
+                var wrapper = this.$refs.zoomWrapper;
+                if (!wrapper) return;
+                e.preventDefault();
+                var x = e.pageX - wrapper.offsetLeft;
+                var y = e.pageY - wrapper.offsetTop;
+                wrapper.scrollLeft = this.scrollLeft - (x - this.startX);
+                wrapper.scrollTop = this.scrollTop - (y - this.startY);
+            },
+            stopDrag: function () {
+                this.isDragging = false;
+            },
             recalcFitScale: function () {
                 var wrapper = document.querySelector('.sotk-zoom-wrapper');
                 var content = document.querySelector('.sotk-zoom-content');
@@ -523,8 +551,10 @@ document.addEventListener('alpine:init', function () {
                 });
             },
             downloadChart: function () {
+                if (this.isExporting) return;
                 var content = document.querySelector('.sotk-zoom-content');
                 if (!content) return;
+                this.isExporting = true;
 
                 var pdfWindow = window.open('', '_blank');
                 if (pdfWindow) {
@@ -759,6 +789,7 @@ document.addEventListener('alpine:init', function () {
                     doc.save(fileName + '.pdf');
                     
                     if (pdfWindow) pdfWindow.close();
+                    this.isExporting = false;
                 }.bind(this)).catch(function(err) {
                     detachedSheets.forEach(function (item) {
                             if (item.nextSibling && item.nextSibling.parentNode === head) {
@@ -769,10 +800,11 @@ document.addEventListener('alpine:init', function () {
                     });
                     if (offscreenContainer.parentNode) offscreenContainer.remove();
                     if (pdfWindow) pdfWindow.close();
+                    this.isExporting = false;
                     
                     console.error('Gagal membuat PDF:', err);
                     alert('Gagal mendownload PDF bagan SOTK. ' + (err.message || err));
-                });
+                }.bind(this));
                 }.bind(this)).catch(function(err) {
                     detachedSheets.forEach(function (item) {
                         if (item.nextSibling && item.nextSibling.parentNode === head) {
@@ -783,9 +815,10 @@ document.addEventListener('alpine:init', function () {
                     });
                     if (offscreenContainer.parentNode) offscreenContainer.remove();
                     if (pdfWindow) pdfWindow.close();
+                    this.isExporting = false;
                     console.error('Gagal memuat pustaka ekspor PDF:', err);
                     alert('Pustaka ekspor PDF gagal dimuat. Periksa koneksi internet lalu coba lagi.');
-                });
+                }.bind(this));
             },
 
 
