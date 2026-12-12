@@ -479,13 +479,39 @@
         });
 
         // Prioritaskan batas lingkungan, lalu batas luar kelurahan, lalu marker fasilitas
-        if (hasPolygons) {
-            map.fitBounds(lingkunganLayerGroup.getBounds(), { padding: [40, 40] });
-        } else if (villageBoundaryLayer) {
-            map.fitBounds(boundaryLayerGroup.getBounds(), { padding: [30, 30] });
-        } else if (facilityMarkers.length > 0) {
-            map.fitBounds(facilityLayerGroup.getBounds(), { padding: [40, 40], maxZoom: 16 });
-        }
+        const fitDefaultBounds = () => {
+            if (hasPolygons) {
+                map.fitBounds(lingkunganLayerGroup.getBounds(), { padding: [40, 40] });
+            } else if (villageBoundaryLayer) {
+                map.fitBounds(boundaryLayerGroup.getBounds(), { padding: [30, 30] });
+            } else if (facilityMarkers.length > 0) {
+                map.fitBounds(facilityLayerGroup.getBounds(), { padding: [40, 40], maxZoom: 16 });
+            } else {
+                map.setView([centerLat, centerLng], 14);
+            }
+        };
+
+        fitDefaultBounds();
+
+        const resetControl = L.control({ position: 'topleft' });
+        resetControl.onAdd = function () {
+            const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
+            const link = L.DomUtil.create('a', '', container);
+            link.href = '#';
+            link.title = 'Reset Zoom';
+            link.setAttribute('aria-label', 'Reset zoom peta');
+            link.innerHTML = '<i class="fa-solid fa-expand text-xs"></i>';
+            link.style.display = 'flex';
+            link.style.alignItems = 'center';
+            link.style.justifyContent = 'center';
+            L.DomEvent.on(link, 'click', function (e) {
+                L.DomEvent.preventDefault(e);
+                map.closePopup();
+                fitDefaultBounds();
+            });
+            return container;
+        };
+        resetControl.addTo(map);
 
         // Add Layer Control only for layers with active data
         const overlayMaps = {};

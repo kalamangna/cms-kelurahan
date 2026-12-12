@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.10] - 2026-12-12
+
+### Ditambahkan
+- **Tombol Reset Zoom Peta (`peta.blade.php`)**: Menambahkan tombol kontrol `Reset Zoom` (`fa-expand`) di pojok kiri atas peta dan helper `fitDefaultBounds()` agar pengguna dapat kembali ke zoom batas wilayah default.
+
 ## [1.4.9] - 2026-12-12
 
 ### Diperbaiki
