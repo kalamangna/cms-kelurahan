@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.9] - 2026-12-12
+
+### Diperbaiki
+- **Prioritas Zoom Awal Peta (`peta.blade.php`)**: Memprioritaskan `villageBoundaryLayer` sebelum marker fasilitas pada `fitBounds` awal (serta membatasi `maxZoom: 16` pada fallback marker) agar garis batas luar kelurahan tetap terlihat saat poligon lingkungan belum tersedia.
+
 ## [1.4.8] - 2026-12-12
 
 ### Diperbaiki
