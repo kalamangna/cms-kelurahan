@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.7] - 2026-12-12
+
+### Diperbaiki
+- **Proporsi Ukuran Popup Peta (`peta.blade.php`)**: Menyesuaikan ukuran popup peta lingkungan dan fasilitas umum (`maxWidth: 260`, `min-w-44`, margin `.leaflet-popup-content` `12px 16px`, judul `text-sm`, dan teks isi `text-xs`) agar nyaman dibaca.
+
 ## [1.4.6] - 2026-12-12
 
 ### Diperbaiki

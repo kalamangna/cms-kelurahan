@@ -244,7 +244,7 @@
         outline: none;
     }
     .leaflet-popup-content {
-        margin: 10px 14px;
+        margin: 12px 16px;
     }
 
     /* Dark mode styling for map tiles */
@@ -341,11 +341,11 @@
                 });
 
                 // Popup dibuka manual lewat selectLingkungan agar klik polygon dan klik sidebar memakai alur yang sama
-                popups[lingkungan.id] = L.popup({ autoPan: false, maxWidth: 230 }).setContent(`
-                    <div class="text-slate-800 dark:text-slate-200 font-sans space-y-1">
-                        <h5 class="font-heading font-black text-xs text-slate-900 dark:text-slate-100">Lingkungan ${lingkungan.name}</h5>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Kepala Lingkungan: <span class="font-semibold text-slate-700 dark:text-slate-200">${lingkungan.head_name || '-'}</span></p>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Penduduk: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(lingkungan.citizens_count).toLocaleString('id-ID')} Jiwa</span> &bull; <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(lingkungan.families_count).toLocaleString('id-ID')} KK</span></p>
+                popups[lingkungan.id] = L.popup({ autoPan: false, maxWidth: 260 }).setContent(`
+                    <div class="text-slate-800 dark:text-slate-200 font-sans min-w-44 space-y-1">
+                        <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100">Lingkungan ${lingkungan.name}</h5>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Kepala Lingkungan: <span class="font-semibold text-slate-700 dark:text-slate-200">${lingkungan.head_name || '-'}</span></p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Penduduk: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(lingkungan.citizens_count).toLocaleString('id-ID')} Jiwa</span> &bull; <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(lingkungan.families_count).toLocaleString('id-ID')} KK</span></p>
                     </div>
                 `);
 
@@ -413,13 +413,13 @@
 
             const marker = L.marker([facility.latitude, facility.longitude], { icon: customIcon })
                 .bindPopup(`
-                    <div class="text-slate-800 dark:text-slate-200 font-sans space-y-1">
-                        <span class="text-[9px] font-black uppercase tracking-wider text-slate-400 block">${facility.type}</span>
-                        <h5 class="font-heading font-black text-xs text-slate-900 dark:text-slate-100">${facility.name}</h5>
-                        ${facility.address ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug"><i class="fa-solid fa-location-dot text-slate-400"></i> ${facility.address}</p>` : ''}
-                        ${facility.description ? `<p class="text-[11px] text-slate-400 italic leading-snug pt-1 border-t border-slate-100 dark:border-slate-800">${facility.description}</p>` : ''}
+                    <div class="text-slate-800 dark:text-slate-200 font-sans min-w-44 space-y-1">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block">${facility.type}</span>
+                        <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100">${facility.name}</h5>
+                        ${facility.address ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-snug"><i class="fa-solid fa-location-dot text-slate-400"></i> ${facility.address}</p>` : ''}
+                        ${facility.description ? `<p class="text-xs text-slate-400 italic leading-snug pt-1 border-t border-slate-100 dark:border-slate-800">${facility.description}</p>` : ''}
                     </div>
-                `, { maxWidth: 230 });
+                `, { maxWidth: 260 });
 
             marker.on('click', function() {
                 highlightFacilityListItem(facility.id);
