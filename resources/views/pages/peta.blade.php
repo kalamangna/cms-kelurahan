@@ -272,6 +272,11 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
 <style>
+    /* Polygon tidak dapat difokuskan lewat keyboard, jadi outline hanya muncul sebagai kotak pembatas saat diklik di Chrome */
+    .leaflet-container path.leaflet-interactive:focus {
+        outline: none;
+    }
+
     /* Dark mode styling for map tiles */
     html.dark .leaflet-tile {
         filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);

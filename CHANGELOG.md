@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.5] - 2026-12-12
+
+### Diperbaiki
+- **Outline Polygon Peta (`peta.blade.php`)**: Menyembunyikan kotak outline fokus bawaan Chrome pada polygon batas lingkungan saat diklik di halaman `/peta`.
+
 ## [1.4.4] - 2026-12-11
 
 ### Diperbaiki
