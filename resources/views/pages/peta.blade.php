@@ -116,8 +116,8 @@
                 </div>
             </div>
 
-            {{-- Sidebar (Lingkungan list & Information Card) --}}
-            <div class="lg:col-span-5 xl:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col gap-6 md:items-start lg:items-stretch"
+            {{-- Sidebar (Lingkungan & Fasilitas) --}}
+            <div class="lg:col-span-5 xl:col-span-4"
                  x-data="spatialMapSidebar()">
                 
                 {{-- Tabbed Selector Card --}}
@@ -226,39 +226,6 @@
                     </div>
                 </div>
 
-                {{-- Detail Information Card --}}
-                <div id="lingkunganInfoCard" class="w-full bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col gap-4 transition-all duration-300 relative overflow-hidden group">
-                    <div class="absolute top-0 left-0 w-2 h-full bg-slate-300" id="infoCardBorder"></div>
-                    
-                    <div class="pl-2">
-                        <span class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider mb-1.5" id="infoBadge">
-                            <i class="fa-solid fa-map-pin"></i> Info
-                        </span>
-                        <h4 class="text-base font-heading font-extrabold text-slate-900 dark:text-slate-100 leading-tight" id="infoTitle">Detail Wilayah</h4>
-                        <p class="text-slate-400 dark:text-slate-500 text-xs font-medium mt-0.5" id="infoSubtitle">Pilih lingkungan atau fasilitas untuk melihat detail.</p>
-                    </div>
-
-                    {{-- Stats grid, initially hidden --}}
-                    <div id="infoStatsGrid" class="hidden grid grid-cols-1 gap-3 pl-2">
-                        <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-700">
-                            <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Kepala Lingkungan</p>
-                            <p class="text-slate-800 dark:text-slate-200 font-bold text-sm" id="infoHead">-</p>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-700">
-                                <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Penduduk</p>
-                                <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1" id="infoPopulation">0</p>
-                                <p class="text-slate-500 dark:text-slate-400 text-[10px] font-bold mt-1">Jiwa</p>
-                            </div>
-                            <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-700">
-                                <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Keluarga</p>
-                                <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1" id="infoFamilies">0</p>
-                                <p class="text-slate-500 dark:text-slate-400 text-[10px] font-bold mt-1">KK</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </div>
@@ -275,6 +242,9 @@
     /* Polygon tidak dapat difokuskan lewat keyboard, jadi outline hanya muncul sebagai kotak pembatas saat diklik di Chrome */
     .leaflet-container path.leaflet-interactive:focus {
         outline: none;
+    }
+    .leaflet-popup-content {
+        margin: 10px 14px;
     }
 
     /* Dark mode styling for map tiles */
@@ -300,13 +270,21 @@
 <script>
     let map;
     const layers = {}; // Storage for geojson layers
+    const popups = {}; // Storage for polygon popups
     const lingkunganData = @json($lingkungans);
 
     document.addEventListener('DOMContentLoaded', function () {
         const centerLat = {{ $site_settings['village_latitude'] ?? '-5.23' }};
         const centerLng = {{ $site_settings['village_longitude'] ?? '120.21' }};
         
-        map = L.map('spatialMap').setView([centerLat, centerLng], 14);
+        map = L.map('spatialMap', { scrollWheelZoom: false }).setView([centerLat, centerLng], 14);
+
+        map.on('click', function () {
+            map.scrollWheelZoom.enable();
+        });
+        map.on('mouseout', function () {
+            map.scrollWheelZoom.disable();
+        });
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -356,30 +334,32 @@
                         fillColor: lingkungan.color || '#10b981',
                         fillOpacity: 0.25
                     }
+                }).bindTooltip(`Lingkungan ${lingkungan.name}`, {
+                    sticky: true,
+                    direction: 'top',
+                    className: 'font-sans text-xs font-bold'
                 });
 
-                // Bind Popup
-                const popupContent = `
-                    <div class="p-2 text-slate-800 dark:text-slate-200 font-sans">
-                        <h5 class="font-heading font-black text-sm text-primary-700 dark:text-primary-400 mb-1">Lingkungan ${lingkungan.name}</h5>
-                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Kepala Lingkungan: <strong>${lingkungan.head_name || '-'}</strong></p>
-                        <div class="grid grid-cols-2 gap-2 text-center bg-slate-50 dark:bg-slate-950 p-2 rounded-lg border border-slate-200/80 dark:border-slate-700">
-                            <div>
-                                <p class="text-[9px] font-black uppercase text-slate-400">Penduduk</p>
-                                <p class="text-xs font-bold text-slate-900 dark:text-slate-100">${lingkungan.citizens_count} Jiwa</p>
-                            </div>
-                            <div>
-                                <p class="text-[9px] font-black uppercase text-slate-400">Keluarga</p>
-                                <p class="text-xs font-bold text-slate-900 dark:text-slate-100">${lingkungan.families_count} KK</p>
-                            </div>
-                        </div>
+                // Popup dibuka manual lewat selectLingkungan agar klik polygon dan klik sidebar memakai alur yang sama
+                popups[lingkungan.id] = L.popup({ autoPan: false, maxWidth: 230 }).setContent(`
+                    <div class="text-slate-800 dark:text-slate-200 font-sans space-y-1">
+                        <h5 class="font-heading font-black text-xs text-slate-900 dark:text-slate-100">Lingkungan ${lingkungan.name}</h5>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Kepala Lingkungan: <span class="font-semibold text-slate-700 dark:text-slate-200">${lingkungan.head_name || '-'}</span></p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Penduduk: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(lingkungan.citizens_count).toLocaleString('id-ID')} Jiwa</span> &bull; <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(lingkungan.families_count).toLocaleString('id-ID')} KK</span></p>
                     </div>
-                `;
-                layer.bindPopup(popupContent);
+                `);
+
+                layer.on('mouseover', function () {
+                    layer.setStyle({ weight: 4, fillOpacity: 0.38 });
+                });
+
+                layer.on('mouseout', function () {
+                    layer.setStyle({ weight: 3, fillOpacity: 0.25 });
+                });
 
                 // Click event on polygon
                 layer.on('click', function () {
-                    highlightLingkunganInfo(lingkungan);
+                    selectLingkungan(lingkungan.id);
                 });
 
                 // Store layer reference
@@ -433,16 +413,16 @@
 
             const marker = L.marker([facility.latitude, facility.longitude], { icon: customIcon })
                 .bindPopup(`
-                    <div class="p-2 text-slate-800 dark:text-slate-200 font-sans min-w-[150px]">
+                    <div class="text-slate-800 dark:text-slate-200 font-sans space-y-1">
                         <span class="text-[9px] font-black uppercase tracking-wider text-slate-400 block">${facility.type}</span>
-                        <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100 mt-0.5">${facility.name}</h5>
-                        ${facility.address ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-normal mt-2"><i class="fa-solid fa-location-dot text-slate-400"></i> ${facility.address}</p>` : ''}
-                        ${facility.description ? `<p class="text-xs text-slate-400 italic leading-normal mt-2 border-t border-slate-100 dark:border-slate-800 pt-2">${facility.description}</p>` : ''}
+                        <h5 class="font-heading font-black text-xs text-slate-900 dark:text-slate-100">${facility.name}</h5>
+                        ${facility.address ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug"><i class="fa-solid fa-location-dot text-slate-400"></i> ${facility.address}</p>` : ''}
+                        ${facility.description ? `<p class="text-[11px] text-slate-400 italic leading-snug pt-1 border-t border-slate-100 dark:border-slate-800">${facility.description}</p>` : ''}
                     </div>
-                `);
+                `, { maxWidth: 230 });
 
             marker.on('click', function() {
-                highlightFacilityInfo(facility);
+                highlightFacilityListItem(facility.id);
             });
 
             marker.facilityId = facility.id;
@@ -488,7 +468,11 @@
                 const targetZoom = Math.max(currentZoom, 16);
                 map.setView([facility.latitude, facility.longitude], targetZoom);
                 marker.openPopup();
-                highlightFacilityInfo(facility);
+                highlightFacilityListItem(facility.id);
+                if (window.innerWidth < 1024) {
+                    const mapEl = document.getElementById('spatialMap');
+                    if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
             }
         };
 
@@ -505,158 +489,66 @@
         };
     });
 
-    function highlightLingkunganInfo(lingkungan) {
-        // Update Card styling & values
-        const borderEl = document.getElementById('infoCardBorder');
-        const badgeEl = document.getElementById('infoBadge');
-        const titleEl = document.getElementById('infoTitle');
-        const subtitleEl = document.getElementById('infoSubtitle');
-        const statsEl = document.getElementById('infoStatsGrid');
-        
-        const headEl = document.getElementById('infoHead');
-        const popEl = document.getElementById('infoPopulation');
-        const famEl = document.getElementById('infoFamilies');
+    function scrollListItemIntoView(el) {
+        const listEl = el.parentElement;
+        if (!listEl) return;
+        const top = el.offsetTop - listEl.offsetTop - (listEl.clientHeight - el.offsetHeight) / 2;
+        listEl.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
 
-        // Color mapping
-        borderEl.style.backgroundColor = lingkungan.color || '#10b981';
-        badgeEl.style.backgroundColor = (lingkungan.color || '#10b981') + '15'; // translucent
-        badgeEl.style.color = lingkungan.color || '#10b981';
-        badgeEl.innerHTML = `<i class="fa-solid fa-map-pin"></i> Lingkungan`;
-
-        titleEl.textContent = `Lingkungan ${lingkungan.name}`;
-        subtitleEl.classList.add('hidden');
-
-        // Restore Lingkungan stats
-        statsEl.innerHTML = `
-            <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Kepala Lingkungan</p>
-                <p class="text-slate-800 dark:text-slate-200 font-bold text-sm">${lingkungan.head_name || '-'}</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Penduduk</p>
-                    <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1">${Number(lingkungan.citizens_count).toLocaleString('id-ID')} <span class="text-slate-400 text-[10px] font-medium">Jiwa</span></p>
-                </div>
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Keluarga</p>
-                    <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1">${Number(lingkungan.families_count).toLocaleString('id-ID')} <span class="text-slate-400 text-[10px] font-medium">KK</span></p>
-                </div>
-            </div>
-        `;
-
-        statsEl.classList.remove('hidden');
-
-        // Toggle buttons border highlight
+    function highlightLingkunganListItem(lingkunganId) {
         lingkunganData.forEach(d => {
             const btn = document.getElementById(`btn-lingkungan-${d.id}`);
             if (btn) {
-                if (d.id === lingkungan.id) {
+                if (d.id === lingkunganId) {
                     btn.classList.add('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
+                    scrollListItemIntoView(btn);
                 } else {
                     btn.classList.remove('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
                 }
             }
         });
 
-        // Remove active styling from any facility items
         document.querySelectorAll('[id^="btn-facility-"]').forEach(btn => {
             btn.classList.remove('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
         });
     }
 
-    function highlightFacilityInfo(facility) {
-        const borderEl = document.getElementById('infoCardBorder');
-        const badgeEl = document.getElementById('infoBadge');
-        const titleEl = document.getElementById('infoTitle');
-        const subtitleEl = document.getElementById('infoSubtitle');
-        const statsEl = document.getElementById('infoStatsGrid');
-
-        let color = '#d97706'; // default amber-600
-        let icon = 'fa-map-pin';
-
-        switch(facility.type) {
-            case 'Pendidikan':
-                color = '#2563eb';
-                icon = 'fa-graduation-cap';
-                break;
-            case 'Ibadah':
-                color = '#059669';
-                icon = 'fa-mosque';
-                break;
-            case 'Kesehatan':
-                color = '#e11d48';
-                icon = 'fa-heart-pulse';
-                break;
-            case 'Pemerintahan':
-                color = '#0f172a';
-                icon = 'fa-building-flag';
-                break;
-        }
-
-        borderEl.style.backgroundColor = color;
-        badgeEl.style.backgroundColor = color + '15'; // translucent
-        badgeEl.style.color = color;
-        badgeEl.innerHTML = `<i class="fa-solid ${icon}"></i> ${facility.type}`;
-
-        titleEl.textContent = facility.name;
-        subtitleEl.classList.add('hidden');
-
-        let facilityInfoHtml = '';
-        if (facility.address) {
-            facilityInfoHtml += `
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Alamat</p>
-                    <p class="text-slate-800 dark:text-slate-200 font-medium text-xs leading-relaxed"><i class="fa-solid fa-location-dot text-slate-400 mr-1"></i> ${facility.address}</p>
-                </div>
-            `;
-        }
-        if (facility.description) {
-            facilityInfoHtml += `
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Catatan</p>
-                    <p class="text-slate-700 dark:text-slate-300 text-xs leading-relaxed">${facility.description}</p>
-                </div>
-            `;
-        }
-        if (!facilityInfoHtml) {
-            facilityInfoHtml = `
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
-                    Lokasi fasilitas terverifikasi pada peta.
-                </div>
-            `;
-        }
-
-        statsEl.innerHTML = `<div class="space-y-2.5">${facilityInfoHtml}</div>`;
-
-        statsEl.classList.remove('hidden');
-
-        // Toggle buttons border highlight on facility list
+    function highlightFacilityListItem(facilityId) {
         document.querySelectorAll('[id^="btn-facility-"]').forEach(btn => {
             btn.classList.remove('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
         });
-        const currentBtn = document.getElementById(`btn-facility-${facility.id}`);
+        const currentBtn = document.getElementById(`btn-facility-${facilityId}`);
         if (currentBtn) {
             currentBtn.classList.add('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
+            scrollListItemIntoView(currentBtn);
         }
 
-        // Remove active styling from any lingkungan items
         lingkunganData.forEach(d => {
             const btn = document.getElementById(`btn-lingkungan-${d.id}`);
             if (btn) btn.classList.remove('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
         });
     }
 
-    function focusLingkungan(lingkunganId) {
+    function selectLingkungan(lingkunganId, options = {}) {
         const layer = layers[lingkunganId];
-        const lingkungan = lingkunganData.find(d => d.id === lingkunganId);
-        
-        if (lingkungan) {
-            if (layer) {
-                map.fitBounds(layer.getBounds());
-                layer.openPopup();
+        const popup = popups[lingkunganId];
+        if (layer) {
+            map.fitBounds(layer.getBounds(), { padding: [24, 24], maxZoom: 16 });
+            if (popup) {
+                popup.setLatLng(layer.getBounds().getCenter()).openOn(map);
             }
-            highlightLingkunganInfo(lingkungan);
         }
+        highlightLingkunganListItem(lingkunganId);
+
+        if (options.scrollToMap && window.innerWidth < 1024) {
+            const mapEl = document.getElementById('spatialMap');
+            if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    function focusLingkungan(lingkunganId) {
+        selectLingkungan(lingkunganId, { scrollToMap: true });
     }
 </script>
 @endpush

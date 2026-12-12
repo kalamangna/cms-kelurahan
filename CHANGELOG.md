@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.6] - 2026-12-12
+
+### Diperbaiki
+- **Penyeragaman Peta Spasial dan Perapian Popup (`peta.blade.php`)**: Menghapus kartu `Detail Wilayah` yang menduplikasi isi popup, menyatukan alur klik polygon dan klik daftar wilayah via `selectLingkungan()`, menambahkan tooltip *hover*, efek sorot, `scrollWheelZoom` pintar, auto-scroll daftar serta peta mobile, dan memperkecil ukuran popup (`maxWidth: 230`).
+
 ## [1.4.5] - 2026-12-12
 
 ### Diperbaiki
