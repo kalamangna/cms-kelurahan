@@ -265,6 +265,42 @@
     html.dark .leaflet-popup-close-button:hover {
         color: #f8fafc !important; /* slate-50 */
     }
+    html.dark .leaflet-bar,
+    html.dark .leaflet-control-layers {
+        border-color: #334155; /* slate-700 */
+    }
+    html.dark .leaflet-bar a,
+    html.dark .leaflet-control-layers {
+        background-color: #0f172a; /* slate-900 */
+        color: #f1f5f9; /* slate-100 */
+        border-color: #334155; /* slate-700 */
+    }
+    html.dark .leaflet-bar a:hover {
+        background-color: #1e293b; /* slate-800 */
+    }
+    html.dark .leaflet-bar a.leaflet-disabled {
+        background-color: #0f172a;
+        color: #475569; /* slate-600 */
+    }
+    html.dark .leaflet-control-attribution {
+        background-color: rgba(15, 23, 42, 0.85);
+        color: #94a3b8; /* slate-400 */
+    }
+    html.dark .leaflet-control-attribution a {
+        color: #cbd5e1; /* slate-300 */
+    }
+    html.dark .leaflet-tooltip {
+        background-color: #0f172a; /* slate-900 */
+        color: #f1f5f9; /* slate-100 */
+        border-color: #334155; /* slate-700 */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    html.dark .leaflet-tooltip-top::before {
+        border-top-color: #0f172a;
+    }
+    html.dark .leaflet-tooltip-bottom::before {
+        border-bottom-color: #0f172a;
+    }
 </style>
 
 <script>
@@ -296,13 +332,15 @@
         const facilityLayerGroup = L.featureGroup().addTo(map);
 
         // Draw overall village boundary outline if available
+        let villageBoundaryLayer = null;
+        const getBoundaryColor = () => document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a';
         @if(!empty($site_settings['village_geojson']))
         try {
             const rawVillageGeoJson = @json($site_settings['village_geojson']);
             const villageBoundaryObj = typeof rawVillageGeoJson === 'string' ? JSON.parse(rawVillageGeoJson) : rawVillageGeoJson;
-            L.geoJSON(villageBoundaryObj, {
+            villageBoundaryLayer = L.geoJSON(villageBoundaryObj, {
                 style: {
-                    color: '#0f172a', // Slate 900
+                    color: getBoundaryColor(),
                     weight: 4,
                     dashArray: '8, 8',
                     opacity: 0.9,
@@ -310,6 +348,12 @@
                     fillOpacity: 0
                 }
             }).addTo(boundaryLayerGroup);
+
+            new MutationObserver(() => {
+                if (villageBoundaryLayer) {
+                    villageBoundaryLayer.setStyle({ color: getBoundaryColor() });
+                }
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
         } catch (e) {
             console.error("Failed to parse village boundary GeoJSON:", e);
         }

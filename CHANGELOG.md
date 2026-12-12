@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.4.8] - 2026-12-12
+
+### Diperbaiki
+- **Kontras Peta Mode Gelap (`peta.blade.php`)**: Menyesuaikan warna garis batas luar kelurahan secara dinamis (`#f8fafc` di mode gelap, `#0f172a` di mode terang) lewat `MutationObserver`, serta menambahkan tema gelap untuk kontrol zoom/layer, attribution, dan tooltip Leaflet.
+
 ## [1.4.7] - 2026-12-12
 
 ### Diperbaiki
