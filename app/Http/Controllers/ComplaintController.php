@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 
 class ComplaintController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('pages.pengaduan');
+        return view('pages.pengaduan', $this->getPublicComplaintListing($request));
     }
 
     public function store(Request $request)
@@ -64,6 +64,41 @@ class ComplaintController extends Controller
             ]);
         }
 
-        return view('pages.pengaduan', compact('complaint'))->with('searched_ticket', $request->ticket_number);
+        return view('pages.pengaduan', array_merge(
+            compact('complaint'),
+            $this->getPublicComplaintListing($request),
+        ))->with('searched_ticket', $request->ticket_number);
+    }
+
+    /**
+     * Ambil daftar pengaduan publik tanpa data pribadi pelapor serta ringkasan status.
+     */
+    private function getPublicComplaintListing(Request $request): array
+    {
+        $allowedStatuses = ['Menunggu', 'Diproses', 'Selesai'];
+        $activeStatus = in_array($request->query('status'), $allowedStatuses, true)
+            ? $request->query('status')
+            : '';
+
+        $countsRaw = Complaint::query()
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $statusCounts = [
+            'Semua' => (int) $countsRaw->sum(),
+            'Menunggu' => (int) ($countsRaw['Menunggu'] ?? 0),
+            'Diproses' => (int) ($countsRaw['Diproses'] ?? 0),
+            'Selesai' => (int) ($countsRaw['Selesai'] ?? 0),
+        ];
+
+        $complaints = Complaint::query()
+            ->select(['id', 'title', 'content', 'status', 'response', 'created_at', 'updated_at'])
+            ->when($activeStatus !== '', fn ($q) => $q->where('status', $activeStatus))
+            ->latest('created_at')
+            ->paginate(10)
+            ->withQueryString();
+
+        return compact('complaints', 'statusCounts', 'activeStatus');
     }
 }

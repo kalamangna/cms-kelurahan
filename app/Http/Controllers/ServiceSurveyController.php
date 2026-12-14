@@ -32,7 +32,7 @@ class ServiceSurveyController extends Controller
             'age' => ['required', 'integer', 'between:15,100'],
             'education' => ['required', Rule::in(ServiceSurvey::EDUCATIONS)],
             'occupation' => ['required', Rule::in(ServiceSurvey::OCCUPATIONS)],
-            'service_id' => ['nullable', 'exists:services,id'],
+            'service_id' => ['required', 'exists:services,id'],
             'feedback' => ['nullable', 'string', 'max:2000'],
         ];
 
@@ -47,6 +47,7 @@ class ServiceSurveyController extends Controller
             'age.between' => 'Usia harus antara 15 sampai 100 tahun.',
             'education.required' => 'Pendidikan terakhir wajib dipilih.',
             'occupation.required' => 'Pekerjaan wajib dipilih.',
+            'service_id.required' => 'Layanan yang dinilai wajib dipilih.',
             'u1.required' => 'Penilaian unsur persyaratan wajib dipilih.',
             'u2.required' => 'Penilaian unsur prosedur wajib dipilih.',
             'u3.required' => 'Penilaian unsur waktu penyelesaian wajib dipilih.',

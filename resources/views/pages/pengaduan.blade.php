@@ -17,7 +17,7 @@
 <div class="bg-slate-50 dark:bg-slate-950 min-h-screen">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20"
          x-data="{
-             activeTab: '{{ isset($complaint) || isset($searched_ticket) ? 'lacak' : 'kirim' }}',
+             activeTab: '{{ isset($complaint) || isset($searched_ticket) ? 'lacak' : (request()->hasAny(['status', 'page']) ? 'daftar' : 'kirim') }}',
              ticket: '{{ $searched_ticket ?? '' }}',
              loading: false,
              searched: {{ isset($searched_ticket) ? 'true' : 'false' }},
@@ -55,21 +55,29 @@
     >
         
         {{-- Tab Buttons --}}
-        <div class="flex justify-center mb-8 sm:mb-12 md:mb-16">
-            <div class="flex space-x-6 sm:space-x-8 border-b border-slate-200 dark:border-slate-800 overflow-x-auto max-w-full">
+        <div class="flex justify-start sm:justify-center mb-8 sm:mb-12 md:mb-16">
+            <div class="flex gap-4 sm:gap-8 border-b border-slate-200 dark:border-slate-800 overflow-x-auto max-w-full">
                 <button
                     @click="activeTab = 'kirim'"
                     :class="activeTab === 'kirim' ? 'border-primary-600 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 font-semibold'"
-                    class="py-3 min-h-11 px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer"
+                    class="py-3 min-h-11 px-1.5 sm:px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer shrink-0"
                 >
                     <i class="fa-solid fa-bullhorn"></i> Kirim Laporan
                 </button>
                 <button
                     @click="activeTab = 'lacak'"
                     :class="activeTab === 'lacak' ? 'border-primary-600 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 font-semibold'"
-                    class="py-3 min-h-11 px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer"
+                    class="py-3 min-h-11 px-1.5 sm:px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer shrink-0"
                 >
                     <i class="fa-solid fa-magnifying-glass"></i> Lacak Pengaduan
+                </button>
+                <button
+                    @click="activeTab = 'daftar'"
+                    :class="activeTab === 'daftar' ? 'border-primary-600 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 font-semibold'"
+                    class="py-3 min-h-11 px-1.5 sm:px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer shrink-0"
+                >
+                    <i class="fa-solid fa-list-check"></i> Daftar Pengaduan
+                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{{ $statusCounts['Semua'] ?? 0 }}</span>
                 </button>
             </div>
         </div>
@@ -140,8 +148,8 @@
                         @enderror
                     </div>
 
-                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Data yang Anda kirim digunakan khusus untuk pemrosesan layanan ini sesuai <a href="{{ route('privacy-policy') }}" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Kebijakan Privasi</a>.
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Diproses sesuai <a href="{{ route('privacy-policy') }}" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Kebijakan Privasi</a>.
                     </p>
 
                     <button type="submit"
@@ -247,6 +255,103 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Periksa kembali nomor tiket yang dimasukkan, contoh ADV-20260716-XXXX.</p>
                     </div>
                 </template>
+            </div>
+        </div>
+
+        {{-- ===================== TAB: DAFTAR PENGADUAN PUBLIK ===================== --}}
+        <div x-show="activeTab === 'daftar'" x-transition:enter="transition ease-out duration-300" x-cloak>
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 md:p-12 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50">
+                <div class="space-y-4 pb-6 border-b border-slate-100 dark:border-slate-800">
+                    <div>
+                        <h3 class="text-xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mb-1">Daftar Pengaduan</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Pantau progres penanganan laporan warga secara berkala.</p>
+                    </div>
+
+                    @php
+                        $filterOptions = [
+                            '' => ['label' => 'Semua', 'count' => $statusCounts['Semua'] ?? 0],
+                            'Menunggu' => ['label' => 'Menunggu', 'count' => $statusCounts['Menunggu'] ?? 0],
+                            'Diproses' => ['label' => 'Diproses', 'count' => $statusCounts['Diproses'] ?? 0],
+                            'Selesai' => ['label' => 'Selesai', 'count' => $statusCounts['Selesai'] ?? 0],
+                        ];
+                    @endphp
+
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                        @foreach($filterOptions as $statusKey => $opt)
+                            @php
+                                $isActive = ($activeStatus ?? '') === $statusKey;
+                                $url = $statusKey === ''
+                                    ? route('complaints.index', ['status' => 'semua'])
+                                    : route('complaints.index', ['status' => $statusKey]);
+                            @endphp
+                            <a href="{{ $url }}"
+                               class="inline-flex items-center justify-between sm:justify-center gap-2 h-10 px-4 rounded-xl text-xs font-bold border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 {{ $isActive ? 'bg-primary-600 border-primary-600 text-white shadow-xs' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-primary-400 dark:hover:border-primary-500' }}">
+                                <span>{{ $opt['label'] }}</span>
+                                <span class="px-1.5 py-0.5 rounded-md text-xs {{ $isActive ? 'bg-white/20 text-white' : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400' }}">{{ $opt['count'] }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+
+                @if(isset($complaints) && $complaints->count() > 0)
+                    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                        @foreach($complaints as $item)
+                            @php
+                                $badgeClass = match ($item->status) {
+                                    'Diproses' => 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-300',
+                                    'Selesai' => 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300',
+                                    default => 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300',
+                                };
+                            @endphp
+                            <article class="py-6 first:pt-6 last:pb-0">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border {{ $badgeClass }}">
+                                        {{ $item->status }}
+                                    </span>
+                                    <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">
+                                        {{ $item->created_at->locale('id')->translatedFormat('d M Y') }}
+                                    </span>
+                                </div>
+
+                                <h4 class="text-base font-extrabold text-slate-900 dark:text-slate-100 mb-1.5 break-words">{{ $item->title }}</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed break-words">{{ \Illuminate\Support\Str::limit($item->content, 220) }}</p>
+
+                                @if(!empty($item->response))
+                                    <div class="mt-4 pl-4 border-l-2 border-primary-500/60">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-1">Tanggapan Pemerintah Kelurahan</p>
+                                        <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed break-words">{{ $item->response }}</p>
+                                    </div>
+                                @endif
+                            </article>
+                        @endforeach
+                    </div>
+
+                    @if($complaints->hasPages())
+                        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                            {{ $complaints->links() }}
+                        </div>
+                    @endif
+                @else
+                    <div class="py-12 text-center">
+                        <i class="fa-regular fa-comments text-slate-300 dark:text-slate-600 text-3xl mb-3 block"></i>
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                            {{ ($activeStatus ?? '') !== '' ? 'Belum ada pengaduan berstatus ' . $activeStatus : 'Belum ada pengaduan' }}
+                        </p>
+                        <div class="mt-4">
+                            @if(($activeStatus ?? '') !== '')
+                                <a href="{{ route('complaints.index', ['status' => 'semua']) }}"
+                                   class="inline-flex items-center justify-center h-10 px-5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                                    Reset
+                                </a>
+                            @else
+                                <button type="button" @click="activeTab = 'kirim'"
+                                        class="inline-flex items-center justify-center h-10 px-5 rounded-xl bg-primary-600 text-white text-xs font-bold hover:bg-primary-700 transition cursor-pointer">
+                                    Kirim Pengaduan
+                                </button>
+                            @endif
+                        </div>
+                    </div>
+                @endif
             </div>
         </div>
     </div>

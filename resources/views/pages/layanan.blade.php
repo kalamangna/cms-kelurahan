@@ -219,13 +219,13 @@
             @endif
 
             {{-- Tabs Navigation --}}
-            <div class="flex justify-center mb-8 sm:mb-12 md:mb-16">
-                <div class="flex space-x-6 sm:space-x-8 border-b border-slate-200 dark:border-slate-800 overflow-x-auto max-w-full">
+            <div class="flex justify-start sm:justify-center mb-8 sm:mb-12 md:mb-16">
+                <div class="flex gap-4 sm:gap-8 border-b border-slate-200 dark:border-slate-800 overflow-x-auto max-w-full">
                     <button
                         type="button"
                         @click="showLacak = false"
                         :class="!showLacak ? 'border-primary-600 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 font-semibold'"
-                        class="py-3 px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer"
+                        class="py-3 min-h-11 px-1.5 sm:px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer shrink-0"
                     >
                         <i class="fa-solid fa-list-check"></i> Daftar Layanan
                     </button>
@@ -233,7 +233,7 @@
                         type="button"
                         @click="showLacak = true"
                         :class="showLacak ? 'border-primary-600 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 font-semibold'"
-                        class="py-3 px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer"
+                        class="py-3 min-h-11 px-1.5 sm:px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer shrink-0"
                     >
                         <i class="fa-solid fa-magnifying-glass"></i> Lacak Pengajuan
                     </button>
@@ -290,7 +290,7 @@
 
                         <div class="flex flex-wrap items-center gap-2 mb-5 text-xs font-semibold">
                             <span class="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1">
-                                <i class="fa-regular fa-clock text-[11px] text-primary-600 dark:text-primary-400"></i>
+                                <i class="fa-regular fa-clock text-xs text-primary-600 dark:text-primary-400"></i>
                                 {{ $service->estimated_time ?: '1 hari kerja' }}
                             </span>
                             <span class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-2.5 py-1">
@@ -304,9 +304,9 @@
                                 type="button"
                                 @click="open = !open"
                                 class="flex items-center gap-2 text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest hover:text-primary-600 dark:hover:text-primary-400 transition mb-0 cursor-pointer">
-                                <i class="fa-solid fa-list-ul text-[10px]"></i>
+                                <i class="fa-solid fa-list-ul text-xs"></i>
                                 Persyaratan
-                                <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
                             </button>
                             <div
                                 x-show="open"
@@ -326,14 +326,14 @@
 
                                 @if($service->requirementItems->isNotEmpty())
                                     <div class="{{ $service->requirements ? 'pt-3 border-t border-slate-200/80 dark:border-slate-700' : '' }}">
-                                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
+                                        <p class="text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
                                             Berkas Unggahan
                                         </p>
                                         <ul class="space-y-1.5">
                                             @foreach($service->requirementItems as $item)
                                                 <li class="flex items-center justify-between gap-2 text-slate-700 dark:text-slate-200">
                                                     <span class="font-medium">{{ $item->name }}</span>
-                                                    <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold {{ $item->is_required ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' : 'bg-slate-200/70 text-slate-600 dark:bg-slate-700 dark:text-slate-300' }}">
+                                                    <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-bold {{ $item->is_required ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' : 'bg-slate-200/70 text-slate-600 dark:bg-slate-700 dark:text-slate-300' }}">
                                                         {{ $item->is_required ? 'Wajib' : 'Opsional' }}
                                                     </span>
                                                 </li>
@@ -631,7 +631,7 @@
                 <input type="hidden" name="service_id" :value="applyServiceId">
 
                 <div>
-                    <label for="apply-nik" class="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 ml-1">NIK Pemohon</label>
+                    <label for="apply-nik" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 ml-1">NIK <span class="text-rose-500">*</span></label>
                     <input type="text"
                            id="apply-nik"
                            name="nik"
@@ -647,7 +647,7 @@
                 </div>
 
                 <div>
-                    <label for="apply-name" class="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 ml-1">Nama Lengkap</label>
+                    <label for="apply-name" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 ml-1">Nama <span class="text-rose-500">*</span></label>
                     <input type="text"
                            id="apply-name"
                            name="name"
@@ -661,7 +661,7 @@
                 </div>
 
                 <div>
-                    <label for="apply-phone" class="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 ml-1">Nomor WhatsApp</label>
+                    <label for="apply-phone" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 ml-1">Nomor WhatsApp <span class="text-rose-500">*</span></label>
                     <input type="tel"
                            id="apply-phone"
                            name="phone"
@@ -677,18 +677,16 @@
                 {{-- Dynamic Letter Form Fields --}}
                 <template x-if="activeFormFields.length > 0">
                     <div class="space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-                        <div>
-                            <h4 class="text-xs font-black uppercase tracking-widest text-slate-700 dark:text-slate-200">Keterangan Tambahan Surat</h4>
-                        </div>
+                        <h4 class="text-xs font-black uppercase tracking-widest text-slate-700 dark:text-slate-200">Keterangan Surat</h4>
 
                         <template x-for="field in activeFormFields" :key="field.key">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-2 ml-1">
-                                    <label :for="'form-data-' + field.key" class="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400" x-text="field.label"></label>
-                                    <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                          :class="field.is_required ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'"
-                                          x-text="field.is_required ? 'Wajib' : 'Opsional'">
-                                    </span>
+                                    <label :for="'form-data-' + field.key" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                                        <span x-text="field.label"></span>
+                                        <span x-show="field.is_required" class="text-rose-500">*</span>
+                                    </label>
+                                    <span x-show="!field.is_required" class="text-xs font-medium text-slate-400 dark:text-slate-500">Opsional</span>
                                 </div>
 
                                 <template x-if="field.type === 'textarea'">
@@ -724,19 +722,19 @@
                 {{-- Dynamic Requirement File Uploads --}}
                 <template x-if="activeRequirements.length > 0">
                     <div class="space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-                        <div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
                             <h4 class="text-xs font-black uppercase tracking-widest text-slate-700 dark:text-slate-200">Berkas Persyaratan</h4>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Format JPG, PNG, WebP, atau PDF maksimal 2 MB.</p>
+                            <span class="text-xs text-slate-400 dark:text-slate-500">JPG, PNG, WebP, PDF maks. 2 MB</span>
                         </div>
 
                         <template x-for="req in activeRequirements" :key="req.id">
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between gap-2">
-                                    <label :for="'attachment-' + req.id" class="text-xs font-bold text-slate-700 dark:text-slate-200" x-text="req.name"></label>
-                                    <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                          :class="req.is_required ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'"
-                                          x-text="req.is_required ? 'Wajib' : 'Opsional'">
-                                    </span>
+                                    <label :for="'attachment-' + req.id" class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                                        <span x-text="req.name"></span>
+                                        <span x-show="req.is_required" class="text-rose-500">*</span>
+                                    </label>
+                                    <span x-show="!req.is_required" class="text-xs font-medium text-slate-400 dark:text-slate-500">Opsional</span>
                                 </div>
 
                                 <template x-if="req.description">
@@ -768,8 +766,8 @@
                     </div>
                 </template>
 
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Data yang Anda kirim digunakan khusus untuk pemrosesan layanan ini sesuai <a href="{{ route('privacy-policy') }}" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Kebijakan Privasi</a>.
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    Diproses sesuai <a href="{{ route('privacy-policy') }}" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Kebijakan Privasi</a>.
                 </p>
 
                 <div class="flex flex-col-reverse sm:flex-row gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">

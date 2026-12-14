@@ -105,7 +105,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div>
-                        <label for="respondent_name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Nama Responden</label>
+                        <label for="respondent_name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Nama Responden <span class="text-rose-500">*</span></label>
                         <input
                             type="text"
                             id="respondent_name"
@@ -113,7 +113,7 @@
                             value="{{ old('respondent_name') }}"
                             placeholder="Ahmad Hidayat"
                             required
-                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('respondent_name') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('respondent_name') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                         >
                         @error('respondent_name')
                             <p class="mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -121,7 +121,7 @@
                     </div>
 
                     <div>
-                        <label for="age" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Usia</label>
+                        <label for="age" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Usia <span class="text-rose-500">*</span></label>
                         <input
                             type="number"
                             id="age"
@@ -132,7 +132,7 @@
                             value="{{ old('age') }}"
                             placeholder="32"
                             required
-                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('age') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('age') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                         >
                         @error('age')
                             <p class="mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -140,13 +140,13 @@
                     </div>
 
                     <div>
-                        <label for="gender" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Jenis Kelamin</label>
+                        <label for="gender" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Jenis Kelamin <span class="text-rose-500">*</span></label>
                         <div class="relative">
                             <select
                                 id="gender"
                                 name="gender"
                                 required
-                                class="w-full h-11 pl-4 pr-10 appearance-none rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('gender') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                class="w-full h-11 pl-4 pr-10 appearance-none rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('gender') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                             >
                                 <option value="">Pilih Jenis Kelamin</option>
                                 <option value="Laki-laki" @selected(old('gender') === 'Laki-laki')>Laki-laki</option>
@@ -160,13 +160,13 @@
                     </div>
 
                     <div>
-                        <label for="education" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Pendidikan Terakhir</label>
+                        <label for="education" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Pendidikan Terakhir <span class="text-rose-500">*</span></label>
                         <div class="relative">
                             <select
                                 id="education"
                                 name="education"
                                 required
-                                class="w-full h-11 pl-4 pr-10 appearance-none rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('education') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                class="w-full h-11 pl-4 pr-10 appearance-none rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('education') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                             >
                                 <option value="">Pilih Pendidikan</option>
                                 @foreach($educations as $education)
@@ -181,13 +181,13 @@
                     </div>
 
                     <div>
-                        <label for="occupation" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Pekerjaan</label>
+                        <label for="occupation" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Pekerjaan <span class="text-rose-500">*</span></label>
                         <div class="relative">
                             <select
                                 id="occupation"
                                 name="occupation"
                                 required
-                                class="w-full h-11 pl-4 pr-10 appearance-none rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('occupation') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                class="w-full h-11 pl-4 pr-10 appearance-none rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('occupation') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                             >
                                 <option value="">Pilih Pekerjaan</option>
                                 @foreach($occupations as $occupation)
@@ -202,14 +202,15 @@
                     </div>
 
                     <div>
-                        <label for="service_id" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Layanan yang Dinilai</label>
+                        <label for="service_id" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Layanan yang Dinilai <span class="text-rose-500">*</span></label>
                         <div class="relative">
                             <select
                                 id="service_id"
                                 name="service_id"
-                                class="w-full h-11 pl-4 pr-10 appearance-none rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('service_id') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                required
+                                class="w-full h-11 pl-4 pr-10 appearance-none rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('service_id') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                             >
-                                <option value="">Layanan Umum Kantor Kelurahan</option>
+                                <option value="">Pilih Layanan</option>
                                 @foreach($services as $service)
                                     <option value="{{ $service->id }}" @selected((string) old('service_id') === (string) $service->id)>{{ $service->title }}</option>
                                 @endforeach
@@ -227,7 +228,7 @@
                     @foreach($elements as $key => $meta)
                         <div class="py-4 border-b border-slate-100 dark:border-slate-800/80 last:border-b-0">
                             <p class="text-sm font-bold text-slate-900 dark:text-slate-100">
-                                {{ $loop->iteration }}. {{ $meta['label'] }}
+                                {{ $loop->iteration }}. {{ $meta['label'] }} <span class="text-rose-500">*</span>
                             </p>
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-3">{{ $meta['question'] }}</p>
 
@@ -255,24 +256,31 @@
                 </div>
 
                 <div>
-                    <label for="feedback" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">Saran dan Masukan</label>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <label for="feedback" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Saran dan Masukan</label>
+                        <span class="text-xs font-medium text-slate-400 dark:text-slate-500">Opsional</span>
+                    </div>
                     <textarea
                         id="feedback"
                         name="feedback"
                         rows="3"
                         placeholder="Pelayanan cepat dan petugas ramah"
-                        class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('feedback') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('feedback') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                     >{{ old('feedback') }}</textarea>
                     @error('feedback')
                         <p class="mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
                 </div>
 
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    Diproses sesuai <a href="{{ route('privacy-policy') }}" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Kebijakan Privasi</a>.
+                </p>
+
                 <div class="flex justify-end">
                     <button
                         type="submit"
                         :disabled="submitting"
-                        class="w-full sm:w-auto h-11 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold transition disabled:opacity-60 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                        class="w-full sm:w-auto h-11 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold transition disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                     >
                         <span x-show="!submitting">Kirim Penilaian</span>
                         <span x-show="submitting" x-cloak>Mengirim...</span>

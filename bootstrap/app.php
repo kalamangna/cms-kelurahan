@@ -57,6 +57,21 @@ return Application::configure(basePath: dirname(__DIR__))
                 return;
             }
 
+            // Abaikan error dari sesi CLI interaktif (php -r / tinker) agar tidak memicu alert palsu
+            if (app()->runningInConsole()) {
+                $argv = $_SERVER['argv'] ?? [];
+                $script = (string) ($argv[0] ?? '');
+                $subcommand = (string) ($argv[1] ?? '');
+
+                if (
+                    $subcommand === 'tinker' ||
+                    ! str_ends_with($script, 'artisan') ||
+                    str_contains($e->getFile(), 'Command line code')
+                ) {
+                    return;
+                }
+            }
+
             // Jangan kirim notifikasi untuk error biasa (4xx, validasi, auth, CSRF expired, dan probe bot pada Livewire)
             if ($e instanceof NotFoundHttpException ||
                 $e instanceof ValidationException ||
@@ -68,12 +83,13 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             try {
-                $method = request()->method();
-                $url = request()->fullUrl();
+                $contextLine = app()->runningInConsole()
+                    ? 'CLI '.implode(' ', array_slice($_SERVER['argv'] ?? ['artisan'], 0, 3))
+                    : request()->method().' '.request()->fullUrl();
                 $msg = class_basename($e)."\n"
                         .'📄 '.basename($e->getFile()).":{$e->getLine()}\n"
                         .'💬 <code>'.substr($e->getMessage(), 0, 300)."</code>\n"
-                        ."\n🔗 {$method} {$url}";
+                        ."\n🔗 {$contextLine}";
 
                 Notification::route('telegram', 'system')
                     ->notify(new SystemMonitorNotification('SYSTEM ERROR', $msg, 'danger'));
