@@ -9,6 +9,7 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GuestBookController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InformationRequestController;
 use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\LetterVerificationController;
 use App\Http\Controllers\MapController;
@@ -68,6 +69,15 @@ Route::get('/kontak', [PageController::class, 'kontak'])->name('kontak');
 Route::get('/faq', [PageController::class, 'faq'])->name('faq.index');
 Route::get('/peta-situs', [PageController::class, 'sitemap'])->name('sitemap.page');
 Route::get('/ppid', [PageController::class, 'ppid'])->name('ppid.index');
+Route::post('/ppid/permohonan', [InformationRequestController::class, 'store'])
+    ->name('ppid.requests.store')
+    ->middleware(['throttle:5,1', 'public.form.protect']);
+Route::get('/ppid/lacak', [InformationRequestController::class, 'track'])
+    ->name('ppid.requests.track')
+    ->middleware('throttle:15,1');
+Route::get('/ppid/unduh', [InformationRequestController::class, 'downloadResponse'])
+    ->name('ppid.requests.download')
+    ->middleware('throttle:15,1');
 Route::get('/cari', [SearchController::class, 'index'])->name('search.index');
 Route::get('/kebijakan-privasi', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
 Route::get('/potensi', [PageController::class, 'potensi'])->name('potensi');

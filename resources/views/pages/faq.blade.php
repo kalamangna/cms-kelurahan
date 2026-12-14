@@ -120,7 +120,7 @@
                 <button
                     type="button"
                     @click="search = ''; activeCategory = 'Semua'; openIndex = 0"
-                    class="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                 >
                     Reset
                 </button>

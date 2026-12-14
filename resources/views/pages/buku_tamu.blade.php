@@ -84,7 +84,7 @@
 
                 <button type="submit"
                         :disabled="submitting"
-                        class="w-full flex items-center justify-center gap-3 bg-primary-600 text-white py-4.5 rounded-2xl font-bold text-base hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-all duration-200 shadow-xs cursor-pointer">
+                        class="w-full min-h-11 flex items-center justify-center gap-3 bg-primary-600 text-white py-3 px-6 rounded-xl font-bold text-sm hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-all duration-200 shadow-xs cursor-pointer">
                     <template x-if="submitting">
                         <i class="fa-solid fa-spinner animate-spin text-sm"></i>
                     </template>

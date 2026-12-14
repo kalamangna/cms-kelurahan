@@ -354,7 +354,7 @@
                         <button
                             type="button"
                             @click="openApplyModal({{ $service->id }})"
-                            class="w-full h-11 inline-flex items-center justify-center gap-2 bg-primary-600 text-white px-5 rounded-full font-bold text-sm hover:bg-primary-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 transition-all duration-200 shadow-xs cursor-pointer">
+                            class="w-full min-h-11 h-11 inline-flex items-center justify-center gap-2 bg-primary-600 text-white px-5 rounded-xl font-bold text-sm hover:bg-primary-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-all duration-200 shadow-xs cursor-pointer">
                             <i class="fa-solid fa-paper-plane text-xs"></i>
                             Ajukan Layanan
                         </button>
@@ -415,9 +415,9 @@
                     <form @submit.prevent="fetchStatus()" class="flex flex-col sm:flex-row gap-3 sm:gap-4">
                         <div class="flex-grow relative">
                             <input type="text" x-model="ticket" placeholder="SRV-20261123-A1B2C3" required
-                                   class="w-full h-12 sm:h-14 px-4 sm:px-5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
+                                   class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
                         </div>
-                        <button type="submit" :disabled="loading" class="h-12 sm:h-14 bg-primary-600 hover:bg-primary-700 disabled:opacity-50 text-white px-6 sm:px-8 rounded-2xl font-bold transition flex items-center justify-center gap-2 text-sm cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 shadow-xs">
+                        <button type="submit" :disabled="loading" class="min-h-11 h-11 bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 rounded-xl font-bold transition flex items-center justify-center gap-2 text-sm cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 shadow-xs">
                             <template x-if="loading">
                                 <i class="fa-solid fa-spinner animate-spin"></i>
                             </template>
@@ -774,12 +774,12 @@
                     <button type="button"
                             @click="showApplyModal = false"
                             :disabled="submitting"
-                            class="w-full sm:flex-1 min-h-12 flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-4 py-3 rounded-full font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-60 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 transition-all duration-200 cursor-pointer">
+                            class="w-full sm:flex-1 min-h-11 flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-4 py-3 rounded-xl font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-60 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 transition-all duration-200 cursor-pointer">
                         Batal
                     </button>
                     <button type="submit"
                             :disabled="submitting"
-                            class="w-full sm:flex-1 min-h-12 flex items-center justify-center gap-2 bg-primary-600 text-white px-4 py-3 rounded-full font-bold text-sm hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-all duration-200 shadow-xs cursor-pointer">
+                            class="w-full sm:flex-1 min-h-11 flex items-center justify-center gap-2 bg-primary-600 text-white px-4 py-3 rounded-xl font-bold text-sm hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-all duration-200 shadow-xs cursor-pointer">
                         <template x-if="submitting">
                             <i class="fa-solid fa-spinner animate-spin text-xs"></i>
                         </template>
