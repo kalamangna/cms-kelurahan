@@ -738,6 +738,9 @@
         @endif
     </div>
 
+    {{-- 6.5 INFORMASI HARIAN (CUACA, GEMPA BMKG, JADWAL SHALAT) --}}
+    <x-public-info-widget />
+
     {{-- 7. SINERGI PROGRAM LAYANAN PEMERINTAH --}}
     @php
         $govServices = [

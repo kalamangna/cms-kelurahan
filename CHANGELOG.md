@@ -2,6 +2,15 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.5.0] - 2026-12-14
+
+### Ditambahkan
+- **Survei Kepuasan Masyarakat (`/survei`)**: Menambahkan modul SKM standar 9 unsur PermenPAN-RB Nomor 14 Tahun 2017 terisolasi per `kelurahan_id`, lengkap dengan perhitungan Nilai IKM, Mutu Pelayanan, profil responden, dan resource admin Filament `ServiceSurveyResource`.
+- **Widget Informasi Harian Beranda**: Menambahkan widget Cuaca BMKG (pemetaan statis kode wilayah `adm4` Kabupaten Sinjai), Gempa Terkini BMKG (`WITA`), dan Jadwal Shalat melalui endpoint asinkron `/api/widgets/public-info`.
+
+### Diperbaiki
+- **Navigasi Publik & Peta Situs (`app.blade.php`, `peta_situs.blade.php`)**: Menambahkan `aria-current="page"` pada tautan aktif desktop, menyelaraskan garis bawah aktif dropdown (`py-2`), memperbaiki label tombol tema desktop, serta menautkan `/survei` di menu Layanan dan Peta Situs.
+
 ## [1.4.10] - 2026-12-12
 
 ### Ditambahkan

@@ -16,8 +16,10 @@ use App\Http\Controllers\OfficialController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\PublicWidgetController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ServiceRequestController;
+use App\Http\Controllers\ServiceSurveyController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StatisticController;
 use App\Services\TenantContext;
@@ -84,6 +86,11 @@ Route::get('/pengaduan/lacak', [ComplaintController::class, 'track'])
     ->name('complaints.track')
     ->middleware('throttle:15,1');
 
+Route::get('/survei', [ServiceSurveyController::class, 'index'])->name('survei.index');
+Route::post('/survei', [ServiceSurveyController::class, 'store'])
+    ->name('survei.store')
+    ->middleware(['throttle:5,1', 'public.form.protect']);
+
 Route::get('/aparatur', [OfficialController::class, 'index'])->name('officials.index');
 Route::get('/lembaga', [InstitutionController::class, 'index'])->name('institutions.index');
 
@@ -96,6 +103,7 @@ Route::get('/galeri', [GalleryController::class, 'index'])->name('galleries.inde
 Route::get('/dokumen', [DocumentController::class, 'index'])->name('documents.index');
 
 Route::get('/statistik', [StatisticController::class, 'index'])->name('statistics.index');
+Route::get('/api/widgets/public-info', [PublicWidgetController::class, 'index'])->name('widgets.public-info');
 
 Route::get('/dataset', [DatasetController::class, 'index'])->name('datasets.index');
 Route::get('/dataset/download/{type}', [DatasetController::class, 'download'])

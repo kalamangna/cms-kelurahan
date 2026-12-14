@@ -54,6 +54,7 @@
             'links' => [
                 ['label' => 'Layanan Mandiri', 'url' => url('/layanan')],
                 ['label' => 'Pengaduan Masyarakat', 'url' => url('/pengaduan')],
+                ['label' => 'Survei Kepuasan', 'url' => route('survei.index')],
                 ['label' => 'Buku Tamu', 'url' => url('/buku-tamu')],
                 ['label' => 'Tanya Jawab', 'url' => route('faq.index')],
                 ['label' => 'Kontak Resmi', 'url' => url('/kontak')],
