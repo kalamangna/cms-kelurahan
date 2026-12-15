@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.6.1] - 2026-12-15
+
+### Diperbaiki
+- **Resolusi Tenant Halaman 404 (`bootstrap/app.php`)**: Memindahkan `ResolveKelurahan` ke global middleware agar konteks kelurahan tetap terdeteksi saat rute tidak ditemukan dan halaman 404 tidak menampilkan data tenant lain dari cache global.
+
 ## [1.6.0] - 2026-12-14
 
 ### Ditambahkan

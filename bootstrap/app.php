@@ -31,13 +31,8 @@ return Application::configure(basePath: dirname(__DIR__))
             : array_values(array_filter(array_map('trim', explode(',', $rawProxies))));
         $middleware->trustProxies(at: $trustedProxies);
 
-        $middleware->web(prepend: [
-            ResolveKelurahan::class,
-        ]);
-
-        $middleware->api(prepend: [
-            ResolveKelurahan::class,
-        ]);
+        // Jalankan resolusi tenant secara global agar halaman error (mis. 404) tetap memakai konteks kelurahan aktif
+        $middleware->append(ResolveKelurahan::class);
 
         $middleware->web(append: [
             SecurityHeaders::class,
