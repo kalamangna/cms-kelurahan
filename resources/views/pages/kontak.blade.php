@@ -160,6 +160,17 @@
                             <i class="fa-brands fa-youtube"></i> YouTube
                         </span>
                         @endif
+
+                        @if(!empty($site_settings['social_tiktok']))
+                        <a href="{{ $site_settings['social_tiktok'] }}" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-2 bg-black hover:bg-slate-800 border border-white/15 text-white px-4 py-2.5 rounded-xl font-bold text-sm active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200 shadow-xs cursor-pointer">
+                            <i class="fa-brands fa-tiktok"></i> TikTok
+                        </a>
+                        @else
+                        <span class="flex items-center gap-2 bg-white/5 border border-white/5 text-slate-500 px-4 py-2.5 rounded-xl font-bold text-sm cursor-not-allowed opacity-40 select-none" title="Belum diatur">
+                            <i class="fa-brands fa-tiktok"></i> TikTok
+                        </span>
+                        @endif
                     </div>
                 </div>
 

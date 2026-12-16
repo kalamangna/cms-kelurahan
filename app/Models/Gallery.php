@@ -15,20 +15,90 @@ class Gallery extends Model
 
     protected $fillable = ['kelurahan_id', 'title', 'slug', 'type', 'image', 'youtube_url', 'description'];
 
-    public function getImageUrlAttribute()
+    public static function extractYoutubeId(?string $url): ?string
     {
-        if ($this->type === 'video' && $this->youtube_url) {
-            preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/ ]{11})/', $this->youtube_url, $matches);
-            if (isset($matches[1])) {
-                return "https://img.youtube.com/vi/{$matches[1]}/hqdefault.jpg";
-            }
+        if (empty($url)) {
+            return null;
         }
 
+        if (preg_match('/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|v\/|u\/\w\/|watch\?v=|watch\?.*?&v=))([A-Za-z0-9_-]{11})/', trim($url), $matches)) {
+            return $matches[1];
+        }
+
+        return null;
+    }
+
+    public static function isFacebookVideoUrl(?string $url): bool
+    {
+        if (empty($url)) {
+            return false;
+        }
+
+        $host = strtolower((string) parse_url(trim($url), PHP_URL_HOST));
+
+        return in_array($host, [
+            'facebook.com',
+            'www.facebook.com',
+            'm.facebook.com',
+            'web.facebook.com',
+            'fb.watch',
+            'www.fb.watch',
+        ], true);
+    }
+
+    public static function isSupportedVideoUrl(?string $url): bool
+    {
+        return self::extractYoutubeId($url) !== null || self::isFacebookVideoUrl($url);
+    }
+
+    public function getVideoPlatformAttribute(): ?string
+    {
+        if ($this->type !== 'video' || empty($this->youtube_url)) {
+            return null;
+        }
+
+        if (self::extractYoutubeId($this->youtube_url) !== null) {
+            return 'youtube';
+        }
+
+        if (self::isFacebookVideoUrl($this->youtube_url)) {
+            return 'facebook';
+        }
+
+        return null;
+    }
+
+    public function getVideoEmbedUrlAttribute(): ?string
+    {
+        if ($this->type !== 'video' || empty($this->youtube_url)) {
+            return null;
+        }
+
+        $youtubeId = self::extractYoutubeId($this->youtube_url);
+        if ($youtubeId !== null) {
+            return 'https://www.youtube-nocookie.com/embed/'.$youtubeId;
+        }
+
+        if (self::isFacebookVideoUrl($this->youtube_url)) {
+            return 'https://www.facebook.com/plugins/video.php?href='.urlencode(trim($this->youtube_url)).'&show_text=false&t=0';
+        }
+
+        return null;
+    }
+
+    public function getImageUrlAttribute()
+    {
         if ($this->image) {
             return asset('storage/'.$this->image);
         }
 
-        // Local meta.webp image as placeholder fallback
+        if ($this->type === 'video' && $this->youtube_url) {
+            $youtubeId = self::extractYoutubeId($this->youtube_url);
+            if ($youtubeId !== null) {
+                return "https://img.youtube.com/vi/{$youtubeId}/hqdefault.jpg";
+            }
+        }
+
         return asset('img/meta.webp');
     }
 

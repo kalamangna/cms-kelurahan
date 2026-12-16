@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Galleries\Schemas;
 
+use App\Models\Gallery;
+use Closure;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -36,26 +38,36 @@ class GalleryForm
                                     ->live(),
                             ])
                             ->columnSpanFull(),
-                        FileUpload::make('image')->label('Foto')
-                            ->helperText('Unggah foto dokumentasi kegiatan. Maksimal 2 MB.')
+                        TextInput::make('youtube_url')->label('Tautan Video')
+                            ->placeholder('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
+                            ->helperText('Mendukung tautan YouTube, YouTube Shorts, dan video Facebook.')
+                            ->url()
+                            ->rules([
+                                fn ($get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
+                                    if ($get('type') === 'video' && ! Gallery::isSupportedVideoUrl(is_string($value) ? $value : null)) {
+                                        $fail('Tautan video harus berasal dari YouTube atau Facebook.');
+                                    }
+                                },
+                            ])
+                            ->visible(fn ($get) => $get('type') === 'video')
+                            ->required(fn ($get) => $get('type') === 'video')
+                            ->columnSpanFull(),
+                        FileUpload::make('image')
+                            ->label(fn ($get): string => $get('type') === 'video' ? 'Thumbnail Video Opsional' : 'Foto')
+                            ->helperText(fn ($get): string => $get('type') === 'video'
+                                ? 'Opsional untuk video Facebook agar tampilan sampul tetap rapi. Maksimal 2 MB.'
+                                : 'Unggah foto dokumentasi kegiatan. Maksimal 2 MB.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->imageResizeTargetWidth(1200)
                             ->maxSize(2048)
                             ->directory('galleries')
-                            ->visible(fn ($get) => $get('type') === 'foto')
+                            ->visible(fn ($get) => in_array($get('type'), ['foto', 'video'], true))
                             ->required(fn ($get) => $get('type') === 'foto')
                             ->columnSpanFull(),
-                        TextInput::make('youtube_url')->label('Tautan Video YouTube')
-                            ->placeholder('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
-                            ->helperText('Tautan video YouTube kegiatan.')
-                            ->url()
-                            ->visible(fn ($get) => $get('type') === 'video')
-                            ->required(fn ($get) => $get('type') === 'video')
-                            ->columnSpanFull(),
                         Textarea::make('description')->label('Deskripsi')
-                            ->placeholder('Dokumentasi foto kegiatan gotong royong warga kelurahan')
+                            ->placeholder('Dokumentasi kegiatan warga kelurahan')
                             ->helperText('Keterangan singkat mengenai dokumentasi ini.')
                             ->columnSpanFull(),
                     ])

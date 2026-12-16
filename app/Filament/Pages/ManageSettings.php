@@ -173,7 +173,7 @@ class ManageSettings extends Page implements HasForms
                             ]),
                         Tabs\Tab::make('Media Sosial')
                             ->icon('heroicon-o-share')
-                            ->columns(3)
+                            ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 TextInput::make('social_facebook')
                                     ->label('Facebook URL')
@@ -187,6 +187,10 @@ class ManageSettings extends Page implements HasForms
                                     ->label('YouTube URL')
                                     ->placeholder('https://youtube.com/@namakelurahan')
                                     ->helperText('Tautan channel YouTube resmi kelurahan.'),
+                                TextInput::make('social_tiktok')
+                                    ->label('TikTok URL')
+                                    ->placeholder('https://tiktok.com/@namakelurahan')
+                                    ->helperText('Tautan akun TikTok resmi kelurahan.'),
                             ]),
                         Tabs\Tab::make('Tema')
                             ->icon('heroicon-o-paint-brush')

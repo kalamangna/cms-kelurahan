@@ -168,10 +168,12 @@
                     "addressCountry": "ID"
                 },
                 "telephone": "{{ $site_settings['village_phone'] ?? '' }}",
-                "sameAs": [
-                    "{{ $site_settings['social_facebook'] ?? '' }}",
-                    "{{ $site_settings['social_instagram'] ?? '' }}"
-                ],
+                "sameAs": {!! json_encode(array_values(array_filter([
+                    $site_settings['social_facebook'] ?? null,
+                    $site_settings['social_instagram'] ?? null,
+                    $site_settings['social_youtube'] ?? null,
+                    $site_settings['social_tiktok'] ?? null,
+                ])), JSON_UNESCAPED_SLASHES) !!},
                 "hasMap": "https://maps.google.com/maps?q={{ urlencode('Kelurahan ' . $vName . ' Kecamatan ' . $distName . ' Kabupaten ' . $regName) }}"@if($officeFacility),
                 "geo": {
                     "@type": "GeoCoordinates",
@@ -812,6 +814,16 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         @else
                         <span class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="YouTube belum diatur">
                             <i class="fa-brands fa-youtube text-sm"></i>
+                        </span>
+                        @endif
+
+                        @if(!empty($site_settings['social_tiktok']))
+                        <a href="{{ $site_settings['social_tiktok'] }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok resmi kelurahan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200 hover:bg-slate-800 hover:border-slate-700 hover:text-white transition-all duration-200 active:scale-95" title="TikTok">
+                            <i class="fa-brands fa-tiktok text-sm"></i>
+                        </a>
+                        @else
+                        <span class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="TikTok belum diatur">
+                            <i class="fa-brands fa-tiktok text-sm"></i>
                         </span>
                         @endif
 

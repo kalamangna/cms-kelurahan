@@ -17,22 +17,16 @@
 
 {{-- ═══════════════════════════════════════════════════════════════════ --}}
 @php
-    $galleryItems = $galleries->map(function($g) {
-        $embedUrl = '';
-        if ($g->type === 'video' && $g->youtube_url) {
-            if (preg_match('/(?:youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]{11})/', $g->youtube_url, $matches)) {
-                $embedUrl = 'https://www.youtube-nocookie.com/embed/' . $matches[1];
-            }
-        }
+    $galleryItems = $galleries->map(function ($g) {
         return [
             'id' => $g->id,
             'type' => $g->type === 'video' ? 'video' : 'photo',
-            'image_url' => $g->image_url ? $g->image_url : asset('img/meta.webp'),
+            'image_url' => $g->image_url ?: asset('img/meta.webp'),
             'title' => $g->title,
             'description' => $g->description ?? '',
             'youtube_url' => $g->type === 'video' ? $g->youtube_url : '',
-            'youtube_embed' => $embedUrl,
-            'created_at' => $g->created_at->locale('id')->translatedFormat('d M Y')
+            'youtube_embed' => $g->video_embed_url ?? '',
+            'created_at' => $g->created_at->locale('id')->translatedFormat('d M Y'),
         ];
     })->values()->toArray();
 @endphp
@@ -40,16 +34,13 @@
 <div
     class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20"
     x-data="{
-        activeFilter: 'semua',
-        filtersWithData: {{ json_encode($galleries->map(fn($g) => $g->type === 'video' ? 'video' : 'photo')->unique()->values()->toArray()) }},
         galleryItems: @js($galleryItems),
         currentIndex: 0,
         lightboxOpen: false,
         touchStartX: 0,
         touchEndX: 0,
         get filteredItems() {
-            if (this.activeFilter === 'semua') return this.galleryItems;
-            return this.galleryItems.filter(item => item.type === this.activeFilter);
+            return this.galleryItems;
         },
         get currentItem() {
             return this.filteredItems[this.currentIndex] || {};
@@ -84,66 +75,47 @@
                     this.prevSlide();
                 }
             }
-        },
-        getYoutubeEmbed(url) {
-            if (!url) return '';
-            const match = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
-            return (match && match[2].length === 11) ? 'https://www.youtube-nocookie.com/embed/' + match[2] : '';
         }
     }"
 >
     {{-- ─── Filter Bar ─── --}}
     <div class="flex items-center justify-center gap-3 mb-12 flex-wrap">
-        <button
-            @click="activeFilter = 'semua'"
-            :class="activeFilter === 'semua'
-                ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent'
-                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs'"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-11 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 cursor-pointer"
+        <a
+            href="{{ route('galleries.index') }}"
+            class="inline-flex items-center justify-center gap-2 px-6 min-h-11 rounded-xl text-sm font-bold border transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 {{ $activeType === '' ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs' }}"
         >
             <i class="fa-solid fa-border-all text-xs"></i>
-            Semua
-        </button>
-        <button
-            @click="activeFilter = 'photo'"
-            :class="activeFilter === 'photo'
-                ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent'
-                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs'"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-11 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 cursor-pointer"
+            <span>Semua</span>
+        </a>
+        <a
+            href="{{ route('galleries.index', ['type' => 'foto']) }}"
+            class="inline-flex items-center justify-center gap-2 px-6 min-h-11 rounded-xl text-sm font-bold border transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 {{ $activeType === 'foto' ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs' }}"
         >
             <i class="fa-solid fa-camera text-xs"></i>
-            Foto
-        </button>
-        <button
-            @click="activeFilter = 'video'"
-            :class="activeFilter === 'video'
-                ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent'
-                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs'"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-11 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 cursor-pointer"
+            <span>Foto</span>
+        </a>
+        <a
+            href="{{ route('galleries.index', ['type' => 'video']) }}"
+            class="inline-flex items-center justify-center gap-2 px-6 min-h-11 rounded-xl text-sm font-bold border transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 {{ $activeType === 'video' ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs' }}"
         >
-            <i class="fa-brands fa-youtube text-xs"></i>
-            Video
-        </button>
+            <i class="fa-solid fa-circle-play text-xs"></i>
+            <span>Video</span>
+        </a>
     </div>
 
     {{-- ─── Grid Galeri Rapi (Aspect Ratio 16:10) ─── --}}
     @if($galleries->isEmpty())
         <x-empty-state
             icon="fa-solid fa-images"
-            title="Galeri Foto & Video Belum Tersedia"
+            :title="$activeType !== '' ? 'Belum ada galeri pada kategori ini' : 'Galeri foto dan video belum tersedia'"
+            :actionLabel="$activeType !== '' ? 'Reset' : null"
+            :actionHref="$activeType !== '' ? route('galleries.index') : null"
         />
     @else
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             @foreach($galleries as $index => $item)
             <div class="group relative bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 aspect-video cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-300/60 dark:hover:shadow-slate-950/80"
-                x-show="activeFilter === 'semua' || activeFilter === '{{ $item->type === 'video' ? 'video' : 'photo' }}'"
-                x-transition:enter="transition ease-out duration-300"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                x-transition:leave="transition ease-in duration-200"
-                x-transition:leave-start="opacity-100 scale-100"
-                x-transition:leave-end="opacity-0 scale-95"
-                @click="openLightboxByIndex(filteredItems.findIndex(i => i.id === {{ $item->id }}))"
+                @click="openLightboxByIndex({{ $index }})"
             >
                 {{-- Foto Full Background --}}
                 <img
@@ -158,7 +130,7 @@
                 {{-- Tombol Play Video --}}
                 @if($item->type === 'video')
                     <div class="absolute inset-0 bg-slate-950/30 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-300 pointer-events-none">
-                        <div class="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-xl shadow-red-950/40 text-white text-lg">
+                        <div class="w-14 h-14 rounded-full {{ $item->video_platform === 'facebook' ? 'bg-blue-600 shadow-blue-950/40' : 'bg-red-600 shadow-red-950/40' }} flex items-center justify-center shadow-xl text-white text-lg">
                             <i class="fa-solid fa-play ml-1"></i>
                         </div>
                     </div>
@@ -166,7 +138,7 @@
 
                 {{-- Hover Overlay Gradient & Info --}}
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6 md:p-7 text-white">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-primary-400 mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-400 mb-1">
                         {{ $item->created_at->locale('id')->translatedFormat('d M Y') }}
                     </span>
                     <h3 class="text-base md:text-lg font-heading font-extrabold text-white leading-snug line-clamp-2">
@@ -176,16 +148,6 @@
             </div>
             @endforeach
         </div>
-
-         <!-- Empty category state -->
-         <div x-show="activeFilter !== 'semua' && !filtersWithData.includes(activeFilter)"
-              class="col-span-full py-8"
-              x-cloak>
-             <x-empty-state
-                 icon="fa-solid fa-images"
-                 title="Tidak Ada di Kategori Ini"
-             />
-         </div>
     @endif
 
     {{-- ─── Paginasi ─── --}}
@@ -289,7 +251,7 @@
 
         {{-- Footer Info (Terletak di bawah konten media tanpa tumpang tindih) --}}
         <div class="w-full shrink-0 pt-3 pb-1 px-4 flex flex-col items-center text-center z-20 pointer-events-auto max-w-4xl mx-auto" @click.stop>
-            <span class="text-[10px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md" x-text="currentItem.created_at || ''"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary-400 drop-shadow-md" x-text="currentItem.created_at || ''"></span>
             <h3 id="gallery-lightbox-title" class="text-sm md:text-xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-1 drop-shadow-xl" x-text="currentItem.title || ''"></h3>
             <p x-show="currentItem.description" class="text-xs md:text-sm text-slate-300 leading-relaxed max-w-2xl mt-1.5 line-clamp-2 md:line-clamp-3 drop-shadow-md" x-text="currentItem.description || ''"></p>
         </div>

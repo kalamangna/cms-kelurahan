@@ -2,6 +2,15 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.6.2] - 2026-12-16
+
+### Ditambahkan
+- **Media Sosial TikTok (`ManageSettings`, `app.blade.php`, `kontak.blade.php`)**: Menambahkan pengaturan `TikTok URL` (`social_tiktok`) di panel admin, ikon footer, halaman kontak, serta pembaruan `sameAs` skema JSON-LD agar menyertakan YouTube dan TikTok.
+- **Video Facebook & YouTube Shorts di Galeri (`Gallery`, `GalleryForm`, `GalleryVideoTest`)**: Menambahkan dukungan tautan video Facebook (`facebook.com` dan `fb.watch`), YouTube Shorts (`youtube.com/shorts/...`), validasi sumber tautan video, serta unggahan thumbnail opsional untuk video.
+
+### Diperbaiki
+- **Filter & Tampilan Galeri (`GalleryController`, `galleries/index.blade.php`, `home.blade.php`)**: Mengubah filter `Semua`, `Foto`, dan `Video` di `/galeri` menjadi filter sisi server (`?type=foto` dan `?type=video`) agar akurat lintas halaman paginasi, memusatkan ekstraksi URL embed di model `Gallery`, menghapus `text-[10px]`, serta menyeragamkan tombol filter.
+
 ## [1.6.1] - 2026-12-15
 
 ### Diperbaiki

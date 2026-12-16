@@ -608,22 +608,16 @@
 </div>
 
 @php
-    $homeGalleryItems = $galleries->map(function($g) {
-        $embedUrl = '';
-        if ($g->type === 'video' && $g->youtube_url) {
-            if (preg_match('/(?:youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]{11})/', $g->youtube_url, $matches)) {
-                $embedUrl = 'https://www.youtube-nocookie.com/embed/' . $matches[1];
-            }
-        }
+    $homeGalleryItems = $galleries->map(function ($g) {
         return [
             'id' => $g->id,
             'type' => $g->type === 'video' ? 'video' : 'photo',
-            'image_url' => $g->image_url ? $g->image_url : asset('img/meta.webp'),
+            'image_url' => $g->image_url ?: asset('img/meta.webp'),
             'title' => $g->title,
             'description' => $g->description ?? '',
             'youtube_url' => $g->type === 'video' ? $g->youtube_url : '',
-            'youtube_embed' => $embedUrl,
-            'created_at' => $g->created_at->locale('id')->translatedFormat('d M Y')
+            'youtube_embed' => $g->video_embed_url ?? '',
+            'created_at' => $g->created_at->locale('id')->translatedFormat('d M Y'),
         ];
     })->values()->toArray();
 @endphp
@@ -654,11 +648,6 @@
         prevSlide() {
             if (this.galleryItems.length === 0) return;
             this.currentIndex = (this.currentIndex - 1 + this.galleryItems.length) % this.galleryItems.length;
-        },
-        getYoutubeEmbed(url) {
-            if (!url) return '';
-            const match = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
-            return (match && match[2].length === 11) ? 'https://www.youtube-nocookie.com/embed/' + match[2] : '';
         },
         touchStartX: 0,
         touchEndX: 0,
