@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\Cadangan;
+use App\Http\Middleware\AdminIdleTimeout;
 use App\Http\Middleware\ResolveKelurahan;
 use App\Http\Middleware\SyncFilamentTenantContext;
 use App\Models\Kelurahan;
@@ -79,6 +80,80 @@ class AdminPanelProvider extends PanelProvider
                         </x-filament::button>',
                         ['url' => $url],
                     );
+                },
+            )
+            ->renderHook(
+                PanelsRenderHook::BODY_END,
+                function (): string {
+                    $timeoutMinutes = (int) config('session.admin_idle_timeout', 30);
+
+                    if ($timeoutMinutes <= 0 || ! Filament::auth()->check()) {
+                        return '';
+                    }
+
+                    $timeoutMs = $timeoutMinutes * 60 * 1000;
+                    $logoutUrl = Filament::getLogoutUrl();
+                    $loginUrl = Filament::getLoginUrl();
+
+                    return Blade::render(<<<'BLADE'
+                        <script>
+                            (() => {
+                                const timeoutMs = @json($timeoutMs);
+                                const logoutUrl = @json($logoutUrl);
+                                const loginUrl = @json($loginUrl);
+                                const storageKey = 'cms_admin_last_activity';
+                                let lastRecorded = 0;
+                                let loggingOut = false;
+
+                                const touch = () => {
+                                    if (loggingOut) return;
+                                    const now = Date.now();
+                                    if (now - lastRecorded < 5000) return;
+                                    lastRecorded = now;
+                                    try {
+                                        localStorage.setItem(storageKey, String(now));
+                                    } catch (e) {}
+                                };
+
+                                const getLastActivity = () => {
+                                    try {
+                                        const stored = parseInt(localStorage.getItem(storageKey) || '0', 10);
+                                        return Number.isFinite(stored) && stored > 0 ? stored : lastRecorded;
+                                    } catch (e) {
+                                        return lastRecorded;
+                                    }
+                                };
+
+                                lastRecorded = Date.now();
+                                try {
+                                    localStorage.setItem(storageKey, String(lastRecorded));
+                                } catch (e) {}
+
+                                ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach((evt) => {
+                                    window.addEventListener(evt, touch, { passive: true });
+                                });
+
+                                setInterval(() => {
+                                    if (loggingOut) return;
+                                    const idleFor = Date.now() - getLastActivity();
+                                    if (idleFor < timeoutMs) return;
+
+                                    loggingOut = true;
+                                    const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+                                    fetch(logoutUrl, {
+                                        method: 'POST',
+                                        headers: {
+                                            'X-CSRF-TOKEN': csrf,
+                                            'Accept': 'application/json',
+                                        },
+                                        credentials: 'same-origin',
+                                    }).finally(() => {
+                                        window.location.assign(loginUrl);
+                                    });
+                                }, 15000);
+                            })();
+                        </script>
+                    BLADE, compact('timeoutMs', 'logoutUrl', 'loginUrl'));
                 },
             )
 
@@ -170,6 +245,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                AdminIdleTimeout::class,
             ])
             ->registerErrorNotification(
                 title: 'Permintaan gagal diproses',
