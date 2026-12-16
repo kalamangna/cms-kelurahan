@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.6.4] - 2026-12-16
+
+### Diubah
+- **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan struktur `README.md` menjadi empat bagian baku yaitu `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.
+
 ## [1.6.3] - 2026-12-16
 
 ### Ditambahkan

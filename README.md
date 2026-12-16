@@ -2,6 +2,13 @@
 
 Sistem informasi portal resmi multi-tenant untuk seluruh kelurahan di Kabupaten Sinjai berbasis Laravel 12 dan Filament v4.
 
+## Fitur Utama
+
+- Arsitektur multi-tenant untuk banyak subdomain kelurahan dengan isolasi data dan cache per kelurahan
+- Publikasi profil kelurahan, aparatur terintegrasi SIMPEG, berita, pengumuman, galeri, dan arsip dokumen
+- Pengajuan surat mandiri dengan tanda tangan elektronik BSrE, pelacakan tiket, dan verifikasi kode QR
+- Peta spasial batas lingkungan berbasis GeoJSON, statistik indikator, serta panel admin Filament
+
 ## Prasyarat Sistem
 
 - PHP 8.2 atau lebih baru
@@ -28,14 +35,3 @@ composer test
 # Kompilasi aset produksi
 npm run build
 ```
-
-## Konfigurasi Lingkungan Penting
-
-| Variabel | Fungsi | Nilai Default |
-| :--- | :--- | :--- |
-| `SEED_ADMIN_USERNAME` | Username akun admin bawaan saat seeding | `—` |
-| `SEED_ADMIN_PASSWORD` | Kata sandi akun admin bawaan saat seeding | `—` |
-| `ADMIN_IDLE_TIMEOUT` | Batas waktu tidak aktif panel admin dalam menit | `30` |
-| `BSRE_BASE_URL` | Alamat layanan tanda tangan elektronik BSrE | `https://tte.sinjaikab.go.id/bridge` |
-| `BSRE_MOCK` | Mode simulasi BSrE untuk pengujian lokal | `false` |
-| `MONITORING_API_KEY` | Kunci autentikasi endpoint telemetri WebMon | `—` |
