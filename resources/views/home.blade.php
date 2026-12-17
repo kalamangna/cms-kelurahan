@@ -604,6 +604,44 @@
                 </div>
             </div>
         </div>
+
+        {{-- Agenda Terdekat --}}
+        <div class="mt-8 sm:mt-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 rounded-[2rem] p-5 xl:p-7 shadow-xl shadow-slate-200/40 dark:shadow-slate-950/40">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                <h3 class="font-heading font-black tracking-tight text-2xl text-slate-900 dark:text-slate-100">Agenda Terdekat</h3>
+                <a href="/agenda" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 transition-all duration-200">
+                    Semua Agenda <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                @forelse($upcomingAgendas ?? [] as $agenda)
+                <a href="/agenda" class="block min-w-0 bg-white dark:bg-slate-800/60 rounded-2xl p-4 xl:p-5 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-slate-950/50 hover:border-primary-200 dark:hover:border-primary-900/50 hover:-translate-y-1 active:scale-95 transition-all duration-300">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-400 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
+                            <i class="fa-regular fa-calendar text-xs"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                                {{ $agenda->start_date->locale('id')->translatedFormat('d M Y') }}@if($agenda->start_time) &bull; {{ substr((string) $agenda->start_time, 0, 5) }} WITA @endif
+                            </p>
+                            <h4 class="font-extrabold text-slate-900 dark:text-slate-100 text-sm leading-snug line-clamp-2 mb-1">{{ $agenda->title }}</h4>
+                            @if($agenda->location)
+                            <p class="text-xs text-slate-500 dark:text-slate-400 truncate"><i class="fa-solid fa-location-dot mr-1 text-primary-600 dark:text-primary-400"></i>{{ $agenda->location }}</p>
+                            @endif
+                        </div>
+                    </div>
+                </a>
+                @empty
+                <div class="md:col-span-2 lg:col-span-4">
+                    <x-empty-state
+                        icon="fa-regular fa-calendar"
+                        title="Belum Ada Agenda"
+                        :compact="true"
+                    />
+                </div>
+                @endforelse
+            </div>
+        </div>
     </div>
 </div>
 

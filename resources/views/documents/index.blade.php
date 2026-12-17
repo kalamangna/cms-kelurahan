@@ -123,87 +123,87 @@
         {{-- ─── List Card ─── --}}
         @forelse($documents as $doc)
         @php
-            $ext = $doc->file ? strtolower(pathinfo($doc->file, PATHINFO_EXTENSION)) : 'file';
-            $iconMap = [
-                'pdf'  => ['icon' => 'fa-file-pdf',  'bg' => 'bg-red-50 dark:bg-red-500/10',    'text' => 'text-red-600 dark:text-red-400',    'badge' => 'bg-red-100/80 dark:bg-red-500/10 text-red-800 dark:text-red-300 border-red-200/60 dark:border-red-500/20'],
-                'doc'  => ['icon' => 'fa-file-word',  'bg' => 'bg-blue-50 dark:bg-blue-500/10',   'text' => 'text-blue-600 dark:text-blue-400',   'badge' => 'bg-blue-100/80 dark:bg-blue-500/10 text-blue-800 dark:text-blue-300 border-blue-200/60 dark:border-blue-500/20'],
-                'docx' => ['icon' => 'fa-file-word',  'bg' => 'bg-blue-50 dark:bg-blue-500/10',   'text' => 'text-blue-600 dark:text-blue-400',   'badge' => 'bg-blue-100/80 dark:bg-blue-500/10 text-blue-800 dark:text-blue-300 border-blue-200/60 dark:border-blue-500/20'],
-                'xls'  => ['icon' => 'fa-file-excel', 'bg' => 'bg-emerald-50 dark:bg-emerald-500/10','text' => 'text-emerald-600 dark:text-emerald-400','badge' => 'bg-emerald-100/80 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-500/20'],
-                'xlsx' => ['icon' => 'fa-file-excel', 'bg' => 'bg-emerald-50 dark:bg-emerald-500/10','text' => 'text-emerald-600 dark:text-emerald-400','badge' => 'bg-emerald-100/80 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-500/20'],
-                'ppt'  => ['icon' => 'fa-file-powerpoint', 'bg' => 'bg-orange-50 dark:bg-orange-500/10', 'text' => 'text-orange-600 dark:text-orange-400', 'badge' => 'bg-orange-100/80 dark:bg-orange-500/10 text-orange-800 dark:text-orange-300 border-orange-200/60 dark:border-orange-500/20'],
-                'pptx' => ['icon' => 'fa-file-powerpoint', 'bg' => 'bg-orange-50 dark:bg-orange-500/10', 'text' => 'text-orange-600 dark:text-orange-400', 'badge' => 'bg-orange-100/80 dark:bg-orange-500/10 text-orange-800 dark:text-orange-300 border-orange-200/60 dark:border-orange-500/20'],
-                'zip'  => ['icon' => 'fa-file-zipper','bg' => 'bg-amber-50 dark:bg-amber-500/10', 'text' => 'text-amber-600 dark:text-amber-400', 'badge' => 'bg-amber-100/80 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-200/60 dark:border-amber-500/20'],
-            ];
-            $fileStyle = $iconMap[$ext] ?? ['icon' => 'fa-file-lines', 'bg' => 'bg-slate-100 dark:bg-slate-800', 'text' => 'text-slate-600 dark:text-slate-400', 'badge' => 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'];
-
-            $classificationBadgeMap = [
-                'berkala' => 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/20',
-                'serta_merta' => 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/20',
-                'setiap_saat' => 'bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-200/80 dark:border-sky-500/20',
-            ];
-            $classificationBadge = $classificationBadgeMap[$doc->information_classification] ?? null;
+            $ext = $doc->file_extension;
+            $fileStyle = $doc->file_style;
+            $fileUrl = $doc->file ? asset('storage/' . $doc->file) : null;
         @endphp
-        <div class="group flex flex-col sm:flex-row items-start sm:items-center gap-6 bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl p-6 md:p-7 mb-4 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-xl hover:shadow-slate-300/60 dark:hover:shadow-slate-950 hover:-translate-y-1 transition-all duration-300">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 mb-4 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:border-primary-300 dark:hover:border-primary-700 transition-colors duration-200">
 
             {{-- Ikon file --}}
-            <div class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-2xl {{ $fileStyle['bg'] }} {{ $fileStyle['text'] }} flex items-center justify-center text-2xl shadow-xs border border-black/5 dark:border-white/10">
+            <div class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl {{ $fileStyle['bg'] }} {{ $fileStyle['text'] }} flex items-center justify-center text-xl sm:text-2xl shadow-xs border border-black/5 dark:border-white/10">
                 <i class="fa-solid {{ $fileStyle['icon'] }}"></i>
             </div>
 
             {{-- Konten tengah --}}
             <div class="flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-2">
-                    <span class="inline-flex items-center gap-1.5 {{ $fileStyle['badge'] }} border text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                        <i class="fa-solid fa-file text-xs"></i>
-                        {{ strtoupper($ext) }}
-                    </span>
+                @if($doc->category_label || ($doc->information_classification_label && $doc->classification_badge_class))
+                <div class="flex flex-wrap items-center gap-1.5 mb-2">
                     @if($doc->category_label)
-                        <span class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                        <span class="inline-flex items-center bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px] font-bold px-2.5 py-0.5 rounded-lg">
                             {{ $doc->category_label }}
                         </span>
                     @endif
-                    @if($doc->information_classification_label && $classificationBadge)
-                        <span class="inline-flex items-center gap-1.5 {{ $classificationBadge }} border text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                    @if($doc->information_classification_label && $doc->classification_badge_class)
+                        <span class="inline-flex items-center {{ $doc->classification_badge_class }} border text-[11px] font-bold px-2.5 py-0.5 rounded-lg">
                             {{ $doc->information_classification_label }}
                         </span>
                     @endif
-                    @if($doc->year)
-                        <span class="inline-flex items-center gap-1.5 bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 border border-primary-200/70 dark:border-primary-800/60 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                            {{ $doc->year }}
-                        </span>
-                    @endif
                 </div>
-                <h3 class="text-xl md:text-2xl font-heading font-extrabold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-primary-700 dark:group-hover:text-primary-400 transition-colors duration-200 leading-snug break-words mb-2">
+                @endif
+
+                <h3 class="text-lg sm:text-xl font-heading font-extrabold tracking-tight text-slate-900 dark:text-slate-100 leading-snug break-words mb-1.5">
                     {{ $doc->title }}
                 </h3>
+
                 @if($doc->document_number)
-                    <p class="text-xs font-bold text-slate-600 dark:text-slate-400 mb-2">Nomor {{ $doc->document_number }}</p>
+                    <p class="text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">Nomor {{ $doc->document_number }}</p>
                 @endif
+
                 @if($doc->description)
-                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 max-w-2xl mb-3">{{ $doc->description }}</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 max-w-2xl mb-2.5">{{ $doc->description }}</p>
                 @endif
-                <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium">
-                    <i class="fa-regular fa-calendar text-slate-400 dark:text-slate-500 text-xs"></i>
-                    @if($doc->published_date)
-                        <span>Ditetapkan {{ $doc->published_date->locale('id')->translatedFormat('d F Y') }}</span>
-                    @else
-                        <span>Diunggah {{ $doc->created_at->locale('id')->translatedFormat('d F Y') }}</span>
+
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400 text-xs font-medium">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-regular fa-calendar text-slate-400 dark:text-slate-500"></i>
+                        @if($doc->published_date)
+                            Ditetapkan {{ $doc->published_date->locale('id')->translatedFormat('d M Y') }}
+                        @else
+                            Diunggah {{ $doc->created_at->locale('id')->translatedFormat('d M Y') }}
+                        @endif
+                    </span>
+                    @if($doc->year)
+                        <span>&bull; Tahun {{ $doc->year }}</span>
+                    @endif
+                    @if($doc->file)
+                        <span>&bull; {{ strtoupper($ext) }}@if($doc->formatted_file_size) ({{ $doc->formatted_file_size }})@endif</span>
                     @endif
                 </div>
             </div>
 
-            {{-- Tombol download --}}
-            @if($doc->file)
-            <div class="flex-shrink-0 w-full sm:w-auto pt-2 sm:pt-0">
+            {{-- Tombol aksi --}}
+            @if($fileUrl)
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-shrink-0 w-full sm:w-auto pt-1 sm:pt-0">
+                @if($ext === 'pdf')
                 <a
-                    href="{{ asset('storage/' . $doc->file) }}"
-                    class="inline-flex items-center justify-center gap-2.5 bg-slate-900 dark:bg-slate-700 hover:bg-primary-600 dark:hover:bg-primary-500 text-white px-6 py-3 min-h-11 rounded-xl text-sm font-bold transition-all duration-200 shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 w-full sm:w-auto whitespace-nowrap"
+                    href="{{ $fileUrl }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 px-4 py-2.5 min-h-11 rounded-xl text-xs font-bold transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 whitespace-nowrap"
+                >
+                    <i class="fa-regular fa-eye text-xs"></i>
+                    <span>Lihat</span>
+                </a>
+                @endif
+                <a
+                    href="{{ $fileUrl }}"
+                    class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-700 hover:bg-primary-600 dark:hover:bg-primary-500 text-white px-5 py-2.5 min-h-11 rounded-xl text-xs font-bold transition active:scale-95 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 whitespace-nowrap"
                     target="_blank"
                     rel="noopener noreferrer"
                     download
                 >
                     <i class="fa-solid fa-download text-xs"></i>
-                    <span>Unduh Dokumen</span>
+                    <span>Unduh</span>
                 </a>
             </div>
             @endif

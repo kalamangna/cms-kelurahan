@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Filament\Components\CustomBackupDestinationListRecords;
 use App\Filament\Resources\AuditLogs\AuditLogResource;
+use App\Models\Agenda;
 use App\Models\Announcement;
 use App\Models\AuditLog;
 use App\Models\Category;
@@ -267,6 +268,8 @@ class AppServiceProvider extends ServiceProvider
         };
         Announcement::saved($clearAnnouncementCache);
         Announcement::deleted($clearAnnouncementCache);
+        Agenda::saved($clearAnnouncementCache);
+        Agenda::deleted($clearAnnouncementCache);
 
         $clearOfficialCache = function () use ($clearHomeData, $cacheKey): void {
             $clearHomeData();

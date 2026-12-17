@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ServiceRequestAttachmentController;
 use App\Http\Controllers\Admin\ServiceRequestLetterController;
+use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\DatasetController;
@@ -108,6 +109,8 @@ Route::get('/berita', [PostController::class, 'index'])->name('posts.index');
 Route::get('/berita/{slug}', [PostController::class, 'show'])->name('posts.show');
 
 Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
+Route::get('/agenda', [AgendaController::class, 'index'])->name('agendas.index');
+Route::get('/agenda/{agenda:slug}/ics', [AgendaController::class, 'ics'])->name('agendas.ics');
 
 Route::get('/galeri', [GalleryController::class, 'index'])->name('galleries.index');
 Route::get('/dokumen', [DocumentController::class, 'index'])->name('documents.index');

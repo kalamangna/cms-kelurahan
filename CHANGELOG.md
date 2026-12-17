@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.7.0] - 2026-12-17
+
+### Ditambahkan
+- **Modul Agenda & Kalender Kegiatan (`Agenda`, `AgendaResource`, `AgendaController`, `/agenda`)**: Menambahkan manajemen agenda dan kalender kegiatan kelurahan multi-tenant (`kelurahan_id`) pada panel admin Filament serta halaman publik `/agenda` dengan kalender bulanan interaktif, daftar agenda, filter agenda tahunan, pencarian, status waktu (`Berlangsung`, `Akan Datang`, `Selesai`), ekspor `.ics`, Google Calendar, bagikan WhatsApp, dan blok **Agenda Terdekat** di beranda.
+
+### Diubah
+- **Perapian Kartu Dokumen (`Document`, `documents/index.blade.php`)**: Memindahkan mapping gaya file, ukuran berkas, dan badge klasifikasi PPID ke model `Document`, membatasi badge kartu maksimal 2 pill, serta menambahkan tombol pratinjau **Lihat** untuk berkas PDF.
+
 ## [1.6.4] - 2026-12-16
 
 ### Diubah
