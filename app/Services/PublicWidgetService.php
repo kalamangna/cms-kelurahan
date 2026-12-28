@@ -309,6 +309,7 @@ class PublicWidgetService
 
         $today = Carbon::now('Asia/Makassar')->format('Y-m-d');
         $cacheKey = "widget_prayer_times_{$id}_{$today}";
+        $fallbackKey = "widget_prayer_times_fallback_{$id}";
 
         if (Cache::has($cacheKey)) {
             $cached = Cache::get($cacheKey);
@@ -316,21 +317,25 @@ class PublicWidgetService
             return is_array($cached) ? $cached : null;
         }
 
+        $resolveFallback = function () use ($cacheKey, $fallbackKey): ?array {
+            $fallback = Cache::get($fallbackKey);
+            $value = is_array($fallback) ? $fallback : false;
+            Cache::put($cacheKey, $value, now()->addMinutes(2));
+
+            return is_array($fallback) ? $fallback : null;
+        };
+
         try {
-            $response = Http::timeout(2)->get("https://api.myquran.com/v2/sholat/jadwal/{$id}/{$today}");
+            $response = Http::timeout(5)->get("https://api.myquran.com/v2/sholat/jadwal/{$id}/{$today}");
 
             if (! $response->successful() || ! data_get($response->json(), 'status')) {
-                Cache::put($cacheKey, false, now()->addMinutes(2));
-
-                return null;
+                return $resolveFallback();
             }
 
             $data = data_get($response->json(), 'data');
             $jadwal = data_get($data, 'jadwal');
             if (! is_array($jadwal) || empty($jadwal['subuh'])) {
-                Cache::put($cacheKey, false, now()->addMinutes(2));
-
-                return null;
+                return $resolveFallback();
             }
 
             $rawLocation = (string) ($data['lokasi'] ?? 'KAB. SINJAI');
@@ -347,12 +352,12 @@ class PublicWidgetService
             ];
 
             Cache::put($cacheKey, $result, Carbon::now('Asia/Makassar')->endOfDay());
+            // Simpan cadangan 7 hari agar kartu tidak hilang saat API MyQuran sempat timeout.
+            Cache::put($fallbackKey, $result, now()->addDays(7));
 
             return $result;
         } catch (\Throwable) {
-            Cache::put($cacheKey, false, now()->addMinutes(2));
-
-            return null;
+            return $resolveFallback();
         }
     }
 }

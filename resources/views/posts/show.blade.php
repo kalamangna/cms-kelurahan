@@ -51,7 +51,9 @@
     <div class="absolute inset-0 z-0">
         <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : asset('img/meta.webp') }}"
              class="absolute inset-0 w-full h-full object-cover opacity-25 blur-sm scale-110"
-             alt="Background"
+             alt=""
+             aria-hidden="true"
+             fetchpriority="high"
              onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
 
         <div class="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-slate-900/80 to-slate-900"></div>
@@ -85,7 +87,7 @@
         @if($post->category)
         <div class="mb-5">
             <a href="/berita?category={{ $post->category->slug }}"
-               class="inline-flex items-center gap-2 min-h-10 bg-primary-500/15 border border-primary-500/25 text-primary-400 text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full hover:bg-primary-500/25 transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-slate-900">
+               class="inline-flex items-center gap-2 min-h-10 bg-primary-500/15 border border-primary-500/25 text-primary-400 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-full hover:bg-primary-500/25 transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-slate-900">
                 <i class="fa-solid fa-tag text-[9px]"></i>
                 {{ $post->category->name }}
             </a>
@@ -158,7 +160,7 @@
 
                     {{-- Share --}}
                     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                        <span class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex-shrink-0">
+                        <span class="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest flex-shrink-0">
                             Bagikan:
                         </span>
                         <div class="flex gap-2.5">
@@ -205,7 +207,7 @@
                     <i class="fa-solid fa-arrow-left text-sm text-slate-500 dark:text-slate-400 group-hover:text-white"></i>
                 </div>
                 <div class="min-w-0">
-                    <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Sebelumnya</div>
+                    <div class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">Sebelumnya</div>
                     <div class="text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-1 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                         {{ $prevPost->title }}
                     </div>
@@ -222,7 +224,7 @@
                     <i class="fa-solid fa-arrow-right text-sm text-slate-500 dark:text-slate-400 group-hover:text-white"></i>
                 </div>
                 <div class="min-w-0">
-                    <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Selanjutnya</div>
+                    <div class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">Selanjutnya</div>
                     <div class="text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-1 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                         {{ $nextPost->title }}
                     </div>
@@ -252,7 +254,7 @@
 
                     </div>
                     <div class="p-4 flex flex-col flex-grow">
-                        <time class="text-primary-600 dark:text-primary-400 font-bold text-[9px] uppercase tracking-widest mb-1.5 block">
+                        <time class="text-primary-600 dark:text-primary-400 font-bold text-[11px] uppercase tracking-widest mb-1.5 block">
                             {{ $related->published_at->locale('id')->translatedFormat('d M Y') }}
                         </time>
                         <h3 class="text-sm font-heading font-bold text-slate-800 dark:text-slate-100 line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">

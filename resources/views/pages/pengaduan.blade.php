@@ -113,7 +113,7 @@
                     <x-honeypot />
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label for="name" class="block text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2.5 ml-1">Nama Pelapor</label>
+                            <label for="name" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">Nama Pelapor</label>
                             <input type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Budi Santoso" required
                                    class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('name') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
                             @error('name')
@@ -121,7 +121,7 @@
                             @enderror
                         </div>
                         <div>
-                            <label for="phone" class="block text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2.5 ml-1">Nomor WhatsApp</label>
+                            <label for="phone" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">Nomor WhatsApp</label>
                             <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" placeholder="081234567890" required
                                    class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('phone') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
                             @error('phone')
@@ -131,7 +131,7 @@
                     </div>
 
                     <div>
-                        <label for="title" class="block text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2.5 ml-1">Judul Laporan</label>
+                        <label for="title" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">Judul Laporan</label>
                         <input type="text" id="title" name="title" value="{{ old('title') }}" placeholder="Lampu jalan rusak di Lingkungan Selatan" required
                                class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('title') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
                         @error('title')
@@ -140,7 +140,7 @@
                     </div>
 
                     <div>
-                        <label for="content" class="block text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2.5 ml-1">Rincian Laporan</label>
+                        <label for="content" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">Rincian Laporan</label>
                         <textarea id="content" name="content" rows="6" placeholder="Sertakan lokasi, waktu kejadian, dan rincian kendala" required
                                   class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('content') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition resize-none text-base sm:text-sm">{{ old('content') }}</textarea>
                         @error('content')
@@ -200,7 +200,7 @@
                         {{-- Status Header --}}
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Nomor Tiket</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Nomor Tiket</span>
                                 <h4 class="text-base sm:text-lg font-mono font-black text-slate-900 dark:text-slate-100 mt-0.5 break-all" x-text="result.ticket_number"></h4>
                             </div>
                             <div class="flex items-center gap-2">
@@ -219,17 +219,17 @@
 
                         {{-- Complaint Content --}}
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-2">Rincian Pengaduan</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">Rincian Pengaduan</span>
                             <h4 class="font-extrabold text-slate-900 dark:text-slate-100 text-base mb-2" x-text="result.title"></h4>
                             <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed whitespace-pre-line font-medium" x-text="result.content"></p>
-                            <p class="text-xs text-slate-400 dark:text-slate-500 font-semibold mt-3">
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-3">
                                 <i class="fa-regular fa-clock mr-1"></i> Dikirim pada <span x-text="result.created_at"></span>
                             </p>
                         </div>
 
                         {{-- Admin Response --}}
                         <div class="border-t border-slate-100 dark:border-slate-800 pt-6">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-2.5">Tanggapan Pemerintah Kelurahan</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2.5">Tanggapan Pemerintah Kelurahan</span>
                             <div class="bg-primary-50/60 dark:bg-primary-950/30 rounded-2xl p-5 border border-primary-100/80 dark:border-primary-900/60">
                                 <template x-if="result.response">
                                     <div>
@@ -240,7 +240,7 @@
                                     </div>
                                 </template>
                                 <template x-if="!result.response">
-                                    <p class="text-slate-500 dark:text-slate-400 italic text-sm font-medium">Laporan Anda sedang dikaji dan belum mendapatkan tanggapan tertulis dari petugas kelurahan. Harap periksa kembali secara berkala.</p>
+                                    <p class="text-slate-500 dark:text-slate-400 italic text-sm font-medium">Laporan sedang dikaji petugas kelurahan. Periksa kembali secara berkala untuk melihat tanggapan.</p>
                                 </template>
                             </div>
                         </div>
@@ -308,7 +308,7 @@
                                     <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border {{ $badgeClass }}">
                                         {{ $item->status }}
                                     </span>
-                                    <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
                                         {{ $item->created_at->locale('id')->translatedFormat('d M Y') }}
                                     </span>
                                 </div>

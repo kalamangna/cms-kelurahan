@@ -260,7 +260,7 @@
                 <div class="w-full h-full block relative group/btn">
                     <img src="{{ $photoUrl }}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700" alt="{{ $official->name }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300 flex items-end justify-center p-3 sm:p-4 text-white">
-                        <span class="inline-flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold shadow-lg">
+                        <span class="inline-flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold shadow-lg">
                             <i class="fa-solid fa-expand text-[10px]"></i> <span class="hidden sm:inline">Perbesar Foto</span><span class="sm:hidden">Perbesar</span>
                         </span>
                     </div>
@@ -282,7 +282,7 @@
                         </p>
                     @endif
                 </div>
-                <span class="inline-flex items-center justify-center text-center bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-200/80 dark:border-primary-900 rounded-xl px-2.5 sm:px-3.5 py-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-normal sm:tracking-wide leading-snug max-w-full break-words">
+                <span class="inline-flex items-center justify-center text-center bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-200/80 dark:border-primary-900 rounded-xl px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-normal sm:tracking-wide leading-snug max-w-full break-words">
                     {{ $official->position }}
                 </span>
             </div>
@@ -365,7 +365,7 @@
 
         {{-- Footer Info (Floating at viewport bottom) --}}
         <div class="fixed bottom-0 inset-x-0 p-6 sm:p-8 md:p-12 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent flex flex-col items-center text-center pointer-events-none z-10">
-            <span class="text-[10px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md" x-text="currentOfficial.position || ''"></span>
+            <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md" x-text="currentOfficial.position || ''"></span>
             <h3 id="official-lightbox-title" class="text-base md:text-2xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-2 drop-shadow-xl max-w-3xl" x-text="currentOfficial.name || ''"></h3>
         </div>
     </div>
@@ -398,7 +398,7 @@
                         Struktur Organisasi
                     </h3>
                     <div class="sotk-modal-actions">
-                        <span class="text-xs font-bold text-slate-400 dark:text-slate-500 tabular-nums mr-1" x-text="Math.round(scale * 100) + '%'"></span>
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums mr-1" x-text="Math.round(scale * 100) + '%'"></span>
                         <button type="button" class="sotk-modal-btn focus:outline-none focus:ring-2 focus:ring-primary-500 active:scale-95 disabled:opacity-50" @click="zoomOut()" aria-label="Perkecil bagan" title="Perkecil"><i class="fa-solid fa-minus"></i></button>
                         <button type="button" class="sotk-modal-btn focus:outline-none focus:ring-2 focus:ring-primary-500 active:scale-95 disabled:opacity-50" @click="zoomIn()" aria-label="Perbesar bagan" title="Perbesar"><i class="fa-solid fa-plus"></i></button>
                         <button type="button" class="sotk-modal-btn focus:outline-none focus:ring-2 focus:ring-primary-500 active:scale-95 disabled:opacity-50" @click="resetZoom()" aria-label="Reset ukuran bagan" title="Reset ukuran"><i class="fa-solid fa-arrows-to-circle"></i></button>

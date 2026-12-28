@@ -63,7 +63,7 @@
                                 <option value="{{ $key }}" @selected($selectedCategory === $key)>{{ $label }}</option>
                             @endforeach
                         </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-400 dark:text-slate-500">
+                        <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
                             <i class="fa-solid fa-chevron-down text-xs"></i>
                         </div>
                     </div>
@@ -80,7 +80,7 @@
                                 <option value="{{ $key }}" @selected($selectedClassification === $key)>{{ $label }}</option>
                             @endforeach
                         </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-400 dark:text-slate-500">
+                        <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
                             <i class="fa-solid fa-chevron-down text-xs"></i>
                         </div>
                     </div>
@@ -97,7 +97,7 @@
                                 <option value="{{ $yearOption }}" @selected($selectedYear === (int) $yearOption)>{{ $yearOption }}</option>
                             @endforeach
                         </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-400 dark:text-slate-500">
+                        <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
                             <i class="fa-solid fa-chevron-down text-xs"></i>
                         </div>
                     </div>
@@ -165,7 +165,7 @@
 
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400 text-xs font-medium">
                     <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-regular fa-calendar text-slate-400 dark:text-slate-500"></i>
+                        <i class="fa-regular fa-calendar text-slate-500 dark:text-slate-400"></i>
                         @if($doc->published_date)
                             Ditetapkan {{ $doc->published_date->locale('id')->translatedFormat('d M Y') }}
                         @else

@@ -35,7 +35,7 @@
                 </div>
                 <div>
                     <div class="text-2xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ $publications->total() }}</div>
-                    <div class="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">Total Publikasi</div>
+                    <div class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">Total Publikasi</div>
                 </div>
             </div>
         </div>
@@ -80,14 +80,14 @@
                         };
                     @endphp
                     <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[9px] font-black px-2.5 py-1 rounded-full tracking-wider uppercase border border-slate-200 dark:border-slate-700">
+                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-black px-2.5 py-1 rounded-full tracking-wider uppercase border border-slate-200 dark:border-slate-700">
                             {{ $pub->year }}
                         </span>
-                        <span class="inline-flex items-center {{ $typeColor }} text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full shadow-xs">
+                        <span class="inline-flex items-center {{ $typeColor }} text-white text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full shadow-xs">
                             {{ $typeLabel }}
                         </span>
                         @if($pub->category)
-                            <span class="bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full border border-primary-100 dark:border-primary-900/50">
+                            <span class="bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full border border-primary-100 dark:border-primary-900/50">
                                 {{ $pub->category }}
                             </span>
                         @endif
@@ -98,9 +98,9 @@
 
                     {{-- Footer card --}}
                     <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-1.5 text-slate-400 dark:text-slate-500">
+                        <div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
                             <i class="fa-solid fa-file-pdf text-rose-500 text-sm"></i>
-                            <span class="text-[10px] font-black uppercase tracking-widest">PDF</span>
+                            <span class="text-[11px] font-black uppercase tracking-widest">PDF</span>
                         </div>
 
                         {{-- Tombol Download PDF --}}

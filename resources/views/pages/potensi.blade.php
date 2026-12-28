@@ -83,10 +83,11 @@
                     <img src="{{ $pot->image ? asset('storage/' . $pot->image) : asset('img/meta.webp') }}"
                          class="w-full h-full object-cover"
                          alt="{{ $pot->title }}"
+                         loading="lazy"
                          onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
                     
                     <!-- Floating category badge -->
-                    <span class="absolute top-4 left-4 inline-flex items-center text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border backdrop-blur-md shadow-sm {{ \App\Models\KelurahanPotential::badgeClasses($pot->category) }}">
+                    <span class="absolute top-4 left-4 inline-flex items-center text-[11px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border backdrop-blur-md shadow-sm {{ \App\Models\KelurahanPotential::badgeClasses($pot->category) }}">
                         {{ $pot->category }}
                     </span>
                  </div>
@@ -174,12 +175,13 @@
                <div class="relative w-full h-40 sm:h-56 lg:h-72 bg-slate-100 dark:bg-slate-800 flex-shrink-0 flex items-center justify-center overflow-hidden">
                    <img :src="selectedPotential?.image"
                         :alt="selectedPotential?.title"
+                        loading="lazy"
                         class="w-full h-full object-cover">
                </div>
 
                <!-- Modal Content -->
                <div class="flex-1 min-h-0 p-5 sm:p-8 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 overflow-y-auto custom-scrollbar">
-                   <span class="inline-flex items-center text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border mb-4"
+                   <span class="inline-flex items-center text-[11px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border mb-4"
                          :class="{
                             'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900': selectedPotential?.category === 'Pariwisata',
                             'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900': selectedPotential?.category === 'Pertanian & Perkebunan',

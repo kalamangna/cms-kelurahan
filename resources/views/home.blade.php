@@ -153,7 +153,7 @@
 
     {{-- Footer Info (Floating at viewport bottom) --}}
     <div class="fixed bottom-0 inset-x-0 p-6 sm:p-8 md:p-12 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent flex flex-col items-center text-center pointer-events-none z-10">
-        <span class="text-[10px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md">Infografis Kelurahan {{ $site_settings['village_name'] ?? '' }}</span>
+        <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md">Infografis Kelurahan {{ $site_settings['village_name'] ?? '' }}</span>
         <h3 id="popup-infographic-title" class="text-base md:text-2xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-2 drop-shadow-xl max-w-3xl" x-show="activeSlideTitle" x-text="activeSlideTitle"></h3>
     </div>
 </div>
@@ -186,9 +186,9 @@
                     Prov. {{ \Illuminate\Support\Str::title(preg_replace('/^Provinsi\s+/i', '', $site_settings['province_name'] ?? '...')) }}
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="/statistik" class="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-primary-600/30 hover:shadow-2xl hover:shadow-primary-600/40 hover:-translate-y-1 transition-all duration-300" aria-label="Lihat Dashboard Statistik Kelurahan">
+                    <a href="/statistik" class="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-primary-600/30 hover:shadow-2xl hover:shadow-primary-600/40 hover:-translate-y-1 transition-all duration-300" aria-label="Lihat Statistik Kelurahan">
                         <i class="fa-solid fa-chart-pie group-hover:rotate-12 transition-transform"></i>
-                        Dashboard Statistik
+                        Statistik Kelurahan
                     </a>
                     <a href="/layanan" class="group inline-flex items-center justify-center gap-3 bg-white/5 backdrop-blur-xl hover:bg-white/10 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl border border-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-white/10 hover:-translate-y-1 transition-all duration-300">
                         <i class="fa-solid fa-file-signature group-hover:scale-110 transition-transform"></i>
@@ -257,9 +257,9 @@
                 <i class="fa-solid fa-users text-lg xl:text-xl"></i>
             </div>
             <div class="min-w-0 w-full">
-                <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Penduduk</p>
+                <p class="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Penduduk</p>
                 <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ number_format($totalPenduduk, 0, ',', '.') }}</p>
-                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Jiwa</p>
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Jiwa</p>
             </div>
         </div>
 
@@ -269,9 +269,9 @@
                 <i class="fa-solid fa-house-chimney text-lg xl:text-xl"></i>
             </div>
             <div class="min-w-0 w-full">
-                <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Keluarga</p>
+                <p class="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Keluarga</p>
                 <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ number_format($totalKeluarga, 0, ',', '.') }}</p>
-                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Kepala Keluarga</p>
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Kepala Keluarga</p>
             </div>
         </div>
 
@@ -281,9 +281,9 @@
                 <i class="fa-solid fa-map-location-dot text-lg xl:text-xl"></i>
             </div>
             <div class="min-w-0 w-full">
-                <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Lingkungan</p>
+                <p class="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Lingkungan</p>
                 <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ number_format($totalLingkungan, 0, ',', '.') }}</p>
-                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">{{ $totalRT }} RT / {{ $totalRW }} RW</p>
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">{{ $totalRT }} RT / {{ $totalRW }} RW</p>
             </div>
         </div>
 
@@ -293,9 +293,9 @@
                 <i class="fa-solid fa-ruler-combined text-lg xl:text-xl"></i>
             </div>
             <div class="min-w-0 w-full">
-                <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Luas Wilayah</p>
+                <p class="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Luas Wilayah</p>
                 <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ $site_settings['village_area'] ?? '—' }}</p>
-                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">{{ $site_settings['village_area_unit'] ?? 'km²' }}</p>
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">{{ $site_settings['village_area_unit'] ?? 'km²' }}</p>
             </div>
         </div>
 
@@ -524,7 +524,7 @@
                              onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/30 to-transparent"></div>
                         <div class="absolute top-4 left-4 sm:top-6 sm:left-6">
-                            <span class="bg-primary-600/90 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md border border-primary-500">Berita Utama</span>
+                            <span class="bg-primary-600/90 backdrop-blur-md text-white text-[11px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md border border-primary-500">Berita Utama</span>
                         </div>
                         <div class="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8">
                             <p class="text-slate-300 text-xs font-bold uppercase tracking-widest mb-2 sm:mb-3 drop-shadow-md">{{ $featuredPost->published_at->locale('id')->translatedFormat('d M Y') }}</p>
@@ -549,7 +549,7 @@
                                  onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
                         </div>
                         <div class="flex-1 min-w-0">
-                            <p class="text-primary-700 dark:text-primary-400 text-[10px] font-bold uppercase tracking-widest mb-1.5">{{ $post->published_at->locale('id')->translatedFormat('d M Y') }}</p>
+                            <p class="text-primary-700 dark:text-primary-400 text-[11px] font-bold uppercase tracking-widest mb-1.5">{{ $post->published_at->locale('id')->translatedFormat('d M Y') }}</p>
                             <h4 class="font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 text-base md:text-lg leading-snug group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2 mb-1.5">{{ $post->title }}</h4>
                             <p class="text-slate-500 dark:text-slate-400 text-xs md:text-sm line-clamp-2 font-medium">{!! Str::limit(strip_tags($post->content), 100) !!}</p>
                         </div>
@@ -584,7 +584,7 @@
                                     <i class="fa-solid fa-bullhorn text-xs"></i>
                                 </div>
                                 <div class="min-w-0">
-                                    <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{{ $ann->published_at->locale('id')->translatedFormat('d M Y') }}</p>
+                                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{{ $ann->published_at->locale('id')->translatedFormat('d M Y') }}</p>
                                     <h4 class="font-extrabold text-slate-900 dark:text-slate-100 text-sm leading-snug line-clamp-2">{{ $ann->title }}</h4>
                                 </div>
                             </div>
@@ -621,7 +621,7 @@
                             <i class="fa-regular fa-calendar text-xs"></i>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                                 {{ $agenda->start_date->locale('id')->translatedFormat('d M Y') }}@if($agenda->start_time) &bull; {{ substr((string) $agenda->start_time, 0, 5) }} WITA @endif
                             </p>
                             <h4 class="font-extrabold text-slate-900 dark:text-slate-100 text-sm leading-snug line-clamp-2 mb-1">{{ $agenda->title }}</h4>
@@ -747,8 +747,8 @@
                 @endif
 
                 {{-- Hover Overlay Gradient & Info --}}
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-4 sm:p-5 text-white">
-                    <span class="text-[9px] font-black uppercase tracking-widest text-primary-400 mb-0.5">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 md:via-slate-950/60 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-all duration-300 flex flex-col justify-end p-3.5 sm:p-5 text-white">
+                    <span class="text-[11px] font-black uppercase tracking-widest text-primary-400 mb-0.5">
                         {{ $gallery->created_at->locale('id')->translatedFormat('d M Y') }}
                     </span>
                     <h3 class="text-xs sm:text-sm font-heading font-extrabold text-white leading-snug line-clamp-2">
@@ -908,7 +908,7 @@
 
         {{-- Footer Info (Terletak di bawah konten media tanpa tumpang tindih) --}}
         <div class="w-full shrink-0 pt-3 pb-1 px-4 flex flex-col items-center text-center z-20 pointer-events-auto max-w-4xl mx-auto" @click.stop>
-            <span class="text-[10px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md" x-text="currentItem.created_at || ''"></span>
+            <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md" x-text="currentItem.created_at || ''"></span>
             <h3 id="home-gallery-lightbox-title" class="text-sm md:text-xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-1 drop-shadow-xl" x-text="currentItem.title || ''"></h3>
             <p x-show="currentItem.description" class="text-xs md:text-sm text-slate-300 leading-relaxed max-w-2xl mt-1.5 line-clamp-2 md:line-clamp-3 drop-shadow-md" x-text="currentItem.description || ''"></p>
         </div>

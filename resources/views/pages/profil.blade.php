@@ -107,9 +107,9 @@
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
                     <i class="fa-solid fa-map-location-dot"></i>
                 </div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Luas Wilayah</p>
+                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Luas Wilayah</p>
                 <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ $site_settings['village_area'] ?? '—' }}</p>
-                <p class="text-slate-400 dark:text-slate-500 font-bold text-sm mt-1">{{ $site_settings['village_area_unit'] ?? 'km²' }}</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">{{ $site_settings['village_area_unit'] ?? 'km²' }}</p>
             </div>
 
             {{-- Populasi --}}
@@ -117,9 +117,9 @@
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
                     <i class="fa-solid fa-users"></i>
                 </div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Populasi</p>
+                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Populasi</p>
                 <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ number_format($totalPenduduk ?? 0, 0, ',', '.') }}</p>
-                <p class="text-slate-400 dark:text-slate-500 font-bold text-sm mt-1">Jiwa</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">Jiwa</p>
             </div>
 
             {{-- Jumlah Lingkungan --}}
@@ -127,9 +127,9 @@
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
                     <i class="fa-solid fa-map-pin"></i>
                 </div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Jumlah Lingkungan</p>
+                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Jumlah Lingkungan</p>
                 <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ number_format($totalLingkungan ?? 0, 0, ',', '.') }}</p>
-                <p class="text-slate-400 dark:text-slate-500 font-bold text-xs mt-1">{{ number_format($totalRw ?? 0, 0, ',', '.') }} RW &bull; {{ number_format($totalRt ?? 0, 0, ',', '.') }} RT</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-xs mt-1">{{ number_format($totalRw ?? 0, 0, ',', '.') }} RW &bull; {{ number_format($totalRt ?? 0, 0, ',', '.') }} RT</p>
             </div>
 
             {{-- Topografi --}}
@@ -137,9 +137,9 @@
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
                     <i class="fa-solid fa-mountain-sun"></i>
                 </div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Topografi</p>
+                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Topografi</p>
                 <p class="text-xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mt-2.5 line-clamp-2" title="{{ $site_settings['village_topography'] ?? '—' }}">{{ $site_settings['village_topography'] ?? '—' }}</p>
-                <p class="text-slate-400 dark:text-slate-500 font-bold text-sm mt-1">Wilayah</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">Wilayah</p>
             </div>
         </div>
 
@@ -162,7 +162,7 @@
                     <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col gap-5">
                         <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <p class="text-[10px] font-black uppercase tracking-widest text-primary-600 dark:text-primary-400 mb-1">Lingkungan</p>
+                                <p class="text-[11px] font-black uppercase tracking-widest text-primary-600 dark:text-primary-400 mb-1">Lingkungan</p>
                                 <h3 class="text-xl font-heading font-black text-slate-900 dark:text-slate-100 truncate">{{ $lingkunganDisplayName }}</h3>
                             </div>
                             <span class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full shrink-0 tabular-nums">
@@ -171,7 +171,7 @@
                         </div>
 
                         <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Kepala Lingkungan</p>
+                            <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Kepala Lingkungan</p>
                             <div class="flex items-center justify-between gap-3 text-sm">
                                 <span class="font-bold text-slate-800 dark:text-slate-100 min-w-0 truncate">{{ $lingkungan->head_name ?: 'Belum ditentukan' }}</span>
                                 @if($lingkungan->show_public_contacts && filled($lingkungan->head_phone))
@@ -182,7 +182,7 @@
 
                         @if(is_array($lingkungan->rt_rw_directory) && count($lingkungan->rt_rw_directory) > 0)
                             <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2.5">Pengurus RW dan RT</p>
+                                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5">Pengurus RW dan RT</p>
                                 <ul class="space-y-2.5 text-xs">
                                     @foreach($lingkungan->rt_rw_directory as $entry)
                                         <li class="flex items-center justify-between gap-3 text-slate-600 dark:text-slate-300">

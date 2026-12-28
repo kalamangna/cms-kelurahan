@@ -85,7 +85,7 @@
                     x-model.trim="searchQuery"
                     placeholder="Cari agenda..."
                     aria-label="Cari agenda"
-                    class="w-full min-h-10 pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    class="w-full min-h-11 pl-9 pr-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 >
             </div>
         </div>
@@ -122,7 +122,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+                <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[11px] sm:text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                     <div>Min</div>
                     <div>Sen</div>
                     <div>Sel</div>
@@ -149,7 +149,7 @@
                             <span x-text="cell.day || ''"></span>
                             <template x-if="cell.dateStr && cell.events.length > 0">
                                 <span
-                                    class="mt-1 inline-flex items-center gap-1 text-[10px] font-black px-1.5 py-0.5 rounded-full"
+                                    class="mt-1 inline-flex items-center gap-1 text-[11px] font-black px-1.5 py-0.5 rounded-full"
                                     :class="selectedDate === cell.dateStr ? 'bg-white/20 text-white' : 'bg-primary-600 text-white'"
                                     x-text="cell.events.length"
                                 ></span>
@@ -194,11 +194,23 @@
         {{-- MODE 2 & 3: DAFTAR AGENDA / AGENDA TAHUNAN --}}
         <div x-show="activeTab !== 'kalender'" x-cloak>
             <template x-if="filteredListAgendas.length === 0">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50">
-                    <x-empty-state
-                        icon="fa-regular fa-calendar"
-                        title="Belum Ada Agenda"
-                    />
+                <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-8 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
+                    <template x-if="searchQuery">
+                        <div class="py-6">
+                            <i class="fa-solid fa-magnifying-glass text-2xl text-slate-400 mb-3 block"></i>
+                            <h3 class="text-base font-heading font-bold text-slate-900 dark:text-slate-100">Agenda tidak ditemukan</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-4">Coba gunakan kata kunci lain atau hapus pencarian.</p>
+                            <button type="button" @click="searchQuery = ''" class="inline-flex items-center justify-center min-h-10 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                                Hapus Pencarian
+                            </button>
+                        </div>
+                    </template>
+                    <template x-if="!searchQuery">
+                        <x-empty-state
+                            icon="fa-regular fa-calendar"
+                            title="Belum Ada Agenda"
+                        />
+                    </template>
                 </div>
             </template>
 

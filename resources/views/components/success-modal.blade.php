@@ -63,13 +63,13 @@
 
         @if($ticketNumber)
             <div class="mb-6 sm:mb-8">
-                <span class="text-xs font-bold text-slate-400 dark:text-slate-500 block mb-1">Nomor Tiket</span>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block mb-1">Nomor Tiket</span>
                 <div class="flex items-center justify-center gap-2">
                     <h4 class="text-lg sm:text-xl font-mono font-black text-slate-800 dark:text-slate-100 select-all break-all">{{ $ticketNumber }}</h4>
                     <button type="button"
                             @click="copyTicket(@js($ticketNumber))"
                             aria-label="Salin nomor tiket"
-                            class="shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-400 dark:text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            class="shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500">
                         <i class="fa-solid" :class="copied ? 'fa-check text-emerald-500' : 'fa-copy'"></i>
                     </button>
                 </div>

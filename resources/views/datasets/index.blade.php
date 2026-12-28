@@ -29,7 +29,7 @@
                 </div>
                 <form action="/dataset" method="GET" class="relative w-full md:w-72 lg:w-96 shrink-0">
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Data penduduk 2026" aria-label="Cari dataset" class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-700 dark:text-slate-100 dark:placeholder-slate-500 shadow-xs text-base sm:text-sm">
-                    <button type="submit" class="absolute left-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-slate-400 dark:text-slate-500 hover:text-primary-600 transition cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-xl" aria-label="Cari Dataset">
+                    <button type="submit" class="absolute left-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary-600 transition cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-xl" aria-label="Cari Dataset">
                         <i class="fa-solid fa-magnifying-glass text-sm"></i>
                     </button>
                 </form>
@@ -40,9 +40,9 @@
                 <table class="w-full text-left min-w-[600px] lg:min-w-0">
                     <thead>
                         <tr class="bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800">
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest">Dataset & Deskripsi</th>
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest">Tahun</th>
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest text-right">Unduh</th>
+                            <th class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest">Dataset & Deskripsi</th>
+                            <th class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest">Tahun</th>
+                            <th class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest text-right">Unduh</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -53,7 +53,7 @@
                                 <div class="text-sm text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed font-medium">{{ $dataset->description }}</div>
                             </td>
                             <td class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-7">
-                                <span class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-extrabold text-[10px] tracking-widest uppercase border border-slate-200 dark:border-slate-700">{{ $dataset->year }}</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-extrabold text-[11px] tracking-widest uppercase border border-slate-200 dark:border-slate-700">{{ $dataset->year }}</span>
                             </td>
                             <td class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-7 text-right">
                                 <div class="flex justify-end gap-2.5">

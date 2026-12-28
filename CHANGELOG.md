@@ -2,6 +2,18 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.7.1] - 2026-12-28
+
+### Ditambahkan
+- **Ikon Aplikasi & Warna Tema Browser (`layouts/app.blade.php`)**: Menambahkan `<link rel="apple-touch-icon">` serta `<meta name="theme-color">` terpisah untuk mode terang (tervalidasi hex dari `primary_color`, fallback `#3b82f6`) dan mode gelap (`#020617`).
+- **Sistem Desain (`DESIGN.md`, `.impeccable/design.json`)**: Menambahkan dokumentasi sistem desain berbasis palet default `blue` lengkap dengan frontmatter YAML dan snippet komponen terisolasi.
+
+### Diperbaiki
+- **Metadata & Perlindungan Indeksasi (`layouts/app.blade.php`, `verifikasi-surat.blade.php`, `errors/404.blade.php`, `posts/index.blade.php`)**: Membaca `@yield('meta_robots')` pada layout utama (default `index, follow`) agar `/cari` memakai `noindex, follow`, menambahkan `noindex, follow` saat filter `?search=` aktif di `/berita`, serta menambahkan `noindex, nofollow` pada halaman token verifikasi surat dan halaman `404` beserta `meta_description`.
+- **Aksesibilitas, Kontras, & Performa UI (`resources/css/app.css`, `resources/views/*`)**: Menambahkan tautan *skip-to-content* (`#main-content`), `alt="Logo Kabupaten Sinjai"`, aturan `@media (prefers-reduced-motion: reduce)`, pin versi `@alpinejs/intersect@3.14.1`, `loading="lazy"` pada gambar konten dan modal, `alt="" aria-hidden="true" fetchpriority="high"` pada latar hero berita, cincin fokus keyboard dan `:aria-pressed` pada toggle grafik `/statistik`, 69 peningkatan kontras `text-slate-400 dark:text-slate-500` ke `text-slate-500 dark:text-slate-400`, 101 peningkatan teks mikro ke `text-[11px]`, serta migrasi warna hex `.prose` ke token `var(--color-slate-*)`.
+- **Responsivitas Layar Sentuh & Copy UI (`public-info-widget`, `galleries`, `home`, `layouts/app`, `agendas`, `pengaduan`)**: Mengubah grid jadwal shalat ponsel menjadi `grid-cols-3 sm:grid-cols-5`, mencegah auto-zoom Safari iOS pada input (`min-h-11 text-base sm:text-sm`), menampilkan caption galeri di layar sentuh tanpa hover, memperbesar target sentuh tautan footer mobile, menyeragamkan label `Dasbor`, `Keluar`, `Masuk`, dan `Statistik Kelurahan`, memadatkan pesan status pengaduan, serta menambahkan tombol reset pencarian pada empty state agenda.
+- **Ketahanan Widget Jadwal Shalat (`PublicWidgetService`)**: Menaikkan batas waktu API MyQuran dari 2 detik ke 5 detik dan menyimpan cadangan jadwal terakhir selama 7 hari agar kartu Jadwal Shalat tetap tampil saat API sempat timeout.
+
 ## [1.7.0] - 2026-12-17
 
 ### Ditambahkan

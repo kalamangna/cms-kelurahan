@@ -258,7 +258,7 @@
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <label for="feedback" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Saran dan Masukan</label>
-                        <span class="text-xs font-medium text-slate-400 dark:text-slate-500">Opsional</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Opsional</span>
                     </div>
                     <textarea
                         id="feedback"

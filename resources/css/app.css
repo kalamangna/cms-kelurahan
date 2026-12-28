@@ -29,7 +29,7 @@
 /* Custom Typography system for rich text elements */
 .prose {
     max-width: 65ch;
-    color: #475569; /* text-slate-600 */
+    color: var(--color-slate-600);
 }
 .prose p {
     margin-top: 1.25em;
@@ -37,7 +37,7 @@
     line-height: 1.75;
 }
 .prose h1, .prose h2, .prose h3, .prose h4 {
-    color: #0f172a; /* text-slate-900 */
+    color: var(--color-slate-900);
     font-family: 'Poppins', sans-serif;
     font-weight: 700;
     margin-top: 1.6em;
@@ -56,7 +56,7 @@
     color: var(--color-primary-700);
 }
 .prose strong {
-    color: #0f172a;
+    color: var(--color-slate-900);
     font-weight: 700;
 }
 .prose blockquote {
@@ -64,7 +64,7 @@
     border-left: 4px solid var(--color-primary-500);
     padding-left: 1rem;
     margin: 1.5em 0;
-    color: #334155;
+    color: var(--color-slate-700);
     background-color: color-mix(in srgb, var(--color-primary-500) 5%, transparent);
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
@@ -100,22 +100,22 @@
     color: var(--color-primary-500);
 }
 .prose ol > li::marker {
-    color: #64748b; /* slate-500 marker */
+    color: var(--color-slate-500);
     font-weight: 600;
 }
 
 /* Padanan .prose untuk mode gelap (menyesuaikan warna hex hardcode di atas) */
 .dark .prose {
-    color: #cbd5e1; /* slate-300 */
+    color: var(--color-slate-300);
 }
 .dark .prose h1,
 .dark .prose h2,
 .dark .prose h3,
 .dark .prose h4 {
-    color: #f1f5f9; /* slate-100 */
+    color: var(--color-slate-100);
 }
 .dark .prose strong {
-    color: #f1f5f9; /* slate-100 */
+    color: var(--color-slate-100);
 }
 .dark .prose a {
     color: var(--color-primary-400);
@@ -124,8 +124,22 @@
     color: var(--color-primary-300);
 }
 .dark .prose blockquote {
-    color: #cbd5e1; /* slate-300 */
+    color: var(--color-slate-300);
 }
 .dark .prose ol > li::marker {
-    color: #94a3b8; /* slate-400 marker */
+    color: var(--color-slate-400);
+}
+
+/* Hormati preferensi pengurangan gerak tanpa memutus transisi umpan balik warna/status */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.15s !important;
+        animation-iteration-count: 1 !important;
+        transition-property: color, background-color, border-color, opacity !important;
+        transition-duration: 0.15s !important;
+    }
 }

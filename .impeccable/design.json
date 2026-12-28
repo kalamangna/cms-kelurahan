@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T21:05:30+08:00",
+  "title": "Design System: Portal Resmi Website Kelurahan (CMS Kelurahan)",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Blue Default",
+        "canonical": "#3b82f6",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#eff6ff"
+        ]
+      },
+      "primary-strong": {
+        "role": "primary",
+        "displayName": "Blue Action",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#eff6ff"
+        ]
+      },
+      "primary-deep": {
+        "role": "primary",
+        "displayName": "Blue Deep",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#eff6ff"
+        ]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Canvas Light",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "text-muted-light": {
+        "role": "neutral",
+        "displayName": "Text Muted Light",
+        "canonical": "#64748b",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Danger Rose",
+        "canonical": "#e11d48",
+        "tonalRamp": [
+          "#4c0519",
+          "#881337",
+          "#9f1239",
+          "#be123c",
+          "#e11d48",
+          "#f43f5e",
+          "#fda4af",
+          "#fff1f2"
+        ]
+      },
+      "warning": {
+        "role": "semantic",
+        "displayName": "Warning Amber",
+        "canonical": "#d97706",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fcd34d",
+          "#fffbeb"
+        ]
+      },
+      "info": {
+        "role": "semantic",
+        "displayName": "Info Sky",
+        "canonical": "#0284c7",
+        "tonalRamp": [
+          "#082f49",
+          "#0c4a6e",
+          "#075985",
+          "#0369a1",
+          "#0284c7",
+          "#0ea5e9",
+          "#7dd3fc",
+          "#f0f9ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Judul hero utama di beranda dan kepala halaman besar."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Judul bagian utama pada halaman publik."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Judul kartu berita, agenda, layanan, dan modal."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Isi artikel, kebijakan privasi, dan penjelasan layanan."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tombol, tab, header tabel, dan label formulir."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Badge status, tanggal ringkas, dan eyebrow huruf kapital."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-xs",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Kontrol filter ringan dan tombol unduh kecil."
+      },
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Kartu daftar reguler dan widget informasi publik."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Panel utama yang menumpuk di atas hero dan modal dialog."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-standard",
+        "value": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Umpan balik hover, fokus, dan tekan tombol."
+      },
+      {
+        "name": "transition-card",
+        "value": "300ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Perubahan elevasi kartu interaktif dan overlay galeri."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "150ms color/opacity only",
+        "purpose": "Meredam gerak dekoratif saat prefers-reduced-motion aktif."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tombol aksi utama seperti kirim pengajuan, hapus pencarian, atau lihat statistik desa.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Lihat Statistik Kelurahan</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 12px; background: #2563eb; color: #ffffff; font: 700 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background 200ms ease, transform 200ms ease; } .ds-btn-primary:hover { background: #1d4ed8; } .ds-btn-primary:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.95); } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Tombol aksi pendamping atau tab filter tidak aktif.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Unduh Dokumen</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; color: #475569; font: 700 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background 200ms ease, color 200ms ease; } .ds-btn-secondary:hover { background: #f8fafc; color: #0f172a; } .ds-btn-secondary:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; } .ds-btn-secondary:active { transform: scale(0.95); }"
+    },
+    {
+      "name": "Form Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Kolom pencarian atau formulir dengan ukuran teks 16px di ponsel untuk mencegah auto-zoom iOS.",
+      "html": "<input type=\"search\" class=\"ds-input\" placeholder=\"Cari agenda...\" aria-label=\"Cari agenda\">",
+      "css": ".ds-input { width: 100%; min-height: 44px; padding: 10px 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; color: #0f172a; font: 500 16px/1.4 Inter, ui-sans-serif, system-ui, sans-serif; } .ds-input:focus-visible { outline: 2px solid #3b82f6; outline-offset: 0; border-color: #3b82f6; }"
+    },
+    {
+      "name": "Surface Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Kartu dasar untuk agenda, dokumen, dan ringkasan informasi desa.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-badge\">Akan Datang</span><h3 class=\"ds-card-title\">Musyawarah Kelurahan</h3><p class=\"ds-card-meta\">Aula Kantor Kelurahan</p></article>",
+      "css": ".ds-card { border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff; padding: 20px; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); } .ds-card-title { margin: 10px 0 4px; color: #0f172a; font: 700 18px/1.35 Poppins, ui-sans-serif, system-ui, sans-serif; } .ds-card-meta { margin: 0; color: #64748b; font: 500 13px/1.4 Inter, ui-sans-serif, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-status",
+      "description": "Pill status ringkas dengan batas bawah ukuran huruf 11px.",
+      "html": "<span class=\"ds-badge\">Berlangsung</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid #bfdbfe; border-radius: 9999px; background: #eff6ff; color: #1d4ed8; font: 700 11px/1.35 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Skip Link",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Tautan pintas aksesibilitas keyboard menuju konten utama.",
+      "html": "<a href=\"#main-content\" class=\"ds-skip-link\">Lewati ke konten utama</a>",
+      "css": ".ds-skip-link { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 12px; background: #1d4ed8; color: #ffffff; font: 700 14px/1.2 Inter, ui-sans-serif, system-ui, sans-serif; text-decoration: none; } .ds-skip-link:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Layanan Kelurahan Terbuka",
+    "overview": "Portal kelurahan membantu warga membaca berita, memeriksa anggaran, mengunduh arsip dokumen, dan mengajukan surat tanpa hambatan. Desain memprioritaskan keterbacaan, kontras terang dan gelap yang jelas, serta sasaran sentuh nyaman di ponsel.\n\nSeluruh token tema hidup di blok @theme pada resources/css/app.css (Tailwind v4, tanpa tailwind.config.js). Setiap kelurahan dapat mengganti warna aksen utama lewat pengaturan primary_color di panel admin; skrip tata letak menghitung skala turunan dengan color-mix() sehingga komponen tetap seragam di setiap kelurahan.",
+    "keyCharacteristics": [
+      "Mobile-first dengan breakpoint Tailwind bawaan (sm, md, lg, xl)",
+      "Mode gelap berbasis class (.dark pada <html>) lewat @custom-variant dark",
+      "Warna aksen dinamis per kelurahan dari skala primary-* (default blue)",
+      "Kontras teks minimum WCAG AA (4.5:1 untuk teks normal) pada tema terang maupun gelap",
+      "Dukungan prefers-reduced-motion: reduce tanpa memutus umpan balik warna status"
+    ],
+    "rules": [
+      {
+        "name": "The Dynamic Primary Rule",
+        "body": "Pakai kelas primary-* untuk navigasi aktif, tombol utama, dan fokus keyboard; jangan hardcode warna hex tema di dalam file Blade.",
+        "section": "colors"
+      },
+      {
+        "name": "The Static Chart & Brand Rule",
+        "body": "Pakai warna statis Tailwind (emerald, sky, amber) pada grafik data dan warna resmi pihak ketiga (#1877F2 Facebook, #25D366 WhatsApp, #E1306C Instagram, #FF0000 YouTube) pada ikon merek agar identitas tetap stabil saat warna tema kelurahan berubah.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do pakai primary-* untuk warna tema dan slate-* untuk elemen netral di seluruh template Blade.",
+      "Do pasang pasangan dark: pada setiap latar, garis batas, dan warna teks visual.",
+      "Do jaga ukuran teks terbaca minimal 11px (text-[11px]) untuk badge/micro-label dan 12px (text-xs) untuk label utama.",
+      "Do gunakan text-slate-500 dark:text-slate-400 sebagai batas bawah warna teks sekunder agar memenuhi WCAG AA 4.5:1.",
+      "Do pasang alt deskriptif pada gambar informasi, alt=\"\" aria-hidden=\"true\" pada latar dekoratif, loading=\"lazy\" pada gambar di luar lipatan, dan rel=\"noopener noreferrer\" pada seluruh tautan target=\"_blank\".",
+      "Do pakai text-base sm:text-sm (minimal 16px di mobile) pada kolom input agar Safari iOS tidak melakukan zoom otomatis."
+    ],
+    "donts": [
+      "Don't menulis warna hex hardcode untuk warna tema atau teks .prose (pakai var(--color-slate-*) dan primary-*).",
+      "Don't memakai text-[8px], text-[9px], atau text-[10px] untuk teks terbaca.",
+      "Don't memakai text-slate-400 di atas latar putih atau dark:text-slate-500 di atas latar slate-900.",
+      "Don't menambahkan focus:outline-none tanpa pasangan focus-visible:ring-2 atau focus:ring-2.",
+      "Don't menyembunyikan caption atau aksi penting hanya di balik :hover tanpa dukungan layar sentuh dan fokus keyboard."
+    ]
+  }
+}

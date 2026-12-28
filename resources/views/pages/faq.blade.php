@@ -90,7 +90,7 @@
                             class="w-full min-h-12 flex items-center justify-between gap-3 sm:gap-4 px-4 py-4 sm:px-6 sm:py-5 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
                         >
                             <div class="min-w-0 flex-1">
-                                <span class="inline-flex items-center px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-900 mb-2" x-text="item.category"></span>
+                                <span class="inline-flex items-center px-3 py-1 rounded-xl text-[11px] font-black uppercase tracking-wider bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-900 mb-2" x-text="item.category"></span>
                                 <span class="block font-heading font-extrabold text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-snug break-words" x-text="item.question"></span>
                             </div>
                             <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition-transform duration-200" :class="openIndex === idx ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
@@ -115,7 +115,7 @@
                 </div>
             </template>
 
-            <div x-show="filteredFaqs.length === 0" x-cloak class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center shadow-sm">
+            <div x-show="filteredFaqs.length === 0" x-cloak class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 text-center shadow-sm">
                 <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-4">Pertanyaan yang dicari belum ditemukan pada daftar ini.</p>
                 <button
                     type="button"

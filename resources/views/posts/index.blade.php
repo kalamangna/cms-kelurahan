@@ -3,6 +3,9 @@
 @section('title', (request('search') ? 'Hasil Pencarian: "' . request('search') . '"' : ($selectedCategory ? 'Kategori: ' . $selectedCategory->name : 'Berita Kelurahan')) . ' | Kelurahan ' . ($site_settings['village_name'] ?? ''))
 @section('meta_description', request('search') ? 'Menampilkan hasil pencarian berita dengan kata kunci "' . request('search') . '" pada portal resmi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.' : ($selectedCategory ? 'Kumpulan berita resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk kategori ' . $selectedCategory->name . '.' : 'Kabar kegiatan, pembangunan, dan informasi terkini Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'))
 @section('meta_image', asset('img/meta.webp'))
+@if(request()->filled('search'))
+    @section('meta_robots', 'noindex, follow')
+@endif
 
 @section('content')
 
@@ -26,7 +29,7 @@
         <div class="mb-10 lg:hidden">
             <form action="/berita" method="GET">
                 <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm"></i>
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-sm"></i>
                     <input type="text" name="search" value="{{ request('search') }}"
                            placeholder="Kegiatan kelurahan atau penyaluran bantuan"
                            aria-label="Cari berita"
@@ -66,7 +69,7 @@
                             {{-- Category badge --}}
                             <div class="absolute top-4 left-4 sm:top-5 sm:left-5 flex gap-2">
                                 @if($post->category)
-                                <span class="bg-primary-500 text-white text-[10px] font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full shadow-md">
+                                <span class="bg-primary-500 text-white text-[11px] font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full shadow-md">
                                     {{ $post->category->name }}
                                 </span>
                                 @endif
@@ -74,7 +77,7 @@
 
                             {{-- Content overlay --}}
                             <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8">
-                                <time class="text-slate-300 text-[10px] font-black uppercase tracking-widest mb-2 sm:mb-3 block">
+                                <time class="text-slate-300 text-[11px] font-black uppercase tracking-widest mb-2 sm:mb-3 block">
                                     {{ $post->published_at->locale('id')->translatedFormat('d F Y') }}
                                 </time>
                                 <h2 class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-heading font-extrabold text-white leading-tight group-hover:text-primary-300 transition-colors duration-300 line-clamp-2 mb-2 sm:mb-3">
@@ -109,7 +112,7 @@
                                  onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
 
                             @if($post->category)
-                            <span class="absolute top-4 left-4 bg-primary-500 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full shadow-md">
+                            <span class="absolute top-4 left-4 bg-primary-500 text-white text-[11px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full shadow-md">
                                 {{ $post->category->name }}
                             </span>
                             @endif
@@ -117,7 +120,7 @@
 
                         {{-- Body --}}
                         <div class="p-5 flex flex-col flex-grow">
-                            <time class="text-primary-600 font-bold text-[10px] uppercase tracking-widest mb-2.5 block">
+                            <time class="text-primary-600 font-bold text-[11px] uppercase tracking-widest mb-2.5 block">
                                 {{ $post->published_at->locale('id')->translatedFormat('d M Y') }}
                             </time>
                             <h2 class="text-base font-heading font-bold text-slate-900 dark:text-slate-100 leading-snug mb-3 group-hover:text-primary-600 transition-colors line-clamp-2 flex-grow">
@@ -188,7 +191,7 @@
                                 <span class="font-medium text-sm flex items-center gap-2">
                                     <i class="fa-solid fa-layer-group text-[10px]"></i> Semua Berita
                                 </span>
-                                <span class="bg-white/10 text-[10px] font-black px-2 py-0.5 rounded-md group-hover:bg-primary-500 transition-colors">
+                                <span class="bg-white/10 text-[11px] font-black px-2 py-0.5 rounded-md group-hover:bg-primary-500 transition-colors">
                                     {{ $posts->total() }}
                                 </span>
                             </a>
@@ -201,7 +204,7 @@
                                     <i class="fa-solid fa-circle text-[6px]"></i>
                                     {{ $category->name }}
                                 </span>
-                                <span class="bg-white/10 text-[10px] font-black px-2 py-0.5 rounded-md group-hover:bg-primary-500 transition-colors">
+                                <span class="bg-white/10 text-[11px] font-black px-2 py-0.5 rounded-md group-hover:bg-primary-500 transition-colors">
                                     {{ $category->posts_count ?? '0' }}
                                 </span>
                             </a>

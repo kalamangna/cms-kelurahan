@@ -147,6 +147,7 @@
                   <div class="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-4 ring-white dark:ring-slate-800 shadow-lg flex-shrink-0 bg-white dark:bg-slate-900">
                       <img :src="selectedInstitution?.logo"
                            :alt="selectedInstitution?.name"
+                           loading="lazy"
                            class="w-full h-full object-cover">
                   </div>
                   <div class="text-center sm:text-left flex-1 min-w-0">
@@ -169,7 +170,7 @@
                           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <template x-for="member in selectedInstitution.management" :key="member.name + member.position">
                                   <div class="flex flex-col p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                                      <span class="text-[10px] font-black uppercase tracking-wider text-primary-600/80 dark:text-primary-400/80 mb-1" x-text="member.position"></span>
+                                      <span class="text-[11px] font-black uppercase tracking-wider text-primary-600/80 dark:text-primary-400/80 mb-1" x-text="member.position"></span>
                                       <span class="text-sm font-bold text-slate-800 dark:text-slate-200" x-text="member.name"></span>
                                   </div>
                               </template>

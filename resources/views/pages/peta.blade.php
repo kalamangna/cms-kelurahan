@@ -100,7 +100,7 @@
                     {{-- Legend Overlay --}}
                     @if($mappedCount > 0)
                     <div class="absolute bottom-6 left-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 py-3 rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700 z-[1000] hidden sm:block max-w-[220px]">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Legenda Lingkungan</p>
+                        <p class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Legenda Lingkungan</p>
                         <div class="space-y-1.5">
                             @foreach($lingkungans as $lingkungan)
                                 @if($lingkungan->geojson)
@@ -152,7 +152,7 @@
                                         <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: {{ $lingkungan->color ?? '#10b981' }}"></span>
                                         <span class="truncate">Lingkungan {{ $lingkungan->name }}</span>
                                     </span>
-                                    <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 flex-shrink-0">
+                                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex-shrink-0">
                                         {{ number_format($lingkungan->citizens_count, 0, ',', '.') }} Jiwa
                                     </span>
                                 </button>
@@ -203,13 +203,13 @@
                                         :id="'btn-facility-' + facility.id"
                                         class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50 hover:bg-primary-50/50 dark:hover:bg-primary-950/40 hover:border-primary-300 dark:hover:border-primary-700/50 text-left transition-all duration-200 cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                                     <!-- Icon based on type -->
-                                    <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-white shadow-xs text-[10px]"
+                                    <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-white shadow-xs text-[11px]"
                                          :class="getFacilityColorClass(facility.type)">
                                         <i :class="getFacilityIconClass(facility.type)"></i>
                                     </div>
                                     <div class="min-w-0 flex-1">
                                         <p class="text-slate-900 dark:text-slate-100 font-bold text-xs truncate" x-text="facility.name"></p>
-                                        <p class="text-slate-400 text-[10px] truncate mt-0.5" x-show="facility.address" x-text="facility.address"></p>
+                                        <p class="text-slate-400 text-[11px] truncate mt-0.5" x-show="facility.address" x-text="facility.address"></p>
                                     </div>
                                 </button>
                             </template>
@@ -458,7 +458,7 @@
             const marker = L.marker([facility.latitude, facility.longitude], { icon: customIcon })
                 .bindPopup(`
                     <div class="text-slate-800 dark:text-slate-200 font-sans min-w-44 space-y-1">
-                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block">${facility.type}</span>
+                        <span class="text-[11px] font-black uppercase tracking-wider text-slate-400 block">${facility.type}</span>
                         <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100">${facility.name}</h5>
                         ${facility.address ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-snug"><i class="fa-solid fa-location-dot text-slate-400"></i> ${facility.address}</p>` : ''}
                         ${facility.description ? `<p class="text-xs text-slate-400 italic leading-snug pt-1 border-t border-slate-100 dark:border-slate-800">${facility.description}</p>` : ''}

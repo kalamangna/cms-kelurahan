@@ -303,7 +303,7 @@
                             <button
                                 type="button"
                                 @click="open = !open"
-                                class="flex items-center gap-2 text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest hover:text-primary-600 dark:hover:text-primary-400 transition mb-0 cursor-pointer">
+                                class="flex items-center gap-2 text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest hover:text-primary-600 dark:hover:text-primary-400 transition mb-0 cursor-pointer">
                                 <i class="fa-solid fa-list-ul text-xs"></i>
                                 Persyaratan
                                 <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
@@ -326,7 +326,7 @@
 
                                 @if($service->requirementItems->isNotEmpty())
                                     <div class="{{ $service->requirements ? 'pt-3 border-t border-slate-200/80 dark:border-slate-700' : '' }}">
-                                        <p class="text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
+                                        <p class="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">
                                             Berkas Unggahan
                                         </p>
                                         <ul class="space-y-1.5">
@@ -343,7 +343,7 @@
                                 @endif
 
                                 @if(! $service->requirements && $service->requirementItems->isEmpty())
-                                    <p class="text-slate-400 dark:text-slate-500 italic">Persyaratan belum diisi.</p>
+                                    <p class="text-slate-500 dark:text-slate-400 italic">Persyaratan belum diisi.</p>
                                 @endif
                             </div>
                         </div>
@@ -435,7 +435,7 @@
                         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 p-5 sm:p-8 md:p-10 space-y-6 max-w-4xl mx-auto">
                             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
                                 <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Nomor Tiket</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Nomor Tiket</span>
                                     <h4 class="text-base sm:text-lg font-mono font-black text-slate-900 dark:text-slate-100 mt-0.5 break-all" x-text="result.ticket_number"></h4>
                                 </div>
                                 <div class="flex items-center gap-2">
@@ -455,33 +455,33 @@
 
                             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
                                 <div>
-                                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Nama Pemohon</dt>
+                                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Nama Pemohon</dt>
                                     <dd class="text-sm text-slate-900 dark:text-slate-100 font-bold" x-text="result.name"></dd>
                                 </div>
                                 <div>
-                                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">NIK Pemohon</dt>
+                                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">NIK Pemohon</dt>
                                     <dd class="text-sm text-slate-900 dark:text-slate-100 font-mono font-bold" x-text="result.nik_masked"></dd>
                                 </div>
                                 <div>
-                                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Layanan Pengajuan</dt>
+                                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Layanan Pengajuan</dt>
                                     <dd class="text-sm text-slate-900 dark:text-slate-100 font-bold" x-text="result.service_title"></dd>
                                 </div>
                                 <div>
-                                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Tanggal Pengajuan</dt>
+                                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Tanggal Pengajuan</dt>
                                     <dd class="text-sm text-slate-600 dark:text-slate-300 font-medium" x-text="result.created_at"></dd>
                                 </div>
                             </dl>
 
                             <template x-if="result.admin_response">
                                 <div class="border-t border-slate-100 dark:border-slate-800 pt-5">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5">Catatan Petugas</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5">Catatan Petugas</span>
                                     <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed" x-text="result.admin_response"></p>
                                 </div>
                             </template>
 
                             <template x-if="result.attachments && result.attachments.length > 0">
                                 <div class="border-t border-slate-100 dark:border-slate-800 pt-5">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-2.5">Berkas Terlampir</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2.5">Berkas Terlampir</span>
                                     <ul class="flex flex-wrap gap-2">
                                         <template x-for="(itemName, idx) in result.attachments" :key="idx">
                                             <li class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -522,7 +522,7 @@
                                                    inputmode="numeric"
                                                    placeholder="16 digit NIK pemohon"
                                                    required
-                                                   class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('download_nik') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500">
+                                                   class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('download_nik') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 text-base sm:text-sm font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500">
                                             @error('download_nik')
                                                 <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                                             @enderror
@@ -602,7 +602,7 @@
 
             <div class="flex items-start justify-between gap-4 mb-6">
                 <div class="min-w-0">
-                    <span class="text-xs font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">Pengajuan Layanan</span>
+                    <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Pengajuan Layanan</span>
                     <h3 id="apply-service-modal-title" class="text-lg sm:text-xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mt-1 break-words" x-text="applyServiceTitle"></h3>
                 </div>
                 <button
@@ -686,7 +686,7 @@
                                         <span x-text="field.label"></span>
                                         <span x-show="field.is_required" class="text-rose-500">*</span>
                                     </label>
-                                    <span x-show="!field.is_required" class="text-xs font-medium text-slate-400 dark:text-slate-500">Opsional</span>
+                                    <span x-show="!field.is_required" class="text-xs font-medium text-slate-500 dark:text-slate-400">Opsional</span>
                                 </div>
 
                                 <template x-if="field.type === 'textarea'">
@@ -724,7 +724,7 @@
                     <div class="space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800">
                         <div class="flex flex-wrap items-baseline justify-between gap-2">
                             <h4 class="text-xs font-black uppercase tracking-widest text-slate-700 dark:text-slate-200">Berkas Persyaratan</h4>
-                            <span class="text-xs text-slate-400 dark:text-slate-500">JPG, PNG, WebP, PDF maks. 2 MB</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">JPG, PNG, WebP, PDF maks. 2 MB</span>
                         </div>
 
                         <template x-for="req in activeRequirements" :key="req.id">
@@ -734,7 +734,7 @@
                                         <span x-text="req.name"></span>
                                         <span x-show="req.is_required" class="text-rose-500">*</span>
                                     </label>
-                                    <span x-show="!req.is_required" class="text-xs font-medium text-slate-400 dark:text-slate-500">Opsional</span>
+                                    <span x-show="!req.is_required" class="text-xs font-medium text-slate-500 dark:text-slate-400">Opsional</span>
                                 </div>
 
                                 <template x-if="req.description">
@@ -754,7 +754,7 @@
                                     <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                                         <i class="fa-solid fa-circle-check"></i>
                                         <span class="truncate" x-text="fileStates[req.id].name"></span>
-                                        <span class="shrink-0 text-slate-400 dark:text-slate-500" x-text="fileStates[req.id].sizeText"></span>
+                                        <span class="shrink-0 text-slate-500 dark:text-slate-400" x-text="fileStates[req.id].sizeText"></span>
                                     </p>
                                 </template>
 

@@ -238,7 +238,7 @@
                                         <option value="{{ $format }}" @selected(old('delivery_format', 'Digital') === $format)>{{ $format }}</option>
                                     @endforeach
                                 </select>
-                                <i class="fa-solid fa-chevron-down text-xs text-slate-400 dark:text-slate-500 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"></i>
+                                <i class="fa-solid fa-chevron-down text-xs text-slate-500 dark:text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"></i>
                             </div>
                             @error('delivery_format')
                                 <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -261,7 +261,7 @@
                                         <option value="{{ $method }}" @selected(old('delivery_method', 'Email') === $method)>{{ $method }}</option>
                                     @endforeach
                                 </select>
-                                <i class="fa-solid fa-chevron-down text-xs text-slate-400 dark:text-slate-500 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"></i>
+                                <i class="fa-solid fa-chevron-down text-xs text-slate-500 dark:text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"></i>
                             </div>
                             @error('delivery_method')
                                 <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>

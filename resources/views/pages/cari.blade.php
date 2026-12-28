@@ -38,7 +38,7 @@
             </form>
 
             @if($query === '')
-                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 text-center">
                     <p class="text-sm font-medium text-slate-600 dark:text-slate-300">
                         Ketik kata kunci di kolom pencarian untuk menemukan berita, layanan, dokumen, pengumuman, atau potensi kelurahan.
                     </p>

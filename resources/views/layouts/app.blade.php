@@ -63,19 +63,25 @@
         $metaImage       = $__env->yieldContent('meta_image') ?: asset('img/meta.webp');
         $metaCanonical   = $__env->yieldContent('canonical') ?: url()->current();
         $metaOgType      = $__env->yieldContent('og_type') ?: 'website';
+        $metaRobots      = trim(strip_tags((string) $__env->yieldContent('meta_robots'))) ?: 'index, follow';
+        $rawThemeColor   = trim((string) ($site_settings['primary_color'] ?? ''));
+        $metaThemeColor  = preg_match('/^#[0-9a-fA-F]{6}$/', $rawThemeColor) ? $rawThemeColor : '#3b82f6';
     @endphp
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="keywords" content="{{ $metaKeywords }}">
     <meta name="author" content="{{ $metaAuthor }}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{{ $metaRobots }}">
+    <meta name="theme-color" content="{{ $metaThemeColor }}" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ $metaCanonical }}">
     <link rel="alternate" type="application/rss+xml" title="{{ $metaSiteName }}" href="{{ url('/feed') }}">
 
-    <!-- Favicon -->
+    <!-- Favicon & App Icon -->
     <link rel="icon" type="image/webp" href="{{ asset('img/sinjai.webp') }}">
+    <link rel="apple-touch-icon" href="{{ asset('img/sinjai.webp') }}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="{{ $metaOgType }}">
@@ -326,7 +332,7 @@
     @endif
 
     <!-- Scripts & Styles -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.14.1/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
     <style>
         /*
@@ -395,9 +401,12 @@
 </head>
 
 <body class="bg-slate-50 dark:bg-slate-950 flex flex-col min-h-screen font-sans text-slate-900 dark:text-slate-100">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-primary-700 focus:text-white focus:text-sm focus:font-bold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-400">
+        Lewati ke konten utama
+    </a>
     <!-- Top Bar -->
     <div class="bg-slate-950 dark:bg-black text-slate-400 py-2 hidden md:block border-b border-transparent dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-widest">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4 text-[11px] font-bold uppercase tracking-widest">
             <div class="flex gap-4 lg:gap-8 min-w-0">
                 <span class="flex items-center gap-2 min-w-0">
                     <i class="fa-solid fa-location-dot text-primary-500 shrink-0"></i>
@@ -409,19 +418,19 @@
             </div>
             <div class="flex gap-4 items-center shrink-0 whitespace-nowrap">
                 @auth
-                <a href="/admin" target="_blank" rel="noopener" class="hover:text-primary-400 transition flex items-center gap-1.5 active:scale-95">
-                    <i class="fa-solid fa-gauge text-[9px]"></i> Dashboard
+                <a href="/admin" target="_blank" rel="noopener noreferrer" class="hover:text-primary-400 transition flex items-center gap-1.5 active:scale-95">
+                    <i class="fa-solid fa-gauge text-[9px]"></i> Dasbor
                 </a>
                 <span class="opacity-30">|</span>
                 <form method="POST" action="/admin/logout" class="inline">
                     @csrf
                     <button type="submit" class="hover:text-rose-400 transition-all duration-200 flex items-center gap-1.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 rounded-sm">
-                        <i class="fa-solid fa-right-from-bracket text-[9px]"></i> Logout
+                        <i class="fa-solid fa-right-from-bracket text-[9px]"></i> Keluar
                     </button>
                 </form>
                 @else
-                <a href="/admin/login" target="_blank" rel="noopener" class="hover:text-primary-400 transition flex items-center gap-1.5 active:scale-95">
-                    <i class="fa-solid fa-lock text-[9px]"></i> Login
+                <a href="/admin/login" target="_blank" rel="noopener noreferrer" class="hover:text-primary-400 transition flex items-center gap-1.5 active:scale-95">
+                    <i class="fa-solid fa-lock text-[9px]"></i> Masuk
                 </a>
                 @endauth
             </div>
@@ -444,10 +453,10 @@
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center min-w-0">
                     <a href="/" class="min-w-0 flex items-center gap-2.5 sm:gap-3">
-                        <img class="h-10 w-auto shrink-0" src="{{ asset('img/sinjai.webp') }}" alt="Logo" width="44" height="44">
+                        <img class="h-10 w-auto shrink-0" src="{{ asset('img/sinjai.webp') }}" alt="Logo Kabupaten Sinjai" width="44" height="44">
                         <div class="flex flex-col min-w-0">
                             <span class="font-heading font-bold text-base sm:text-lg leading-tight text-primary-700 dark:text-white truncate">{{ $site_settings['village_name'] ?? 'Website Kelurahan' }}</span>
-                            <span class="text-[9px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold truncate">Portal Resmi Kelurahan</span>
+                            <span class="text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold truncate">Portal Resmi Kelurahan</span>
                         </div>
                     </a>
                 </div>
@@ -645,7 +654,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             <span>Profil</span>
                             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'profil' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
                         </button>
-                        <span class="hidden md:block px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Profil</span>
+                        <span class="hidden md:block px-4 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Profil</span>
                         <div class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out md:grid-rows-[1fr]! md:opacity-100! md:visible!"
                             :class="activeGroup === 'profil' ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'">
                             <div class="overflow-hidden min-h-0">
@@ -668,7 +677,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             <span>Informasi</span>
                             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'info' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
                         </button>
-                        <span class="hidden md:block px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Informasi</span>
+                        <span class="hidden md:block px-4 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Informasi</span>
                         <div class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out md:grid-rows-[1fr]! md:opacity-100! md:visible!"
                             :class="activeGroup === 'info' ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'">
                             <div class="overflow-hidden min-h-0">
@@ -693,7 +702,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             <span>Transparansi</span>
                             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'transparansi' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
                         </button>
-                        <span class="hidden md:block px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Transparansi</span>
+                        <span class="hidden md:block px-4 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Transparansi</span>
                         <div class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out md:grid-rows-[1fr]! md:opacity-100! md:visible!"
                             :class="activeGroup === 'transparansi' ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'">
                             <div class="overflow-hidden min-h-0">
@@ -715,7 +724,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             <span>Layanan</span>
                             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'layanan' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
                         </button>
-                        <span class="hidden md:block px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Layanan</span>
+                        <span class="hidden md:block px-4 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Layanan</span>
                         <div class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out md:grid-rows-[1fr]! md:opacity-100! md:visible!"
                             :class="activeGroup === 'layanan' ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'">
                             <div class="overflow-hidden min-h-0">
@@ -742,20 +751,20 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     <div class="flex flex-col sm:flex-row gap-3">
                         <a href="/admin" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 px-4 min-h-12 py-3 rounded-2xl text-sm font-bold bg-primary-600 text-white text-center shadow-sm">
                             <i class="fa-solid fa-gauge"></i>
-                            Dashboard
+                            Dasbor
                         </a>
                         <form method="POST" action="/admin/logout" class="flex-1">
                             @csrf
                             <button type="submit" class="w-full flex items-center justify-center gap-2 px-4 min-h-12 py-3 rounded-2xl text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-600 transition-all duration-200">
                                 <i class="fa-solid fa-right-from-bracket"></i>
-                                Logout
+                                Keluar
                             </button>
                         </form>
                     </div>
                     @else
                     <a href="/admin/login" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 min-h-12 py-3 rounded-2xl text-sm font-bold bg-slate-900 dark:bg-slate-800 text-white dark:border dark:border-slate-700 text-center shadow-sm hover:bg-slate-800 dark:hover:bg-slate-700 active:scale-95 transition-all duration-200">
                         <i class="fa-solid fa-lock"></i>
-                        Login
+                        Masuk
                     </a>
                     @endauth
                 </div>
@@ -763,7 +772,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
         </div>
     </nav>
 
-    <main class="flex-grow">
+    <main id="main-content" class="flex-grow">
         @yield('content')
     </main>
 
@@ -780,11 +789,11 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                 <div class="md:col-span-2 lg:col-span-2">
                     <div class="flex items-center gap-3 mb-6">
                         <div class="w-12 h-12 rounded-2xl bg-primary-600/20 border border-primary-500/30 flex items-center justify-center">
-                            <img class="h-8 w-auto" src="{{ asset('img/sinjai.webp') }}" alt="Logo" width="32" height="32">
+                            <img class="h-8 w-auto" src="{{ asset('img/sinjai.webp') }}" alt="Logo Kabupaten Sinjai" width="32" height="32">
                         </div>
                         <div>
                             <h3 class="text-lg font-heading font-bold tracking-tight">{{ $site_settings['village_name'] ?? 'Website Kelurahan' }}</h3>
-                            <p class="text-[10px] uppercase tracking-widest text-primary-500 font-bold">Portal Resmi Kelurahan</p>
+                            <p class="text-[11px] uppercase tracking-widest text-primary-500 font-bold">Portal Resmi Kelurahan</p>
                         </div>
                     </div>
                     <p class="text-slate-300 text-sm leading-relaxed mb-8 font-medium max-w-sm">
@@ -874,27 +883,27 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                 <!-- Tautan Terkait -->
                 <div>
                     <h2 class="text-xs font-black uppercase tracking-widest mb-6 text-primary-400">Tautan Terkait</h2>
-                    <ul class="space-y-3 text-sm text-slate-300 font-medium">
+                    <ul class="space-y-1 sm:space-y-3 text-sm text-slate-300 font-medium">
                         <li>
-                            <a href="https://sinjaikab.go.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                            <a href="https://sinjaikab.go.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>Pemkab Sinjai</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="https://humas.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                            <a href="https://humas.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>Humas Sinjai</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="https://ppidkab.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                            <a href="https://ppidkab.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>PPID Sinjai</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="https://satudata.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                            <a href="https://satudata.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>Satu Data Sinjai</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
                             </a>
@@ -938,12 +947,12 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                 <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-slate-400 text-xs font-semibold">
                     <p>&copy; {{ date('Y') }} Pemerintah Kelurahan {{ $site_settings['village_name'] ?? 'Website Kelurahan' }}.</p>
                     <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-                        <a href="{{ route('privacy-policy') }}" class="inline-flex items-center py-1 text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Kebijakan Privasi</a>
-                        <a href="{{ route('faq.index') }}" class="inline-flex items-center py-1 text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Tanya Jawab</a>
-                        <a href="{{ route('sitemap.page') }}" class="inline-flex items-center py-1 text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Peta Situs</a>
+                        <a href="{{ route('privacy-policy') }}" class="inline-flex items-center min-h-10 sm:min-h-0 py-2 sm:py-1 text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Kebijakan Privasi</a>
+                        <a href="{{ route('faq.index') }}" class="inline-flex items-center min-h-10 sm:min-h-0 py-2 sm:py-1 text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Tanya Jawab</a>
+                        <a href="{{ route('sitemap.page') }}" class="inline-flex items-center min-h-10 sm:min-h-0 py-2 sm:py-1 text-slate-300 hover:text-primary-400 underline underline-offset-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">Peta Situs</a>
                     </div>
                 </div>
-                <p class="text-slate-300 text-[10px] font-bold uppercase tracking-widest shrink-0">
+                <p class="text-slate-300 text-[11px] font-bold uppercase tracking-widest shrink-0">
                     Dikembangkan oleh <a href="https://github.com/kalamangna" target="_blank" rel="noopener noreferrer" class="text-primary-400 hover:text-primary-300 underline underline-offset-2 transition">kalamangna</a> &bull; v{{ config('app.version', '1.28.1') }}
                 </p>
             </div>

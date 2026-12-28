@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Halaman Tidak Ditemukan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Halaman yang Anda cari tidak ditemukan pada portal resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 <div class="bg-slate-50 dark:bg-slate-950 min-h-[65vh] flex items-center py-16 md:py-24">

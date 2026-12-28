@@ -50,18 +50,18 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10">
                 {{-- Total Penduduk --}}
                 <div class="bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl p-4 sm:p-6 text-white shadow-lg shadow-primary-900/10 flex flex-col justify-between min-h-[112px] sm:min-h-[120px]">
-                    <span class="text-primary-200 text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
+                    <span class="text-primary-200 text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
                         <i class="fa-solid fa-users text-xs"></i> Total Penduduk
                     </span>
                     <div>
                         <span class="text-2xl sm:text-3xl xl:text-4xl font-black tracking-tight block leading-none break-words">{{ number_format($summaryCards['total_penduduk'], 0, ',', '.') }}</span>
-                        <span class="text-primary-200 text-[10px] font-semibold mt-2 block">jiwa aktif {{ $summaryCards['latest_year'] }}</span>
+                        <span class="text-primary-200 text-[11px] font-semibold mt-2 block">jiwa aktif {{ $summaryCards['latest_year'] }}</span>
                     </div>
                 </div>
 
                 {{-- YoY Growth --}}
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col justify-between min-h-[112px] sm:min-h-[120px]">
-                    <span class="text-slate-500 dark:text-slate-400 text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
+                    <span class="text-slate-500 dark:text-slate-400 text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
                         <i class="fa-solid fa-chart-line text-primary-600 text-xs"></i> Pertumbuhan YoY
                     </span>
                     <div>
@@ -70,33 +70,33 @@
                             <span class="text-2xl sm:text-3xl font-black tracking-tight block leading-none break-words {{ $yoy >= 0 ? 'text-primary-700' : 'text-rose-600' }}">
                                 {{ $yoy >= 0 ? '+' : '' }}{{ number_format($yoy, 2, ',', '.') }}%
                             </span>
-                            <span class="text-slate-500 dark:text-slate-400 text-[10px] font-semibold mt-2 block">vs {{ $summaryCards['latest_year'] - 1 }}</span>
+                            <span class="text-slate-500 dark:text-slate-400 text-[11px] font-semibold mt-2 block">vs {{ $summaryCards['latest_year'] - 1 }}</span>
                         @else
                             <span class="text-2xl sm:text-3xl font-black tracking-tight block leading-none text-slate-300">—</span>
-                            <span class="text-slate-500 dark:text-slate-400 text-[10px] font-semibold mt-2 block">data historis belum ada</span>
+                            <span class="text-slate-500 dark:text-slate-400 text-[11px] font-semibold mt-2 block">data historis belum ada</span>
                         @endif
                     </div>
                 </div>
 
                 {{-- Tahun Terkini --}}
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col justify-between min-h-[112px] sm:min-h-[120px]">
-                    <span class="text-slate-500 dark:text-slate-400 text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
+                    <span class="text-slate-500 dark:text-slate-400 text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
                         <i class="fa-regular fa-calendar text-primary-600 text-xs"></i> Tahun Data
                     </span>
                     <div>
                         <span class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100 block leading-none">{{ $summaryCards['latest_year'] }}</span>
-                        <span class="text-slate-500 dark:text-slate-400 text-[10px] font-semibold mt-2 block">data real-time</span>
+                        <span class="text-slate-500 dark:text-slate-400 text-[11px] font-semibold mt-2 block">data real-time</span>
                     </div>
                 </div>
 
                 {{-- Lingkungan Terbanyak --}}
                 <div class="bg-slate-900 rounded-2xl p-4 sm:p-6 text-white flex flex-col justify-between min-h-[112px] sm:min-h-[120px] shadow-lg shadow-slate-900/40">
-                    <span class="text-slate-400 text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
+                    <span class="text-slate-400 text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
                         <i class="fa-solid fa-location-dot text-primary-400 text-xs"></i> Lingkungan Terbanyak
                     </span>
                     <div>
                         <span class="text-base sm:text-xl font-black tracking-tight block leading-snug break-words">{{ $summaryCards['top_lingkungan'] }}</span>
-                        <span class="text-slate-400 text-[10px] font-semibold mt-2 block">{{ number_format($summaryCards['top_lingkungan_count'], 0, ',', '.') }} jiwa</span>
+                        <span class="text-slate-400 text-[11px] font-semibold mt-2 block">{{ number_format($summaryCards['top_lingkungan_count'], 0, ',', '.') }} jiwa</span>
                     </div>
                 </div>
             </div>
@@ -152,7 +152,7 @@
         <aside class="hidden lg:block w-64 flex-shrink-0 sticky top-24 self-start">
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden max-h-[calc(100vh-7rem)] flex flex-col">
                 <div class="px-5 pt-5 pb-3 shrink-0">
-                    <span class="text-[9px] font-black uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <span class="text-[11px] font-black uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                         <i class="fa-solid fa-layer-group text-primary-600"></i> Kategori
                     </span>
                 </div>
@@ -172,7 +172,7 @@
                         </span>
                         <span
                             :class="activeTab === '{{ $category->slug }}' ? 'bg-primary-100 dark:bg-primary-900/50 text-primary-800 font-black' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold'"
-                            class="text-[10px] px-2 py-0.5 rounded-full flex-shrink-0 transition-all duration-200">
+                            class="text-[11px] px-2 py-0.5 rounded-full flex-shrink-0 transition-all duration-200">
                             {{ $category->indicators->count() }}
                         </span>
                     </button>
@@ -187,7 +187,7 @@
                         @if($lingkungans->count() > 0)
                         {{-- Filter Lingkungan --}}
                         <div class="mb-4">
-                            <label for="filter-lingkungan-select" class="block text-[9px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
+                            <label for="filter-lingkungan-select" class="block text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
                                 <i class="fa-solid fa-location-dot text-primary-600"></i> Filter Lingkungan
                             </label>
                             <div class="relative">
@@ -197,7 +197,7 @@
                                     name="lingkungan_id"
                                     @change="onFilterChange()"
                                     x-model="selectedLingkungan"
-                                    class="w-full appearance-none bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 pr-8 text-xs font-semibold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                    class="w-full min-h-11 appearance-none bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 pr-8 text-base sm:text-xs font-semibold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500">
                                     <option value="">Semua Lingkungan</option>
                                     @foreach($lingkungans as $lingkungan)
                                         <option value="{{ $lingkungan->id }}">{{ $lingkungan->name }}</option>
@@ -211,7 +211,7 @@
                         @endif
 
                         <div x-show="selectedLingkungan" x-cloak>
-                            <button type="button" @click="resetFilters()" class="inline-flex items-center gap-1 text-[10px] text-rose-400 hover:text-rose-600 font-semibold mt-2 transition-colors active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded">
+                            <button type="button" @click="resetFilters()" class="inline-flex items-center gap-1 text-[11px] text-rose-400 hover:text-rose-600 font-semibold mt-2 transition-colors active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded">
                                 <i class="fa-solid fa-xmark"></i> Hapus filter
                             </button>
                         </div>
@@ -309,15 +309,17 @@
 
                             {{-- Tipe Grafik (hanya tampil jika Tanpa Pembanding) --}}
                             <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700" x-show="activeSecondaryKey === 'none'">
-                                <button @click="currentType = 'bar'; renderChart()"
+                                <button type="button" @click="currentType = 'bar'; renderChart()"
+                                        :aria-pressed="currentType === 'bar'"
                                         :class="currentType === 'bar' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
-                                        class="px-3 py-1.5 min-h-10 rounded-lg text-xs font-bold transition flex items-center gap-1 focus:outline-none active:scale-95 disabled:opacity-50"
+                                        class="px-3 py-1.5 min-h-10 rounded-lg text-xs font-bold transition flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95 disabled:opacity-50"
                                         aria-label="Grafik Batang">
                                     <i class="fa-solid fa-chart-bar"></i>
                                 </button>
-                                <button @click="currentType = 'doughnut'; renderChart()"
+                                <button type="button" @click="currentType = 'doughnut'; renderChart()"
+                                        :aria-pressed="currentType === 'doughnut'"
                                         :class="currentType === 'doughnut' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
-                                        class="px-3 py-1.5 min-h-10 rounded-lg text-xs font-bold transition flex items-center gap-1 focus:outline-none active:scale-95 disabled:opacity-50"
+                                        class="px-3 py-1.5 min-h-10 rounded-lg text-xs font-bold transition flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95 disabled:opacity-50"
                                         aria-label="Grafik Lingkaran">
                                     <i class="fa-solid fa-chart-pie"></i>
                                 </button>
@@ -383,10 +385,10 @@
                         <table id="tabel-{{ $category->slug }}" class="w-full text-sm border-collapse">
                             <thead id="thead-{{ $category->slug }}">
                                 <tr class="border-t border-slate-100 dark:border-slate-800 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
-                                    <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>
-                                    <th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
+                                    <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>
+                                    <th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                                         Total<br>
-                                        <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">{{ $firstIndicatorUnit }}</span>
+                                        <span class="text-[11px] font-medium text-slate-400 normal-case tracking-normal">{{ $firstIndicatorUnit }}</span>
                                     </th>
                                 </tr>
                             </thead>
@@ -411,7 +413,7 @@
                                     <td class="px-3 sm:px-6 md:px-8 py-3.5 text-right text-xs font-extrabold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                                         {{ number_format($valT, 0, ',', '.') }}
                                         @if($grandTotal > 0)
-                                            <span class="text-[10px] text-slate-400 font-medium ml-1">({{ str_replace('.', ',', (string)$pctT) }}%)</span>
+                                            <span class="text-[11px] text-slate-400 font-medium ml-1">({{ str_replace('.', ',', (string)$pctT) }}%)</span>
                                         @endif
                                     </td>
                                 </tr>
@@ -602,17 +604,17 @@
 
             if (thead) {
                 let ths = `<tr class="border-t border-slate-100 dark:border-slate-800 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
-                    <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>`;
+                    <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>`;
                 options.forEach((opt, idx) => {
                     const colColor = colors[idx] || '#64748b';
-                    ths += `<th class="text-right px-3 sm:px-4 py-2.5 text-[10px] font-black uppercase tracking-widest whitespace-nowrap leading-tight" style="color: ${colColor}">
+                    ths += `<th class="text-right px-3 sm:px-4 py-2.5 text-[11px] font-black uppercase tracking-widest whitespace-nowrap leading-tight" style="color: ${colColor}">
                         ${opt}<br>
-                        <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
+                        <span class="text-[11px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
                     </th>`;
                 });
-                ths += `<th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
+                ths += `<th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                     Total<br>
-                    <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
+                    <span class="text-[11px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
                 </th></tr>`;
                 thead.innerHTML = ths;
             }
@@ -640,13 +642,13 @@
 
                     tbodyHtml += `<td class="px-3 sm:px-4 py-3.5 text-right whitespace-nowrap">
                         <span class="text-xs font-bold" style="color: ${colColor}">${val.toLocaleString('id-ID')}</span>
-                        ${indTotal > 0 ? `<span class="text-[10px] font-semibold ml-1 opacity-80" style="color: ${colColor}">(${pctCell.toString().replace('.', ',')}%)</span>` : ''}
+                        ${indTotal > 0 ? `<span class="text-[11px] font-semibold ml-1 opacity-80" style="color: ${colColor}">(${pctCell.toString().replace('.', ',')}%)</span>` : ''}
                     </td>`;
                 });
 
                 tbodyHtml += `<td class="px-3 sm:px-6 md:px-8 py-3.5 text-right text-xs font-extrabold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                     ${indTotal.toLocaleString('id-ID')}
-                    ${grandTotal > 0 ? `<span class="text-[10px] text-slate-400 font-medium ml-1">(${pctInd.toString().replace('.', ',')}%)</span>` : ''}
+                    ${grandTotal > 0 ? `<span class="text-[11px] text-slate-400 font-medium ml-1">(${pctInd.toString().replace('.', ',')}%)</span>` : ''}
                 </td></tr>`;
             });
             tbody.innerHTML = tbodyHtml;
@@ -661,7 +663,7 @@
 
                     tfootHtml += `<td class="px-3 sm:px-4 py-3.5 text-right text-xs font-black whitespace-nowrap" style="color: ${colColor}">
                         ${sumVal.toLocaleString('id-ID')}
-                        ${grandTotal > 0 ? `<span class="text-[10px] font-bold ml-1 opacity-90" style="color: ${colColor}">(${pctCol.toString().replace('.', ',')}%)</span>` : ''}
+                        ${grandTotal > 0 ? `<span class="text-[11px] font-bold ml-1 opacity-90" style="color: ${colColor}">(${pctCol.toString().replace('.', ',')}%)</span>` : ''}
                     </td>`;
                 });
                 tfootHtml += `<td class="px-3 sm:px-6 md:px-8 py-3.5 text-right text-xs font-black text-slate-900 dark:text-slate-100 whitespace-nowrap">
@@ -678,10 +680,10 @@
 
             if (thead) {
                 thead.innerHTML = `<tr class="border-t border-slate-100 dark:border-slate-800 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
-                    <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>
-                    <th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
+                    <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>
+                    <th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                         Total<br>
-                        <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
+                        <span class="text-[11px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
                     </th>
                 </tr>`;
             }
@@ -698,7 +700,7 @@
                     </td>
                     <td class="px-3 sm:px-6 md:px-8 py-3.5 text-right text-xs font-extrabold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                         ${valT.toLocaleString('id-ID')}
-                        ${grandTotal > 0 ? `<span class="text-[10px] text-slate-400 font-medium ml-1">(${pctT.toString().replace('.', ',')}%)</span>` : ''}
+                        ${grandTotal > 0 ? `<span class="text-[11px] text-slate-400 font-medium ml-1">(${pctT.toString().replace('.', ',')}%)</span>` : ''}
                     </td>
                 </tr>`;
             });

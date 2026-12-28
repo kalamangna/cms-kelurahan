@@ -62,7 +62,7 @@
                         <i class="fa-solid fa-location-dot"></i>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Alamat Kantor</p>
+                        <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">Alamat Kantor</p>
                         <p class="text-slate-800 dark:text-slate-200 font-semibold leading-relaxed text-sm">{{ $site_settings['village_address'] ?? '-' }}</p>
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                         <i class="fa-brands fa-whatsapp"></i>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Telepon / WhatsApp</p>
+                        <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">Telepon / WhatsApp</p>
                         @php
                             $phone = $site_settings['village_phone'] ?? '';
                             $waNumber = preg_replace('/[^0-9]/', '', $phone);
@@ -85,12 +85,12 @@
                         <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer"
                            class="text-slate-800 dark:text-slate-200 font-semibold text-sm hover:text-primary-700 dark:hover:text-primary-400 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200 inline-flex flex-wrap items-center gap-2 py-2 min-h-10 rounded-md px-1 -ml-1">
                             {{ $phone }}
-                            <span class="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide border border-emerald-200 dark:border-emerald-500/20">
+                            <span class="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide border border-emerald-200 dark:border-emerald-500/20">
                                 <i class="fa-brands fa-whatsapp text-[10px]"></i> Chat
                             </span>
                         </a>
                         @else
-                        <p class="text-slate-400 dark:text-slate-500 text-sm font-medium">-</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">-</p>
                         @endif
                     </div>
                 </div>
@@ -101,13 +101,13 @@
                         <i class="fa-solid fa-envelope"></i>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Email Resmi</p>
+                        <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">Email Resmi</p>
                         @if(!empty($site_settings['village_email']))
                         <a href="mailto:{{ $site_settings['village_email'] }}" class="text-slate-800 dark:text-slate-200 font-semibold text-sm hover:text-primary-700 dark:hover:text-primary-400 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200 break-all inline-flex items-center py-2 min-h-10 rounded-md px-1 -ml-1">
                             {{ $site_settings['village_email'] }}
                         </a>
                         @else
-                        <p class="text-slate-400 dark:text-slate-500 text-sm font-medium">-</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">-</p>
                         @endif
                     </div>
                 </div>
@@ -118,7 +118,7 @@
                         <i class="fa-regular fa-clock"></i>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Jam Operasional Pelayanan</p>
+                        <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">Jam Operasional Pelayanan</p>
                         <p class="text-slate-800 dark:text-slate-200 font-semibold text-sm">Senin – Jumat, 08.00 – 16.00 WITA</p>
                     </div>
                 </div>
@@ -200,7 +200,7 @@
                     @else
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-slate-300 dark:text-slate-600 p-6 text-center">
                         <i class="fa-solid fa-map-location-dot text-7xl mb-4 opacity-30"></i>
-                        <p class="font-bold text-slate-400 dark:text-slate-500">Peta belum dikonfigurasi</p>
+                        <p class="font-bold text-slate-500 dark:text-slate-400">Peta belum dikonfigurasi</p>
                         <p class="text-sm text-slate-300 dark:text-slate-600 mt-1">Tambahkan nama kelurahan di pengaturan untuk mengaktifkan peta.</p>
                     </div>
                     @endif
