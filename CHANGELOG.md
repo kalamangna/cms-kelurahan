@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.7.3] - 2026-12-28
+
+### Diperbaiki
+- **Jarak & Struktur Wrapper Beranda (`home.blade.php`)**: Memindahkan `<x-public-info-widget />` dan section **Sinergi Program** ke luar wrapper `<div>` **Galeri** (menjaga lightbox modal di dalam `x-data` galeri) agar tombol **Semua Galeri** memiliki padding bawah normal sebelum **Informasi Terkini** dan menghilangkan *double padding* sebelum footer.
+
 ## [1.7.2] - 2026-12-28
 
 ### Diperbaiki
