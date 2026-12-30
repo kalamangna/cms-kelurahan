@@ -20,10 +20,12 @@ return [
     'date' => ':attribute bukan tanggal yang valid.',
     'date_format' => ':attribute tidak cocok dengan format :format.',
     'different' => ':attribute dan :other harus berbeda.',
+    'dimensions' => 'Dimensi gambar :attribute tidak valid.',
     'digits' => ':attribute harus :digits digit.',
     'digits_between' => ':attribute harus antara :min dan :max digit.',
     'email' => ':attribute harus alamat email yang valid.',
     'exists' => ':attribute yang dipilih tidak valid.',
+    'file' => ':attribute harus berupa file.',
     'filled' => 'Bidang :attribute wajib diisi.',
     'image' => ':attribute harus berupa gambar.',
     'in' => ':attribute yang dipilih tidak valid.',
@@ -36,6 +38,7 @@ return [
         'array' => ':attribute tidak boleh lebih dari :max item.',
     ],
     'mimes' => ':attribute harus berupa file tipe: :values.',
+    'mimetypes' => ':attribute harus berupa file tipe: :values.',
     'min' => [
         'numeric' => ':attribute harus minimal :min.',
         'file' => ':attribute harus minimal :min kilobita.',
@@ -58,6 +61,7 @@ return [
     'string' => ':attribute harus berupa string.',
     'timezone' => ':attribute harus zona waktu yang valid.',
     'unique' => ':attribute sudah ada sebelumnya.',
+    'uploaded' => ':attribute gagal diunggah.',
     'url' => 'Format :attribute tidak valid.',
 
     'attributes' => [

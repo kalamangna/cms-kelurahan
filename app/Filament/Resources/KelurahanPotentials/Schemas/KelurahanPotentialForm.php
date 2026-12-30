@@ -39,10 +39,13 @@ class KelurahanPotentialForm
                             ->required()
                             ->columnSpanFull(),
                         FileUpload::make('image')->label('Foto Pendukung')
-                            ->helperText('Unggah foto potensi kelurahan. Maksimal 2 MB.')
+                            ->helperText('Unggah foto format JPG, PNG, atau WebP. Maksimal 2 MB.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                            ->validationMessages([
+                                'mimetypes' => 'Foto pendukung harus berformat JPG, PNG, atau WebP.',
+                            ])
                             ->imageResizeTargetWidth(1000)
                             ->maxSize(2048)
                             ->nullable()

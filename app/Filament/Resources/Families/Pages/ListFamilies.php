@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Families\Pages;
 
 use App\Filament\Resources\Families\FamilyResource;
+use App\Helpers\ImportMergeHelper;
 use App\Models\Family;
 use App\Models\Lingkungan;
 use App\Models\StatisticCategory;
@@ -11,6 +12,7 @@ use Filament\Actions\CreateAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Support\Facades\DB;
@@ -48,6 +50,10 @@ class ListFamilies extends ListRecords
                         ])
                         ->required()
                         ->directory('temp'),
+                    Toggle::make('keep_existing_on_blank')
+                        ->label('Pertahankan data lama jika kolom kosong')
+                        ->helperText('Saat memperbarui No KK yang sudah ada, kolom yang tidak tersedia atau kosong di Excel tidak akan menimpa data yang sudah terisi.')
+                        ->default(true),
                 ])
                 ->action(function (array $data) {
                     // BUG-C6 Fix: Proteksi memory untuk file Excel besar
@@ -73,6 +79,7 @@ class ListFamilies extends ListRecords
                     }
 
                     $selectedLingkunganId = $data['lingkungan_id'] ?? null;
+                    $keepExistingOnBlank = (bool) ($data['keep_existing_on_blank'] ?? true);
 
                     if (! file_exists($filePath)) {
                         Notification::make()->title('File tidak ditemukan. Path: '.$filePath)->danger()->send();
@@ -302,6 +309,61 @@ class ListFamilies extends ListRecords
                                 'notes' => $colNotes !== false ? (in_array(trim($row[$colNotes]), ['-', '--', '---', 'null', 'none', '/'], true) ? null : trim($row[$colNotes])) : null,
                             ];
 
+                            $columnMap = [
+                                'head_name' => $colHeadName,
+                                'head_nik' => $colHeadNik,
+                                'address' => $colAddress,
+                                'address_matches_kk' => $colMatchesKk,
+                                'assistance_type' => $colBansos,
+                                'family_member_count' => $colMemberCount,
+                                'building_type' => $colBuildingType,
+                                'ownership_status' => $colOwnership,
+                                'ownership_proof' => $colProof,
+                                'floor_area' => $colFloorArea,
+                                'floor_material' => $colFloorMat,
+                                'wall_material' => $colWallMat,
+                                'roof_material' => $colRoofMat,
+                                'floor_condition' => $colFloorCond,
+                                'wall_condition' => $colWallCond,
+                                'roof_condition' => $colRoofCond,
+                                'toilet_facility' => $colToilet,
+                                'closet_type' => $colCloset,
+                                'feces_disposal' => $colFeces,
+                                'water_source' => $colWater,
+                                'lighting_source' => $colLight,
+                                'electricity_power_meter_1' => $colPlnPower1,
+                                'electricity_power_meter_2' => $colPlnPower2,
+                                'electricity_power_meter_3' => $colPlnPower3,
+                                'electricity_id' => $colPlnId,
+                                'electricity_cost' => $colPlnCost,
+                                'internet_cost' => $colNetCost,
+                                'photo_front' => $colPhotoFront,
+                                'photo_living_room' => $colPhotoLiving,
+                                'photo_bathroom' => $colPhotoBath,
+                                'photo_kk' => $colPhotoKk,
+                                'gas_3kg_count' => $colGas3,
+                                'gas_5kg_count' => $colGas5,
+                                'refrigerator_count' => $colFridge,
+                                'ac_count' => $colAc,
+                                'jewelry_count' => $colGold,
+                                'computer_count' => $colComp,
+                                'motorcycle_count' => $colMotor,
+                                'motorcycle_value' => $colMotorVal,
+                                'car_count' => $colCar,
+                                'car_value' => $colCarVal,
+                                'other_land_count' => $colLand,
+                                'other_land_value' => $colLandVal,
+                                'other_building_count' => $colBld,
+                                'other_building_value' => $colBldVal,
+                                'cow_count' => $colCow,
+                                'goat_count' => $colGoat,
+                                'buffalo_count' => $colBuffalo,
+                                'rental_estimate' => $colRentalEstimate,
+                                'rental_free_estimate' => $colRentalFree,
+                                'rental_contract_value' => $colRentalContract,
+                                'notes' => $colNotes,
+                            ];
+
                             $family = Family::withTrashed()->where('kk_number', $kkNumber)->first();
                             if ($family) {
                                 // Preserve existing photos if not supplied in import file
@@ -318,7 +380,11 @@ class ListFamilies extends ListRecords
                                     unset($dataToSave['photo_kk']);
                                 }
 
-                                $family->fill($dataToSave);
+                                $updateData = $keepExistingOnBlank
+                                    ? ImportMergeHelper::filterUpdateAttributes($dataToSave, $columnMap, $row, ['family_member_count'])
+                                    : $dataToSave;
+
+                                $family->fill($updateData);
                                 if ($family->trashed()) {
                                     $family->restore();
                                 }

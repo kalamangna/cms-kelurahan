@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Citizens\Pages;
 
 use App\Filament\Resources\Citizens\CitizenResource;
+use App\Helpers\ImportMergeHelper;
 use App\Models\Citizen;
 use App\Models\Family;
 use App\Models\Lingkungan;
@@ -12,6 +13,7 @@ use Filament\Actions\CreateAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Support\Facades\DB;
@@ -51,6 +53,10 @@ class ListCitizens extends ListRecords
                         ])
                         ->required()
                         ->directory('temp'),
+                    Toggle::make('keep_existing_on_blank')
+                        ->label('Pertahankan data lama jika kolom kosong')
+                        ->helperText('Saat memperbarui NIK yang sudah ada, kolom yang tidak tersedia atau kosong di Excel tidak akan menimpa data yang sudah terisi.')
+                        ->default(true),
                 ])
                 ->action(function (array $data) {
                     // BUG-C6 Fix: Proteksi memory untuk file Excel besar
@@ -76,6 +82,7 @@ class ListCitizens extends ListRecords
                     }
 
                     $selectedLingkunganId = $data['lingkungan_id'] ?? null;
+                    $keepExistingOnBlank = (bool) ($data['keep_existing_on_blank'] ?? true);
 
                     if (! file_exists($filePath)) {
                         Notification::make()->title('File tidak ditemukan. Path: '.$filePath)->danger()->send();
@@ -323,9 +330,64 @@ class ListCitizens extends ListRecords
                                 'citizenship_status' => $colStatus !== false ? $this->parseCitizenshipStatus($row[$colStatus]) : null,
                                 'status' => 'Aktif',
                             ];
+                            $columnMap = [
+                                'kk_order' => $colKkOrder,
+                                'name' => $colName,
+                                'domicile_address_type' => $colDomicileType,
+                                'gender' => $colGender,
+                                'date_of_birth' => $colDob,
+                                'marital_status' => $colMarital,
+                                'family_relation' => $colRelation,
+                                'school_participation' => $colSchool,
+                                'education_level' => $colEduLevel,
+                                'education' => $colEduLevel,
+                                'bpjs_status' => $colBpjs,
+                                'pip_status' => $colPip,
+                                'has_income' => $colHasIncome,
+                                'job' => $colJob,
+                                'job_status' => $colJobStatus,
+                                'income_salary' => $colIncSalary,
+                                'income_allowance' => $colIncAllow,
+                                'income_food' => $colIncFood,
+                                'income_honor' => $colIncHonor,
+                                'income_overtime' => $colIncOver,
+                                'income_other' => $colIncOther,
+                                'income_business' => $colIncBus,
+                                'income_passive' => $colIncPass,
+                                'disability_physical' => $colDisPhys,
+                                'disability_mental' => $colDisMent,
+                                'disability_intellectual' => $colDisIntel,
+                                'disability_blind' => $colDisBlind,
+                                'disability_deaf' => $colDisDeaf,
+                                'disability_speech' => $colDisSpeech,
+                                'illness_hypertension' => $colIllHyper,
+                                'illness_rheumatic' => $colIllRheu,
+                                'illness_asthma' => $colIllAsthma,
+                                'illness_heart' => $colIllHeart,
+                                'illness_diabetes' => $colIllDiab,
+                                'illness_tbc' => $colIllTbc,
+                                'illness_stroke' => $colIllStroke,
+                                'illness_cancer' => $colIllCancer,
+                                'illness_kidney' => $colIllKidney,
+                                'illness_hemophilia' => $colIllHemo,
+                                'illness_hiv' => $colIllHiv,
+                                'illness_cholesterol' => $colIllChol,
+                                'illness_liver' => $colIllLiver,
+                                'illness_thalassemia' => $colIllThal,
+                                'illness_leukemia' => $colIllLeuk,
+                                'illness_alzheimer' => $colIllAlz,
+                                'illness_other' => $colIllOther,
+                                'has_digital_wallet' => $colWallet,
+                                'citizenship_status' => $colStatus,
+                            ];
+
                             $citizen = Citizen::withTrashed()->where('nik', $nik)->first();
                             if ($citizen) {
-                                $citizen->fill($dataToSave);
+                                $updateData = $keepExistingOnBlank
+                                    ? ImportMergeHelper::filterUpdateAttributes($dataToSave, $columnMap, $row, ['status'])
+                                    : $dataToSave;
+
+                                $citizen->fill($updateData);
                                 if ($citizen->trashed()) {
                                     $citizen->restore();
                                 }

@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.7.4] - 2026-12-30
+
+### Ditambahkan
+- **Mode *Merge* Impor Excel Keluarga & Penduduk (`ImportMergeHelper`, `ListFamilies`, `ListCitizens`)**: Menambahkan toggle **Pertahankan data lama jika kolom kosong** (aktif bawaan) pada modal `Import Excel` agar pembaruan berdasarkan `No KK`/`NIK` melewati kolom yang tidak ada atau sel kosong di Excel tanpa menimpa data lama admin (termasuk mencegah reset angka ke `0`, `null`, `family_member_count`, dan `status`). Dilengkapi unit test `ImportMergeHelperTest`.
+
+### Diperbaiki
+- **Pesan Validasi Unggahan Berkas Bahasa Indonesia (`lang/id/validation.php`, `KelurahanPotentialForm.php`)**: Menambahkan terjemahan `mimetypes`, `file`, `uploaded`, dan `dimensions` agar pesan kesalahan tidak tampil mentah sebagai `validation.mimetypes`, serta memperjelas pesan dan petunjuk format foto (`JPG, PNG, atau WebP`, maksimal `2 MB`) pada unggahan foto Potensi Kelurahan.
+
 ## [1.7.3] - 2026-12-28
 
 ### Diperbaiki
