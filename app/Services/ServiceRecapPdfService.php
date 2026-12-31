@@ -79,6 +79,49 @@ class ServiceRecapPdfService
         return self::MODULES[$module]['permission'] ?? '';
     }
 
+    /**
+     * Membentuk nama berkas PDF rekap berbahasa Indonesia yang konsisten dengan surat layanan.
+     */
+    public static function buildFilename(string $module, ?string $startDate = null, ?string $endDate = null, bool $signed = false): string
+    {
+        $base = match ($module) {
+            'service-requests' => 'rekap-permohonan-layanan',
+            'complaints' => 'rekap-pengaduan-warga',
+            'information-requests' => 'rekap-permohonan-informasi-ppid',
+            'service-surveys' => 'rekap-survei-ikm',
+            'guest-books' => 'rekap-buku-tamu',
+            default => 'rekap-'.Str::slug($module),
+        };
+
+        $startCode = self::formatDateCode($startDate);
+        $endCode = self::formatDateCode($endDate);
+
+        $datePart = match (true) {
+            $startCode !== null && $endCode !== null && $startCode === $endCode => $startCode,
+            $startCode !== null && $endCode !== null => "{$startCode}-{$endCode}",
+            $startCode !== null => $startCode,
+            $endCode !== null => $endCode,
+            default => now()->format('Ymd'),
+        };
+
+        $suffix = $signed ? '-tte' : '';
+
+        return "{$base}-{$datePart}{$suffix}.pdf";
+    }
+
+    private static function formatDateCode(?string $value): ?string
+    {
+        if (! is_string($value) || trim($value) === '') {
+            return null;
+        }
+
+        try {
+            return Carbon::parse(trim($value))->format('Ymd');
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
     public function canAccess(string $module, ?User $user): bool
     {
         if (! $user || ! self::isValidModule($module)) {
@@ -175,12 +218,9 @@ class ServiceRecapPdfService
             ->setPaper('a4', 'landscape')
             ->output();
 
-        $slug = Str::slug($module);
-        $dateSuffix = now()->format('Ymd');
-
         return [
             'binary' => $binary,
-            'filename' => "rekap-{$slug}-{$dateSuffix}.pdf",
+            'filename' => self::buildFilename($module, $viewData['startDateRaw'], $viewData['endDateRaw']),
             'total' => $total,
         ];
     }

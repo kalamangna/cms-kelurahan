@@ -441,8 +441,8 @@ class LetterDocumentService
     {
         $request->loadMissing('service');
 
-        $serviceSlug = Str::limit(Str::slug((string) ($request->service?->title ?? 'surat')), 60, '') ?: 'surat';
-        $nameSlug = Str::limit(Str::slug((string) ($request->name ?? 'pemohon')), 40, '') ?: 'pemohon';
+        $serviceSlug = trim(Str::limit(Str::slug((string) ($request->service?->title ?? 'surat')), 60, ''), '-') ?: 'surat';
+        $nameSlug = trim(Str::limit(Str::slug((string) ($request->name ?? 'pemohon')), 40, ''), '-') ?: 'pemohon';
         $dateCode = ($request->letter_date ?? $request->signed_at ?? now())->format('Ymd');
 
         if ($type === 'draft') {

@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.10.2] - 2026-12-31
+
+### Diubah
+- **Nama Berkas PDF Rekap & Surat (`ServiceRecapPdfService`, `ServiceRecapPdfController`, `LetterDocumentService`)**: Mengganti slug modul Inggris pada nama unduhan rekap menjadi bahasa Indonesia beserta rentang tanggal dan akhiran `-tte` sebelum `.pdf`, serta memangkas tanda hubung berlebih hasil `Str::limit()` pada nama surat layanan.
+
 ## [1.10.1] - 2026-12-31
 
 ### Diubah

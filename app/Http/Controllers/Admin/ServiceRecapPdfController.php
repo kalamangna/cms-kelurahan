@@ -7,7 +7,6 @@ use App\Models\ServiceRecapDocument;
 use App\Services\ServiceRecapPdfService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Str;
 use OverflowException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -55,9 +54,13 @@ class ServiceRecapPdfController extends Controller
         $fullPath = $this->recapService->resolveSignedPdfPath($recapDocument);
         abort_if($fullPath === null, 404);
 
-        $slug = Str::slug($recapDocument->module);
-        $dateSuffix = $recapDocument->signed_at?->format('Ymd') ?? now()->format('Ymd');
-        $filename = "rekap-{$slug}-tte-{$dateSuffix}.pdf";
+        $filters = is_array($recapDocument->filters) ? $recapDocument->filters : [];
+        $filename = ServiceRecapPdfService::buildFilename(
+            $recapDocument->module,
+            isset($filters['start_date']) ? (string) $filters['start_date'] : null,
+            isset($filters['end_date']) ? (string) $filters['end_date'] : null,
+            true
+        );
 
         return response()->file($fullPath, [
             'Content-Type' => 'application/pdf',
