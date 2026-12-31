@@ -230,10 +230,7 @@
         $resolvedRegency = $regencyName ?? ($settings['regency_name'] ?? '');
         $resolvedDistrict = $districtName ?? ($settings['district_name'] ?? '');
         $resolvedVillage = $villageName ?? ($settings['village_name'] ?? 'Kelurahan');
-        $headerAddress = implode(', ', array_filter([
-            trim((string) ($settings['village_address'] ?? '')),
-            trim((string) ($settings['village_postal_code'] ?? '')) !== '' ? 'Kode Pos '.trim((string) $settings['village_postal_code']) : '',
-        ], fn (string $item): bool => $item !== ''));
+        $headerAddress = \App\Helpers\AddressHelper::formatShort($settings);
         $headerContacts = array_values(array_filter([
             $headerAddress,
             trim((string) ($settings['village_email'] ?? '')),

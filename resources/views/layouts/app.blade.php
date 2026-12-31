@@ -22,11 +22,6 @@
         $cleanVillage = trim((string) preg_replace('/^(?:Desa|Kelurahan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
         $cleanDistrict = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', trim((string) ($site_settings['district_name'] ?? '')))));
         $cleanRegency = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', trim((string) ($site_settings['regency_name'] ?? '')))));
-        $footerLocation = implode(', ', array_values(array_filter([
-            $cleanVillage !== '' ? "Kelurahan {$cleanVillage}" : null,
-            $cleanDistrict !== '' ? "Kecamatan {$cleanDistrict}" : null,
-            $cleanRegency !== '' ? "Kabupaten {$cleanRegency}" : null,
-        ]))) ?: 'Pemerintah Kelurahan';
 
         $rawTitle = trim(html_entity_decode(strip_tags((string) $__env->yieldContent('title')), ENT_QUOTES, 'UTF-8'));
         $rawDescription = trim(html_entity_decode(strip_tags((string) $__env->yieldContent('meta_description')), ENT_QUOTES, 'UTF-8'));
@@ -174,8 +169,8 @@
                     "@type": "PostalAddress",
                     "streetAddress": "{{ $site_settings['village_address'] ?? '' }}",
                     "addressLocality": "{{ $site_settings['district_name'] ?? '' }}",
-                    "addressRegion": "{{ $site_settings['regency_name'] ?? '' }}",@if(!empty($site_settings['village_postal_code']))
-                    "postalCode": "{{ $site_settings['village_postal_code'] }}",@endif
+                    "addressRegion": "{{ $site_settings['regency_name'] ?? '' }}",@if(trim((string) ($site_settings['village_postal_code'] ?? '')) !== '')
+                    "postalCode": "{{ trim((string) $site_settings['village_postal_code']) }}",@endif
                     "addressCountry": "ID"
                 },
                 "telephone": "{{ $site_settings['village_phone'] ?? '' }}",
@@ -185,7 +180,7 @@
                     $site_settings['social_youtube'] ?? null,
                     $site_settings['social_tiktok'] ?? null,
                 ])), JSON_UNESCAPED_SLASHES) !!},
-                "hasMap": "https://maps.google.com/maps?q={{ urlencode('Kelurahan ' . $vName . ' Kecamatan ' . $distName . ' Kabupaten ' . $regName) }}"@if($officeFacility),
+                "hasMap": "{{ is_numeric($officeFacility?->latitude) && is_numeric($officeFacility?->longitude) ? 'https://www.google.com/maps/search/?api=1&query=' . ((float) $officeFacility->latitude) . ',' . ((float) $officeFacility->longitude) : 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim(implode(' ', array_filter([$vName !== '' ? 'Kelurahan ' . $vName : '', $distName !== '' ? 'Kecamatan ' . $distName : '', $regName !== '' ? 'Kabupaten ' . $regName : ''])))) }}"@if($officeFacility),
                 "geo": {
                     "@type": "GeoCoordinates",
                     "latitude": "{{ $officeFacility->latitude }}",
@@ -427,16 +422,31 @@
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-primary-700 focus:text-white focus:text-sm focus:font-bold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-400">
         Lewati ke konten utama
     </a>
+    @php
+        $contactEmail = trim((string) ($site_settings['village_email'] ?? ''));
+        $contactEmailValid = $contactEmail !== '' && filter_var($contactEmail, FILTER_VALIDATE_EMAIL) !== false;
+        $contactPhone = trim((string) ($site_settings['village_phone'] ?? ''));
+        $contactPhoneHref = preg_replace('/[^\d+]/', '', $contactPhone) ?? '';
+    @endphp
     <!-- Top Bar -->
     <div class="bg-slate-950 dark:bg-black text-slate-400 py-2 hidden md:block border-b border-transparent dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4 text-[11px] font-bold uppercase tracking-widest">
             <div class="flex gap-4 lg:gap-8 min-w-0">
                 <span class="flex items-center gap-2 min-w-0">
-                    <i class="fa-solid fa-location-dot text-primary-500 shrink-0" aria-hidden="true"></i>
-                    <span class="truncate">{{ !empty($site_settings['village_address']) ? $site_settings['village_address'] : '-' }}</span>
+                    <i class="fa-solid fa-envelope text-primary-500 shrink-0" aria-hidden="true"></i>
+                    @if($contactEmailValid)
+                        <a href="mailto:{{ $contactEmail }}" title="{{ $contactEmail }}" class="truncate normal-case tracking-normal hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">{{ $contactEmail }}</a>
+                    @else
+                        <span class="truncate normal-case tracking-normal" @if($contactEmail !== '') title="{{ $contactEmail }}" @endif>{{ $contactEmail !== '' ? $contactEmail : '-' }}</span>
+                    @endif
                 </span>
                 <span class="flex items-center gap-2 shrink-0 whitespace-nowrap">
-                    <i class="fa-solid fa-phone text-primary-500 shrink-0" aria-hidden="true"></i> {{ !empty($site_settings['village_phone']) ? $site_settings['village_phone'] : '-' }}
+                    <i class="fa-solid fa-phone text-primary-500 shrink-0" aria-hidden="true"></i>
+                    @if($contactPhoneHref !== '')
+                        <a href="tel:{{ $contactPhoneHref }}" class="hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">{{ $contactPhone }}</a>
+                    @else
+                        <span>-</span>
+                    @endif
                 </span>
             </div>
             <div class="flex gap-4 items-center shrink-0 whitespace-nowrap">
@@ -822,13 +832,30 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
                             <img class="h-8 w-auto" src="{{ asset('img/sinjai.webp') }}" alt="Logo Kabupaten Sinjai" width="32" height="32">
                         </div>
                         <div>
-                            <h3 class="text-lg font-heading font-bold tracking-tight">{{ $site_settings['village_name'] ?? 'Website Kelurahan' }}</h3>
+                            <h2 class="text-lg font-heading font-bold tracking-tight">{{ $site_settings['village_name'] ?? 'Website Kelurahan' }}</h2>
                             <p class="text-[11px] uppercase tracking-widest text-primary-500 font-bold">Portal Resmi Kelurahan</p>
                         </div>
                     </div>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-8 font-medium max-w-sm">
-                        Portal Informasi dan Layanan Digital {{ $footerLocation }}.
-                    </p>
+                    @php
+                        $footerStreet = trim((string) ($site_settings['village_address'] ?? ''));
+                        $footerRegion = \App\Helpers\AddressHelper::formatRegion($site_settings);
+                        $hasFooterAddress = $footerStreet !== '' || $footerRegion !== '';
+                    @endphp
+                    @if($hasFooterAddress)
+                    <address class="not-italic flex items-start gap-2.5 text-sm leading-relaxed max-w-sm mb-6">
+                        <i class="fa-solid fa-location-dot text-primary-400 text-xs mt-1 flex-shrink-0" aria-hidden="true"></i>
+                        <span class="min-w-0 break-words">
+                            @if($footerStreet !== '')
+                                <span class="block text-slate-200 font-medium">{{ $footerStreet }}</span>
+                                @if($footerRegion !== '')
+                                    <span class="block text-slate-400 text-xs mt-0.5">{{ $footerRegion }}</span>
+                                @endif
+                            @else
+                                <span class="block text-slate-200 font-medium">{{ $footerRegion }}</span>
+                            @endif
+                        </span>
+                    </address>
+                    @endif
                     <div class="flex gap-3">
                         @if(!empty($site_settings['social_facebook']))
                         <a href="{{ $site_settings['social_facebook'] }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook resmi kelurahan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-500 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-200 active:scale-95" title="Facebook">
@@ -876,26 +903,28 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
                 <!-- Kontak -->
                 <div class="lg:col-span-2">
                     <h2 class="text-xs font-black uppercase tracking-widest mb-6 text-primary-400">Kontak Kami</h2>
-                    <ul class="space-y-4 text-sm text-slate-300 font-medium">
-                        <li class="flex items-center gap-3">
-                            <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-location-dot text-primary-400 text-xs" aria-hidden="true"></i>
-                            </span>
-                            <span>{{ implode(', ', array_filter([trim((string) ($site_settings['village_address'] ?? '')), !empty($site_settings['village_postal_code']) ? 'Kode Pos ' . trim((string) $site_settings['village_postal_code']) : ''])) ?: '-' }}</span>
-                        </li>
-                        <li class="flex items-center gap-3">
+                    <ul class="space-y-2 sm:space-y-4 text-sm text-slate-300 font-medium">
+                        <li class="flex items-center gap-3 min-w-0">
                             <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
                                 <i class="fa-solid fa-envelope text-primary-400 text-xs" aria-hidden="true"></i>
                             </span>
-                            <span class="truncate">{{ $site_settings['village_email'] ?? '-' }}</span>
+                            @if($contactEmailValid)
+                                <a href="mailto:{{ $contactEmail }}" title="{{ $contactEmail }}" class="min-w-0 inline-flex items-center min-h-10 sm:min-h-0 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm"><span class="truncate">{{ $contactEmail }}</span></a>
+                            @else
+                                <span class="min-w-0 truncate" @if($contactEmail !== '') title="{{ $contactEmail }}" @endif>{{ $contactEmail !== '' ? $contactEmail : '-' }}</span>
+                            @endif
                         </li>
-                        <li class="flex items-center gap-3">
+                        <li class="flex items-center gap-3 min-w-0">
                             <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
                                 <i class="fa-solid fa-phone text-primary-400 text-xs" aria-hidden="true"></i>
                             </span>
-                            <span>{{ $site_settings['village_phone'] ?? '-' }}</span>
+                            @if($contactPhoneHref !== '')
+                                <a href="tel:{{ $contactPhoneHref }}" class="inline-flex items-center min-h-10 sm:min-h-0 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">{{ $contactPhone }}</a>
+                            @else
+                                <span>-</span>
+                            @endif
                         </li>
-                        <li class="mt-5 pt-5 border-t border-white/5">
+                        <li class="mt-4 sm:mt-5 pt-5 border-t border-white/5">
                             <div class="flex items-start gap-3">
                                 <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                                     <i class="fa-regular fa-clock text-primary-400 text-xs" aria-hidden="true"></i>

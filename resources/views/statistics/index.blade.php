@@ -1215,7 +1215,7 @@ async function exportTableExcel(tableId, categoryName, villageName) {
         'regencyName' => trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', trim((string) ($site_settings['regency_name'] ?? '')))),
         'districtName' => trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', trim((string) ($site_settings['district_name'] ?? '')))),
         'villageName' => trim((string) preg_replace('/^(?:Desa|Kelurahan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? '')))),
-        'address' => trim((string) ($site_settings['village_address'] ?? '')),
+        'address' => \App\Helpers\AddressHelper::formatShort($site_settings),
         'email' => trim((string) ($site_settings['village_email'] ?? '')),
         'website' => (string) preg_replace('/^www\./i', '', (string) (parse_url(url('/'), PHP_URL_HOST) ?: '')),
         'logoUrl' => file_exists(public_path('img/sinjai.png')) ? asset('img/sinjai.png') : (! empty($site_settings['site_logo']) ? asset('storage/' . ltrim((string) $site_settings['site_logo'], '/')) : null),
