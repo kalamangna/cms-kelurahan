@@ -362,6 +362,7 @@ class FamilyForm
                                     ->contained(false)
                                     ->schema([
                                         CheckboxList::make('assistance_type')->label('Jenis Bantuan Sosial Diterima')
+                                            ->columns(['default' => 1, 'sm' => 2])
                                             ->options([
                                                 'PKH' => 'PKH (Program Keluarga Harapan)',
                                                 'BPNT / Sembako' => 'BPNT / Sembako',

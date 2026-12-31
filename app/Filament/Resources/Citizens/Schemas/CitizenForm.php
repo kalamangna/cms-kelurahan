@@ -39,8 +39,7 @@ class CitizenForm
                                                 Select::make('family_id')->label('Kartu Keluarga')
                                                     ->placeholder('Pilih Kartu Keluarga')
                                                     ->relationship('family', 'kk_number')
-                                                    ->searchable()
-                                                    ->preload(),
+                                                    ->searchable(),
                                                 TextInput::make('kk_order')->label('Nomor Urut Anggota')
                                                     ->placeholder('1')
                                                     ->numeric(),
@@ -228,6 +227,7 @@ class CitizenForm
                                     ->schema([
                                         CheckboxList::make('disabilities')
                                             ->label('Ragam Penyandang Disabilitas')
+                                            ->columns(['default' => 1, 'sm' => 2])
                                             ->options([
                                                 'physical' => 'Disabilitas Fisik',
                                                 'mental' => 'Disabilitas Mental',

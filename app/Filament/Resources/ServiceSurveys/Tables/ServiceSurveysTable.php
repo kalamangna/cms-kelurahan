@@ -24,17 +24,19 @@ class ServiceSurveysTable
                     ->sortable(),
                 TextColumn::make('gender')
                     ->label('Jenis Kelamin')
-                    ->badge(),
+                    ->badge()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('age')
                     ->label('Usia')
                     ->formatStateUsing(fn (?int $state): string => $state ? "{$state} thn" : '-')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('education')
                     ->label('Pendidikan')
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('occupation')
                     ->label('Pekerjaan')
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('service.title')
                     ->label('Layanan')
                     ->default('Layanan Umum Kantor Kelurahan')

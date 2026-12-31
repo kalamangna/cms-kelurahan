@@ -398,21 +398,39 @@ class ListCitizens extends ListRecords
                             $rowCount++;
                         }
 
-                        // Sync real family member counts based on uploaded citizens
-                        $updatedFamilyIds = array_unique(array_filter($touchedFamilyIds ?? []));
+                        // Hitung ulang jumlah anggota KK secara agregat agar tidak memicu N+1 query dan log audit per baris
+                        $updatedFamilyIds = array_values(array_unique(array_filter($touchedFamilyIds ?? [])));
+                        $countQuery = Citizen::query()
+                            ->selectRaw('family_id, COUNT(*) as total')
+                            ->whereNotNull('family_id')
+                            ->groupBy('family_id');
+
                         if (! empty($updatedFamilyIds)) {
-                            foreach (Family::whereIn('id', $updatedFamilyIds)->get() as $fam) {
-                                $fam->update([
-                                    'family_member_count' => $fam->citizens()->count(),
-                                ]);
+                            $countQuery->whereIn('family_id', $updatedFamilyIds);
+                        }
+
+                        $countsByFamily = $countQuery->toBase()->pluck('total', 'family_id');
+                        $targetFamilyIds = ! empty($updatedFamilyIds)
+                            ? $updatedFamilyIds
+                            : $countsByFamily->keys()->all();
+
+                        foreach (array_chunk($targetFamilyIds, 200) as $chunkIds) {
+                            $caseParts = [];
+                            $bindings = [];
+
+                            foreach ($chunkIds as $familyId) {
+                                $caseParts[] = 'WHEN ? THEN ?';
+                                $bindings[] = (int) $familyId;
+                                $bindings[] = (int) ($countsByFamily[$familyId] ?? 0);
                             }
-                        } else {
-                            // If no specific touched ids tracked, recalculate for all families with citizens
-                            foreach (Family::has('citizens')->get() as $fam) {
-                                $fam->update([
-                                    'family_member_count' => $fam->citizens()->count(),
-                                ]);
-                            }
+
+                            $placeholders = implode(',', array_fill(0, count($chunkIds), '?'));
+                            $bindings = array_merge($bindings, array_map('intval', $chunkIds));
+
+                            DB::update(
+                                'UPDATE families SET family_member_count = CASE id '.implode(' ', $caseParts)." END WHERE id IN ({$placeholders})",
+                                $bindings
+                            );
                         }
 
                         DB::commit();

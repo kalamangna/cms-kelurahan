@@ -221,7 +221,7 @@ class ServiceRequestForm
                                                 }
 
                                                 return new HtmlString(
-                                                    "<a href='".e($wa['url'])."' target='_blank' rel='noopener noreferrer' style='display: inline-flex; align-items: center; min-height: 36px; background-color: ".e($wa['color'])."; color: white; font-weight: 600; padding: 6px 14px; border-radius: 8px; font-size: 12px; margin-top: 4px; text-decoration: none;'>"
+                                                    "<a href='".e($wa['url'])."' target='_blank' rel='noopener noreferrer' style='display: inline-flex; align-items: center; min-height: 44px; background-color: ".e($wa['color'])."; color: white; font-weight: 600; padding: 6px 14px; border-radius: 8px; font-size: 12px; margin-top: 4px; text-decoration: none;'>"
                                                     .'Kirim Pesan WhatsApp</a>'
                                                 );
                                             }),

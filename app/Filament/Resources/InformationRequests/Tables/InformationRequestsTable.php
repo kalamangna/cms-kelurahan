@@ -28,13 +28,15 @@ class InformationRequestsTable
                     ->sortable(),
                 TextColumn::make('applicant_phone')
                     ->label('WhatsApp')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('information_requested')
                     ->label('Informasi Diminta')
                     ->limit(35)
                     ->searchable(),
                 TextColumn::make('delivery_method')
-                    ->label('Pengiriman'),
+                    ->label('Pengiriman')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
@@ -48,7 +50,8 @@ class InformationRequestsTable
                 TextColumn::make('created_at')
                     ->label('Tanggal')
                     ->dateTime('d/m/Y H:i')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('sla_due')
                     ->label('Jatuh Tempo SLA')
                     ->state(function (InformationRequest $record): string {

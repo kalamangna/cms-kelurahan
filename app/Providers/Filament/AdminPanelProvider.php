@@ -75,6 +75,7 @@ class AdminPanelProvider extends PanelProvider
                             color="gray"
                             size="sm"
                             outlined
+                            labeled-from="sm"
                             aria-label="Lihat Website (buka di tab baru)"
                             title="Lihat Website"
                         >

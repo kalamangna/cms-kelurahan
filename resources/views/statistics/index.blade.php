@@ -329,7 +329,7 @@
 
                     {{-- Chart area --}}
                     <div class="relative min-h-[380px]">
-                        <div id="chart-{{ $category->slug }}" class="w-full"></div>
+                        <div id="chart-{{ $category->slug }}" role="img" aria-label="Grafik statistik {{ $category->name }}" class="w-full"></div>
                     </div>
                 </div>
 
@@ -469,7 +469,7 @@
         background-color: #1e293b; /* slate-800 */
     }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script>
     // Muat pustaka ekspor (XLSX & jsPDF) hanya saat tombol ekspor diklik agar tidak memblokir muatan awal halaman
     const _loadedExportScripts = {};
@@ -577,6 +577,15 @@
         return sorted;
     }
 
+    // Escape teks sebelum disisipkan ke innerHTML untuk mencegah XSS
+    const escapeHtml = (value) => String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    const safeColor = (value) => /^#[0-9a-fA-F]{3,8}$/.test(String(value ?? '')) ? String(value) : '#64748b';
+
     // ── Update Dynamic Table DOM ─────────────────────────────────────────────
     window.updateStatTableDOM = function(slug, secondaryKey, selectedYear) {
         const cat = categoryData[slug];
@@ -590,6 +599,7 @@
         const sortedIndicators = sortIndicators(cat, cat.indicators);
         const tableYear = selectedYear ? Number(selectedYear) : (cat.years.length ? Math.max(...cat.years.map(Number)) : new Date().getFullYear());
         const firstUnit = sortedIndicators[0]?.unit || (cat.isCitizens ? 'Jiwa' : 'Keluarga');
+        const safeUnit = escapeHtml(firstUnit);
 
         const secConf = (secondaryKey && secondaryKey !== 'none' && cat.secondaryConfigs) ? cat.secondaryConfigs[secondaryKey] : null;
 
@@ -606,15 +616,15 @@
                 let ths = `<tr class="border-t border-slate-100 dark:border-slate-800 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
                     <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>`;
                 options.forEach((opt, idx) => {
-                    const colColor = colors[idx] || '#64748b';
+                    const colColor = safeColor(colors[idx]);
                     ths += `<th class="text-right px-3 sm:px-4 py-2.5 text-[11px] font-black uppercase tracking-widest whitespace-nowrap leading-tight" style="color: ${colColor}">
-                        ${opt}<br>
-                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">${firstUnit}</span>
+                        ${escapeHtml(opt)}<br>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">${safeUnit}</span>
                     </th>`;
                 });
                 ths += `<th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                     Total<br>
-                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">${firstUnit}</span>
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">${safeUnit}</span>
                 </th></tr>`;
                 thead.innerHTML = ths;
             }
@@ -631,13 +641,13 @@
 
                 tbodyHtml += `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-100 group">
                     <td class="px-3 sm:px-6 md:px-8 py-3.5 font-semibold text-slate-800 dark:text-slate-200 sticky left-0 bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/50 z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] transition-colors text-xs leading-snug">
-                        ${ind.name}
+                        ${escapeHtml(ind.name)}
                     </td>`;
 
                 options.forEach((opt, idx) => {
                     const val = indBreakdown[opt] ?? 0;
                     colSums[opt] += val;
-                    const colColor = colors[idx] || '#64748b';
+                    const colColor = safeColor(colors[idx]);
                     const pctCell = indTotal > 0 ? (Math.round((val / indTotal) * 1000) / 10) : 0;
 
                     tbodyHtml += `<td class="px-3 sm:px-4 py-3.5 text-right whitespace-nowrap">
@@ -658,7 +668,7 @@
                     <td class="px-3 sm:px-6 md:px-8 py-3.5 text-xs text-slate-900 dark:text-slate-100 font-extrabold uppercase tracking-wider sticky left-0 bg-slate-100 dark:bg-slate-800 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)]">Total</td>`;
                 options.forEach((opt, idx) => {
                     const sumVal = colSums[opt] || 0;
-                    const colColor = colors[idx] || '#64748b';
+                    const colColor = safeColor(colors[idx]);
                     const pctCol = grandTotal > 0 ? (Math.round((sumVal / grandTotal) * 1000) / 10) : 0;
 
                     tfootHtml += `<td class="px-3 sm:px-4 py-3.5 text-right text-xs font-black whitespace-nowrap" style="color: ${colColor}">
@@ -683,7 +693,7 @@
                     <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>
                     <th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                         Total<br>
-                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">${firstUnit}</span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">${safeUnit}</span>
                     </th>
                 </tr>`;
             }
@@ -696,7 +706,7 @@
 
                 tbodyHtml += `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-100 group">
                     <td class="px-3 sm:px-6 md:px-8 py-3.5 font-semibold text-slate-800 dark:text-slate-200 sticky left-0 bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/50 z-10 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] transition-colors text-xs leading-snug">
-                        ${ind.name}
+                        ${escapeHtml(ind.name)}
                     </td>
                     <td class="px-3 sm:px-6 md:px-8 py-3.5 text-right text-xs font-extrabold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                         ${valT.toLocaleString('id-ID')}
@@ -890,7 +900,9 @@
                 }
             }
 
-            const colors = filteredIndicators.map((i, idx) => i.color || palette[idx % palette.length]);
+            const colors = (compareYearNum !== null && activeYears.length === 1)
+                ? ['#10b981', '#0ea5e9']
+                : filteredIndicators.map((i, idx) => i.color || palette[idx % palette.length]);
 
             const xCats = (compareYearNum !== null && activeYears.length === 1)
                 ? filteredIndicators.map(i => i.name)
@@ -899,7 +911,7 @@
             const config = {
                 chart: {
                     type: type,
-                    height: '100%',
+                    height: 380,
                     fontFamily: 'Inter, sans-serif',
                     toolbar: { show: true, tools: { download: true, selection: false, zoom: false, zoomin: false, zoomout: false, pan: false, reset: false } }
                 },
@@ -943,7 +955,8 @@
                 tooltip: {
                     theme: isDark ? 'dark' : 'light',
                     y: { formatter: (val, opts) => {
-                        const unit = filteredIndicators[opts.seriesIndex]?.unit || '';
+                        const usePointIndex = activeYears.length === 1 || compareYearNum !== null;
+                        const unit = filteredIndicators[usePointIndex ? opts.dataPointIndex : opts.seriesIndex]?.unit || '';
                         if (showPercent) return val + '%';
                         return val.toLocaleString('id-ID') + (unit ? ' ' + unit : '');
                     }}
@@ -961,7 +974,7 @@
             const colors = filteredIndicators.map((i, idx) => i.color || palette[idx % palette.length]);
 
             const config = {
-                chart: { type: 'donut', height: '100%', fontFamily: 'Inter, sans-serif' },
+                chart: { type: 'donut', height: 380, fontFamily: 'Inter, sans-serif' },
                 colors: colors,
                 labels: filteredIndicators.map(i => i.name),
                 series: values,
@@ -974,7 +987,7 @@
                             show: true,
                             name: { show: true, fontFamily: 'Poppins, sans-serif', fontWeight: 700, fontSize: '13px', color: mutedColor },
                             value: { show: true, fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '22px', color: titleColor,
-                                formatter: (val) => showPercent ? val + '%' : parseInt(val).toLocaleString('id-ID') },
+                                formatter: (val) => showPercent ? val + '%' : Number(val).toLocaleString('id-ID') },
                             total: {
                                 show: true,
                                 label: 'Total (' + latestYear + ')',
@@ -1026,6 +1039,10 @@
                     this.renderActiveChart();
                     this.updateUrl(this.activeTab);
                 });
+
+                new MutationObserver(() => {
+                    this.renderActiveChart();
+                }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
             },
             onCategoryChange(slug) {
                 this.activeTab = slug;

@@ -429,26 +429,52 @@ class ManageSettings extends Page implements HasForms
             ->send();
     }
 
+    /**
+     * Ambil data wilayah JSON dari API dan cache hanya jika respons berhasil.
+     *
+     * @return array<int, array<string, mixed>>|null
+     */
+    private static function fetchWilayahJson(string $cacheKey, string $url): ?array
+    {
+        $cached = Cache::get($cacheKey);
+        if (is_array($cached)) {
+            return $cached;
+        }
+
+        try {
+            $response = Http::timeout(5)->get($url);
+            $data = $response->successful() ? $response->json() : null;
+
+            if (is_array($data) && $data !== []) {
+                Cache::put($cacheKey, $data, 86400);
+
+                return $data;
+            }
+        } catch (\Throwable $e) {
+        }
+
+        return null;
+    }
+
     public static function getProvinces(): array
     {
-        return Cache::remember('provinces_list', 86400, function () {
-            try {
-                $response = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
-                if ($response->successful()) {
-                    $options = [];
-                    foreach ($response->json() as $item) {
-                        $name = Str::title($item['name']);
-                        $options[$name] = $name;
-                    }
-                    asort($options);
+        $provinces = self::fetchWilayahJson(
+            'wilayah_raw_provinces',
+            'https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json'
+        );
 
-                    return $options;
-                }
-            } catch (\Exception $e) {
-            }
-
+        if ($provinces === null) {
             return ['Sulawesi Selatan' => 'Sulawesi Selatan'];
-        });
+        }
+
+        $options = [];
+        foreach ($provinces as $item) {
+            $name = Str::title($item['name']);
+            $options[$name] = $name;
+        }
+        asort($options);
+
+        return $options;
     }
 
     public static function getRegencies(?string $provinceName): array
@@ -457,35 +483,37 @@ class ManageSettings extends Page implements HasForms
             $provinceName = 'Sulawesi Selatan';
         }
 
-        return Cache::remember('regencies_list_'.md5($provinceName), 86400, function () use ($provinceName) {
-            try {
-                $provResponse = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
-                $provId = '73'; // Default Sulsel
-                if ($provResponse->successful()) {
-                    foreach ($provResponse->json() as $p) {
-                        if (strcasecmp($p['name'], $provinceName) === 0) {
-                            $provId = $p['id'];
-                            break;
-                        }
-                    }
+        $provId = '73'; // Default Sulsel
+        $provinces = self::fetchWilayahJson(
+            'wilayah_raw_provinces',
+            'https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json'
+        );
+        if ($provinces !== null) {
+            foreach ($provinces as $p) {
+                if (strcasecmp($p['name'], $provinceName) === 0) {
+                    $provId = $p['id'];
+                    break;
                 }
-
-                $response = Http::timeout(5)->get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
-                if ($response->successful()) {
-                    $options = [];
-                    foreach ($response->json() as $item) {
-                        $name = Str::title($item['name']);
-                        $options[$name] = $name;
-                    }
-                    asort($options);
-
-                    return $options;
-                }
-            } catch (\Exception $e) {
             }
+        }
 
+        $regencies = self::fetchWilayahJson(
+            "wilayah_raw_regencies_{$provId}",
+            "https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json"
+        );
+
+        if ($regencies === null) {
             return ['Sinjai' => 'Sinjai'];
-        });
+        }
+
+        $options = [];
+        foreach ($regencies as $item) {
+            $name = Str::title($item['name']);
+            $options[$name] = $name;
+        }
+        asort($options);
+
+        return $options;
     }
 
     public static function getDistricts(?string $provinceName, ?string $regencyName): array
@@ -494,47 +522,52 @@ class ManageSettings extends Page implements HasForms
             return [];
         }
 
-        return Cache::remember('districts_list_'.md5($provinceName.'_'.$regencyName), 86400, function () use ($provinceName, $regencyName) {
-            try {
-                $provResponse = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
-                $provId = '73';
-                if ($provResponse->successful()) {
-                    foreach ($provResponse->json() as $p) {
-                        if (strcasecmp($p['name'], $provinceName) === 0) {
-                            $provId = $p['id'];
-                            break;
-                        }
-                    }
+        $provId = '73';
+        $provinces = self::fetchWilayahJson(
+            'wilayah_raw_provinces',
+            'https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json'
+        );
+        if ($provinces !== null) {
+            foreach ($provinces as $p) {
+                if (strcasecmp($p['name'], $provinceName) === 0) {
+                    $provId = $p['id'];
+                    break;
                 }
-
-                $regResponse = Http::timeout(5)->get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
-                $regId = '7307';
-                if ($regResponse->successful()) {
-                    foreach ($regResponse->json() as $r) {
-                        $cleanedRegName = preg_replace('/^(kabupaten|kota)\s+/i', '', $regencyName);
-                        $cleanedRName = preg_replace('/^(kabupaten|kota)\s+/i', '', $r['name']);
-                        if (strcasecmp($cleanedRName, $cleanedRegName) === 0) {
-                            $regId = $r['id'];
-                            break;
-                        }
-                    }
-                }
-
-                $response = Http::timeout(5)->get("https://www.emsifa.com/api-wilayah-indonesia/api/districts/{$regId}.json");
-                if ($response->successful()) {
-                    $options = [];
-                    foreach ($response->json() as $item) {
-                        $name = Str::title($item['name']);
-                        $options[$name] = $name;
-                    }
-                    asort($options);
-
-                    return $options;
-                }
-            } catch (\Exception $e) {
             }
+        }
 
+        $regId = '7307';
+        $regencies = self::fetchWilayahJson(
+            "wilayah_raw_regencies_{$provId}",
+            "https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json"
+        );
+        if ($regencies !== null) {
+            $cleanedRegName = preg_replace('/^(kabupaten|kota)\s+/i', '', $regencyName);
+            foreach ($regencies as $r) {
+                $cleanedRName = preg_replace('/^(kabupaten|kota)\s+/i', '', $r['name']);
+                if (strcasecmp($cleanedRName, $cleanedRegName) === 0) {
+                    $regId = $r['id'];
+                    break;
+                }
+            }
+        }
+
+        $districts = self::fetchWilayahJson(
+            "wilayah_raw_districts_{$regId}",
+            "https://www.emsifa.com/api-wilayah-indonesia/api/districts/{$regId}.json"
+        );
+
+        if ($districts === null) {
             return [];
-        });
+        }
+
+        $options = [];
+        foreach ($districts as $item) {
+            $name = Str::title($item['name']);
+            $options[$name] = $name;
+        }
+        asort($options);
+
+        return $options;
     }
 }

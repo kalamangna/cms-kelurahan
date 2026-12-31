@@ -18,13 +18,13 @@ class LingkungansTable
             ->columns([
                 TextColumn::make('name')->label('Nama Lingkungan')->searchable()->sortable(),
                 TextColumn::make('head_name')->label('Kepala Lingkungan')->searchable()->sortable(),
-                TextColumn::make('head_phone')->label('Kontak Dinas')->toggleable(),
-                TextColumn::make('total_rt')->label('RT')->sortable(),
-                TextColumn::make('total_rw')->label('RW')->sortable(),
+                TextColumn::make('head_phone')->label('Kontak Dinas')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('total_rt')->label('RT')->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('total_rw')->label('RW')->sortable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('citizens_count')->label('Jumlah Penduduk')
                     ->counts('citizens')
                     ->sortable(),
-                IconColumn::make('show_public_contacts')->label('Kontak Publik')->boolean()->toggleable(),
+                IconColumn::make('show_public_contacts')->label('Kontak Publik')->boolean()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('geojson')
                     ->label('Status Spasial')
                     ->state(fn ($record) => $record->geojson ? 'Terpetakan' : 'Belum')

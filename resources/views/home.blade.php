@@ -484,7 +484,7 @@
                 </div>
                 <div class="p-5 sm:p-8">
                     <div class="h-80 sm:h-72 relative flex items-center justify-center">
-                        <div id="populationChart" class="w-full h-full {{ ($lakiLakiCount == 0 && $perempuanCount == 0) ? 'hidden' : '' }}"></div>
+                        <div id="populationChart" role="img" aria-label="Grafik demografi penduduk kelurahan" class="w-full h-full {{ ($lakiLakiCount == 0 && $perempuanCount == 0) ? 'hidden' : '' }}"></div>
                         <div id="populationEmptyState" class="{{ ($lakiLakiCount == 0 && $perempuanCount == 0) ? '' : 'hidden' }} w-full">
                             <x-empty-state
                                 icon="fa-solid fa-chart-pie"
@@ -939,6 +939,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     let apexChartsLoaded = false;
+    let apexChartsCallbacks = [];
     let currentPopChart = null;
 
 
@@ -956,13 +957,21 @@ document.addEventListener('DOMContentLoaded', function () {
             callback();
             return;
         }
+        apexChartsCallbacks.push(callback);
         if (apexChartsLoaded) return;
         apexChartsLoaded = true;
 
         const script = document.createElement('script');
         script.src = "https://cdn.jsdelivr.net/npm/apexcharts";
         script.async = true;
-        script.onload = callback;
+        script.onload = function() {
+            const pending = apexChartsCallbacks.splice(0);
+            pending.forEach(cb => cb());
+        };
+        script.onerror = function() {
+            apexChartsLoaded = false;
+            apexChartsCallbacks = [];
+        };
         document.head.appendChild(script);
     }
 
@@ -1088,7 +1097,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 fontWeight: 800,
                                 fontSize: '20px',
                                 color: isDark ? '#f8fafc' : '#0f172a',
-                                formatter: function(val) { return parseInt(val).toLocaleString('id-ID'); }
+                                formatter: function(val) { return Number(val).toLocaleString('id-ID'); }
                             },
                             total: {
                                 show: series.length > 0,
@@ -1152,7 +1161,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
-    observer.observe(document.documentElement, { attributes: true });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 });
 </script>
 @endpush

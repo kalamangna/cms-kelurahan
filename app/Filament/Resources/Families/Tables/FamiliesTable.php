@@ -13,12 +13,14 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class FamiliesTable
 {
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn (Builder $query) => $query->withCount('citizens'))
             ->columns([
                 // ── Kolom utama (selalu tampil) ──────────────────────────────────
                 TextColumn::make('kk_number')
@@ -46,13 +48,13 @@ class FamiliesTable
 
                 TextColumn::make('family_member_count')
                     ->label('Anggota')
-                    ->formatStateUsing(function ($state, Family $record) {
-                        $realCount = $record->citizens()->count();
+                    ->formatStateUsing(function ($state, Family $record): string {
+                        $realCount = (int) ($record->citizens_count ?? 0);
 
                         return $realCount > 0 ? "{$realCount} Jiwa" : "{$state} Jiwa";
                     })
                     ->badge()
-                    ->color(fn (Family $record) => $record->citizens()->count() > 0 ? 'success' : 'gray')
+                    ->color(fn (Family $record): string => (int) ($record->citizens_count ?? 0) > 0 ? 'success' : 'gray')
                     ->sortable(),
 
                 // ── Kolom tambahan (tersembunyi, bisa diaktifkan) ────────────────
