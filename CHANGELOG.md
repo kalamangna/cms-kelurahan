@@ -2,10 +2,15 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.4] - 2027-01-01
+
+### Diperbaiki
+- **Contoh Isian Alamat dan Kode Pos (`ManageSettings`)**: Ganti placeholder `Alamat Kantor` dan `Kode Pos` dengan contoh generik, karena placeholder lama memuat alamat dan kode pos nyata satu wilayah.
+
 ## [1.11.3] - 2027-01-01
 
 ### Diubah
-- **Petunjuk Alamat Kantor (`ManageSettings`)**: Tambah teks bantu pada kolom `Alamat Kantor`: cukup isi jalan dan lingkungan, karena nama kelurahan, kecamatan, dan kabupaten sudah diatur di tab `Identitas Kelurahan`.
+- **Petunjuk Alamat Kantor (`ManageSettings`)**: Tambah teks bantu pada kolom `Alamat Kantor` yang meminta admin mengisi jalan dan lingkungan saja. Admin mengatur nama kelurahan, kecamatan, dan kabupaten di tab `Identitas Kelurahan`.
 
 ## [1.11.2] - 2027-01-01
 
