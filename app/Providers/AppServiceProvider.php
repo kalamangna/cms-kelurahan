@@ -423,7 +423,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Muat statistik pengunjung dan koordinat kantor kelurahan hanya saat layout publik dirender
-        View::composer('layouts.app', function ($view) use ($cacheKey): void {
+        View::composer(['layouts.app', 'pages.kontak'], function ($view) use ($cacheKey): void {
             $visitorStats = Cache::remember($cacheKey('visitor_stats_summary'), 300, function () {
                 try {
                     $todayStr = now()->toDateString();
@@ -459,6 +459,8 @@ class AppServiceProvider extends ServiceProvider
                         })
                         ->whereNotNull('latitude')
                         ->whereNotNull('longitude')
+                        ->orderByRaw("CASE WHEN LOWER(name) LIKE '%kantor kelurahan%' THEN 0 WHEN LOWER(name) LIKE '%kantor%' THEN 1 ELSE 2 END")
+                        ->orderBy('id')
                         ->first();
                 } catch (\Throwable $e) {
                     return null;

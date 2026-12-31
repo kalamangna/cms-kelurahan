@@ -180,7 +180,7 @@
                     $site_settings['social_youtube'] ?? null,
                     $site_settings['social_tiktok'] ?? null,
                 ])), JSON_UNESCAPED_SLASHES) !!},
-                "hasMap": "{{ is_numeric($officeFacility?->latitude) && is_numeric($officeFacility?->longitude) ? 'https://www.google.com/maps/search/?api=1&query=' . ((float) $officeFacility->latitude) . ',' . ((float) $officeFacility->longitude) : 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim(implode(' ', array_filter([$vName !== '' ? 'Kelurahan ' . $vName : '', $distName !== '' ? 'Kecamatan ' . $distName : '', $regName !== '' ? 'Kabupaten ' . $regName : ''])))) }}"@if($officeFacility),
+                "hasMap": {!! json_encode(is_numeric($officeFacility?->latitude) && is_numeric($officeFacility?->longitude) ? 'https://www.google.com/maps/search/?api=1&query=' . ((float) $officeFacility->latitude) . ',' . ((float) $officeFacility->longitude) : 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim(implode(' ', array_filter([$vName !== '' ? 'Kelurahan ' . $vName : '', $distName !== '' ? 'Kecamatan ' . $distName : '', $regName !== '' ? 'Kabupaten ' . $regName : ''])))), JSON_UNESCAPED_SLASHES) !!}@if($officeFacility),
                 "geo": {
                     "@type": "GeoCoordinates",
                     "latitude": "{{ $officeFacility->latitude }}",

@@ -2,6 +2,13 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.7] - 2027-01-01
+
+### Diperbaiki
+- **Koordinat Peta Kontak (`AppServiceProvider`)**: Kirim `$office_facility` ke `pages.kontak` (sebelumnya hanya ke `layouts.app`) agar peta interaktif tampil meski `village_latitude`/`village_longitude` kosong.
+- **Prioritas Kantor Kelurahan (`AppServiceProvider`)**: Prioritaskan fasilitas bernama `kantor kelurahan` pada cache `office_facility_coords` agar pin tidak mengarah ke kantor instansi lain.
+- **URL `hasMap` JSON-LD (`layouts/app`)**: Render URL Google Maps memakai `json_encode` agar query string tidak berubah menjadi `&amp;`.
+
 ## [1.11.6] - 2027-01-01
 
 ### Ditambahkan
