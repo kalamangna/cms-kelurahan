@@ -642,7 +642,7 @@ class ServiceRequestTteTest extends TestCase
         $this->assertArrayNotHasKey('keperluan', $defaultPayload);
 
         $htmlWithoutCitizen = $letterService->renderHtml($serviceRequest);
-        $this->assertStringContainsString('alt="Logo Kabupaten Sinjai"', $htmlWithoutCitizen);
+        $this->assertStringContainsString('alt="Logo Pemerintah Kabupaten Sinjai"', $htmlWithoutCitizen);
         $this->assertStringContainsString('data:image/png;base64,', $htmlWithoutCitizen);
         $this->assertStringContainsString('PEMERINTAH KABUPATEN SINJAI', $htmlWithoutCitizen);
         $this->assertStringContainsString('KECAMATAN BULUPODDO', $htmlWithoutCitizen);
@@ -858,7 +858,7 @@ class ServiceRequestTteTest extends TestCase
         $letterService = app(LetterDocumentService::class);
 
         $tteDraftHtml = $letterService->renderHtml($serviceRequest, false);
-        $this->assertStringContainsString('Draf belum ditandatangani secara elektronik', $tteDraftHtml);
+        $this->assertStringContainsString('Draf belum bertanda tangan elektronik', $tteDraftHtml);
     }
 
     public function test_track_endpoint_returns_rejected_status_and_admin_response(): void

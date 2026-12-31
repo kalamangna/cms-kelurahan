@@ -16,6 +16,7 @@
         .header-table {
             width: 100%;
             border-collapse: collapse;
+            page-break-inside: avoid;
         }
         .header-logo {
             width: 72px;
@@ -61,6 +62,7 @@
         .title-block {
             text-align: center;
             margin: 10px 0 18px 0;
+            page-break-after: avoid;
         }
         .title-block h1 {
             display: inline-block;
@@ -81,6 +83,8 @@
         }
         .content p {
             margin: 0 0 10px 0;
+            orphans: 3;
+            widows: 3;
         }
         .content table {
             width: 100%;
@@ -91,6 +95,8 @@
             padding: 2.5px 4px;
             vertical-align: top;
             line-height: 1.4;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
         .content td p {
             margin: 0;
@@ -131,6 +137,7 @@
             border-collapse: separate;
             border-spacing: 0;
             background-color: #f8fafc;
+            page-break-inside: avoid;
         }
         .specimen-qr-cell {
             width: 76px;
@@ -184,7 +191,8 @@
             padding-top: 20px;
             font-family: Arial, Helvetica, sans-serif;
             font-size: 8.5pt;
-            color: #64748b;
+            line-height: 1.35;
+            color: #475569;
             font-style: italic;
         }
         .footer-note {
@@ -203,24 +211,27 @@
     </style>
 </head>
 <body>
+    @php
+        $resolvedRegency = $regencyName ?? ($settings['regency_name'] ?? '');
+        $resolvedDistrict = $districtName ?? ($settings['district_name'] ?? '');
+        $resolvedVillage = $villageName ?? ($settings['village_name'] ?? 'Kelurahan');
+        $headerContacts = array_values(array_filter([
+            trim((string) ($settings['village_address'] ?? '')),
+            trim((string) ($settings['village_email'] ?? '')),
+            trim((string) ($websiteUrl ?? '')),
+        ], fn (string $item): bool => $item !== ''));
+        $logoAlt = ! empty($resolvedRegency)
+            ? 'Logo Pemerintah Kabupaten '.$resolvedRegency
+            : 'Logo Pemerintah Kelurahan';
+    @endphp
     <table class="header-table">
         <tr>
             @if($logoDataUri)
                 <td class="header-logo">
-                    <img src="{{ $logoDataUri }}" alt="Logo Kabupaten Sinjai">
+                    <img src="{{ $logoDataUri }}" alt="{{ $logoAlt }}">
                 </td>
             @endif
             <td class="header-text">
-                @php
-                    $resolvedRegency = $regencyName ?? ($settings['regency_name'] ?? '');
-                    $resolvedDistrict = $districtName ?? ($settings['district_name'] ?? '');
-                    $resolvedVillage = $villageName ?? ($settings['village_name'] ?? 'Kelurahan');
-                    $headerContacts = array_values(array_filter([
-                        trim((string) ($settings['village_address'] ?? '')),
-                        trim((string) ($settings['village_email'] ?? '')),
-                        trim((string) ($websiteUrl ?? '')),
-                    ], fn (string $item): bool => $item !== ''));
-                @endphp
                 @if(!empty($resolvedRegency))
                     <p class="gov-line">PEMERINTAH KABUPATEN {{ strtoupper($resolvedRegency) }}</p>
                 @endif
@@ -291,7 +302,7 @@
                         <div><strong>{{ $signerPosition }}</strong></div>
                         <div class="draft-signature-space">
                             @if($isGlobalTteEnabled ?? false)
-                                Draf belum ditandatangani secara elektronik
+                                Draf belum bertanda tangan elektronik
                             @endif
                         </div>
                         <div><strong><u>{{ $signerName }}</u></strong></div>

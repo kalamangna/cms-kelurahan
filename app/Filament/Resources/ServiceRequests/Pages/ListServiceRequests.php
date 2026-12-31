@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ServiceRequests\Pages;
 
+use App\Filament\Actions\ServiceRecapAction;
 use App\Filament\Resources\ServiceRequests\ServiceRequestResource;
 use App\Models\Service;
 use App\Models\ServiceRequest;
@@ -20,6 +21,7 @@ class ListServiceRequests extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            ServiceRecapAction::make('service-requests', 'Rekap PDF Layanan'),
             Action::make('exportRegisterPdf')
                 ->label('Unduh Rekap PDF')
                 ->icon('heroicon-o-document-arrow-down')

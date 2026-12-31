@@ -1,43 +1,57 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
     <meta charset="utf-8">
-    <title>Dataset Kependudukan Publik</title>
+    <title>{{ $datasetTitle ?? 'Dataset Kependudukan Kelurahan' }}</title>
     <style>
-        @page { margin: 20px; }
-        body { font-family: sans-serif; font-size: 9px; color: #1e293b; margin: 0; padding: 0; }
-        .header { margin-bottom: 15px; border-bottom: 2px solid #059669; padding-bottom: 8px; }
-        h1 { font-size: 16px; color: #047857; margin: 0 0 4px 0; font-weight: bold; }
-        h2 { font-size: 12px; color: #0f766e; margin: 0 0 4px 0; text-transform: uppercase; }
-        p { margin: 0; color: #64748b; font-size: 9px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; }
-        th { background-color: #059669; color: white; text-align: left; padding: 5px 6px; font-size: 9px; font-weight: bold; word-wrap: break-word; }
-        td { border-bottom: 1px solid #e2e8f0; padding: 5px 6px; font-size: 8.5px; word-wrap: break-word; }
-        tr:nth-child(even) { background-color: #f8fafc; }
-        .footer { font-size: 8px; color: #94a3b8; text-align: right; margin-top: 15px; }
+        @page { margin: 1.2cm 1.2cm 1.6cm 1.2cm; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; line-height: 1.35; color: #111827; margin: 0; padding: 0; }
+        .header { margin-bottom: 12px; border-bottom: 2px solid #111827; padding-bottom: 8px; page-break-after: avoid; }
+        h1 { font-size: 13pt; color: #0f172a; margin: 0 0 3px 0; font-weight: bold; text-transform: uppercase; }
+        h2 { font-size: 10pt; color: #1e293b; margin: 0 0 4px 0; font-weight: bold; text-transform: uppercase; }
+        .meta { margin: 0; color: #475569; font-size: 8pt; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; table-layout: fixed; }
+        thead { display: table-header-group; }
+        tr { page-break-inside: avoid; }
+        th { background-color: #f1f5f9; color: #0f172a; border: 0.8px solid #94a3b8; text-align: left; padding: 5px 6px; font-size: 7.5pt; font-weight: bold; text-transform: uppercase; word-wrap: break-word; overflow-wrap: break-word; }
+        td { border: 0.8px solid #cbd5e1; padding: 4.5px 6px; font-size: 7.5pt; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
+        tbody tr:nth-child(even) td { background-color: #f8fafc; }
+        .text-center { text-align: center; }
+        .empty-row { text-align: center; color: #475569; font-style: italic; padding: 14px; }
+        .footer { position: fixed; bottom: -0.95cm; left: 0; right: 0; border-top: 0.75px solid #cbd5e1; padding-top: 4px; font-size: 7pt; color: #475569; }
+        .footer-table { width: 100%; border-collapse: collapse; margin: 0; table-layout: auto; }
+        .footer-table td { border: none; padding: 0; background: none !important; font-size: 7pt; color: #475569; }
+        .page-number { text-align: right; white-space: nowrap; }
+        .page-number::after { content: "Halaman " counter(page) " dari " counter(pages); }
     </style>
 </head>
 <body>
+    @php
+        $resolvedVillage = trim((string) ($villageName ?? ''));
+        $villageLabel = $resolvedVillage !== ''
+            ? trim((string) preg_replace('/^Kelurahan\s+/iu', '', $resolvedVillage))
+            : 'Kelurahan';
+        $downloadedAt = now()->locale('id')->translatedFormat('d F Y, H:i');
+    @endphp
     <div class="header">
-        <h1>PEMERINTAH KELURAHAN {{ strtoupper($villageName ?? 'Kalamang') }}</h1>
+        <h1>PEMERINTAH KELURAHAN {{ strtoupper($villageLabel) }}</h1>
         <h2>{{ strtoupper($datasetTitle ?? 'DATASET KEPENDUDUKAN KELURAHAN') }}</h2>
-        <p>Portal Open Data Kelurahan {{ $villageName ?? 'Kalamang' }} - Tanggal Unduh: {{ date('d/m/Y H:i') }} (Dianonimkan sesuai UU PDP)</p>
+        <p class="meta">Portal Data Terbuka Kelurahan {{ $villageLabel }} &bull; Waktu unduh: {{ $downloadedAt }}</p>
     </div>
-    
+
     <table>
         <thead>
             <tr>
-                <th style="width: 30px;">No</th>
+                <th class="text-center" style="width: 28px;">No</th>
                 @foreach($activeCols as $col)
                     <th>{{ $citizenColumnMap[$col] ?? ucfirst($col) }}</th>
                 @endforeach
             </tr>
         </thead>
         <tbody>
-            @php $no = 1; @endphp
-            @foreach($citizens as $citizen)
+            @forelse($citizens as $index => $citizen)
             <tr>
-                <td>{{ $no++ }}</td>
+                <td class="text-center">{{ $index + 1 }}</td>
                 @foreach($activeCols as $col)
                     <td>
                         @switch($col)
@@ -60,10 +74,21 @@
                     </td>
                 @endforeach
             </tr>
-            @endforeach
+            @empty
+            <tr>
+                <td colspan="{{ count($activeCols) + 1 }}" class="empty-row">Tidak ada data kependudukan.</td>
+            </tr>
+            @endforelse
         </tbody>
     </table>
-    
-    <div class="footer">Semua data telah dianonimkan sesuai dengan ketentuan UU No. 27 Tahun 2022 tentang Perlindungan Data Pribadi (UU PDP).</div>
+
+    <div class="footer">
+        <table class="footer-table">
+            <tr>
+                <td>Sistem menganonimkan data sesuai UU No. 27 Tahun 2022 tentang Perlindungan Data Pribadi (UU PDP).</td>
+                <td class="page-number"></td>
+            </tr>
+        </table>
+    </div>
 </body>
 </html>

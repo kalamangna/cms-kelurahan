@@ -78,7 +78,7 @@ class AuditLogResource extends Resource
                         'success' => 'created',
                         'warning' => 'updated',
                         'danger' => 'deleted',
-                        'info' => 'login',
+                        'info' => ['login', 'exported_recap'],
                         'gray' => 'logout',
                     ])
                     ->formatStateUsing(fn (string $state): string => match ($state) {
@@ -87,6 +87,7 @@ class AuditLogResource extends Resource
                         'deleted' => 'Dihapus',
                         'login' => 'Masuk',
                         'logout' => 'Keluar',
+                        'exported_recap' => 'Ekspor Rekap',
                         default => ucfirst($state),
                     }),
 

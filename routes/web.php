@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ServiceRecapPdfController;
 use App\Http\Controllers\Admin\ServiceRequestAttachmentController;
 use App\Http\Controllers\Admin\ServiceRequestLetterController;
 use App\Http\Controllers\AgendaController;
@@ -64,6 +65,10 @@ Route::middleware(FilamentAuthenticate::class)->prefix('admin')->group(function 
         ->name('admin.service-request-letters.preview');
     Route::get('/service-request-letters/{serviceRequest}/{type}/download', [ServiceRequestLetterController::class, 'download'])
         ->name('admin.service-request-letters.download');
+    Route::get('/service-recap/signed/{recapDocument}', [ServiceRecapPdfController::class, 'downloadSigned'])
+        ->name('admin.service-recap.signed');
+    Route::get('/service-recap/preview/{module}', ServiceRecapPdfController::class)
+        ->name('admin.service-recap.preview');
 });
 
 Route::get('/kontak', [PageController::class, 'kontak'])->name('kontak');

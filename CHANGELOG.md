@@ -2,6 +2,20 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.10.0] - 2026-12-31
+
+### Ditambahkan
+- **Rekap PDF per Layanan dengan TTE BSrE**: Menambahkan aksi `Rekap PDF Layanan` di `ServiceRequests` (tanpa menghapus rekap register surat lama) serta `Rekap PDF` di `Complaints`, `InformationRequests`, `ServiceSurveys`, dan `GuestBooks` dengan filter rentang tanggal, pratinjau inline A4 landscape (maks. 500 baris), penyamaran data pribadi sesuai UU PDP, indikator SLA PPID dan skor IKM, serta log audit `exported_recap`.
+- **Arsip Multi-Tenant & Verifikasi Rekap TTE**: Menambahkan tabel `service_recap_documents` dengan kolom `kelurahan_id`, model `ServiceRecapDocument` ber-trait `BelongsToKelurahan`, penyimpanan PDF privat per tenant, opsi tanda tangan elektronik BSrE, dan verifikasi QR publik di `/verifikasi/{token}` tanpa data pribadi pemohon.
+
+### Diubah
+- **Format & Penulisan PDF**: Menyelaraskan `service-recap.blade.php` dengan kop surat kelurahan dan penomoran halaman; menambahkan `page-break` guard, `alt` logo dinamis, perbaikan kontras cetak, dan penyederhanaan kalimat aktif di `service-letter.blade.php`, `service-recap.blade.php`, `keluarga.blade.php`, serta `penduduk.blade.php`.
+- **Halaman Verifikasi Publik (`verifikasi-surat.blade.php`)**: Menambahkan dukungan verifikasi rekap, label zona waktu (`WIB`/`WITA`/`WIT`), peringatan mode simulasi BSrE, `break-words` untuk nama panjang, dan `select-all` pada hash SHA-256.
+- **Label Log Audit (`AuditLogResource.php`)**: Memetakan event `exported_recap` menjadi label `Ekspor Rekap` dengan lencana `info`.
+
+### Diperbaiki
+- **Penanganan Galat & File Orphan Rekap TTE**: Menghapus berkas PDF privat secara otomatis di `ServiceRecapPdfService::signWithBsre()` bila penyimpanan ke basis data gagal, serta menyembunyikan pesan galat internal pada notifikasi `ServiceRecapAction`.
+
 ## [1.9.1] - 2026-12-31
 
 ### Diperbaiki
