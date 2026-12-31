@@ -24,7 +24,8 @@
         "@@type": "PostalAddress",
         "streetAddress": {!! json_encode($site_settings['village_address'] ?? '') !!},
         "addressLocality": {!! json_encode($site_settings['district_name'] ?? '') !!},
-        "addressRegion": {!! json_encode(($site_settings['regency_name'] ?? '') . ', SULAWESI SELATAN') !!},
+        "addressRegion": {!! json_encode(($site_settings['regency_name'] ?? '') . ', SULAWESI SELATAN') !!},@if(!empty($site_settings['village_postal_code']))
+        "postalCode": {!! json_encode($site_settings['village_postal_code']) !!},@endif
         "addressCountry": "ID"
     }
     @if(!empty($site_settings['village_latitude']) && !empty($site_settings['village_longitude'])),
@@ -63,7 +64,7 @@
                     </div>
                     <div class="min-w-0">
                         <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">Alamat Kantor</p>
-                        <p class="text-slate-800 dark:text-slate-200 font-semibold leading-relaxed text-sm">{{ $site_settings['village_address'] ?? '-' }}</p>
+                        <p class="text-slate-800 dark:text-slate-200 font-semibold leading-relaxed text-sm">{{ implode(', ', array_filter([trim((string) ($site_settings['village_address'] ?? '')), !empty($site_settings['village_postal_code']) ? 'Kode Pos ' . trim((string) $site_settings['village_postal_code']) : ''])) ?: '-' }}</p>
                     </div>
                 </div>
 

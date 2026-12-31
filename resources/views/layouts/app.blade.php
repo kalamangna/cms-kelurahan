@@ -174,7 +174,8 @@
                     "@type": "PostalAddress",
                     "streetAddress": "{{ $site_settings['village_address'] ?? '' }}",
                     "addressLocality": "{{ $site_settings['district_name'] ?? '' }}",
-                    "addressRegion": "{{ $site_settings['regency_name'] ?? '' }}",
+                    "addressRegion": "{{ $site_settings['regency_name'] ?? '' }}",@if(!empty($site_settings['village_postal_code']))
+                    "postalCode": "{{ $site_settings['village_postal_code'] }}",@endif
                     "addressCountry": "ID"
                 },
                 "telephone": "{{ $site_settings['village_phone'] ?? '' }}",
@@ -880,7 +881,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
                             <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
                                 <i class="fa-solid fa-location-dot text-primary-400 text-xs" aria-hidden="true"></i>
                             </span>
-                            <span>{{ $site_settings['village_address'] ?? '-' }}</span>
+                            <span>{{ implode(', ', array_filter([trim((string) ($site_settings['village_address'] ?? '')), trim((string) ($site_settings['village_postal_code'] ?? ''))])) ?: '-' }}</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">

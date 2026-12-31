@@ -159,8 +159,19 @@ class ManageSettings extends Page implements HasForms
                                     ->label('Nomor Telepon')
                                     ->placeholder('081234567890')
                                     ->tel(),
-                                TextInput::make('village_address')
-                                    ->label('Alamat Kantor')
+                                Grid::make(['default' => 1, 'md' => 3])
+                                    ->schema([
+                                        TextInput::make('village_address')
+                                            ->label('Alamat Kantor')
+                                            ->placeholder('Jalan Pramuka No. 5, Lappadata')
+                                            ->columnSpan(['default' => 1, 'md' => 2]),
+                                        TextInput::make('village_postal_code')
+                                            ->label('Kode Pos')
+                                            ->placeholder('92653')
+                                            ->maxLength(5)
+                                            ->rule('digits:5')
+                                            ->extraInputAttributes(['inputmode' => 'numeric']),
+                                    ])
                                     ->columnSpanFull(),
                             ]),
                         Tabs\Tab::make('Media Sosial')
