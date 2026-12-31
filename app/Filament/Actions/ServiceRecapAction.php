@@ -20,10 +20,10 @@ use Throwable;
 
 class ServiceRecapAction
 {
-    public static function make(string $module, string $label = 'Rekap PDF'): Action
+    public static function make(string $module): Action
     {
         return Action::make('recapPdf')
-            ->label($label)
+            ->label('Rekap PDF')
             ->icon('heroicon-o-printer')
             ->color('gray')
             ->outlined()
