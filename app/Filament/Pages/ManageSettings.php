@@ -164,6 +164,7 @@ class ManageSettings extends Page implements HasForms
                                         TextInput::make('village_address')
                                             ->label('Alamat Kantor')
                                             ->placeholder('Jalan Pramuka No. 5, Lappadata')
+                                            ->helperText('Cukup jalan dan lingkungan. Nama kelurahan, kecamatan, dan kabupaten sudah diatur di tab Identitas Kelurahan.')
                                             ->columnSpan(['default' => 1, 'md' => 2]),
                                         TextInput::make('village_postal_code')
                                             ->label('Kode Pos')
