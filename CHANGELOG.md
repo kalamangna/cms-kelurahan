@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.1] - 2027-01-01
+
+### Diubah
+- **Penyeragaman Copy & Format Notifikasi Telegram (`AppServiceProvider`, `bootstrap/app.php`, `HasTelegramNotification`, `TelegramHelper`)**: Ganti baris emoji saja dengan label singkat (`Pengguna:`, `Peran:`, `IP:`, `Perangkat:`, `Akun:`, `Oleh:`, `Jenis:`, `Lokasi:`, `Pesan:`, `Alamat:`, `Dihapus:`, `Tersimpan:`, `Berkas:`, `Ukuran:`); format slug peran dengan `Str::headline()`; seragamkan judul (`BERHASIL MASUK`, `GAGAL MASUK`, `AKUN BARU`, `AKUN DIHAPUS`, `GANGGUAN SISTEM`, `PEMBERSIHAN BERHASIL`, `BACKUP BERHASIL`, `Lokal`); sesuaikan zona waktu footer dengan `config('app.timezone')`.
+
+### Diperbaiki
+- **Keamanan HTML, Cooldown, & Privasi Telegram (`AppServiceProvider`, `bootstrap/app.php`, `SystemMonitorNotification`, `HasTelegramNotification`)**: Tambahkan `shouldNotifyForException()` (cooldown lock file `300` detik) seperti `cms-desa`; escape seluruh nilai dinamis, judul, dan exception backup dengan `e()`; ganti `substr()` dengan `mb_substr()`; strip karakter kontrol `\x00-\x1F`/`\x7F` dari username `login_failed`; ganti `request()->fullUrl()` dengan `request()->url()`; tambah cooldown `login_failed` per IP (`180` detik via `Cache::add()`); catat kegagalan kirim Telegram dengan `Log::warning()`.
+
 ## [1.11.0] - 2027-01-01
 
 ### Ditambahkan

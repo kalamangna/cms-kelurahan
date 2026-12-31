@@ -31,7 +31,14 @@ class TelegramHelper
     public static function footer(): string
     {
         $appName = self::getAppName();
-        $date = now()->setTimezone('Asia/Makassar')->locale('id')->translatedFormat('d M Y, H:i').' WITA';
+        $timezone = (string) config('app.timezone', 'Asia/Makassar');
+        $tzLabel = match ($timezone) {
+            'Asia/Jakarta' => 'WIB',
+            'Asia/Makassar' => 'WITA',
+            'Asia/Jayapura' => 'WIT',
+            default => $timezone,
+        };
+        $date = now()->setTimezone($timezone)->locale('id')->translatedFormat('d M Y, H:i').' '.$tzLabel;
 
         return "\n\n🏢 {$appName}\n<i>🕒 {$date}</i>";
     }

@@ -77,17 +77,22 @@ return Application::configure(basePath: dirname(__DIR__))
                 return;
             }
 
+            if (! SystemMonitorNotification::shouldNotifyForException($e)) {
+                return;
+            }
+
             try {
                 $contextLine = app()->runningInConsole()
                     ? 'CLI '.implode(' ', array_slice($_SERVER['argv'] ?? ['artisan'], 0, 3))
-                    : request()->method().' '.request()->fullUrl();
-                $msg = class_basename($e)."\n"
-                        .'📄 '.basename($e->getFile()).":{$e->getLine()}\n"
-                        .'💬 <code>'.substr($e->getMessage(), 0, 300)."</code>\n"
-                        ."\n🔗 {$contextLine}";
+                    : request()->method().' '.request()->url();
+                $errorMessage = trim($e->getMessage());
+                $msg = 'Jenis: <b>'.e(class_basename($e))."</b>\n"
+                        .'Lokasi: <code>'.e(basename($e->getFile())).":{$e->getLine()}</code>\n"
+                        .'Pesan: <code>'.e($errorMessage !== '' ? mb_substr($errorMessage, 0, 300) : '(tanpa pesan)')."</code>\n"
+                        .'Alamat: '.e(mb_substr($contextLine, 0, 180));
 
                 Notification::route('telegram', 'system')
-                    ->notify(new SystemMonitorNotification('SYSTEM ERROR', $msg, 'danger'));
+                    ->notify(new SystemMonitorNotification('GANGGUAN SISTEM', $msg, 'danger'));
             } catch (Throwable $err) {
                 // Abaikan jika Telegram juga error agar tidak terjadi infinite loop
             }

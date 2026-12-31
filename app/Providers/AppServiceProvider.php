@@ -190,18 +190,19 @@ class AppServiceProvider extends ServiceProvider
                     return;
                 }
 
-                $ip = request()->ip();
+                $ip = e((string) request()->ip());
                 $ua = request()->userAgent() ?? '-';
-                $deviceIcon = AuditLogResource::deviceIcon($ua);
-                $browser = AuditLogResource::parseUserAgent($ua);
-                $roles = $event->user->getRoleNames()->implode(', ') ?: 'Tanpa role';
-                $msg = "👤 {$event->user->name}\n"
-                         ."🔑 {$event->user->username}\n"
-                         ."🎭 {$roles}\n"
-                         ."🌐 {$ip}\n"
-                         ."{$deviceIcon} <code>{$browser}</code>";
-                Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('LOGIN BERHASIL', $msg, 'success'));
+                $browser = e(AuditLogResource::parseUserAgent($ua));
+                $roles = e($event->user->getRoleNames()->map(fn (string $role): string => Str::headline($role))->implode(', ') ?: 'Tanpa peran');
+                $name = e((string) $event->user->name);
+                $username = e((string) $event->user->username);
+                $msg = "Pengguna: <b>{$name}</b> ({$username})\n"
+                         ."Peran: {$roles}\n"
+                         ."IP: <code>{$ip}</code>\n"
+                         ."Perangkat: {$browser}";
+                Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('BERHASIL MASUK', $msg, 'success'));
             } catch (\Throwable $e) {
+                Log::warning('Gagal mengirim notifikasi Telegram login.', ['message' => $e->getMessage()]);
             }
         });
 
@@ -211,16 +212,23 @@ class AppServiceProvider extends ServiceProvider
                     return;
                 }
 
-                $ip = request()->ip();
+                $rawIp = (string) request()->ip();
+                // Batasi notifikasi per IP selama 3 menit agar brute-force tidak membanjiri Telegram
+                if (! Cache::add('tg_login_failed_'.sha1($rawIp), 1, 180)) {
+                    return;
+                }
+
+                $ip = e($rawIp);
                 $ua = request()->userAgent() ?? '-';
-                $deviceIcon = AuditLogResource::deviceIcon($ua);
-                $browser = AuditLogResource::parseUserAgent($ua);
-                $username = $event->credentials['username'] ?? 'tidak diketahui';
-                $msg = "🔑 {$username}\n"
-                         ."🌐 {$ip}\n"
-                         ."{$deviceIcon} <code>{$browser}</code>";
-                Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('LOGIN GAGAL', $msg, 'danger'));
+                $browser = e(AuditLogResource::parseUserAgent($ua));
+                $rawUsername = (string) ($event->credentials['username'] ?? $event->credentials['email'] ?? 'tidak diketahui');
+                $username = e(Str::limit(trim((string) preg_replace('/[\x00-\x1F\x7F]/u', '', $rawUsername)), 80) ?: 'tidak diketahui');
+                $msg = "Akun: <b>{$username}</b>\n"
+                         ."IP: <code>{$ip}</code>\n"
+                         ."Perangkat: {$browser}";
+                Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('GAGAL MASUK', $msg, 'danger'));
             } catch (\Throwable $e) {
+                Log::warning('Gagal mengirim notifikasi Telegram login gagal.', ['message' => $e->getMessage()]);
             }
         });
 
@@ -235,12 +243,13 @@ class AppServiceProvider extends ServiceProvider
                     return;
                 }
 
-                $roles = $user->getRoleNames()->implode(', ') ?: 'Tanpa role';
-                $msg = "👤 {$user->name}\n"
-                       ."🔑 {$user->username}\n"
-                       ."🎭 {$roles}";
-                Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('AKUN ADMIN DIBUAT', $msg, 'warning'));
+                $roles = e($user->getRoleNames()->map(fn (string $role): string => Str::headline($role))->implode(', ') ?: 'Tanpa peran');
+                $actor = auth()->check() ? "\nOleh: ".e((string) auth()->user()->name) : '';
+                $msg = 'Pengguna: <b>'.e((string) $user->name).'</b> ('.e((string) $user->username).")\n"
+                       ."Peran: {$roles}{$actor}";
+                Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('AKUN BARU', $msg, 'warning'));
             } catch (\Throwable $e) {
+                Log::warning('Gagal mengirim notifikasi Telegram pembuatan akun.', ['message' => $e->getMessage()]);
             }
         });
 
@@ -254,12 +263,13 @@ class AppServiceProvider extends ServiceProvider
                     return;
                 }
 
-                $roles = $user->getRoleNames()->implode(', ') ?: 'Tanpa role';
-                $msg = "👤 {$user->name}\n"
-                       ."🔑 {$user->username}\n"
-                       ."🎭 {$roles}";
-                Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('AKUN ADMIN DIHAPUS', $msg, 'danger'));
+                $roles = e($user->getRoleNames()->map(fn (string $role): string => Str::headline($role))->implode(', ') ?: 'Tanpa peran');
+                $actor = auth()->check() ? "\nOleh: ".e((string) auth()->user()->name) : '';
+                $msg = 'Pengguna: <b>'.e((string) $user->name).'</b> ('.e((string) $user->username).")\n"
+                       ."Peran: {$roles}{$actor}";
+                Notification::route('telegram', 'system')->notify(new SystemMonitorNotification('AKUN DIHAPUS', $msg, 'danger'));
             } catch (\Throwable $e) {
+                Log::warning('Gagal mengirim notifikasi Telegram penghapusan akun.', ['message' => $e->getMessage()]);
             }
         });
 
