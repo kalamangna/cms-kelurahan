@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.8] - 2027-01-01
+
+### Diubah
+- **Petunjuk Alamat Fasilitas Umum (`PublicFacilityForm`)**: Tambah placeholder generik `Jalan Merdeka No. 1, Lingkungan Tengah` dan teks bantu agar admin cukup mengisi jalan dan lingkungan tanpa mengulang nama kelurahan, kecamatan, kabupaten, atau kode pos.
+
 ## [1.11.7] - 2027-01-01
 
 ### Diperbaiki
