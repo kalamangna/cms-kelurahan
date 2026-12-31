@@ -52,7 +52,6 @@ class ManageProfile extends Page implements HasForms
                                 RichEditor::make('village_history')->label('Sejarah Kelurahan')
                                     ->columnSpanFull(),
                                 TextInput::make('village_vision')->label('Visi Kelurahan')
-                                    ->placeholder('Terwujudnya kelurahan yang mandiri, sejahtera, dan berbudaya')
                                     ->columnSpanFull(),
                                 RichEditor::make('village_mission')->label('Misi Kelurahan')
                                     ->columnSpanFull(),
@@ -63,7 +62,6 @@ class ManageProfile extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_area')
                                     ->label('Luas Wilayah')
-                                    ->placeholder('12,5')
                                     ->helperText('Gunakan angka, contoh: 12,5.')
                                     ->extraInputAttributes(['inputmode' => 'decimal']),
                                 Select::make('village_area_unit')

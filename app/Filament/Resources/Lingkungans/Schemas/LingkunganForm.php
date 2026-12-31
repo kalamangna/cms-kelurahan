@@ -21,7 +21,6 @@ class LingkunganForm
                     ->schema([
                         TextInput::make('name')
                             ->label('Nama Lingkungan')
-                            ->placeholder('Lingkungan Selatan')
                             ->helperText('Tulis nama tanpa kata "Lingkungan".')
                             ->required()
                             ->unique(
@@ -30,7 +29,6 @@ class LingkunganForm
                             ),
                         TextInput::make('head_name')
                             ->label('Nama Kepala Lingkungan')
-                            ->placeholder('Andi Amran')
                             ->helperText('Tampil otomatis di daftar dan bagan Aparatur Kelurahan.'),
                         TextInput::make('head_phone')
                             ->label('Kontak Dinas Kepala Lingkungan')
@@ -43,13 +41,11 @@ class LingkunganForm
                             ->default(true),
                         TextInput::make('total_rt')
                             ->label('Jumlah RT')
-                            ->placeholder('4')
                             ->numeric()
                             ->default(0)
                             ->required(),
                         TextInput::make('total_rw')
                             ->label('Jumlah RW')
-                            ->placeholder('2')
                             ->numeric()
                             ->default(0)
                             ->required(),
@@ -65,12 +61,10 @@ class LingkunganForm
                             ->schema([
                                 TextInput::make('role')
                                     ->label('Jabatan Wilayah')
-                                    ->placeholder('Ketua RW 01 atau Ketua RT 001 RW 01')
                                     ->required()
                                     ->maxLength(100),
                                 TextInput::make('name')
                                     ->label('Nama Pengurus')
-                                    ->placeholder('Muh. Yusuf')
                                     ->required()
                                     ->maxLength(120),
                                 TextInput::make('phone')

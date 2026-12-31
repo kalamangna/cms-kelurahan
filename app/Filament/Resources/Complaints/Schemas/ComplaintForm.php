@@ -34,7 +34,6 @@ class ComplaintForm
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Pelapor')
-                                    ->placeholder('Andi Muhammad')
                                     ->required()
                                     ->columnSpan(1),
                                 TextInput::make('phone')
@@ -47,13 +46,11 @@ class ComplaintForm
 
                         TextInput::make('title')
                             ->label('Judul Pengaduan')
-                            ->placeholder('Lampu jalan padam di Lingkungan Selatan')
                             ->required()
                             ->columnSpanFull(),
 
                         Textarea::make('content')
                             ->label('Rincian Pengaduan')
-                            ->placeholder('Lokasi, waktu kejadian, dan rincian kendala')
                             ->rows(4)
                             ->required()
                             ->columnSpanFull(),
@@ -75,7 +72,6 @@ class ComplaintForm
 
                         Textarea::make('response')
                             ->label('Tanggapan')
-                            ->placeholder('Petugas menjadwalkan perbaikan pekan ini')
                             ->rows(4),
                     ]),
             ]);

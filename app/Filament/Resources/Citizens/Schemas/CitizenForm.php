@@ -32,7 +32,7 @@ class CitizenForm
                                         Grid::make(['default' => 1, 'sm' => 2, 'lg' => 3])
                                             ->schema([
                                                 TextInput::make('nik')->label('NIK')
-                                                    ->placeholder('16 digit NIK')
+                                                    ->placeholder('16 digit angka')
                                                     ->extraInputAttributes(['inputmode' => 'numeric'])
                                                     ->required()
                                                     ->unique(ignoreRecord: true),
@@ -41,7 +41,6 @@ class CitizenForm
                                                     ->relationship('family', 'kk_number')
                                                     ->searchable(),
                                                 TextInput::make('kk_order')->label('Nomor Urut Anggota')
-                                                    ->placeholder('1')
                                                     ->numeric(),
                                             ]),
                                     ]),
@@ -52,7 +51,6 @@ class CitizenForm
                                         Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
                                                 TextInput::make('name')->label('Nama Lengkap')
-                                                    ->placeholder('Andi Muhammad')
                                                     ->required(),
                                                 Select::make('gender')->label('Jenis Kelamin')
                                                     ->placeholder('Pilih Jenis Kelamin')
@@ -123,8 +121,7 @@ class CitizenForm
                                     ->schema([
                                         Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
-                                                TextInput::make('job')->label('Profesi Pekerjaan Utama')
-                                                    ->placeholder('Petani, Pedagang, atau PNS'),
+                                                TextInput::make('job')->label('Profesi Pekerjaan Utama'),
                                                 Select::make('job_status')->label('Kedudukan dalam Pekerjaan Utama')
                                                     ->placeholder('Pilih Kedudukan Pekerjaan')
                                                     ->options([
@@ -171,29 +168,21 @@ class CitizenForm
                                         Grid::make(['default' => 1, 'sm' => 2, 'lg' => 4])
                                             ->schema([
                                                 TextInput::make('income_salary')->label('Gaji atau Upah')
-                                                    ->placeholder('2500000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_allowance')->label('Tunjangan')
-                                                    ->placeholder('500000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_food')->label('Uang Makan')
-                                                    ->placeholder('300000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_honor')->label('Honor')
-                                                    ->placeholder('200000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_overtime')->label('Lembur')
-                                                    ->placeholder('150000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_business')->label('Pendapatan Usaha')
-                                                    ->placeholder('1000000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_passive')->label('Pendapatan Pasif')
-                                                    ->placeholder('0')
                                                     ->helperText('Hasil sewa dan investasi.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_other')->label('Pendapatan Lainnya')
-                                                    ->placeholder('0')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                             ]),
                                     ]),
@@ -322,7 +311,6 @@ class CitizenForm
                                                     ]),
                                             ]),
                                         Textarea::make('address')->label('Alamat Domisili')
-                                            ->placeholder('Jl. Poros Kelurahan No. 12, Lingkungan Selatan')
                                             ->columnSpanFull(),
                                     ]),
 

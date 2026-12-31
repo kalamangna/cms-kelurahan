@@ -111,7 +111,6 @@
                             id="respondent_name"
                             name="respondent_name" @error('respondent_name') aria-invalid="true" aria-describedby="err-respondent_name" @enderror
                             value="{{ old('respondent_name') }}"
-                            placeholder="Ahmad Hidayat"
                             required
                             class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('respondent_name') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                         >
@@ -130,7 +129,6 @@
                             max="100"
                             inputmode="numeric"
                             value="{{ old('age') }}"
-                            placeholder="32"
                             required
                             class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('age') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                         >
@@ -264,7 +262,6 @@
                         id="feedback"
                         name="feedback" @error('feedback') aria-invalid="true" aria-describedby="err-feedback" @enderror
                         rows="3"
-                        placeholder="Pelayanan cepat dan petugas ramah"
                         class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border {{ $errors->has('feedback') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
                     >{{ old('feedback') }}</textarea>
                     @error('feedback')

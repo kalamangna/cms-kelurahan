@@ -34,7 +34,6 @@ class ServiceForm
                             ->schema([
                                 TextInput::make('title')
                                     ->label('Nama Layanan')
-                                    ->placeholder('Surat Keterangan Usaha')
                                     ->required()
                                     ->columnSpanFull(),
                                 Grid::make(['default' => 1, 'md' => 3])
@@ -47,7 +46,6 @@ class ServiceForm
                                             ->columnSpan(1),
                                         TextInput::make('estimated_time')
                                             ->label('Estimasi Waktu')
-                                            ->placeholder('1 hari kerja')
                                             ->maxLength(60)
                                             ->columnSpan(1),
                                         Toggle::make('is_active')
@@ -58,13 +56,11 @@ class ServiceForm
                                     ]),
                                 Textarea::make('description')
                                     ->label('Deskripsi')
-                                    ->placeholder('Keterangan resmi kepemilikan usaha warga')
                                     ->rows(2)
                                     ->required()
                                     ->columnSpanFull(),
                                 RichEditor::make('requirements')
                                     ->label('Persyaratan')
-                                    ->placeholder('KTP pemohon, Kartu Keluarga')
                                     ->columnSpanFull(),
                             ]),
 
@@ -92,13 +88,11 @@ class ServiceForm
                                             ->schema([
                                                 TextInput::make('name')
                                                     ->label('Nama Berkas')
-                                                    ->placeholder('Foto KTP')
                                                     ->required()
                                                     ->maxLength(150)
                                                     ->columnSpan(['default' => 1, 'md' => 5]),
                                                 TextInput::make('description')
                                                     ->label('Keterangan')
-                                                    ->placeholder('Foto asli terbaca jelas')
                                                     ->maxLength(255)
                                                     ->columnSpan(['default' => 1, 'md' => 5]),
                                                 Toggle::make('is_required')
@@ -159,7 +153,6 @@ class ServiceForm
                                             ->columnSpan(1),
                                         TextInput::make('letter_title')
                                             ->label('Judul Surat')
-                                            ->placeholder('SURAT KETERANGAN DOMISILI')
                                             ->maxLength(180)
                                             ->columnSpan(['default' => 1, 'md' => 2]),
                                     ]),
@@ -214,7 +207,6 @@ class ServiceForm
                                             ->schema([
                                                 TextInput::make('label')
                                                     ->label('Label')
-                                                    ->placeholder('Nama Usaha')
                                                     ->required()
                                                     ->live(onBlur: true)
                                                     ->afterStateUpdated(function (?string $state, Get $get, Set $set): void {
@@ -243,7 +235,6 @@ class ServiceForm
                                                     ->inline(false),
                                                 TextInput::make('placeholder')
                                                     ->label('Contoh')
-                                                    ->placeholder('Warung Sembako Berkah')
                                                     ->columnSpanFull(),
                                             ]),
                                     ])

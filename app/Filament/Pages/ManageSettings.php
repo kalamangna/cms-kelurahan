@@ -85,7 +85,6 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_name')
                                     ->label('Nama Kelurahan')
-                                    ->placeholder('Mekarsari')
                                     ->helperText('Nama resmi kelurahan, tanpa kata "Kelurahan".')
                                     ->columnSpanFull(),
                                 Grid::make(['default' => 1, 'md' => 3])
@@ -146,7 +145,6 @@ class ManageSettings extends Page implements HasForms
                             ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 RichEditor::make('village_head_greeting')->label('Sambutan Lurah')
-                                    ->placeholder('Selamat datang di portal resmi Kelurahan.')
                                     ->columnSpanFull(),
                             ]),
                         Tabs\Tab::make('Kontak & Lokasi')
@@ -163,7 +161,6 @@ class ManageSettings extends Page implements HasForms
                                     ->tel(),
                                 TextInput::make('village_address')
                                     ->label('Alamat Kantor')
-                                    ->placeholder('Jl. Poros Kelurahan No. 1')
                                     ->columnSpanFull(),
                             ]),
                         Tabs\Tab::make('Media Sosial')
@@ -220,7 +217,6 @@ class ManageSettings extends Page implements HasForms
                                     ->columnSpanFull(),
                                 TextInput::make('tte_village_code')
                                     ->label('Kode Kelurahan pada Nomor Surat')
-                                    ->placeholder('KLR')
                                     ->maxLength(30),
                                 TextInput::make('tte_letter_number_format')
                                     ->label('Format Nomor Surat')
@@ -240,7 +236,7 @@ class ManageSettings extends Page implements HasForms
                                     }),
                                 TextInput::make('tte_default_signer_nik')
                                     ->label('NIK Lurah Penanda Tangan')
-                                    ->placeholder('16 digit NIK')
+                                    ->placeholder('16 digit angka')
                                     ->helperText('NIK pejabat yang terdaftar pada layanan BSrE BSSN.')
                                     ->maxLength(16)
                                     ->rule('digits:16')
@@ -285,11 +281,9 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('simpeg_unit_id')
                                     ->label('Kode Unit Kerja SIMPEG')
-                                    ->placeholder('123401')
                                     ->maxLength(20),
                                 TextInput::make('simpeg_keyword')
                                     ->label('Kata Kunci Filter Kelurahan')
-                                    ->placeholder('Opsional')
                                     ->maxLength(100)
                                     ->suffixAction(
                                         Action::make('checkSimpegConnection')
@@ -347,7 +341,6 @@ class ManageSettings extends Page implements HasForms
                                     ->helperText('Format PDF maksimal 5 MB.'),
                                 TextInput::make('ppid_parent_portal_label')
                                     ->label('Label Portal PPID Induk')
-                                    ->placeholder('Portal PPID Daerah')
                                     ->maxLength(100),
                                 TextInput::make('ppid_parent_portal_url')
                                     ->label('URL Portal PPID Induk')

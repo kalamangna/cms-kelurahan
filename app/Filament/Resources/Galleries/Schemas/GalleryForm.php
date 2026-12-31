@@ -23,7 +23,6 @@ class GalleryForm
                         Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('title')->label('Judul')
-                                    ->placeholder('Pelaksanaan Kerja Bakti Lingkungan')
                                     ->required(),
                                 Select::make('type')->label('Tipe Galeri')
                                     ->placeholder('Pilih Tipe Galeri')
@@ -65,7 +64,6 @@ class GalleryForm
                             ->required(fn ($get) => $get('type') === 'foto')
                             ->columnSpanFull(),
                         Textarea::make('description')->label('Deskripsi')
-                            ->placeholder('Dokumentasi kegiatan warga kelurahan')
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),

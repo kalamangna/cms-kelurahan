@@ -21,18 +21,14 @@ class OfficialForm
                         Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')->label('Nama Lengkap')
-                                    ->placeholder('Andi Muhammad, S.STP')
                                     ->required(),
                                 TextInput::make('position')->label('Jabatan')
-                                    ->placeholder('Lurah')
                                     ->required(),
                                 TextInput::make('nip')->label('NIP')
-                                    ->placeholder('198001012005011001')
                                     ->helperText('18 digit NIP untuk ASN kelurahan.')
                                     ->maxLength(30)
                                     ->extraInputAttributes(['inputmode' => 'numeric']),
                                 TextInput::make('rank')->label('Pangkat dan Golongan')
-                                    ->placeholder('Penata, III/c')
                                     ->maxLength(120),
                                 Toggle::make('is_plt')->label('Pelaksana Tugas atau Plh')
                                     ->default(false)
@@ -63,7 +59,6 @@ class OfficialForm
                                     ->required(),
                                 TextInput::make('order')
                                     ->label('Urutan Tampilan')
-                                    ->placeholder('1')
                                     ->numeric()
                                     ->default(0)
                                     ->required(),

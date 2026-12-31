@@ -429,7 +429,7 @@
                         <div class="flex-grow relative">
                             <label for="track_service_ticket" class="sr-only">Nomor Tiket Pengajuan</label>
                             <input id="track_service_ticket" type="text" x-model="ticket" placeholder="SRV-20261123-A1B2C3" required
-                                   class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
+                                   class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 outline-none transition text-base sm:text-sm">
                         </div>
                         <button type="submit" :disabled="loading" class="min-h-11 h-11 bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 rounded-xl font-bold transition flex items-center justify-center gap-2 text-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 shadow-xs">
                             <template x-if="loading">
@@ -536,9 +536,9 @@
                                                    value="{{ old('download_nik') }}"
                                                    maxlength="16"
                                                    inputmode="numeric"
-                                                   placeholder="16 digit NIK pemohon"
+                                                   placeholder="16 digit angka"
                                                    required
-                                                   class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('download_nik') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 text-base sm:text-sm font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500">
+                                                   class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('download_nik') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 text-base sm:text-sm font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400">
                                             @error('download_nik')
                                                 <p id="err-download_nik" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                                             @enderror
@@ -655,9 +655,9 @@
                            value="{{ old('nik') }}"
                            maxlength="16"
                            inputmode="numeric"
-                           placeholder="16 digit NIK"
+                           placeholder="16 digit angka"
                            required
-                           class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('nik') ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
+                           class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('nik') ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition">
                     @error('nik')
                         <p id="err-nik" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
@@ -669,9 +669,8 @@
                            id="apply-name"
                            name="name" @error('name') aria-invalid="true" aria-describedby="err-name" @enderror
                            value="{{ old('name') }}"
-                           placeholder="Budi Santoso"
                            required
-                           class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('name') ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
+                           class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('name') ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition">
                     @error('name')
                         <p id="err-name" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
@@ -685,7 +684,7 @@
                            value="{{ old('phone') }}"
                            placeholder="081234567890"
                            required
-                           class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('phone') ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
+                           class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('phone') ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition">
                     @error('phone')
                         <p id="err-phone" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
@@ -714,7 +713,7 @@
                                               :required="field.is_required"
                                               rows="2"
                                               :class="serverFormDataErrors[field.key] ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700'"
-                                              class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition"></textarea>
+                                              class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition"></textarea>
                                 </template>
 
                                 <template x-if="field.type !== 'textarea'">
@@ -725,7 +724,7 @@
                                            :placeholder="field.placeholder || ''"
                                            :required="field.is_required"
                                            :class="serverFormDataErrors[field.key] ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700'"
-                                           class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
+                                           class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition">
                                 </template>
 
                                 <template x-if="serverFormDataErrors[field.key]">

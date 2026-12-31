@@ -19,10 +19,8 @@ class UserForm
                         Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')->label('Nama Lengkap')
-                                    ->placeholder('Administrator Utama')
                                     ->required(),
                                 TextInput::make('username')->label('Username')
-                                    ->placeholder('operator_kelurahan')
                                     ->required(),
                             ])
                             ->columnSpanFull(),
@@ -35,7 +33,6 @@ class UserForm
                                     ->preload()
                                     ->required(),
                                 TextInput::make('password')->label('Kata Sandi')
-                                    ->placeholder('••••••••')
                                     ->helperText('Kosongkan jika sandi tidak diubah.')
                                     ->password()
                                     ->dehydrated(fn (?string $state) => filled($state))

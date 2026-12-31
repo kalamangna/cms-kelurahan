@@ -36,7 +36,6 @@ class InformationRequestForm
                             ->schema([
                                 TextInput::make('applicant_name')
                                     ->label('Nama Pemohon')
-                                    ->placeholder('Budi Santoso')
                                     ->required(),
                                 TextInput::make('applicant_phone')
                                     ->label('Nomor WhatsApp')
@@ -46,10 +45,9 @@ class InformationRequestForm
                                 TextInput::make('applicant_email')
                                     ->label('Email')
                                     ->email()
-                                    ->placeholder('nama@gmail.com'),
+                                    ->placeholder('nama@email.com'),
                                 TextInput::make('applicant_address')
                                     ->label('Alamat Domisili')
-                                    ->placeholder('Lingkungan Selatan')
                                     ->required(),
                             ]),
 
@@ -91,7 +89,6 @@ class InformationRequestForm
 
                         Textarea::make('response_note')
                             ->label('Tanggapan Petugas')
-                            ->placeholder('Informasi tersedia dan dapat diunduh melalui lampiran.')
                             ->rows(4),
 
                         FileUpload::make('response_file')

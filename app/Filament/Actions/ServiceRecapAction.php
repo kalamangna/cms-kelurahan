@@ -146,7 +146,6 @@ class ServiceRecapAction
                 }),
             TextInput::make('passphrase')
                 ->label('Passphrase BSrE')
-                ->placeholder('Passphrase TTE')
                 ->password()
                 ->revealable()
                 ->required(fn (Get $get): bool => (bool) $get('with_tte'))

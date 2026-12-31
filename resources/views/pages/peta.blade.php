@@ -177,9 +177,9 @@
                                 </span>
                                 <input type="text"
                                        x-model="searchQuery"
-                                       placeholder="Kantor kelurahan atau puskesmas"
+                                       placeholder="Cari fasilitas umum"
                                        aria-label="Cari fasilitas umum"
-                                       class="w-full pl-9 pr-3 py-2.5 min-h-11 text-base sm:text-xs font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition">
+                                       class="w-full pl-9 pr-3 py-2.5 min-h-11 text-base sm:text-xs font-semibold text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition">
                             </div>
 
                             <!-- Category Pill Filter -->

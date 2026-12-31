@@ -83,9 +83,9 @@
                 <input
                     type="search"
                     x-model.trim="searchQuery"
-                    placeholder="Cari agenda..."
+                    placeholder="Cari agenda"
                     aria-label="Cari agenda"
-                    class="w-full min-h-11 pl-9 pr-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    class="w-full min-h-11 pl-9 pr-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 >
             </div>
         </div>

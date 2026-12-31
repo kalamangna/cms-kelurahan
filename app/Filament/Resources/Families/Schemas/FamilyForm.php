@@ -34,18 +34,16 @@ class FamilyForm
                                         Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
                                                 TextInput::make('kk_number')->label('Nomor Kartu Keluarga')
-                                                    ->placeholder('16 digit nomor KK')
+                                                    ->placeholder('16 digit angka')
                                                     ->extraInputAttributes(['inputmode' => 'numeric'])
                                                     ->required()
                                                     ->unique(ignoreRecord: true),
                                                 TextInput::make('head_name')->label('Nama Kepala Keluarga')
-                                                    ->placeholder('Andi Muhammad')
                                                     ->required(),
                                                 TextInput::make('head_nik')->label('NIK Kepala Keluarga')
-                                                    ->placeholder('16 digit NIK')
+                                                    ->placeholder('16 digit angka')
                                                     ->extraInputAttributes(['inputmode' => 'numeric']),
                                                 TextInput::make('family_member_count')->label('Jumlah Anggota Keluarga')
-                                                    ->placeholder('4')
                                                     ->numeric()
                                                     ->default(1),
                                             ]),
@@ -74,7 +72,6 @@ class FamilyForm
                                                     ->formatStateUsing(fn ($state) => $state ? 1 : 0),
                                             ]),
                                         Textarea::make('address')->label('Alamat Lengkap')
-                                            ->placeholder('Jl. Poros Kelurahan No. 12, Lingkungan Selatan')
                                             ->columnSpanFull(),
                                     ]),
                             ]),
@@ -110,7 +107,6 @@ class FamilyForm
                                                     ])
                                                     ->searchable(),
                                                 TextInput::make('floor_area')->label('Luas Lantai Bangunan')
-                                                    ->placeholder('72')
                                                     ->helperText('Estimasi luas lantai dalam meter persegi.')
                                                     ->numeric(),
                                             ]),
@@ -122,13 +118,10 @@ class FamilyForm
                                         Grid::make(['default' => 1, 'sm' => 2, 'lg' => 3])
                                             ->schema([
                                                 TextInput::make('rental_estimate')->label('Perkiraan Sewa Sebulan')
-                                                    ->placeholder('500000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
                                                 TextInput::make('rental_free_estimate')->label('Estimasi Bebas Sewa')
-                                                    ->placeholder('0')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
                                                 TextInput::make('rental_contract_value')->label('Nilai Kontrak Total')
-                                                    ->placeholder('6000000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
                                             ]),
                                     ]),
@@ -245,7 +238,7 @@ class FamilyForm
                                                         'Bukan Listrik' => 'Bukan Listrik',
                                                     ])->searchable(),
                                                 TextInput::make('electricity_id')->label('ID Pelanggan PLN')
-                                                    ->placeholder('53123456789'),
+                                                    ->placeholder('11 atau 12 digit angka'),
                                                 Select::make('electricity_power_meter_1')->label('Daya Listrik Meteran 1')
                                                     ->placeholder('Pilih Daya Listrik')
                                                     ->options([
@@ -297,10 +290,8 @@ class FamilyForm
                                         Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
                                                 TextInput::make('electricity_cost')->label('Pengeluaran Listrik Sebulan')
-                                                    ->placeholder('150000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
                                                 TextInput::make('internet_cost')->label('Pengeluaran Pulsa dan Internet Sebulan')
-                                                    ->placeholder('100000')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
                                             ]),
                                     ]),
@@ -314,12 +305,12 @@ class FamilyForm
                                     ->schema([
                                         Grid::make(['default' => 1, 'sm' => 2, 'lg' => 3])
                                             ->schema([
-                                                TextInput::make('gas_3kg_count')->label('Tabung Gas 3 kg')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('gas_5kg_count')->label('Tabung Gas lebih dari 5.5 kg')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('refrigerator_count')->label('Lemari Es')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('ac_count')->label('AC')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('jewelry_count')->label('Emas dan Perhiasan')->placeholder('0')->helperText('Jumlah gram atau unit perhiasan emas.')->numeric()->default(0),
-                                                TextInput::make('computer_count')->label('Laptop dan Tablet')->placeholder('0')->numeric()->default(0),
+                                                TextInput::make('gas_3kg_count')->label('Tabung Gas 3 kg')->numeric()->default(0),
+                                                TextInput::make('gas_5kg_count')->label('Tabung Gas lebih dari 5.5 kg')->numeric()->default(0),
+                                                TextInput::make('refrigerator_count')->label('Lemari Es')->numeric()->default(0),
+                                                TextInput::make('ac_count')->label('AC')->numeric()->default(0),
+                                                TextInput::make('jewelry_count')->label('Emas dan Perhiasan')->helperText('Jumlah gram atau unit perhiasan emas.')->numeric()->default(0),
+                                                TextInput::make('computer_count')->label('Laptop dan Tablet')->numeric()->default(0),
                                             ]),
                                     ]),
 
@@ -328,10 +319,10 @@ class FamilyForm
                                     ->schema([
                                         Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
-                                                TextInput::make('motorcycle_count')->label('Sepeda Motor')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('motorcycle_value')->label('Total Nilai Aset Motor')->placeholder('15000000')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
-                                                TextInput::make('car_count')->label('Mobil')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('car_value')->label('Total Nilai Aset Mobil')->placeholder('100000000')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
+                                                TextInput::make('motorcycle_count')->label('Sepeda Motor')->numeric()->default(0),
+                                                TextInput::make('motorcycle_value')->label('Total Nilai Aset Motor')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
+                                                TextInput::make('car_count')->label('Mobil')->numeric()->default(0),
+                                                TextInput::make('car_value')->label('Total Nilai Aset Mobil')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                             ]),
                                     ]),
 
@@ -340,10 +331,10 @@ class FamilyForm
                                     ->schema([
                                         Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
-                                                TextInput::make('other_land_count')->label('Tanah Lain Dimiliki')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('other_land_value')->label('Total Nilai Jual Tanah')->placeholder('50000000')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
-                                                TextInput::make('other_building_count')->label('Bangunan Lain Dimiliki')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('other_building_value')->label('Total Nilai Jual Bangunan')->placeholder('75000000')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
+                                                TextInput::make('other_land_count')->label('Tanah Lain Dimiliki')->numeric()->default(0),
+                                                TextInput::make('other_land_value')->label('Total Nilai Jual Tanah')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
+                                                TextInput::make('other_building_count')->label('Bangunan Lain Dimiliki')->numeric()->default(0),
+                                                TextInput::make('other_building_value')->label('Total Nilai Jual Bangunan')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                             ]),
                                     ]),
 
@@ -352,9 +343,9 @@ class FamilyForm
                                     ->schema([
                                         Grid::make(['default' => 1, 'sm' => 2, 'lg' => 3])
                                             ->schema([
-                                                TextInput::make('cow_count')->label('Jumlah Sapi')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('goat_count')->label('Jumlah Kambing dan Domba')->placeholder('0')->numeric()->default(0),
-                                                TextInput::make('buffalo_count')->label('Jumlah Kerbau')->placeholder('0')->numeric()->default(0),
+                                                TextInput::make('cow_count')->label('Jumlah Sapi')->numeric()->default(0),
+                                                TextInput::make('goat_count')->label('Jumlah Kambing dan Domba')->numeric()->default(0),
+                                                TextInput::make('buffalo_count')->label('Jumlah Kerbau')->numeric()->default(0),
                                             ]),
                                     ]),
 
@@ -448,7 +439,6 @@ class FamilyForm
                                     ->contained(false)
                                     ->schema([
                                         Textarea::make('notes')->label('Catatan Lainnya')
-                                            ->placeholder('Catatan khusus kondisi sosial atau ekonomi keluarga...')
                                             ->columnSpanFull(),
                                     ]),
                             ]),

@@ -48,8 +48,8 @@
                            type="text"
                            name="search"
                            value="{{ $search }}"
-                           placeholder="Keputusan Lurah Tahun 2026"
-                           class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-sm transition">
+                           placeholder="Cari dokumen"
+                           class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 text-base sm:text-sm transition">
                 </div>
 
                 <div class="lg:col-span-3">

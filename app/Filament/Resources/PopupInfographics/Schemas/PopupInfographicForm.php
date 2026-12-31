@@ -18,7 +18,6 @@ class PopupInfographicForm
                     ->schema([
                         TextInput::make('title')
                             ->label('Judul Poster')
-                            ->placeholder('Poster Lomba HUT RI')
                             ->nullable()
                             ->columnSpanFull(),
                         FileUpload::make('image')
@@ -34,7 +33,6 @@ class PopupInfographicForm
                             ->columnSpanFull(),
                         TextInput::make('sort_order')
                             ->label('Urutan Muncul')
-                            ->placeholder('1')
                             ->helperText('Urutan tampil dari angka terkecil.')
                             ->numeric()
                             ->default(fn () => (PopupInfographic::max('sort_order') ?? 0) + 1)

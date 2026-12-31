@@ -35,12 +35,10 @@ class DatasetForm
                             ->required(),
 
                         TextInput::make('title')->label('Judul Dataset')
-                            ->placeholder('Data Sebaran Pendidikan Warga Kelurahan')
                             ->required()
                             ->columnSpanFull(),
 
                         TextInput::make('year')->label('Tahun Data')
-                            ->placeholder((string) date('Y'))
                             ->default((int) date('Y'))
                             ->readOnly()
                             ->dehydrated()
@@ -48,11 +46,9 @@ class DatasetForm
                             ->required(),
 
                         TextInput::make('source')->label('Instansi Sumber Data')
-                            ->placeholder('Pemerintah Kelurahan')
                             ->default('Pemerintah Kelurahan'),
 
                         Textarea::make('description')->label('Deskripsi Ringkas Dataset')
-                            ->placeholder('Jelaskan cakupan dan peruntukan dataset ini...')
                             ->rows(3)
                             ->columnSpanFull(),
                     ]),

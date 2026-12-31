@@ -18,7 +18,6 @@ class PublicationForm
                 Section::make('Informasi Publikasi')
                     ->schema([
                         TextInput::make('title')->label('Judul Publikasi')
-                            ->placeholder('Kelurahan Dalam Angka 2026')
                             ->required()
                             ->columnSpanFull(),
                         Grid::make(['default' => 1, 'md' => 2])
@@ -32,7 +31,6 @@ class PublicationForm
                                     ])
                                     ->required(),
                                 TextInput::make('year')->label('Tahun Diterbitkan')
-                                    ->placeholder('2026')
                                     ->numeric()
                                     ->default(date('Y'))
                                     ->required(),

@@ -20,7 +20,6 @@ class PostForm
                     ->columnSpanFull()
                     ->schema([
                         TextInput::make('title')->label('Judul')
-                            ->placeholder('Pelaksanaan Musrenbangdes Tahun 2026')
                             ->required()
                             ->columnSpanFull(),
                         Select::make('category_id')->label('Kategori')

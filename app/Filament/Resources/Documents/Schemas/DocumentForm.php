@@ -22,7 +22,6 @@ class DocumentForm
                 Section::make('Informasi Dokumen')
                     ->schema([
                         TextInput::make('title')->label('Judul')
-                            ->placeholder('Keputusan Lurah Nomor 3 Tahun 2026 tentang Standar Pelayanan')
                             ->required()
                             ->columnSpanFull(),
                         Select::make('category')->label('Jenis Dokumen')
@@ -56,8 +55,7 @@ class DocumentForm
                         TextInput::make('year')->label('Tahun Penetapan')
                             ->numeric()
                             ->minValue(1990)
-                            ->maxValue((int) date('Y') + 1)
-                            ->placeholder((string) date('Y')),
+                            ->maxValue((int) date('Y') + 1),
                         DatePicker::make('published_date')->label('Tanggal Penetapan')
                             ->columnSpanFull(),
                         FileUpload::make('file')->label('Berkas')
@@ -69,7 +67,6 @@ class DocumentForm
                             ->required()
                             ->columnSpanFull(),
                         Textarea::make('description')->label('Deskripsi')
-                            ->placeholder('Ringkasan pokok aturan atau isi dokumen resmi kelurahan')
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),

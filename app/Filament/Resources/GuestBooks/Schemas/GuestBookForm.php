@@ -21,11 +21,9 @@ class GuestBookForm
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Lengkap')
-                                    ->placeholder('Budi Santoso')
                                     ->required(),
                                 TextInput::make('institution_address')
                                     ->label('Instansi atau Alamat')
-                                    ->placeholder('Diskominfo Kabupaten Sinjai')
                                     ->required(),
                                 TextInput::make('phone')
                                     ->label('WhatsApp')
@@ -36,7 +34,6 @@ class GuestBookForm
                             ->columnSpanFull(),
                         Textarea::make('purpose')
                             ->label('Keperluan Kunjungan')
-                            ->placeholder('Koordinasi pengelolaan website kelurahan')
                             ->rows(4)
                             ->required()
                             ->columnSpanFull(),

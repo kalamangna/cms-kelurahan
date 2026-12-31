@@ -116,8 +116,8 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label for="name" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">Nama Pelapor <span class="text-rose-500">*</span></label>
-                            <input type="text" id="name" name="name" @error('name') aria-invalid="true" aria-describedby="err-name" @enderror value="{{ old('name') }}" placeholder="Budi Santoso" required
-                                   class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('name') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
+                            <input type="text" id="name" name="name" @error('name') aria-invalid="true" aria-describedby="err-name" @enderror value="{{ old('name') }}" required
+                                   class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('name') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 outline-none transition text-base sm:text-sm">
                             @error('name')
                                 <p id="err-name" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                             @enderror
@@ -125,7 +125,7 @@
                         <div>
                             <label for="phone" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">Nomor WhatsApp <span class="text-rose-500">*</span></label>
                             <input type="tel" id="phone" name="phone" @error('phone') aria-invalid="true" aria-describedby="err-phone" @enderror value="{{ old('phone') }}" placeholder="081234567890" required
-                                   class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('phone') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
+                                   class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('phone') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 outline-none transition text-base sm:text-sm">
                             @error('phone')
                                 <p id="err-phone" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                             @enderror
@@ -134,8 +134,8 @@
 
                     <div>
                         <label for="title" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">Judul Laporan <span class="text-rose-500">*</span></label>
-                        <input type="text" id="title" name="title" @error('title') aria-invalid="true" aria-describedby="err-title" @enderror value="{{ old('title') }}" placeholder="Lampu jalan rusak di Lingkungan Selatan" required
-                               class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('title') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
+                        <input type="text" id="title" name="title" @error('title') aria-invalid="true" aria-describedby="err-title" @enderror value="{{ old('title') }}" required
+                               class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('title') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 outline-none transition text-base sm:text-sm">
                         @error('title')
                             <p id="err-title" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                         @enderror
@@ -143,8 +143,8 @@
 
                     <div>
                         <label for="content" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">Rincian Laporan <span class="text-rose-500">*</span></label>
-                        <textarea id="content" name="content" @error('content') aria-invalid="true" aria-describedby="err-content" @enderror rows="6" placeholder="Sertakan lokasi, waktu kejadian, dan rincian kendala" required
-                                  class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('content') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition resize-none text-base sm:text-sm">{{ old('content') }}</textarea>
+                        <textarea id="content" name="content" @error('content') aria-invalid="true" aria-describedby="err-content" @enderror rows="6" required
+                                  class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('content') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 outline-none transition resize-none text-base sm:text-sm">{{ old('content') }}</textarea>
                         @error('content')
                             <p id="err-content" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                         @enderror
@@ -181,7 +181,7 @@
                     <div class="flex-grow relative">
                         <label for="track_complaint_ticket" class="sr-only">Nomor Tiket Pengaduan</label>
                         <input id="track_complaint_ticket" type="text" x-model="ticket" placeholder="ADV-20260716-XXXX" required
-                               class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-400 outline-none transition text-base sm:text-sm">
+                               class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 outline-none transition text-base sm:text-sm">
                     </div>
                     <button type="submit" :disabled="loading" class="min-h-11 h-11 bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 rounded-xl font-bold transition flex items-center justify-center gap-2 text-sm cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 shadow-xs">
                         <template x-if="loading">

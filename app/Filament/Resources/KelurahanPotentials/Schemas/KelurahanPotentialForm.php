@@ -22,7 +22,6 @@ class KelurahanPotentialForm
                         Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('title')->label('Judul Potensi')
-                                    ->placeholder('Sentra Kuliner Pesisir Lappa')
                                     ->required()
                                     ->maxLength(255),
                                 Select::make('category')->label('Kategori')
@@ -32,7 +31,6 @@ class KelurahanPotentialForm
                             ])
                             ->columnSpanFull(),
                         RichEditor::make('description')->label('Deskripsi')
-                            ->placeholder('Uraikan keunggulan dan daya tarik potensi kelurahan ini...')
                             ->required()
                             ->columnSpanFull(),
                         FileUpload::make('image')->label('Foto Pendukung')

@@ -23,8 +23,7 @@ class StatisticCategoryForm
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Kategori')
-                                    ->required()
-                                    ->placeholder('Pendidikan atau Pekerjaan'),
+                                    ->required(),
                                 Select::make('mapping_table')
                                     ->label('Sumber Data Kuesioner')
                                     ->placeholder('Pilih Sumber Data')
@@ -126,7 +125,6 @@ class StatisticCategoryForm
                             ->columns(['default' => 1, 'sm' => 2, 'md' => 3]),
                         Textarea::make('description')
                             ->label('Deskripsi')
-                            ->placeholder('Data demografi penduduk berdasarkan kelompok umur dan jenis kelamin')
                             ->rows(3),
                     ])
                     ->columns(1)

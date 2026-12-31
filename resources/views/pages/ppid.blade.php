@@ -134,9 +134,8 @@
                                 id="applicant_name"
                                 name="applicant_name" @error('applicant_name') aria-invalid="true" aria-describedby="err-applicant_name" @enderror
                                 value="{{ old('applicant_name') }}"
-                                placeholder="Budi Santoso"
                                 required
-                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_name') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_name') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition text-base sm:text-sm"
                             >
                             @error('applicant_name')
                                 <p id="err-applicant_name" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -154,7 +153,7 @@
                                 value="{{ old('applicant_phone') }}"
                                 placeholder="081234567890"
                                 required
-                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_phone') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_phone') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition text-base sm:text-sm"
                             >
                             @error('applicant_phone')
                                 <p id="err-applicant_phone" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -174,9 +173,9 @@
                                 id="applicant_email"
                                 name="applicant_email" @error('applicant_email') aria-invalid="true" aria-describedby="err-applicant_email" @enderror
                                 value="{{ old('applicant_email') }}"
-                                placeholder="nama@gmail.com"
+                                placeholder="nama@email.com"
                                 :required="deliveryMethod === 'Email'"
-                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_email') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_email') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition text-base sm:text-sm"
                             >
                             @error('applicant_email')
                                 <p id="err-applicant_email" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -192,9 +191,8 @@
                                 id="applicant_address"
                                 name="applicant_address" @error('applicant_address') aria-invalid="true" aria-describedby="err-applicant_address" @enderror
                                 value="{{ old('applicant_address') }}"
-                                placeholder="{{ ! empty($site_settings['village_name']) ? 'Lingkungan Selatan, Kelurahan ' . $site_settings['village_name'] : 'Lingkungan Selatan' }}"
                                 required
-                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_address') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_address') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition text-base sm:text-sm"
                             >
                             @error('applicant_address')
                                 <p id="err-applicant_address" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -210,9 +208,8 @@
                             id="information_requested"
                             name="information_requested" @error('information_requested') aria-invalid="true" aria-describedby="err-information_requested" @enderror
                             rows="3"
-                            placeholder="Salinan dokumen rencana kerja dan anggaran kelurahan tahun 2026"
                             required
-                            class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('information_requested') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('information_requested') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition text-base sm:text-sm"
                         >{{ old('information_requested') }}</textarea>
                         @error('information_requested')
                             <p id="err-information_requested" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -227,9 +224,8 @@
                             id="purpose"
                             name="purpose" @error('purpose') aria-invalid="true" aria-describedby="err-purpose" @enderror
                             rows="2"
-                            placeholder="Bahan kajian dan pengawasan program kelurahan"
                             required
-                            class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('purpose') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('purpose') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition text-base sm:text-sm"
                         >{{ old('purpose') }}</textarea>
                         @error('purpose')
                             <p id="err-purpose" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -330,7 +326,7 @@
                         id="track_ppid_ticket"
                         x-model="ticket"
                         placeholder="PPID-20261214-XXXXXX"
-                        class="flex-1 px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 font-mono text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-sm"
+                        class="flex-1 px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 font-mono text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 text-base sm:text-sm"
                     >
                     <button
                         type="submit"
