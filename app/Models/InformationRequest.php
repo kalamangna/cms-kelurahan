@@ -2,12 +2,21 @@
 
 namespace App\Models;
 
+use App\Traits\Auditable;
 use App\Traits\BelongsToKelurahan;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class InformationRequest extends Model
 {
+    use Auditable;
     use BelongsToKelurahan;
+
+    /**
+     * Batas waktu tanggapan awal permohonan informasi publik (UU KIP Pasal 22).
+     */
+    public const SLA_BUSINESS_DAYS = 10;
 
     public const STATUSES = [
         'Menunggu',
@@ -71,5 +80,34 @@ class InformationRequest extends Model
                 $request->responded_at = now();
             }
         });
+
+        static::deleting(function (self $request): void {
+            $path = $request->response_file;
+            if (empty($path) || str_contains($path, '..')) {
+                return;
+            }
+
+            foreach (['local', 'public'] as $disk) {
+                if (Storage::disk($disk)->exists($path)) {
+                    Storage::disk($disk)->delete($path);
+                }
+            }
+        });
+    }
+
+    public function dueAt(): CarbonImmutable
+    {
+        $base = $this->created_at ? CarbonImmutable::instance($this->created_at) : CarbonImmutable::now();
+
+        return $base->addWeekdays(self::SLA_BUSINESS_DAYS);
+    }
+
+    public function isOverdue(): bool
+    {
+        if (! in_array($this->status, ['Menunggu', 'Diproses'], true)) {
+            return false;
+        }
+
+        return now()->gt($this->dueAt());
     }
 }

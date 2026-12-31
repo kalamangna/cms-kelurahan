@@ -38,6 +38,7 @@ class ServiceRequestController extends Controller
             'service_id' => ['required', Rule::exists('services', 'id')->where('is_active', true)],
             'attachments' => ['nullable', 'array'],
             'form_data' => ['nullable', 'array'],
+            'privacy_consent' => ['accepted'],
         ];
 
         $messages = [
@@ -49,6 +50,7 @@ class ServiceRequestController extends Controller
             'phone.regex' => 'Nomor WhatsApp tidak valid. Minimal 8 digit angka.',
             'service_id.required' => 'Jenis layanan wajib dipilih.',
             'service_id.exists' => 'Jenis layanan tidak ditemukan.',
+            'privacy_consent.accepted' => 'Persetujuan pemrosesan data pribadi wajib dicentang.',
         ];
 
         $mimes = implode(',', ServiceAttachmentService::ALLOWED_EXTENSIONS);

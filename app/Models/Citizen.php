@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\Auditable;
 use App\Traits\BelongsToKelurahan;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,10 @@ use Illuminate\Support\Facades\Cache;
 
 class Citizen extends Model
 {
-    use BelongsToKelurahan, HasFactory, SoftDeletes;
+    use Auditable;
+    use BelongsToKelurahan;
+    use HasFactory;
+    use SoftDeletes;
 
     protected $fillable = [
         'kelurahan_id', 'nik',

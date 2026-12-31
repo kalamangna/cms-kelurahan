@@ -36,6 +36,7 @@ class ServiceRequestAttachmentTest extends TestCase
             'name' => 'Budi Santoso',
             'phone' => '081234567890',
             'service_id' => $service->id,
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 
@@ -64,6 +65,7 @@ class ServiceRequestAttachmentTest extends TestCase
             'name' => 'Budi Santoso',
             'phone' => '081234567890',
             'service_id' => $service->id,
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 
@@ -80,6 +82,7 @@ class ServiceRequestAttachmentTest extends TestCase
             'attachments' => [
                 $reqKtp->id => $badFile,
             ],
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 
@@ -96,6 +99,7 @@ class ServiceRequestAttachmentTest extends TestCase
             'attachments' => [
                 $reqKtp->id => $oversizedPdf,
             ],
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 
@@ -141,6 +145,7 @@ class ServiceRequestAttachmentTest extends TestCase
                 $reqKtp->id => $ktpImage,
                 $reqPengantar->id => $pengantarPdf,
             ],
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 

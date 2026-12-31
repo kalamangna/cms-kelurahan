@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\Auditable;
 use App\Traits\BelongsToKelurahan;
 use Illuminate\Database\Eloquent\Model;
 
 class Complaint extends Model
 {
+    use Auditable;
     use BelongsToKelurahan;
 
     protected $fillable = ['kelurahan_id', 'ticket_number', 'name', 'phone', 'title', 'content', 'status', 'response'];

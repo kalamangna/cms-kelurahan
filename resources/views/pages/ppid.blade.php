@@ -59,7 +59,14 @@
                 <div class="flex gap-2 shrink-0" role="tablist" aria-label="Menu Permohonan Informasi">
                     <button
                         type="button"
-                        role="tab" :aria-selected="activeTab === 'ajukan'" @click="activeTab = 'ajukan'"
+                        id="tab-ppid-ajukan"
+                        role="tab"
+                        aria-controls="panel-ppid-ajukan"
+                        :aria-selected="activeTab === 'ajukan'"
+                        :tabindex="activeTab === 'ajukan' ? 0 : -1"
+                        @click="activeTab = 'ajukan'"
+                        @keydown.arrow-right.prevent="activeTab = 'lacak'; $nextTick(() => document.getElementById('tab-ppid-lacak')?.focus())"
+                        @keydown.arrow-left.prevent="activeTab = 'lacak'; $nextTick(() => document.getElementById('tab-ppid-lacak')?.focus())"
                         :class="activeTab === 'ajukan'
                             ? 'bg-primary-600 text-white shadow-sm'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'"
@@ -69,7 +76,14 @@
                     </button>
                     <button
                         type="button"
-                        role="tab" :aria-selected="activeTab === 'lacak'" @click="activeTab = 'lacak'"
+                        id="tab-ppid-lacak"
+                        role="tab"
+                        aria-controls="panel-ppid-lacak"
+                        :aria-selected="activeTab === 'lacak'"
+                        :tabindex="activeTab === 'lacak' ? 0 : -1"
+                        @click="activeTab = 'lacak'"
+                        @keydown.arrow-right.prevent="activeTab = 'ajukan'; $nextTick(() => document.getElementById('tab-ppid-ajukan')?.focus())"
+                        @keydown.arrow-left.prevent="activeTab = 'ajukan'; $nextTick(() => document.getElementById('tab-ppid-ajukan')?.focus())"
                         :class="activeTab === 'lacak'
                             ? 'bg-primary-600 text-white shadow-sm'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'"
@@ -89,7 +103,7 @@
             @endif
 
             {{-- Tab 1: Ajukan Permohonan --}}
-            <div x-show="activeTab === 'ajukan'" x-cloak class="space-y-5">
+            <div id="panel-ppid-ajukan" role="tabpanel" aria-labelledby="tab-ppid-ajukan" x-show="activeTab === 'ajukan'" x-cloak class="space-y-5">
                 <div class="rounded-2xl border border-sky-200 dark:border-sky-900/60 bg-sky-50 dark:bg-sky-950/30 px-4 py-3 flex items-start sm:items-center gap-3 text-sm text-sky-900 dark:text-sky-200">
                     <i class="fa-solid fa-circle-info text-sky-600 dark:text-sky-400 mt-0.5 sm:mt-0 shrink-0" aria-hidden="true"></i>
                     <p>
@@ -269,9 +283,24 @@
                         </div>
                     </div>
 
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
-                        Diproses sesuai <a href="{{ route('privacy-policy') }}" class="font-bold text-primary-700 dark:text-primary-400 hover:underline">Kebijakan Privasi</a>.
-                    </p>
+                    <div>
+                        <label for="ppid_privacy_consent" class="flex items-start gap-3 min-h-11 py-1 cursor-pointer text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <input
+                                type="checkbox"
+                                id="ppid_privacy_consent"
+                                name="privacy_consent"
+                                value="1"
+                                @checked(old('privacy_consent'))
+                                @error('privacy_consent') aria-invalid="true" aria-describedby="err-ppid_privacy_consent" @enderror
+                                required
+                                class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 dark:border-slate-600 text-primary-600 focus:ring-2 focus:ring-primary-500"
+                            >
+                            <span>Saya menyetujui pemrosesan data pribadi ini untuk keperluan layanan PPID sesuai <a href="{{ route('privacy-policy') }}" class="font-bold text-primary-700 dark:text-primary-400 hover:underline">Kebijakan Privasi</a>. <span class="text-rose-500">*</span></span>
+                        </label>
+                        @error('privacy_consent')
+                            <p id="err-ppid_privacy_consent" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                        @enderror
+                    </div>
 
                     <div>
                         <button
@@ -293,7 +322,7 @@
             </div>
 
             {{-- Tab 2: Lacak Status --}}
-            <div x-show="activeTab === 'lacak'" x-cloak class="space-y-6">
+            <div id="panel-ppid-lacak" role="tabpanel" aria-labelledby="tab-ppid-lacak" x-show="activeTab === 'lacak'" x-cloak class="space-y-6">
                 <form @submit.prevent="fetchStatus()" class="flex flex-col sm:flex-row gap-3">
                     <label for="track_ppid_ticket" class="sr-only">Nomor Tiket Permohonan</label>
                     <input
@@ -313,6 +342,7 @@
                     </button>
                 </form>
 
+                <div aria-live="polite">
                 <template x-if="searched && !loading && !result">
                     <div class="rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-5 text-sm text-rose-700 dark:text-rose-300 font-medium">
                         Nomor tiket tidak ditemukan. Pastikan formatnya seperti PPID-20261214-XXXXXX.
@@ -340,7 +370,7 @@
                             <p class="text-slate-800 dark:text-slate-200 leading-relaxed" x-text="result.information_requested"></p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-200 dark:border-slate-700">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-200 dark:border-slate-700">
                             <div>
                                 <span class="block text-slate-500 dark:text-slate-400">Bentuk Salinan</span>
                                 <span class="font-bold" x-text="result.delivery_format"></span>
@@ -353,6 +383,12 @@
                                 <span class="block text-slate-500 dark:text-slate-400">Diajukan Pada</span>
                                 <span class="font-bold" x-text="result.created_at"></span>
                             </div>
+                            <template x-if="result.due_at">
+                                <div>
+                                    <span class="block text-slate-500 dark:text-slate-400">Batas Tanggapan</span>
+                                    <span class="font-bold" :class="result.is_overdue ? 'text-rose-600 dark:text-rose-400' : ''" x-text="result.due_at + (result.is_overdue ? ' (Melewati SLA)' : '')"></span>
+                                </div>
+                            </template>
                         </div>
 
                         <template x-if="result.response_note">
@@ -375,13 +411,41 @@
                         </template>
                     </div>
                 </template>
+                </div>
             </div>
         </section>
 
+        @if(! empty($ppidSummary) || ! empty($documentCounts))
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Ringkasan Layanan Informasi Publik">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Dokumen DIP</p>
+                <p class="mt-2 text-2xl font-heading font-black text-slate-900 dark:text-slate-100">{{ $documentCounts['total'] ?? 0 }}</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Permohonan {{ $ppidSummary['year'] ?? date('Y') }}</p>
+                <p class="mt-2 text-2xl font-heading font-black text-slate-900 dark:text-slate-100">{{ $ppidSummary['total'] ?? 0 }}</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Selesai</p>
+                <p class="mt-2 text-2xl font-heading font-black text-emerald-700 dark:text-emerald-400">{{ $ppidSummary['completed'] ?? 0 }}</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Dalam Proses</p>
+                <p class="mt-2 text-2xl font-heading font-black text-amber-700 dark:text-amber-400">{{ ($ppidSummary['waiting'] ?? 0) + ($ppidSummary['processing'] ?? 0) }}</p>
+            </div>
+        </section>
+        @endif
+
         <section class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-heading font-black text-slate-900 dark:text-slate-100">
-                Klasifikasi Informasi Publik
-            </h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg sm:text-xl font-heading font-black text-slate-900 dark:text-slate-100">
+                    Klasifikasi Informasi Publik
+                </h2>
+                <a href="{{ route('documents.index') }}" class="inline-flex items-center gap-1.5 min-h-10 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
+                    <span>Daftar Informasi Publik (DIP)</span>
+                    <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                </a>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-4">
                     <div>
@@ -457,6 +521,75 @@
             </div>
         </section>
 
+        @php
+            $ppidSkNumber = trim((string) ($site_settings['ppid_sk_number'] ?? ''));
+            $ppidSkFile = trim((string) ($site_settings['ppid_sk_file'] ?? ''));
+            $hasSafeSkFile = $ppidSkFile !== '' && ! str_contains($ppidSkFile, '..');
+            $ppidStructure = \App\Support\HtmlSanitizer::sanitize($site_settings['ppid_structure'] ?? null);
+            $ppidMaklumat = \App\Support\HtmlSanitizer::sanitize($site_settings['ppid_maklumat'] ?? null);
+            $ppidSop = \App\Support\HtmlSanitizer::sanitize($site_settings['ppid_sop'] ?? null);
+            $ppidExemptInfo = \App\Support\HtmlSanitizer::sanitize($site_settings['ppid_exempt_info'] ?? null);
+            $parentPortalUrl = trim((string) ($site_settings['ppid_parent_portal_url'] ?? ''));
+            $hasSafePortalUrl = $parentPortalUrl !== '' && preg_match('#^https?://#i', $parentPortalUrl) === 1;
+            $parentPortalLabel = trim((string) ($site_settings['ppid_parent_portal_label'] ?? '')) ?: 'Portal PPID Daerah';
+            $hasInstitutionalInfo = $ppidSkNumber !== '' || $hasSafeSkFile || $ppidStructure !== '' || $ppidMaklumat !== '' || $ppidSop !== '' || $ppidExemptInfo !== '';
+        @endphp
+
+        @if($hasInstitutionalInfo)
+        <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-heading font-black text-slate-900 dark:text-slate-100">
+                        Kelembagaan, Maklumat, dan SOP PPID
+                    </h2>
+                    @if($ppidSkNumber !== '')
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                            Dasar Penetapan: <span class="font-bold text-slate-900 dark:text-slate-100">SK {{ $ppidSkNumber }}</span>
+                        </p>
+                    @endif
+                </div>
+                @if($hasSafeSkFile)
+                    <a href="{{ asset('storage/' . ltrim($ppidSkFile, '/')) }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 shrink-0">
+                        <i class="fa-solid fa-file-pdf text-xs" aria-hidden="true"></i>
+                        <span>Unduh SK PPID</span>
+                        <span class="sr-only"> (buka di tab baru)</span>
+                    </a>
+                @endif
+            </div>
+
+            @if($ppidStructure !== '')
+                <div class="space-y-2">
+                    <h3 class="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100">Profil, Tugas, dan Struktur PPID</h3>
+                    <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none">{!! $ppidStructure !!}</div>
+                </div>
+            @endif
+
+            @if($ppidMaklumat !== '')
+                <div class="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <h3 class="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100">Maklumat Pelayanan Informasi Publik</h3>
+                    <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none">{!! $ppidMaklumat !!}</div>
+                </div>
+            @endif
+
+            @if($ppidSop !== '')
+                <div class="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <h3 class="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100">SOP Permohonan, Keberatan, dan Sengketa</h3>
+                    <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none">{!! $ppidSop !!}</div>
+                </div>
+            @endif
+
+            @if($ppidExemptInfo !== '')
+                <div class="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <h3 class="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100">Daftar Informasi Dikecualikan dan Uji Konsekuensi</h3>
+                    <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none">{!! $ppidExemptInfo !!}</div>
+                </div>
+            @endif
+        </section>
+        @endif
+
         <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
             <div class="space-y-3">
                 <h2 class="text-lg sm:text-xl font-heading font-black text-slate-900 dark:text-slate-100">
@@ -471,14 +604,16 @@
             </div>
 
             <div class="flex flex-col sm:flex-row flex-wrap gap-3">
-                <a href="https://ppidkab.sinjaikab.go.id/"
+                @if($hasSafePortalUrl)
+                <a href="{{ $parentPortalUrl }}"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
-                    <span>Portal PPID Sinjai</span>
+                    <span>{{ $parentPortalLabel }}</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
                     <span class="sr-only"> (buka di tab baru)</span>
                 </a>
+                @endif
                 <a href="{{ url('/pengaduan') }}"
                    class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
                     <span>Sampaikan Keberatan</span>

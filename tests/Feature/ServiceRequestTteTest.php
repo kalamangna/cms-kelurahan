@@ -66,6 +66,7 @@ class ServiceRequestTteTest extends TestCase
             'name' => 'Budi Santoso',
             'phone' => '081234567890',
             'service_id' => $service->id,
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 
@@ -84,6 +85,7 @@ class ServiceRequestTteTest extends TestCase
                 'alamat_usaha' => 'Dusun Mattirowalie',
                 'keperluan' => 'Pengajuan kredit usaha',
             ],
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 

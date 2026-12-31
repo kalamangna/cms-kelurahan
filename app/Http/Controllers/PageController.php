@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Citizen;
+use App\Models\Document;
+use App\Models\InformationRequest;
 use App\Models\KelurahanPotential;
 use App\Models\Lingkungan;
 use App\Models\Service;
@@ -76,7 +78,34 @@ class PageController extends Controller
 
     public function ppid()
     {
-        return view('pages.ppid');
+        $documentCountsRaw = Document::query()
+            ->selectRaw('information_classification, COUNT(*) as total')
+            ->groupBy('information_classification')
+            ->pluck('total', 'information_classification');
+
+        $documentCounts = [
+            'berkala' => (int) ($documentCountsRaw['berkala'] ?? 0),
+            'serta_merta' => (int) ($documentCountsRaw['serta_merta'] ?? 0),
+            'setiap_saat' => (int) ($documentCountsRaw['setiap_saat'] ?? 0),
+            'total' => (int) $documentCountsRaw->sum(),
+        ];
+
+        $ppidCountsRaw = InformationRequest::query()
+            ->whereYear('created_at', (int) date('Y'))
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $ppidSummary = [
+            'year' => (int) date('Y'),
+            'total' => (int) $ppidCountsRaw->sum(),
+            'completed' => (int) ($ppidCountsRaw['Selesai'] ?? 0),
+            'processing' => (int) ($ppidCountsRaw['Diproses'] ?? 0),
+            'waiting' => (int) ($ppidCountsRaw['Menunggu'] ?? 0),
+            'rejected' => (int) ($ppidCountsRaw['Ditolak'] ?? 0),
+        ];
+
+        return view('pages.ppid', compact('documentCounts', 'ppidSummary'));
     }
 
     public function potensi()

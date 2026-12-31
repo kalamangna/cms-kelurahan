@@ -53,6 +53,18 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>{{ url('/survei') }}</loc>
+        <lastmod>{{ now()->toAtomString() }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>{{ url('/agenda') }}</loc>
+        <lastmod>{{ now()->toAtomString() }}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>{{ url('/buku-tamu') }}</loc>
         <lastmod>{{ now()->toAtomString() }}</lastmod>
         <changefreq>monthly</changefreq>
@@ -98,7 +110,7 @@
     </url>
     <url>
         <loc>{{ url('/pengumuman') }}</loc>
-        <lastmod>{{ now()->toAtomString() }}</lastmod>
+        <lastmod>{{ ! empty($announcementLastmod) ? \Illuminate\Support\Carbon::parse($announcementLastmod)->toAtomString() : now()->toAtomString() }}</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
     </url>
@@ -126,7 +138,7 @@
     </url>
     <url>
         <loc>{{ url('/publikasi') }}</loc>
-        <lastmod>{{ now()->toAtomString() }}</lastmod>
+        <lastmod>{{ ! empty($publicationLastmod) ? \Illuminate\Support\Carbon::parse($publicationLastmod)->toAtomString() : now()->toAtomString() }}</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>

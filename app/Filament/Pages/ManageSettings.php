@@ -13,6 +13,7 @@ use App\Services\SimpegService;
 use App\Services\TenantContext;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
@@ -326,6 +327,46 @@ class ManageSettings extends Page implements HasForms
                                                 }
                                             })
                                     ),
+                            ]),
+                        Tabs\Tab::make('PPID')
+                            ->icon('heroicon-o-document-magnifying-glass')
+                            ->columns(['default' => 1, 'md' => 2])
+                            ->components([
+                                TextInput::make('ppid_sk_number')
+                                    ->label('Nomor SK Tim PPID Kelurahan')
+                                    ->placeholder('140/01/SK/KLR/2026')
+                                    ->maxLength(120),
+                                FileUpload::make('ppid_sk_file')
+                                    ->label('Berkas SK PPID / Pengelola Website')
+                                    ->disk('public')
+                                    ->directory('ppid-docs')
+                                    ->acceptedFileTypes(['application/pdf'])
+                                    ->maxSize(5120)
+                                    ->downloadable()
+                                    ->openable()
+                                    ->helperText('Format PDF maksimal 5 MB.'),
+                                TextInput::make('ppid_parent_portal_label')
+                                    ->label('Label Portal PPID Induk')
+                                    ->placeholder('Portal PPID Daerah')
+                                    ->maxLength(100),
+                                TextInput::make('ppid_parent_portal_url')
+                                    ->label('URL Portal PPID Induk')
+                                    ->placeholder('https://ppid.contohkab.go.id')
+                                    ->url()
+                                    ->maxLength(255),
+                                RichEditor::make('ppid_structure')
+                                    ->label('Profil, Tugas, dan Struktur PPID Pelaksana')
+                                    ->columnSpanFull(),
+                                RichEditor::make('ppid_maklumat')
+                                    ->label('Maklumat Pelayanan Informasi Publik')
+                                    ->columnSpanFull(),
+                                RichEditor::make('ppid_sop')
+                                    ->label('SOP Permohonan, Keberatan, dan Sengketa Informasi')
+                                    ->columnSpanFull(),
+                                RichEditor::make('ppid_exempt_info')
+                                    ->label('Daftar Informasi Dikecualikan dan Ringkasan Uji Konsekuensi')
+                                    ->helperText('Cantumkan jenis informasi, dasar hukum, konsekuensi bahaya, dan jangka waktu pengecualian.')
+                                    ->columnSpanFull(),
                             ]),
                     ])->columnSpanFull(),
             ])

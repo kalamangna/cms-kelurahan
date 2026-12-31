@@ -150,6 +150,7 @@ class ServiceStandardizationTest extends TestCase
             'name' => 'Budi Santoso',
             'phone' => '081234567890',
             'service_id' => $inactive->id,
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 

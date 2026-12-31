@@ -2,6 +2,24 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.8.0] - 2026-12-31
+
+### Ditambahkan
+- **Pengaturan Kelembagaan PPID (`ManageSettings`, `PageController`, `ppid.blade.php`)**: Menambahkan tab `PPID` untuk SK Tim PPID (nomor dan berkas PDF maks 5 MB), tautan portal PPID induk dinamis, profil/struktur PPID, maklumat pelayanan, SOP permohonan/keberatan/sengketa, serta daftar informasi dikecualikan dan ringkasan uji konsekuensi. Halaman `/ppid` kini menampilkan ringkasan dokumen DIP dan status permohonan tahun berjalan tanpa data pribadi pemohon.
+- **SLA 10 Hari Kerja PPID (`InformationRequest`, `InformationRequestsTable`, `InformationRequestController`)**: Menambahkan perhitungan jatuh tempo `dueAt()` (10 hari kerja), status keterlambatan `isOverdue()`, kolom badge `Jatuh Tempo SLA` di panel admin, dan field `due_at`/`is_overdue` pada respons lacak tiket.
+- **Persetujuan Privasi Eksplisit (`layanan.blade.php`, `ppid.blade.php`, `ServiceRequestController`, `InformationRequestController`)**: Menambahkan checkbox `privacy_consent` wajib dengan validasi `accepted`, `aria-invalid`, dan pesan galat di bawah kolom terkait.
+- **Audit Trail Aman UU PDP (`Auditable`, `Citizen`, `Family`, `ServiceRequest`, `Complaint`, `InformationRequest`)**: Mengaktifkan pencatatan `Auditable` pada data kependudukan, layanan, pengaduan, dan PPID sekaligus menyaring kolom sensitif (`nik`, `kk_number`, `head_nik`, `phone`, `applicant_*`, `email`, `address`, `electricity_id`, `photo_kk`, `form_data`, `letter_payload`, token/hash TTE, serta awalan `illness_*`, `disability_*`, dan `income_*`).
+
+### Diubah
+- **Penyimpanan Privat Berkas Jawaban PPID (`InformationRequestForm`, `InformationRequestController`, `InformationRequest`)**: Memindahkan unggahan baru `response_file` ke disk `local` (`private`) dengan fallback baca disk `public` untuk berkas lama, header `Cache-Control: no-store, private` serta `X-Content-Type-Options: nosniff`, dan penghapusan berkas fisik saat record dihapus.
+- **Tautan Footer & Aksesibilitas Tab PPID (`layouts/app.blade.php`, `ppid.blade.php`)**: Menautkan link PPID footer ke pengaturan portal PPID induk (fallback tetap ke `PPID Sinjai`), menambahkan teks `sr-only` `(buka di tab baru)` pada 5 tautan eksternal footer, serta melengkapi tab PPID dengan `id`, `aria-controls`, `role="tabpanel"`, `aria-labelledby`, `tabindex`, `aria-live`, dan navigasi panah keyboard.
+- **Sinkronisasi `sitemap.xml` & `robots.txt` (`SitemapController`, `sitemap.blade.php`)**: Menambahkan `/agenda` dan `/survei`, memakai `lastmod` aktual untuk `/pengumuman` dan `/publikasi`, serta menambahkan `Disallow` untuk `/verifikasi/`, `/cari`, dan endpoint lacak/unduh.
+
+### Diperbaiki
+- **Anonimisasi & Hardcode Ekspor Dataset (`DatasetController`, `DatasetForm`)**: Menghapus kolom `rt_rw` dan `disability_type` serta menyaring ulang kolom dataset lama dengan whitelist, menghapus default `Kalamang` dan label `desa`/`2026` hardcoded dengan tetap mempertahankan `lingkungan` dan penamaan kelurahan.
+- **Hardcode Portal PPID Daerah (`ppid.blade.php`)**: Menghapus tautan hardcoded `Portal PPID Sinjai` pada halaman `/ppid` dan menggantinya dengan tautan dinamis dari pengaturan.
+- **Pembaruan Tes Otomatis (`tests/Feature/*`)**: Menyesuaikan `InformationRequestTest`, `ServiceStandardizationTest`, `ServiceRequestTteTest`, `ServiceRequestAttachmentTest`, dan `PublicFormSecurityTest`.
+
 ## [1.7.5] - 2026-12-31
 
 ### Diubah

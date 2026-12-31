@@ -104,6 +104,7 @@ class PublicFormSecurityTest extends TestCase
             'name' => 'Ahmad',
             'phone' => '081234567890',
             'service_id' => $service->id,
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 
@@ -116,6 +117,7 @@ class PublicFormSecurityTest extends TestCase
             'name' => 'Ahmad',
             'phone' => '081234567890',
             'service_id' => $service->id,
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 
@@ -128,6 +130,7 @@ class PublicFormSecurityTest extends TestCase
             'name' => '<b>Ahmad Dahlan</b>',
             'phone' => '0812-3456-7890',
             'service_id' => $service->id,
+            'privacy_consent' => '1',
             '_hp_website' => '',
         ]);
 

@@ -40,8 +40,8 @@ class DatasetForm
                             ->columnSpanFull(),
 
                         TextInput::make('year')->label('Tahun Data')
-                            ->placeholder('2026')
-                            ->default(2026)
+                            ->placeholder((string) date('Y'))
+                            ->default((int) date('Y'))
                             ->readOnly()
                             ->dehydrated()
                             ->length(4)
@@ -58,7 +58,7 @@ class DatasetForm
                     ]),
 
                 Section::make('Pilih Kolom Data yang Ingin Dipublikasikan')
-                    ->description('NIK dan nomor KK tidak dipublikasikan.')
+                    ->description('NIK, nomor KK, RT/RW, dan data disabilitas tidak dipublikasikan untuk mencegah identifikasi ulang warga.')
                     ->columnSpanFull()
                     ->columns(1)
                     ->visible(fn ($get) => in_array($get('source_table'), ['citizens', 'families'], true))
@@ -80,18 +80,15 @@ class DatasetForm
                                         'job' => 'Pekerjaan Utama',
                                         'job_status' => 'Status Pekerjaan',
                                         'lingkungan' => 'Nama Wilayah Lingkungan',
-                                        'rt_rw' => 'Nomor RT dan RW',
                                         'bpjs_status' => 'Status Kepesertaan BPJS',
                                         'pip_status' => 'Status Penerima Bantuan PIP',
                                         'has_digital_wallet' => 'Kepemilikan Dompet Digital',
-                                        'disability_type' => 'Ragam Penyandang Disabilitas',
                                     ];
                                 }
 
                                 if ($source === 'families') {
                                     return [
                                         'lingkungan' => 'Nama Wilayah Lingkungan',
-                                        'rt_rw' => 'Nomor RT dan RW',
                                         'assistance_type' => 'Jenis Bantuan Sosial',
                                         'ownership_status' => 'Status Kepemilikan Rumah',
                                         'house_condition' => 'Karakteristik Fisik Hunian',

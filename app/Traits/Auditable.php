@@ -20,6 +20,31 @@ trait Auditable
         'created_at',
         'updated_at',
         'deleted_at',
+        'nik',
+        'kk_number',
+        'head_nik',
+        'phone',
+        'applicant_phone',
+        'applicant_email',
+        'applicant_address',
+        'email',
+        'address',
+        'electricity_id',
+        'photo_kk',
+        'form_data',
+        'letter_payload',
+        'verification_token',
+        'signed_pdf_hash',
+        'signer_nik_masked',
+    ];
+
+    /**
+     * Awalan atribut sensitif (kesehatan, disabilitas, pendapatan) yang disensor dari Audit Log.
+     */
+    protected static array $auditIgnoredPrefixes = [
+        'illness_',
+        'disability_',
+        'income_',
     ];
 
     public static function bootAuditable(): void
@@ -63,6 +88,12 @@ trait Auditable
         foreach ($attributes as $key => $value) {
             if (in_array($key, static::$auditIgnoredAttributes, true)) {
                 continue;
+            }
+
+            foreach (static::$auditIgnoredPrefixes as $prefix) {
+                if (str_starts_with($key, $prefix)) {
+                    continue 2;
+                }
             }
 
             // Jika nilai berupa teks panjang atau HTML, bersihkan dan ringkas

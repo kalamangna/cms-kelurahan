@@ -67,11 +67,9 @@ class DatasetController extends Controller
         $datasetTitle = $dataset?->title ?? ($sourceTable === 'families' ? 'Data Kelompok Keluarga Desa' : 'Data Kependudukan Desa');
 
         // Ambil Nama Desa dari Pengaturan Website
-        $villageName = Setting::where('key', 'village_name')->value('value') ?? 'Kalamang';
+        $villageName = trim((string) (Setting::where('key', 'village_name')->value('value') ?? ''));
+        $villageLabel = $villageName !== '' ? $villageName : 'Kelurahan';
         $villageSlug = Str::slug($villageName);
-        if (empty($villageSlug)) {
-            $villageSlug = 'desa';
-        }
 
         $titleSlug = Str::slug($datasetTitle, '_');
         if (empty($titleSlug)) {
@@ -79,9 +77,12 @@ class DatasetController extends Controller
         }
 
         $dateStr = date('Ymd_His');
-        $baseFileName = "{$titleSlug}_desa_{$villageSlug}_{$dateStr}";
+        $datasetYear = $dataset?->year ?: date('Y');
+        $baseFileName = $villageSlug !== ''
+            ? "{$titleSlug}_kelurahan_{$villageSlug}_{$dateStr}"
+            : "{$titleSlug}_{$dateStr}";
 
-        // PETA NAMA KOLOM TERJEMAHAN
+        // PETA NAMA KOLOM TERJEMAHAN (rt_rw dan data disabilitas dikecualikan sesuai UU PDP)
         $citizenColumnMap = [
             'gender' => 'Jenis Kelamin',
             'age' => 'Umur',
@@ -92,16 +93,13 @@ class DatasetController extends Controller
             'job' => 'Pekerjaan Utama',
             'job_status' => 'Status Pekerjaan',
             'lingkungan' => 'Nama Lingkungan',
-            'rt_rw' => 'RT / RW',
             'bpjs_status' => 'Status BPJS',
             'pip_status' => 'Status PIP',
             'has_digital_wallet' => 'Dompet Digital',
-            'disability_type' => 'Disabilitas',
         ];
 
         $familyColumnMap = [
             'lingkungan' => 'Nama Lingkungan',
-            'rt_rw' => 'RT / RW',
             'assistance_type' => 'Jenis Bansos',
             'ownership_status' => 'Status Rumah',
             'house_condition' => 'Kondisi Hunian',
@@ -118,9 +116,15 @@ class DatasetController extends Controller
 
         // 1. DATASET BERBASIS CITIZEN (KEPENDUDUKAN)
         if ($sourceTable === 'citizens') {
-            $activeCols = is_array($selectedColumns) && count($selectedColumns) > 0
+            $defaultCitizenCols = ['gender', 'age', 'marital_status', 'family_relation', 'education_level', 'job', 'lingkungan'];
+            $requestedCols = is_array($selectedColumns) && count($selectedColumns) > 0
                 ? $selectedColumns
-                : ['gender', 'age', 'marital_status', 'family_relation', 'education_level', 'job', 'lingkungan'];
+                : $defaultCitizenCols;
+            // Saring ulang terhadap whitelist agar dataset lama tidak ikut mengekspor kolom sensitif
+            $activeCols = array_values(array_intersect($requestedCols, array_keys($citizenColumnMap)));
+            if ($activeCols === []) {
+                $activeCols = $defaultCitizenCols;
+            }
 
             $headers = ['No'];
             foreach ($activeCols as $col) {
@@ -163,11 +167,9 @@ class DatasetController extends Controller
                                 'job' => $citizen->job ?? '-',
                                 'job_status' => $citizen->job_status ?? '-',
                                 'lingkungan' => $lingkunganMap[$citizen->lingkungan_id] ?? '-',
-                                'rt_rw' => "RT {$citizen->rt} / RW {$citizen->rw}",
                                 'bpjs_status' => $citizen->bpjs_status ?? '-',
                                 'pip_status' => $citizen->pip_status ? 'Ya' : 'Tidak',
                                 'has_digital_wallet' => $citizen->has_digital_wallet ?? '-',
-                                'disability_type' => $citizen->disability_type ?? '-',
                                 default => '-',
                             };
                         }
@@ -184,13 +186,13 @@ class DatasetController extends Controller
                 $sheet->setTitle('Dataset Kependudukan');
 
                 // KOP HEADER EXCEL RAPI
-                $sheet->setCellValue('A1', 'PEMERINTAH DESA '.strtoupper($villageName));
+                $sheet->setCellValue('A1', 'PEMERINTAH '.strtoupper($villageLabel));
                 $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(14)->setColor(new Color('047857'));
 
-                $sheet->setCellValue('A2', 'DATASET: '.strtoupper($datasetTitle).' (Tahun 2026)');
+                $sheet->setCellValue('A2', 'DATASET: '.strtoupper($datasetTitle)." (Tahun {$datasetYear})");
                 $sheet->getStyle('A2')->getFont()->setBold(true)->setSize(11)->setColor(new Color('0F766E'));
 
-                $sheet->setCellValue('A3', 'Portal Open Data Desa '.$villageName.' | Diunduh: '.date('d/m/Y H:i').' | Dianonimkan Sesuai UU PDP');
+                $sheet->setCellValue('A3', 'Portal Open Data '.$villageLabel.' | Diunduh: '.date('d/m/Y H:i').' | Dianonimkan Sesuai UU PDP');
                 $sheet->getStyle('A3')->getFont()->setItalic(true)->setSize(9)->setColor(new Color('64748B'));
 
                 // HEADER TABEL (BARIS 5)
@@ -222,11 +224,9 @@ class DatasetController extends Controller
                             'job' => $citizen->job ?? '-',
                             'job_status' => $citizen->job_status ?? '-',
                             'lingkungan' => $citizen->lingkungan?->name ?? '-',
-                            'rt_rw' => "RT {$citizen->rt} / RW {$citizen->rw}",
                             'bpjs_status' => $citizen->bpjs_status ?? '-',
                             'pip_status' => $citizen->pip_status ? 'Ya' : 'Tidak',
                             'has_digital_wallet' => $citizen->has_digital_wallet ?? '-',
-                            'disability_type' => $citizen->disability_type ?? '-',
                             default => '-',
                         };
                     }
@@ -270,9 +270,14 @@ class DatasetController extends Controller
 
         // 2. DATASET BERBASIS FAMILY (KELUARGA)
         if ($sourceTable === 'families') {
-            $activeCols = is_array($selectedColumns) && count($selectedColumns) > 0
+            $defaultFamilyCols = ['lingkungan', 'assistance_type', 'ownership_status', 'water_source'];
+            $requestedCols = is_array($selectedColumns) && count($selectedColumns) > 0
                 ? $selectedColumns
-                : ['lingkungan', 'rt_rw', 'assistance_type', 'ownership_status', 'water_source'];
+                : $defaultFamilyCols;
+            $activeCols = array_values(array_intersect($requestedCols, array_keys($familyColumnMap)));
+            if ($activeCols === []) {
+                $activeCols = $defaultFamilyCols;
+            }
 
             $headers = ['No'];
             foreach ($activeCols as $col) {
@@ -307,7 +312,6 @@ class DatasetController extends Controller
                         foreach ($activeCols as $col) {
                             $row[] = match ($col) {
                                 'lingkungan' => $lingkunganMap[$family->lingkungan_id] ?? '-',
-                                'rt_rw' => "RT {$family->rt} / RW {$family->rw}",
                                 'assistance_type' => $family->assistance_type ?? 'Tidak Ada',
                                 'ownership_status' => $family->ownership_status ?? '-',
                                 'house_condition' => $family->house_condition ?? '-',
@@ -336,13 +340,13 @@ class DatasetController extends Controller
                 $sheet->setTitle('Dataset Profil Keluarga');
 
                 // KOP HEADER EXCEL RAPI
-                $sheet->setCellValue('A1', 'PEMERINTAH DESA '.strtoupper($villageName));
+                $sheet->setCellValue('A1', 'PEMERINTAH '.strtoupper($villageLabel));
                 $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(14)->setColor(new Color('047857'));
 
-                $sheet->setCellValue('A2', 'DATASET: '.strtoupper($datasetTitle).' (Tahun 2026)');
+                $sheet->setCellValue('A2', 'DATASET: '.strtoupper($datasetTitle)." (Tahun {$datasetYear})");
                 $sheet->getStyle('A2')->getFont()->setBold(true)->setSize(11)->setColor(new Color('0F766E'));
 
-                $sheet->setCellValue('A3', 'Portal Open Data Desa '.$villageName.' | Diunduh: '.date('d/m/Y H:i').' | Dianonimkan Sesuai UU PDP');
+                $sheet->setCellValue('A3', 'Portal Open Data '.$villageLabel.' | Diunduh: '.date('d/m/Y H:i').' | Dianonimkan Sesuai UU PDP');
                 $sheet->getStyle('A3')->getFont()->setItalic(true)->setSize(9)->setColor(new Color('64748B'));
 
                 // HEADER TABEL (BARIS 5)
@@ -366,7 +370,6 @@ class DatasetController extends Controller
                     foreach ($activeCols as $col) {
                         $row[] = match ($col) {
                             'lingkungan' => $family->lingkungan?->name ?? '-',
-                            'rt_rw' => "RT {$family->rt} / RW {$family->rw}",
                             'assistance_type' => $family->assistance_type ?? 'Tidak Ada',
                             'ownership_status' => $family->ownership_status ?? '-',
                             'house_condition' => $family->house_condition ?? '-',

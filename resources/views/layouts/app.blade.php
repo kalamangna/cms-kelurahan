@@ -891,24 +891,35 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
                             <a href="https://sinjaikab.go.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>Pemkab Sinjai</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60" aria-hidden="true"></i>
+                                <span class="sr-only"> (buka di tab baru)</span>
                             </a>
                         </li>
                         <li>
                             <a href="https://humas.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>Humas Sinjai</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60" aria-hidden="true"></i>
+                                <span class="sr-only"> (buka di tab baru)</span>
                             </a>
                         </li>
+                        @php
+                            $footerPpidUrl = trim((string) ($site_settings['ppid_parent_portal_url'] ?? ''));
+                            $footerPpidUrl = ($footerPpidUrl !== '' && preg_match('#^https?://#i', $footerPpidUrl) === 1)
+                                ? $footerPpidUrl
+                                : 'https://ppidkab.sinjaikab.go.id/';
+                            $footerPpidLabel = trim((string) ($site_settings['ppid_parent_portal_label'] ?? '')) ?: 'PPID Sinjai';
+                        @endphp
                         <li>
-                            <a href="https://ppidkab.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
-                                <span>PPID Sinjai</span>
+                            <a href="{{ $footerPpidUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                                <span>{{ $footerPpidLabel }}</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60" aria-hidden="true"></i>
+                                <span class="sr-only"> (buka di tab baru)</span>
                             </a>
                         </li>
                         <li>
                             <a href="https://satudata.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>Satu Data Sinjai</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60" aria-hidden="true"></i>
+                                <span class="sr-only"> (buka di tab baru)</span>
                             </a>
                         </li>
                     </ul>
@@ -956,7 +967,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
                     </div>
                 </div>
                 <p class="text-slate-300 text-[11px] font-bold uppercase tracking-widest shrink-0">
-                    Dikembangkan oleh <a href="https://github.com/kalamangna" target="_blank" rel="noopener noreferrer" class="text-primary-400 hover:text-primary-300 underline underline-offset-2 transition">kalamangna</a> &bull; v{{ config('app.version', '1.28.1') }}
+                    Dikembangkan oleh <a href="https://github.com/kalamangna" target="_blank" rel="noopener noreferrer" class="text-primary-400 hover:text-primary-300 underline underline-offset-2 transition">kalamangna<span class="sr-only"> (buka di tab baru)</span></a> &bull; v{{ config('app.version', '1.28.1') }}
                 </p>
             </div>
         </div>

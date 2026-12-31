@@ -20,10 +20,12 @@ class InformationRequestController extends Controller
             'purpose' => ['required', 'string', 'max:2000'],
             'delivery_format' => ['required', Rule::in(InformationRequest::DELIVERY_FORMATS)],
             'delivery_method' => ['required', Rule::in(InformationRequest::DELIVERY_METHODS)],
+            'privacy_consent' => ['accepted'],
         ], [
             'applicant_phone.regex' => 'Format nomor WhatsApp tidak valid. Gunakan minimal 8 digit angka.',
             'applicant_email.required_if' => 'Email wajib diisi jika memilih pengiriman melalui Email.',
             'applicant_email.email' => 'Format alamat email tidak valid.',
+            'privacy_consent.accepted' => 'Persetujuan pemrosesan data pribadi wajib dicentang.',
         ]);
 
         $clean = fn (?string $value): ?string => $value !== null
@@ -79,15 +81,37 @@ class InformationRequestController extends Controller
 
         $informationRequest = InformationRequest::where('ticket_number', trim((string) $request->ticket_number))->firstOrFail();
         $path = $informationRequest->response_file;
+        $disk = $this->resolveResponseDisk($path);
 
-        if (empty($path) || str_contains($path, '..') || ! Storage::disk('public')->exists($path)) {
+        if ($disk === null) {
             abort(404, 'Berkas jawaban informasi tidak ditemukan.');
         }
 
         $extension = pathinfo($path, PATHINFO_EXTENSION);
         $filename = $informationRequest->ticket_number.($extension ? '.'.$extension : '');
 
-        return Storage::disk('public')->download($path, $filename);
+        return Storage::disk($disk)->download($path, $filename, [
+            'Cache-Control' => 'no-store, private',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    private function resolveResponseDisk(?string $path): ?string
+    {
+        if (empty($path) || str_contains($path, '..')) {
+            return null;
+        }
+
+        if (Storage::disk('local')->exists($path)) {
+            return 'local';
+        }
+
+        // Fallback untuk berkas lama sebelum migrasi ke disk privat
+        if (Storage::disk('public')->exists($path)) {
+            return 'public';
+        }
+
+        return null;
     }
 
     /**
@@ -97,8 +121,7 @@ class InformationRequestController extends Controller
      */
     private function formatTrackingPayload(InformationRequest $informationRequest): array
     {
-        $hasResponseFile = ! empty($informationRequest->response_file)
-            && Storage::disk('public')->exists($informationRequest->response_file);
+        $hasResponseFile = $this->resolveResponseDisk($informationRequest->response_file) !== null;
 
         return [
             'found' => true,
@@ -115,6 +138,8 @@ class InformationRequestController extends Controller
             'created_at' => $informationRequest->created_at->locale('id')->translatedFormat('d M Y, H:i'),
             'updated_at' => $informationRequest->updated_at->locale('id')->translatedFormat('d M Y, H:i'),
             'responded_at' => $informationRequest->responded_at?->locale('id')->translatedFormat('d M Y, H:i'),
+            'due_at' => $informationRequest->dueAt()->locale('id')->translatedFormat('d M Y'),
+            'is_overdue' => $informationRequest->isOverdue(),
         ];
     }
 }

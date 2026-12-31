@@ -783,9 +783,24 @@
                     </div>
                 </template>
 
-                <p class="text-xs text-slate-500 dark:text-slate-400">
-                    Diproses sesuai <a href="{{ route('privacy-policy') }}" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Kebijakan Privasi</a>.
-                </p>
+                <div>
+                    <label for="service_privacy_consent" class="flex items-start gap-3 min-h-11 py-1 cursor-pointer text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <input
+                            type="checkbox"
+                            id="service_privacy_consent"
+                            name="privacy_consent"
+                            value="1"
+                            @checked(old('privacy_consent'))
+                            @error('privacy_consent') aria-invalid="true" aria-describedby="err-service_privacy_consent" @enderror
+                            required
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 dark:border-slate-600 text-primary-600 focus:ring-2 focus:ring-primary-500"
+                        >
+                        <span>Saya menyetujui pemrosesan data pribadi dan berkas persyaratan sesuai <a href="{{ route('privacy-policy') }}" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline">Kebijakan Privasi</a>. <span class="text-rose-500">*</span></span>
+                    </label>
+                    @error('privacy_consent')
+                        <p id="err-service_privacy_consent" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                    @enderror
+                </div>
 
                 <div class="flex flex-col-reverse sm:flex-row gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
                     <button type="button"

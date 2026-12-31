@@ -49,6 +49,19 @@ class InformationRequestsTable
                     ->label('Tanggal')
                     ->dateTime('d/m/Y H:i')
                     ->sortable(),
+                TextColumn::make('sla_due')
+                    ->label('Jatuh Tempo SLA')
+                    ->state(function (InformationRequest $record): string {
+                        $label = $record->dueAt()->locale('id')->translatedFormat('d M Y');
+
+                        return $record->isOverdue() ? "Terlambat ({$label})" : $label;
+                    })
+                    ->badge()
+                    ->color(fn (InformationRequest $record): string => match (true) {
+                        $record->isOverdue() => 'danger',
+                        in_array($record->status, ['Selesai', 'Ditolak'], true) => 'success',
+                        default => 'warning',
+                    }),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([

@@ -96,7 +96,8 @@ class InformationRequestForm
 
                         FileUpload::make('response_file')
                             ->label('Berkas Jawaban Informasi')
-                            ->disk('public')
+                            ->disk('local')
+                            ->visibility('private')
                             ->directory('ppid-responses')
                             ->acceptedFileTypes([
                                 'application/pdf',
