@@ -526,8 +526,10 @@
             $ppidSop = \App\Support\HtmlSanitizer::sanitize($site_settings['ppid_sop'] ?? null);
             $ppidExemptInfo = \App\Support\HtmlSanitizer::sanitize($site_settings['ppid_exempt_info'] ?? null);
             $parentPortalUrl = trim((string) ($site_settings['ppid_parent_portal_url'] ?? ''));
-            $hasSafePortalUrl = $parentPortalUrl !== '' && preg_match('#^https?://#i', $parentPortalUrl) === 1;
-            $parentPortalLabel = trim((string) ($site_settings['ppid_parent_portal_label'] ?? '')) ?: 'Portal PPID Daerah';
+            $parentPortalUrl = ($parentPortalUrl !== '' && preg_match('#^https?://#i', $parentPortalUrl) === 1)
+                ? $parentPortalUrl
+                : 'https://ppidkab.sinjaikab.go.id/';
+            $parentPortalLabel = trim((string) ($site_settings['ppid_parent_portal_label'] ?? '')) ?: 'PPID Sinjai';
             $hasInstitutionalInfo = $ppidSkNumber !== '' || $hasSafeSkFile || $ppidStructure !== '' || $ppidMaklumat !== '' || $ppidSop !== '' || $ppidExemptInfo !== '';
         @endphp
 
@@ -600,7 +602,6 @@
             </div>
 
             <div class="flex flex-col sm:flex-row flex-wrap gap-3">
-                @if($hasSafePortalUrl)
                 <a href="{{ $parentPortalUrl }}"
                    target="_blank"
                    rel="noopener noreferrer"
@@ -609,7 +610,6 @@
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
                     <span class="sr-only"> (buka di tab baru)</span>
                 </a>
-                @endif
                 <a href="{{ url('/pengaduan') }}"
                    class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
                     <span>Sampaikan Keberatan</span>

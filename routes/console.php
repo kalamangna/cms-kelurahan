@@ -30,6 +30,11 @@ Schedule::call(fn () => Artisan::call('model:prune'))
     ->daily()
     ->at('04:00');
 
+Schedule::call(fn () => Artisan::call('simpeg:sync'))
+    ->name('simpeg-sync')
+    ->monthlyOn(1, '05:15')
+    ->withoutOverlapping();
+
 // Menjalankan antrean (queue) di proses yang sama agar tidak membutuhkan proc_open di shared hosting
 Schedule::call(fn () => Artisan::call('queue:work', ['--stop-when-empty' => true]))
     ->name('queue-work')
