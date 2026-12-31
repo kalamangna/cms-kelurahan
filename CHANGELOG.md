@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.5] - 2027-01-01
+
+### Diubah
+- **Format Kode Pos (`layouts/app`, `service-letter`)**: Tampilkan kode pos dengan label `Kode Pos` pada footer dan kop surat PDF, sama seperti halaman kontak.
+
 ## [1.11.4] - 2027-01-01
 
 ### Diperbaiki
