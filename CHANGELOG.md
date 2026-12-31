@@ -2,6 +2,21 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.0] - 2027-01-01
+
+### Ditambahkan
+- **Ekspor CSV & JSON Audit Log (`ListAuditLogs`, `AuditLogResource`)**: Tambah tombol header `Ekspor` (`Unduh CSV`, `Unduh JSON`) khusus `super_admin` yang mengikuti filter dan pencarian aktif, memakai stream `cursor()`, BOM UTF-8, sanitasi formula CSV (melewati `'-'` tunggal), snapshot `$maxId`, notifikasi `Data ekspor kosong`, dan log audit `exported_audit_log` (`Ekspor Audit`).
+- **Filter & Retensi Audit Log (`AuditLog`, `AuditLogResource`)**: Tambah trait `Prunable` (`RETENTION_DAYS = 180`), keterangan `Riwayat 180 hari terakhir.`, label zona waktu (`Waktu (WIB)`/`WITA`/`WIT`), serta filter `Pengguna`, `Aksi`, dan `Rentang Tanggal` lengkap dengan indikator tanggal bahasa Indonesia.
+- **Cakupan & Keamanan Audit (`Setting`, `Official`, `Service`, `AppServiceProvider`, `Auditable`)**: Pasang trait `Auditable` pada `Setting`, `Official`, dan `Service`; abaikan `nip` pada `Auditable`; sensor nilai `Setting` sensitif (`[disembunyikan]`); catat percobaan `login_failed` (`Gagal Masuk`) tanpa karakter kontrol `\x00-\x1F`/`\x7F`; tambahkan `Log::warning()` pada kegagalan tulis log.
+
+### Diubah
+- **Penyederhanaan Tabel & Copy Audit Log (`AuditLogResource`, `Auditable`, `LetterDocumentService`, `ServiceRecapPdfService`, `AppServiceProvider`)**: Hapus modal detail beserta `detail.blade.php`; tampilkan `Alamat IP` (`FontFamily::Mono`) dan `Perangkat` secara default; simpan rincian `old_values`/`new_values` pada kolom toggleable `Perubahan`; seragamkan label `Aksi` (`Tambah Data`, `Ubah Data`, `Hapus Data`, `Masuk`, `Gagal Masuk`, `Keluar`, `Buat Draf`, `Ekspor Rekap`, `Ekspor Audit`, `TTE Berhasil`, `TTE Gagal`); pusatkan `MODEL_LABELS` (sesuai model kelurahan) dan `FIELD_LABELS` (termasuk `signer_nip`/`signer_rank`) pada `AuditLog`; selaraskan teks auth dan tanda tangan elektronik (`uji coba`, `Gagal tanda tangan elektronik`); tampilkan `-` pada kolom `Deskripsi` untuk `login`/`logout`.
+- **Pembersihan Logika Cabut TTE (`ServiceRequest`, `LetterDocumentService`, `ServiceRecapPdfService`, `LetterRegisterExportService`, `letter-register`, `LetterVerificationController`, `ServiceRequestController`, `tte-status`, `layanan`, `verifikasi-surat`, `ServiceRequestTteTest`)**: Hapus konstanta `TTE_REVOKED`, atribut dan relasi `revoked_*`, method `revoke()`, kolom/ringkasan `Dicabut` pada register surat dan verifikasi, serta skenario tes pencabutan TTE. Migrasi database lama dan alur `OfficialTransfer` tidak diubah.
+
+### Diperbaiki
+- **Penulisan Audit Log Fail-Safe (`LetterDocumentService`, `ServiceRecapPdfService`)**: Bungkus seluruh `AuditLog::create()` pada proses surat, TTE, dan rekap ke helper `recordAudit()` dengan `try/catch (Throwable)` dan `Log::warning()` agar kegagalan tulis log tidak menghentikan proses utama.
+- **Ketat Hak Akses Audit Log (`AuditLogResource`)**: Batasi `canViewAny()` hanya untuk peran `super_admin` dan tambahkan pengecekan `abort_unless(..., 403)` pada aksi ekspor.
+
 ## [1.10.4] - 2026-12-31
 
 ### Ditambahkan

@@ -3,7 +3,9 @@
 namespace App\Traits;
 
 use App\Models\AuditLog;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 trait Auditable
@@ -21,6 +23,7 @@ trait Auditable
         'updated_at',
         'deleted_at',
         'nik',
+        'nip',
         'kk_number',
         'head_nik',
         'phone',
@@ -50,7 +53,7 @@ trait Auditable
     public static function bootAuditable(): void
     {
         static::created(function ($model) {
-            $attrs = static::filterAuditAttributes($model->getAttributes());
+            $attrs = static::filterAuditAttributes($model->getAttributes(), $model);
             if (! empty($attrs)) {
                 static::logAudit('created', $model, null, $attrs);
             }
@@ -63,8 +66,8 @@ trait Auditable
             $old = array_intersect_key($original, $changes);
             $new = $changes;
 
-            $old = static::filterAuditAttributes($old);
-            $new = static::filterAuditAttributes($new);
+            $old = static::filterAuditAttributes($old, $model);
+            $new = static::filterAuditAttributes($new, $model);
 
             // Jangan catat jika hanya atribut internal (misal remember_token) yang berubah
             if (! empty($new)) {
@@ -73,7 +76,7 @@ trait Auditable
         });
 
         static::deleted(function ($model) {
-            $attrs = static::filterAuditAttributes($model->getAttributes());
+            $attrs = static::filterAuditAttributes($model->getAttributes(), $model);
             static::logAudit('deleted', $model, $attrs, null);
         });
     }
@@ -81,9 +84,11 @@ trait Auditable
     /**
      * Filter atribut sensitif/internal dan ringkas konten teks panjang.
      */
-    protected static function filterAuditAttributes(array $attributes): array
+    protected static function filterAuditAttributes(array $attributes, $model = null): array
     {
         $filtered = [];
+        $maskSettingValue = $model instanceof Setting
+            && preg_match('/nik|token|secret|password|passphrase|api_?key|credential/i', (string) $model->key) === 1;
 
         foreach ($attributes as $key => $value) {
             if (in_array($key, static::$auditIgnoredAttributes, true)) {
@@ -94,6 +99,12 @@ trait Auditable
                 if (str_starts_with($key, $prefix)) {
                     continue 2;
                 }
+            }
+
+            if ($maskSettingValue && $key === 'value' && filled($value)) {
+                $filtered[$key] = '[disembunyikan]';
+
+                continue;
             }
 
             // Jika nilai berupa teks panjang atau HTML, bersihkan dan ringkas
@@ -113,15 +124,21 @@ trait Auditable
         try {
             $user = Auth::user();
             $modelName = class_basename($model);
+            $modelLabel = AuditLog::modelLabel($modelName);
 
             $desc = match ($event) {
-                'created' => "Tambah {$modelName}",
-                'updated' => "Ubah {$modelName}",
-                'deleted' => "Hapus {$modelName}",
-                default => "{$event} {$modelName}",
+                'created' => "Tambah {$modelLabel}",
+                'updated' => "Ubah {$modelLabel}",
+                'deleted' => "Hapus {$modelLabel}",
+                default => "{$event} {$modelLabel}",
             };
 
-            $label = $model->name ?: ($model->title ?: null);
+            // Minimasi data pribadi: gunakan nomor tiket/ID, bukan nama warga pada deskripsi log
+            $isCitizenModel = in_array($modelName, ['Citizen', 'Complaint', 'Family', 'InformationRequest', 'ServiceRequest'], true);
+            $label = $isCitizenModel
+                ? ($model->ticket_number ?: '#'.$model->getKey())
+                : ($model->name ?: ($model->title ?: ($model instanceof Setting ? $model->key : null)));
+
             if ($label) {
                 $desc .= ': '.Str::limit(trim((string) $label), 40);
             }
@@ -139,7 +156,11 @@ trait Auditable
                 'user_agent' => request()->userAgent(),
             ]);
         } catch (\Throwable $e) {
-            // Silently ignore audit logging errors to prevent breaking main operations
+            Log::warning('Gagal menulis audit log model.', [
+                'event' => $event,
+                'model' => get_class($model),
+                'message' => $e->getMessage(),
+            ]);
         }
     }
 }

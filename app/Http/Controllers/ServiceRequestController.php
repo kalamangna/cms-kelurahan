@@ -254,7 +254,7 @@ class ServiceRequestController extends Controller
             'letter_number' => $serviceRequest->letter_number,
             'signed_at' => $serviceRequest->signed_at?->locale('id')->translatedFormat('d M Y, H:i'),
             'can_download_letter' => $canDownload,
-            'verification_url' => $serviceRequest->verification_token && ($canDownload || $serviceRequest->isTteRevoked())
+            'verification_url' => $serviceRequest->verification_token && $canDownload
                 ? route('letters.verify', $serviceRequest->verification_token)
                 : null,
             'created_at' => $serviceRequest->created_at->locale('id')->translatedFormat('d M Y, H:i'),

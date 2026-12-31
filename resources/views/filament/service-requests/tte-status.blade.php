@@ -90,12 +90,6 @@
         </p>
     @endif
 
-    @if($status === ServiceRequest::TTE_REVOKED && $record?->revocation_reason)
-        <p role="alert" style="margin: 0; padding: 8px 12px; border-radius: 8px; background-color: color-mix(in srgb, var(--danger-500) 12%, transparent); border: 1px solid color-mix(in srgb, var(--danger-500) 35%, transparent); font-size: 13px; font-weight: 500; line-height: 1.5; color: light-dark(var(--danger-800), var(--danger-300));">
-            Alasan pencabutan: {{ $record->revocation_reason }}
-        </p>
-    @endif
-
     @if($record?->signed_pdf_hash && $record->isTteSigned())
         <p style="margin: 0; word-break: break-all; font-family: monospace; font-size: 11px; opacity: 0.78;">
             SHA-256: {{ $record->signed_pdf_hash }}

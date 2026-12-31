@@ -77,7 +77,6 @@
                     <th style="text-align: center;">Total</th>
                     <th style="text-align: center;">TTE</th>
                     <th style="text-align: center;">Draf</th>
-                    <th style="text-align: center;">Dicabut</th>
                 </tr>
             </thead>
             <tbody>
@@ -87,7 +86,6 @@
                         <td style="text-align: center;">{{ $item['total'] }}</td>
                         <td style="text-align: center;">{{ $item['signed'] }}</td>
                         <td style="text-align: center;">{{ $item['draft'] }}</td>
-                        <td style="text-align: center;">{{ $item['revoked'] }}</td>
                     </tr>
                 @endforeach
             </tbody>

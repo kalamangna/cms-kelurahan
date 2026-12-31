@@ -68,7 +68,7 @@ class LetterRegisterExportService
      * @param  Collection<int, ServiceRequest>  $records
      * @return array{
      *     total: int,
-     *     by_service: list<array{title: string, total: int, signed: int, draft: int, revoked: int}>,
+     *     by_service: list<array{title: string, total: int, signed: int, draft: int}>,
      *     by_status: array<string, int>,
      * }
      */
@@ -78,7 +78,6 @@ class LetterRegisterExportService
         $byStatus = [
             ServiceRequest::TTE_SIGNED => 0,
             ServiceRequest::TTE_DRAFT => 0,
-            ServiceRequest::TTE_REVOKED => 0,
             ServiceRequest::TTE_NONE => 0,
         ];
 
@@ -92,7 +91,6 @@ class LetterRegisterExportService
                     'total' => 0,
                     'signed' => 0,
                     'draft' => 0,
-                    'revoked' => 0,
                 ];
             }
 
@@ -101,8 +99,6 @@ class LetterRegisterExportService
                 $byService[$serviceTitle]['signed']++;
             } elseif ($status === ServiceRequest::TTE_DRAFT) {
                 $byService[$serviceTitle]['draft']++;
-            } elseif ($status === ServiceRequest::TTE_REVOKED) {
-                $byService[$serviceTitle]['revoked']++;
             }
 
             $byStatus[$status] = ($byStatus[$status] ?? 0) + 1;
@@ -202,8 +198,8 @@ class LetterRegisterExportService
         // Sheet 2: Rekap Per Layanan
         $sheet2 = $spreadsheet->createSheet();
         $sheet2->setTitle('Rekap Per Layanan');
-        $sheet2->fromArray(['Jenis Layanan', 'Total Permohonan', 'Tertandatangani TTE', 'Draf', 'Dicabut'], null, 'A1');
-        $sheet2->getStyle('A1:E1')->applyFromArray([
+        $sheet2->fromArray(['Jenis Layanan', 'Total Permohonan', 'Tertandatangani TTE', 'Draf'], null, 'A1');
+        $sheet2->getStyle('A1:D1')->applyFromArray([
             'font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
             'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => '065F46']],
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
@@ -216,12 +212,11 @@ class LetterRegisterExportService
                 $item['total'],
                 $item['signed'],
                 $item['draft'],
-                $item['revoked'],
             ], null, "A{$sumRow}");
             $sumRow++;
         }
 
-        foreach (range('A', 'E') as $col) {
+        foreach (range('A', 'D') as $col) {
             $sheet2->getColumnDimension($col)->setAutoSize(true);
         }
 
@@ -247,7 +242,6 @@ class LetterRegisterExportService
         return match ($status) {
             ServiceRequest::TTE_SIGNED => 'Tertandatangani TTE',
             ServiceRequest::TTE_DRAFT => 'Draf',
-            ServiceRequest::TTE_REVOKED => 'Dicabut',
             default => 'Belum Diproses',
         };
     }

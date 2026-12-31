@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Helpers\ImageHelper;
 use App\Services\TenantContext;
+use App\Traits\Auditable;
 use App\Traits\BelongsToKelurahan;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\Cache;
 
 class Official extends Model
 {
-    use BelongsToKelurahan, SoftDeletes;
+    use Auditable, BelongsToKelurahan, SoftDeletes;
 
     protected $fillable = [
         'kelurahan_id',

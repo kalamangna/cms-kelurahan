@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\Auditable;
 use App\Traits\BelongsToKelurahan;
 use App\Traits\HasSlug;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Cache;
 
 class Service extends Model
 {
-    use BelongsToKelurahan, HasSlug;
+    use Auditable, BelongsToKelurahan, HasSlug;
 
     public const CATEGORIES = [
         'Kependudukan' => 'Kependudukan',

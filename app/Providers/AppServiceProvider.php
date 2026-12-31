@@ -46,11 +46,13 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use League\Flysystem\Filesystem;
 use League\Flysystem\Local\LocalFilesystemAdapter;
 use Livewire\Livewire;
@@ -133,11 +135,12 @@ class AppServiceProvider extends ServiceProvider
                     'user_id' => $event->user?->id,
                     'user_name' => $event->user?->name ?? 'Sistem',
                     'event' => 'login',
-                    'description' => 'Login ke sistem',
+                    'description' => 'Masuk ke sistem',
                     'ip_address' => request()->ip(),
                     'user_agent' => request()->userAgent(),
                 ]);
             } catch (\Throwable $e) {
+                Log::warning('Gagal menulis audit log login.', ['message' => $e->getMessage()]);
             }
         });
 
@@ -148,12 +151,30 @@ class AppServiceProvider extends ServiceProvider
                         'user_id' => $event->user->id,
                         'user_name' => $event->user->name,
                         'event' => 'logout',
-                        'description' => 'Logout dari sistem',
+                        'description' => 'Keluar dari sistem',
                         'ip_address' => request()->ip(),
                         'user_agent' => request()->userAgent(),
                     ]);
                 }
             } catch (\Throwable $e) {
+                Log::warning('Gagal menulis audit log logout.', ['message' => $e->getMessage()]);
+            }
+        });
+
+        Event::listen(Failed::class, function ($event) {
+            try {
+                $rawUsername = (string) ($event->credentials['username'] ?? $event->credentials['email'] ?? 'tidak diketahui');
+                $username = Str::limit(trim((string) preg_replace('/[\x00-\x1F\x7F]/u', '', $rawUsername)), 80);
+                AuditLog::create([
+                    'user_id' => $event->user?->id,
+                    'user_name' => $username !== '' ? $username : 'tidak diketahui',
+                    'event' => 'login_failed',
+                    'description' => 'Gagal masuk: '.($username !== '' ? $username : 'tidak diketahui'),
+                    'ip_address' => request()->ip(),
+                    'user_agent' => request()->userAgent(),
+                ]);
+            } catch (\Throwable $e) {
+                Log::warning('Gagal menulis audit log login gagal.', ['message' => $e->getMessage()]);
             }
         });
 

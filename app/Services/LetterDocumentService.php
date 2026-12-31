@@ -16,6 +16,7 @@ use chillerlan\QRCode\Common\EccLevel;
 use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Throwable;
@@ -267,7 +268,7 @@ class LetterDocumentService
         Storage::disk(self::DISK)->put($relativePath, $pdfBinary);
 
         $request->draft_pdf_path = $relativePath;
-        if (! $request->isTteSigned() && ! $request->isTteRevoked()) {
+        if (! $request->isTteSigned()) {
             $request->tte_status = ServiceRequest::TTE_DRAFT;
             if ($request->status === 'Menunggu') {
                 $request->status = 'Diproses';
@@ -275,7 +276,10 @@ class LetterDocumentService
         }
         $request->save();
 
-        $this->recordAudit($request, 'tte_draft_generated', 'Buat draf PDF surat', $actor, [
+        $draftRef = $request->letter_number ?: $previewLetterNumber;
+        $draftDesc = 'Draf PDF surat'.($draftRef ? " {$draftRef}" : '').($request->ticket_number ? " ({$request->ticket_number})" : '');
+
+        $this->recordAudit($request, 'tte_draft_generated', $draftDesc, $actor, [
             'letter_number' => $request->letter_number ?: $previewLetterNumber,
         ]);
 
@@ -302,14 +306,10 @@ class LetterDocumentService
             throw new BsreException('Permohonan berstatus ditolak tidak dapat ditandatangani secara elektronik.');
         }
 
-        $wasRevoked = $current->isTteRevoked();
-
         $this->generateDraftPdf($current, $actor, true);
 
         $freshRequest = $current->fresh();
-        $targetToken = $wasRevoked
-            ? Str::random(40)
-            : ($freshRequest->verification_token ?: Str::random(40));
+        $targetToken = $freshRequest->verification_token ?: Str::random(40);
 
         $resolvedNik = preg_replace('/\D/', '', $signerNik);
         if (strlen($resolvedNik) !== 16 && filled($signer->nik)) {
@@ -335,7 +335,8 @@ class LetterDocumentService
         try {
             $result = $this->bsreService->signPdf($toSignAbsolutePath, $resolvedNik, $passphrase);
         } catch (Throwable $e) {
-            $this->recordAudit($freshRequest, 'tte_sign_failed', 'Gagal tanda tangan elektronik BSrE', $actor, [
+            $failRef = $freshRequest->letter_number ?: $freshRequest->ticket_number;
+            $this->recordAudit($freshRequest, 'tte_sign_failed', 'Gagal tanda tangan elektronik'.($failRef ? " surat {$failRef}" : ''), $actor, [
                 'letter_number' => $freshRequest->letter_number,
                 'signer_name' => $signer->name,
                 'error' => mb_substr($e->getMessage(), 0, 250),
@@ -368,12 +369,11 @@ class LetterDocumentService
             'signer_nik_masked' => $maskedSignerNik,
             'signed_at' => now(),
             'signed_by_user_id' => $actor?->id,
-            'revoked_at' => null,
-            'revoked_by_user_id' => null,
-            'revocation_reason' => null,
         ])->save();
 
-        $this->recordAudit($freshRequest, 'tte_signed', 'Tanda tangan elektronik surat BSrE', $actor, [
+        $signedRef = $freshRequest->letter_number ?: $freshRequest->ticket_number;
+        $mockTag = ($result['is_mock'] ?? false) ? ' (uji coba)' : '';
+        $this->recordAudit($freshRequest, 'tte_signed', "Surat {$signedRef} ditandatangani {$signer->name}{$mockTag}", $actor, [
             'letter_number' => $freshRequest->letter_number,
             'signer_name' => $signer->name,
             'signer_position' => $signer->position,
@@ -382,30 +382,6 @@ class LetterDocumentService
         ]);
 
         return $freshRequest->fresh();
-    }
-
-    /**
-     * Mencabut keabsahan surat TTE yang telah diterbitkan.
-     */
-    public function revoke(ServiceRequest $request, string $reason, ?User $actor = null): ServiceRequest
-    {
-        if (! $request->isTteSigned()) {
-            throw new \RuntimeException('Hanya surat yang sudah ditandatangani secara elektronik yang dapat dicabut.');
-        }
-
-        $request->forceFill([
-            'tte_status' => ServiceRequest::TTE_REVOKED,
-            'revoked_at' => now(),
-            'revoked_by_user_id' => $actor?->id,
-            'revocation_reason' => trim($reason),
-        ])->save();
-
-        $this->recordAudit($request, 'tte_revoked', 'Cabut surat TTE', $actor, [
-            'letter_number' => $request->letter_number,
-            'revocation_reason' => trim($reason),
-        ]);
-
-        return $request->fresh();
     }
 
     /**
@@ -744,16 +720,24 @@ class LetterDocumentService
         ?User $actor,
         array $newValues = []
     ): void {
-        AuditLog::create([
-            'user_id' => $actor?->id,
-            'user_name' => $actor?->name ?? 'Sistem',
-            'event' => $event,
-            'auditable_type' => ServiceRequest::class,
-            'auditable_id' => $request->id,
-            'description' => $description,
-            'new_values' => $newValues,
-            'ip_address' => request()?->ip(),
-            'user_agent' => request()?->userAgent(),
-        ]);
+        try {
+            AuditLog::create([
+                'user_id' => $actor?->id,
+                'user_name' => $actor?->name ?? 'Sistem',
+                'event' => $event,
+                'auditable_type' => ServiceRequest::class,
+                'auditable_id' => $request->id,
+                'description' => $description,
+                'new_values' => $newValues,
+                'ip_address' => request()?->ip(),
+                'user_agent' => request()?->userAgent(),
+            ]);
+        } catch (Throwable $e) {
+            Log::warning('Gagal menulis audit log surat.', [
+                'event' => $event,
+                'service_request_id' => $request->id,
+                'message' => $e->getMessage(),
+            ]);
+        }
     }
 }

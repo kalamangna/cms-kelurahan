@@ -361,21 +361,7 @@ class ServiceRequestTteTest extends TestCase
             ->assertDontSee($signed->nik)
             ->assertDontSee(route('service-requests.download-letter'));
 
-        // 5. Cabut surat TTE: unduhan warga ditolak dan halaman verifikasi tampil dicabut
-        $letterService->revoke($signed, 'Kesalahan penulisan nama pemohon');
-
-        $revokedDownload = $this->post(route('service-requests.download-letter'), [
-            'ticket_number' => $signed->ticket_number,
-            'nik' => '7307011234560005',
-        ]);
-        $revokedDownload->assertSessionHasErrors('download_nik');
-
-        $verifyRevoked = $this->get(route('letters.verify', $signed->verification_token));
-        $verifyRevoked->assertOk()
-            ->assertSee('Dokumen Dicabut')
-            ->assertSee('Kesalahan penulisan nama pemohon');
-
-        // 6. Hapus permohonan membersihkan berkas fisik draft.pdf dan signed.pdf
+        // 5. Hapus permohonan membersihkan berkas fisik draft.pdf dan signed.pdf
         $draftPath = $signed->draft_pdf_path;
         $signedPath = $signed->signed_pdf_path;
         $signed->delete();
@@ -485,77 +471,6 @@ class ServiceRequestTteTest extends TestCase
         $layananResponse = $this->get(route('layanan'));
         $layananResponse->assertOk();
         $layananResponse->assertDontSee('7307019999887777');
-    }
-
-    public function test_revoked_letter_preserves_revoked_status_on_failed_resign_and_rotates_token_on_success(): void
-    {
-        config(['bsre.mock' => true]);
-
-        $official = Official::create([
-            'name' => 'H. Andi Muh. Rizal',
-            'position' => 'Kepala Desa',
-            'level' => 1,
-            'order' => 1,
-        ]);
-
-        $preset = LetterTemplatePresets::get('domisili');
-        $service = Service::create([
-            'title' => 'Surat Keterangan Domisili',
-            'description' => 'Domisili',
-            'letter_code' => $preset['letter_code'],
-            'letter_title' => $preset['letter_title'],
-            'letter_template' => $preset['letter_template'],
-            'form_fields' => $preset['form_fields'],
-            'is_tte_enabled' => true,
-        ]);
-
-        $serviceRequest = ServiceRequest::create([
-            'nik' => '7307011234560007',
-            'name' => 'Samsul',
-            'phone' => '081234567896',
-            'service_id' => $service->id,
-            'form_data' => ['keperluan' => 'Pendaftaran sekolah'],
-        ]);
-
-        $letterService = app(LetterDocumentService::class);
-        $signed = $letterService->signWithBsre($serviceRequest, $official, '7307019999880005', 'pass123');
-        $oldToken = $signed->verification_token;
-
-        $revoked = $letterService->revoke($signed, 'Kesalahan data alamat');
-
-        // Membuat draf ulang pada surat dicabut tidak boleh menimpa status revoked
-        $letterService->generateDraftPdf($revoked);
-        $revoked->refresh();
-        $this->assertSame(ServiceRequest::TTE_REVOKED, $revoked->tte_status);
-        $this->assertSame($oldToken, $revoked->verification_token);
-        $this->get(route('letters.verify', $oldToken))
-            ->assertOk()
-            ->assertSee('Dokumen Dicabut');
-
-        // Gagal TTE ulang harus mempertahankan status revoked dan token lama
-        try {
-            $letterService->signWithBsre($revoked, $official, '7307019999880005', 'invalid');
-            $this->fail('BsreException seharusnya dilempar saat passphrase tidak valid.');
-        } catch (BsreException) {
-            // Diharapkan gagal
-        }
-
-        $revoked->refresh();
-        $this->assertSame(ServiceRequest::TTE_REVOKED, $revoked->tte_status);
-        $this->assertSame($oldToken, $revoked->verification_token);
-        $this->assertSame('Kesalahan data alamat', $revoked->revocation_reason);
-        $this->get(route('letters.verify', $oldToken))
-            ->assertOk()
-            ->assertSee('Dokumen Dicabut');
-
-        // Berhasil TTE ulang merotasi token verifikasi sehingga QR lama tidak lagi sah
-        $resigned = $letterService->signWithBsre($revoked, $official, '7307019999880005', 'pass123');
-        $this->assertSame(ServiceRequest::TTE_SIGNED, $resigned->tte_status);
-        $this->assertNotSame($oldToken, $resigned->verification_token);
-        $this->get(route('letters.verify', $oldToken))->assertNotFound();
-        $this->get(route('letters.verify', $resigned->verification_token))
-            ->assertOk()
-            ->assertSee('Dokumen Terverifikasi');
     }
 
     public function test_render_html_syncs_updated_applicant_identity_and_formats_date_form_fields(): void
@@ -785,7 +700,7 @@ class ServiceRequestTteTest extends TestCase
         $this->assertNotNull($fresh->draft_pdf_path);
     }
 
-    public function test_whatsapp_notification_handles_signed_revoked_and_rejected_statuses(): void
+    public function test_whatsapp_notification_handles_signed_and_rejected_statuses(): void
     {
         $service = Service::create([
             'title' => 'Surat Keterangan Domisili',
@@ -805,22 +720,6 @@ class ServiceRequestTteTest extends TestCase
         $this->assertNotNull($signedWa);
         $this->assertSame('#25d366', $signedWa['color']);
         $this->assertStringContainsString('telah+selesai+ditandatangani+secara+elektronik', $signedWa['url']);
-
-        $revokedRequest = ServiceRequest::create([
-            'nik' => '7307011234560013',
-            'name' => 'Budi',
-            'phone' => '081234567802',
-            'service_id' => $service->id,
-            'status' => 'Selesai',
-            'tte_status' => ServiceRequest::TTE_REVOKED,
-            'revocation_reason' => 'Salah ketik nama',
-        ]);
-        $revokedWa = $revokedRequest->buildWhatsAppNotification();
-        $this->assertNotNull($revokedWa);
-        $this->assertSame('#e11d48', $revokedWa['color']);
-        $this->assertStringContainsString('DICABUT', $revokedWa['url']);
-        $this->assertStringContainsString('Salah+ketik+nama', $revokedWa['url']);
-        $this->assertStringNotContainsString('SELESAI', $revokedWa['url']);
 
         $rejectedRequest = ServiceRequest::create([
             'nik' => '7307011234560014',
@@ -887,7 +786,7 @@ class ServiceRequestTteTest extends TestCase
             ]);
     }
 
-    public function test_tte_guards_prevent_double_sign_rejected_sign_and_invalid_revoke(): void
+    public function test_tte_guards_prevent_double_sign_and_rejected_sign(): void
     {
         config(['bsre.mock' => true]);
 
@@ -914,7 +813,7 @@ class ServiceRequestTteTest extends TestCase
         ]);
         $signed = $letterService->signWithBsre($signedRequest, $official, '7307019999880006', 'pass123');
 
-        // 1. Tolak double-sign tanpa pencabutan
+        // 1. Tolak double-sign pada surat aktif
         try {
             $letterService->signWithBsre($signed, $official, '7307019999880006', 'pass123');
             $this->fail('BsreException seharusnya dilempar saat menandatangani ulang surat yang masih aktif.');
@@ -937,10 +836,6 @@ class ServiceRequestTteTest extends TestCase
         } catch (BsreException $e) {
             $this->assertStringContainsString('ditolak', $e->getMessage());
         }
-
-        // 3. Tolak pencabutan pada surat yang belum TTE_SIGNED
-        $this->expectException(\RuntimeException::class);
-        $letterService->revoke($rejectedRequest, 'Tidak valid');
     }
 
     public function test_failed_bsre_signing_records_audit_log_without_leaking_credentials(): void

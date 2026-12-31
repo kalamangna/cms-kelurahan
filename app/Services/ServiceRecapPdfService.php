@@ -17,6 +17,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -199,20 +200,19 @@ class ServiceRecapPdfService
         $viewData = $this->buildViewData($module, $filters);
         $total = $viewData['totalRows'];
 
-        AuditLog::create([
-            'user_id' => $actor?->id,
-            'user_name' => $actor?->name ?? 'Sistem',
-            'event' => 'exported_recap',
-            'description' => "Cetak {$viewData['title']} ({$viewData['periodLabel']}, {$total} data)",
-            'new_values' => [
+        $shortPeriod = $this->formatShortPeriod($viewData['startDateRaw'], $viewData['endDateRaw']);
+
+        $this->recordAudit(
+            'exported_recap',
+            "{$viewData['title']} ({$shortPeriod}, {$total} data)",
+            $actor,
+            [
                 'module' => $module,
                 'start_date' => $viewData['startDateRaw'],
                 'end_date' => $viewData['endDateRaw'],
                 'total_rows' => $total,
             ],
-            'ip_address' => request()?->ip(),
-            'user_agent' => request()?->userAgent(),
-        ]);
+        );
 
         $pdf = Pdf::loadView('pdf.service-recap', $viewData)
             ->setPaper('a4', 'landscape');
@@ -264,19 +264,18 @@ class ServiceRecapPdfService
         try {
             $result = $this->bsreService->signPdf($tmpAbsolutePath, $signerNik, $passphrase);
         } catch (Throwable $e) {
-            AuditLog::create([
-                'user_id' => $actor?->id,
-                'user_name' => $actor?->name ?? 'Sistem',
-                'event' => 'tte_sign_failed',
-                'description' => "Gagal TTE {$viewData['title']}",
-                'new_values' => [
+            $shortPeriod = $this->formatShortPeriod($viewData['startDateRaw'], $viewData['endDateRaw']);
+
+            $this->recordAudit(
+                'tte_sign_failed',
+                "Gagal tanda tangan elektronik {$viewData['title']} ({$shortPeriod})",
+                $actor,
+                [
                     'module' => $module,
                     'signer_name' => $signer->name,
                     'error' => mb_substr($e->getMessage(), 0, 250),
                 ],
-                'ip_address' => request()?->ip(),
-                'user_agent' => request()?->userAgent(),
-            ]);
+            );
 
             throw $e;
         } finally {
@@ -315,12 +314,14 @@ class ServiceRecapPdfService
             throw $e;
         }
 
-        AuditLog::create([
-            'user_id' => $actor?->id,
-            'user_name' => $actor?->name ?? 'Sistem',
-            'event' => 'tte_signed',
-            'description' => "TTE BSrE {$document->title} ({$document->period_label}, {$document->total_rows} data)",
-            'new_values' => [
+        $shortPeriod = $this->formatShortPeriod($viewData['startDateRaw'], $viewData['endDateRaw']);
+        $mockTag = $document->is_mock ? ', uji coba' : '';
+
+        $this->recordAudit(
+            'tte_signed',
+            "{$document->title} ({$shortPeriod}, {$document->total_rows} data{$mockTag}) oleh {$signer->name}",
+            $actor,
+            [
                 'module' => $module,
                 'recap_document_id' => $document->id,
                 'total_rows' => $document->total_rows,
@@ -328,9 +329,7 @@ class ServiceRecapPdfService
                 'signed_pdf_hash' => $signedPdfHash,
                 'is_mock' => $document->is_mock,
             ],
-            'ip_address' => request()?->ip(),
-            'user_agent' => request()?->userAgent(),
-        ]);
+        );
 
         return $document;
     }
@@ -486,7 +485,6 @@ class ServiceRecapPdfService
             ServiceRequest::TTE_NONE,
             ServiceRequest::TTE_DRAFT,
             ServiceRequest::TTE_SIGNED,
-            ServiceRequest::TTE_REVOKED,
         ], true)) {
             $query->where('tte_status', $tteStatus);
         }
@@ -539,7 +537,6 @@ class ServiceRecapPdfService
             $tteLabel = match ($row->tte_status) {
                 ServiceRequest::TTE_DRAFT => 'Draf',
                 ServiceRequest::TTE_SIGNED => 'Sudah TTE',
-                ServiceRequest::TTE_REVOKED => 'Dicabut',
                 default => 'Belum Ada',
             };
 
@@ -746,7 +743,6 @@ class ServiceRecapPdfService
                 ServiceRequest::TTE_NONE => 'Belum Ada',
                 ServiceRequest::TTE_DRAFT => 'Draf',
                 ServiceRequest::TTE_SIGNED => 'Sudah TTE',
-                ServiceRequest::TTE_REVOKED => 'Dicabut',
                 default => $filters['tte_status'],
             };
             $parts[] = "Status TTE: {$tteLabel}";
@@ -762,6 +758,20 @@ class ServiceRecapPdfService
         }
 
         return implode(' | ', $parts);
+    }
+
+    private function formatShortPeriod(?string $startDateRaw, ?string $endDateRaw): string
+    {
+        $start = $this->parseDate($startDateRaw)?->locale('id')->translatedFormat('d M Y');
+        $end = $this->parseDate($endDateRaw)?->locale('id')->translatedFormat('d M Y');
+
+        return match (true) {
+            $start !== null && $end !== null && $start === $end => $start,
+            $start !== null && $end !== null => "{$start} - {$end}",
+            $start !== null => "sejak {$start}",
+            $end !== null => "hingga {$end}",
+            default => 'semua periode',
+        };
     }
 
     private function parseDate(mixed $value): ?Carbon
@@ -791,5 +801,32 @@ class ServiceRecapPdfService
         $cleaned = preg_replace($pattern, '', $trimmed);
 
         return trim($cleaned ?? $trimmed);
+    }
+
+    /**
+     * @param  array<string, mixed>  $newValues
+     */
+    private function recordAudit(
+        string $event,
+        string $description,
+        ?User $actor,
+        array $newValues = []
+    ): void {
+        try {
+            AuditLog::create([
+                'user_id' => $actor?->id,
+                'user_name' => $actor?->name ?? 'Sistem',
+                'event' => $event,
+                'description' => $description,
+                'new_values' => $newValues,
+                'ip_address' => request()?->ip(),
+                'user_agent' => request()?->userAgent(),
+            ]);
+        } catch (Throwable $e) {
+            Log::warning('Gagal menulis audit log rekap.', [
+                'event' => $event,
+                'message' => $e->getMessage(),
+            ]);
+        }
     }
 }

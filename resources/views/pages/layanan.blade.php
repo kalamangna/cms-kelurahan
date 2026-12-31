@@ -110,7 +110,7 @@
             'letter_number' => $serviceRequest->letter_number,
             'signed_at' => $serviceRequest->signed_at?->locale('id')->translatedFormat('d M Y, H:i'),
             'can_download_letter' => $serviceRequest->isTteSigned(),
-            'verification_url' => $serviceRequest->verification_token && ($serviceRequest->isTteSigned() || $serviceRequest->isTteRevoked())
+            'verification_url' => $serviceRequest->verification_token && $serviceRequest->isTteSigned()
                 ? route('letters.verify', $serviceRequest->verification_token)
                 : null,
             'created_at' => $serviceRequest->created_at->locale('id')->translatedFormat('d M Y, H:i'),
@@ -553,21 +553,7 @@
                                 </div>
                             </template>
 
-                            <template x-if="result.tte_status === 'revoked'">
-                                <div class="border-t border-slate-100 dark:border-slate-800 pt-5 flex flex-wrap items-center justify-between gap-2">
-                                    <div>
-                                        <h5 class="text-sm font-bold text-rose-700 dark:text-rose-400">Surat Elektronik Dicabut</h5>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Keabsahan surat untuk permohonan ini telah dicabut oleh Pemerintah Kelurahan.</p>
-                                    </div>
-                                    <template x-if="result.verification_url">
-                                        <a :href="result.verification_url" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-rose-700 dark:text-rose-400 hover:underline">
-                                            Verifikasi Surat<span class="sr-only"> (buka di tab baru)</span>
-                                        </a>
-                                    </template>
-                                </div>
-                            </template>
-
-                            <template x-if="result.status === 'Selesai' && !result.can_download_letter && result.tte_status !== 'revoked'">
+                            <template x-if="result.status === 'Selesai' && !result.can_download_letter">
                                 <div class="border-t border-slate-100 dark:border-slate-800 pt-5">
                                     <h5 class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Pengajuan Selesai Diproses</h5>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dokumen fisik dapat diambil di Kantor Kelurahan pada jam kerja dengan membawa berkas asli terkait.</p>

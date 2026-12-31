@@ -20,8 +20,6 @@ class ServiceRequest extends Model
 
     public const TTE_SIGNED = 'signed';
 
-    public const TTE_REVOKED = 'revoked';
-
     public const STATUS_LABELS = [
         'Menunggu' => 'Menunggu',
         'Diproses' => 'Diproses',
@@ -33,7 +31,6 @@ class ServiceRequest extends Model
         self::TTE_NONE => 'Belum Ada',
         self::TTE_DRAFT => 'Draf',
         self::TTE_SIGNED => 'Sudah TTE',
-        self::TTE_REVOKED => 'Dicabut',
     ];
 
     public static function statusColor(?string $status): string
@@ -58,7 +55,6 @@ class ServiceRequest extends Model
         return match ($status) {
             self::TTE_DRAFT => 'warning',
             self::TTE_SIGNED => 'success',
-            self::TTE_REVOKED => 'danger',
             default => 'gray',
         };
     }
@@ -89,9 +85,6 @@ class ServiceRequest extends Model
         'signer_nik_masked',
         'signed_at',
         'signed_by_user_id',
-        'revoked_at',
-        'revoked_by_user_id',
-        'revocation_reason',
     ];
 
     protected function casts(): array
@@ -101,7 +94,6 @@ class ServiceRequest extends Model
             'letter_payload' => 'array',
             'letter_date' => 'date',
             'signed_at' => 'datetime',
-            'revoked_at' => 'datetime',
         ];
     }
 
@@ -130,19 +122,9 @@ class ServiceRequest extends Model
         return $this->belongsTo(User::class, 'signed_by_user_id');
     }
 
-    public function revokedByUser(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'revoked_by_user_id');
-    }
-
     public function isTteSigned(): bool
     {
         return $this->tte_status === self::TTE_SIGNED && ! empty($this->signed_pdf_path);
-    }
-
-    public function isTteRevoked(): bool
-    {
-        return $this->tte_status === self::TTE_REVOKED;
     }
 
     public function hasDraftPdf(): bool
@@ -190,13 +172,6 @@ class ServiceRequest extends Model
             $trackUrl = route('service-requests.track', ['ticket_number' => $this->ticket_number]);
             $message = "Halo {$this->name}, surat {$serviceName} Anda dengan Nomor Tiket {$this->ticket_number} telah selesai ditandatangani secara elektronik. Unduh surat PDF melalui tautan berikut dengan verifikasi NIK: {$trackUrl}";
             $color = '#25d366';
-        } elseif ($this->tte_status === self::TTE_REVOKED && ! in_array($status, ['Diproses', 'Ditolak'], true)) {
-            $message = "Halo {$this->name}, surat {$serviceName} Anda dengan Nomor Tiket {$this->ticket_number} telah DICABUT keabsahannya oleh Pemerintah Desa.";
-            if (filled($this->revocation_reason)) {
-                $message .= ' Alasan: '.trim((string) $this->revocation_reason).'.';
-            }
-            $message .= ' Silakan hubungi Kantor Desa untuk informasi lebih lanjut.';
-            $color = '#e11d48';
         } elseif ($status === 'Ditolak') {
             $message = "Halo {$this->name}, permohonan {$serviceName} Anda dengan Nomor Tiket {$this->ticket_number} ditolak.";
             if ($adminResponse !== null) {

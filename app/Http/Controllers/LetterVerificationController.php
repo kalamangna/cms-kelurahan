@@ -14,7 +14,7 @@ class LetterVerificationController extends Controller
 
         $serviceRequest = ServiceRequest::with('service')
             ->where('verification_token', $cleanToken)
-            ->whereIn('tte_status', [ServiceRequest::TTE_SIGNED, ServiceRequest::TTE_REVOKED])
+            ->where('tte_status', ServiceRequest::TTE_SIGNED)
             ->first();
 
         if ($serviceRequest) {

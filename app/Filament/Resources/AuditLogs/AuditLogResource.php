@@ -4,10 +4,17 @@ namespace App\Filament\Resources\AuditLogs;
 
 use App\Filament\Resources\AuditLogs\Pages\ListAuditLogs;
 use App\Models\AuditLog;
+use Filament\Forms\Components\DatePicker;
 use Filament\Resources\Resource;
+use Filament\Support\Enums\FontFamily;
 use Filament\Tables;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 class AuditLogResource extends Resource
 {
@@ -25,15 +32,7 @@ class AuditLogResource extends Resource
 
     public static function canViewAny(): bool
     {
-        $user = auth()->user();
-        if (! $user) {
-            return false;
-        }
-
-        return $user->hasRole('super_admin') ||
-               $user->hasRole('Super Admin') ||
-               $user->hasRole('superadmin') ||
-               $user->id === 1;
+        return (bool) auth()->user()?->hasRole('super_admin');
     }
 
     public static function canCreate(): bool
@@ -56,13 +55,50 @@ class AuditLogResource extends Resource
         return false;
     }
 
+    public const EVENT_LABELS = [
+        'created' => 'Tambah Data',
+        'updated' => 'Ubah Data',
+        'deleted' => 'Hapus Data',
+        'login' => 'Masuk',
+        'login_failed' => 'Gagal Masuk',
+        'logout' => 'Keluar',
+        'exported_recap' => 'Ekspor Rekap',
+        'exported_audit_log' => 'Ekspor Audit',
+        'tte_draft_generated' => 'Buat Draf',
+        'tte_signed' => 'TTE Berhasil',
+        'tte_sign_failed' => 'TTE Gagal',
+    ];
+
+    public static function eventLabel(string $state): string
+    {
+        return self::EVENT_LABELS[$state] ?? ucfirst($state);
+    }
+
+    public static function eventColor(string $state): string
+    {
+        return match ($state) {
+            'created', 'tte_signed' => 'success',
+            'updated', 'tte_draft_generated' => 'warning',
+            'deleted', 'tte_sign_failed', 'login_failed' => 'danger',
+            'login', 'exported_recap', 'exported_audit_log' => 'info',
+            default => 'gray',
+        };
+    }
+
     public static function table(Table $table): Table
     {
+        $tz = static::timezoneLabel();
+
         return $table
+            ->description('Riwayat '.AuditLog::RETENTION_DAYS.' hari terakhir.')
             ->columns([
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label('Waktu')
-                    ->dateTime('d M Y, H:i:s')
+                    ->label($tz !== '' ? "Waktu ({$tz})" : 'Waktu')
+                    ->formatStateUsing(fn (mixed $state): string => $state instanceof \DateTimeInterface
+                        ? Carbon::instance($state)->locale('id')->translatedFormat('d M Y, H:i:s')
+                        : '-')
+                    ->extraHeaderAttributes(['style' => 'white-space: nowrap;'])
+                    ->extraCellAttributes(['class' => 'tabular-nums', 'style' => 'white-space: nowrap;'])
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('user_name')
@@ -74,38 +110,178 @@ class AuditLogResource extends Resource
                 Tables\Columns\TextColumn::make('event')
                     ->label('Aksi')
                     ->badge()
-                    ->colors([
-                        'success' => 'created',
-                        'warning' => 'updated',
-                        'danger' => 'deleted',
-                        'info' => ['login', 'exported_recap'],
-                        'gray' => 'logout',
-                    ])
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        'created' => 'Dibuat',
-                        'updated' => 'Diubah',
-                        'deleted' => 'Dihapus',
-                        'login' => 'Masuk',
-                        'logout' => 'Keluar',
-                        'exported_recap' => 'Ekspor Rekap',
-                        default => ucfirst($state),
-                    }),
+                    ->color(fn (string $state): string => static::eventColor($state))
+                    ->formatStateUsing(fn (string $state): string => static::eventLabel($state)),
 
                 Tables\Columns\TextColumn::make('description')
-                    ->label('Deskripsi Log')
+                    ->label('Deskripsi')
+                    ->formatStateUsing(fn (?string $state, AuditLog $record): string => static::formatDescription($state, $record))
+                    ->extraCellAttributes(['style' => 'min-width: 16rem;'])
                     ->searchable()
-                    ->limit(60),
+                    ->wrap(),
+
+                Tables\Columns\TextColumn::make('changes')
+                    ->label('Perubahan')
+                    ->state(fn (AuditLog $record): array => static::formatChanges($record))
+                    ->listWithLineBreaks()
+                    ->limitList(4)
+                    ->expandableLimitedList()
+                    ->placeholder('-')
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('ip_address')
                     ->label('Alamat IP')
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->fontFamily(FontFamily::Mono)
+                    ->extraHeaderAttributes(['style' => 'white-space: nowrap;'])
+                    ->extraCellAttributes(['class' => 'tabular-nums', 'style' => 'white-space: nowrap;'])
+                    ->placeholder('-')
+                    ->searchable()
+                    ->toggleable(),
 
                 Tables\Columns\TextColumn::make('user_agent')
                     ->label('Perangkat')
                     ->formatStateUsing(fn (?string $state): string => static::parseUserAgent($state))
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->extraCellAttributes(['style' => 'white-space: nowrap;'])
+                    ->placeholder('-')
+                    ->toggleable(),
             ])
+            ->filters([
+                SelectFilter::make('user_id')
+                    ->label('Pengguna')
+                    ->placeholder('Semua pengguna')
+                    ->searchable()
+                    ->options(fn (): array => AuditLog::query()
+                        ->whereNotNull('user_id')
+                        ->whereNotNull('user_name')
+                        ->distinct()
+                        ->orderBy('user_name')
+                        ->pluck('user_name', 'user_id')
+                        ->all()),
+                SelectFilter::make('event')
+                    ->label('Aksi')
+                    ->placeholder('Semua aksi')
+                    ->options(self::EVENT_LABELS),
+                Filter::make('created_at')
+                    ->label('Rentang Tanggal')
+                    ->schema([
+                        DatePicker::make('from')->label('Dari Tanggal'),
+                        DatePicker::make('until')->label('Sampai Tanggal'),
+                    ])
+                    ->query(fn (Builder $query, array $data): Builder => $query
+                        ->when($data['from'] ?? null, fn (Builder $q, string $date): Builder => $q->whereDate('created_at', '>=', $date))
+                        ->when($data['until'] ?? null, fn (Builder $q, string $date): Builder => $q->whereDate('created_at', '<=', $date)))
+                    ->indicateUsing(function (array $data): array {
+                        $indicators = [];
+
+                        if ($data['from'] ?? null) {
+                            $indicators['from'] = 'Dari: '.Carbon::parse($data['from'])->locale('id')->translatedFormat('d M Y');
+                        }
+
+                        if ($data['until'] ?? null) {
+                            $indicators['until'] = 'Sampai: '.Carbon::parse($data['until'])->locale('id')->translatedFormat('d M Y');
+                        }
+
+                        return $indicators;
+                    }),
+            ])
+            ->searchPlaceholder('Cari pengguna, deskripsi, atau IP')
+            ->emptyStateHeading('Tidak ada catatan aktivitas')
+            ->emptyStateDescription('Ubah filter atau rentang tanggal jika sedang mencari aktivitas tertentu.')
             ->defaultSort('created_at', 'desc');
+    }
+
+    public static function timezoneLabel(): string
+    {
+        return match (config('app.timezone')) {
+            'Asia/Jakarta' => 'WIB',
+            'Asia/Makassar' => 'WITA',
+            'Asia/Jayapura' => 'WIT',
+            default => (string) config('app.timezone'),
+        };
+    }
+
+    public static function formatDescription(?string $state, AuditLog $record): string
+    {
+        if (in_array($record->event, ['login', 'logout'], true)) {
+            return '-';
+        }
+
+        if (! $state) {
+            return '-';
+        }
+
+        $prefix = match ($record->event) {
+            'created' => 'Tambah ',
+            'updated' => 'Ubah ',
+            'deleted' => 'Hapus ',
+            default => null,
+        };
+
+        if ($prefix !== null && str_starts_with($state, $prefix)) {
+            return substr($state, strlen($prefix));
+        }
+
+        return $state;
+    }
+
+    /**
+     * Ringkas perubahan old_values/new_values menjadi daftar baris ringkas untuk kolom tabel.
+     *
+     * @return array<int, string>
+     */
+    public static function formatChanges(AuditLog $record): array
+    {
+        $old = is_array($record->old_values) ? $record->old_values : [];
+        $new = is_array($record->new_values) ? $record->new_values : [];
+
+        if ($old === [] && $new === []) {
+            return [];
+        }
+
+        $lines = [];
+        $keys = array_unique(array_merge(array_keys($old), array_keys($new)));
+
+        foreach ($keys as $key) {
+            $keyName = (string) $key;
+            $label = AuditLog::fieldLabel($keyName);
+
+            if ($old !== [] && $new !== []) {
+                $lines[] = "{$label}: ".static::formatAuditValue($old[$key] ?? null, $keyName).' → '.static::formatAuditValue($new[$key] ?? null, $keyName);
+
+                continue;
+            }
+
+            $value = $new !== [] ? ($new[$key] ?? null) : ($old[$key] ?? null);
+            $lines[] = "{$label}: ".static::formatAuditValue($value, $keyName);
+        }
+
+        return $lines;
+    }
+
+    protected static function formatAuditValue(mixed $value, string $key = '', int $limit = 60): string
+    {
+        if ($value === null || $value === '') {
+            return 'kosong';
+        }
+
+        if ($key === 'tte_status') {
+            return match ((string) $value) {
+                'none' => 'belum TTE',
+                'draft' => 'draf',
+                'signed' => 'sudah TTE',
+                default => (string) $value,
+            };
+        }
+
+        if (is_bool($value)) {
+            return $value ? 'ya' : 'tidak';
+        }
+
+        if (is_array($value)) {
+            $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '[]';
+        }
+
+        return Str::limit((string) $value, $limit);
     }
 
     /**
