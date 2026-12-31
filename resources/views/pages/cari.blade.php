@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', ($query !== '' ? 'Pencarian: ' . $query : 'Pencarian') . ' | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Pencarian informasi, berita, layanan, dokumen PPID, pengumuman, dan potensi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Pencarian berita, pengumuman, layanan surat, dokumen PPID, agenda, dan potensi unggulan pada portal resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_robots', 'noindex, follow')
 
 @section('content')
@@ -18,7 +18,7 @@
                 <div class="flex flex-col sm:flex-row gap-3">
                     <div class="relative flex-1">
                         <label for="global-search-input" class="sr-only">Kata kunci pencarian</label>
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm" aria-hidden="true"></i>
                         <input
                             id="global-search-input"
                             type="search"
@@ -60,9 +60,9 @@
                             <h2 class="text-lg font-heading font-black text-slate-900 dark:text-white mb-4">Layanan Kelurahan</h2>
                             <div class="divide-y divide-slate-100 dark:divide-slate-800">
                                 @foreach($results['services'] as $service)
-                                    <a href="{{ route('layanan') }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition">
+                                    <a href="{{ route('layanan') }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
                                         <p class="font-bold text-slate-900 dark:text-slate-100">{{ $service->title }}</p>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{{ Str::limit(strip_tags((string) $service->description), 140) }}</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{{ Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $service->description), ENT_QUOTES, 'UTF-8'))), 140) }}</p>
                                     </a>
                                 @endforeach
                             </div>
@@ -74,7 +74,7 @@
                             <h2 class="text-lg font-heading font-black text-slate-900 dark:text-white mb-4">Berita Kelurahan</h2>
                             <div class="divide-y divide-slate-100 dark:divide-slate-800">
                                 @foreach($results['posts'] as $post)
-                                    <a href="{{ route('posts.show', $post->slug) }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition">
+                                    <a href="{{ route('posts.show', $post->slug) }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
                                         <p class="font-bold text-slate-900 dark:text-slate-100">{{ $post->title }}</p>
                                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                                             {{ $post->published_at?->locale('id')->translatedFormat('d M Y') }}
@@ -93,7 +93,7 @@
                             <h2 class="text-lg font-heading font-black text-slate-900 dark:text-white mb-4">Dokumen Publik dan PPID</h2>
                             <div class="divide-y divide-slate-100 dark:divide-slate-800">
                                 @foreach($results['documents'] as $doc)
-                                    <a href="{{ route('documents.index', ['search' => $doc->title]) }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition">
+                                    <a href="{{ route('documents.index', ['search' => $doc->title]) }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
                                         <p class="font-bold text-slate-900 dark:text-slate-100">{{ $doc->title }}</p>
                                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                                             {{ $doc->category ?? 'Dokumen' }}
@@ -112,7 +112,7 @@
                             <h2 class="text-lg font-heading font-black text-slate-900 dark:text-white mb-4">Pengumuman</h2>
                             <div class="divide-y divide-slate-100 dark:divide-slate-800">
                                 @foreach($results['announcements'] as $announcement)
-                                    <a href="{{ route('announcements.index') }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition">
+                                    <a href="{{ route('announcements.index') }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
                                         <p class="font-bold text-slate-900 dark:text-slate-100">{{ $announcement->title }}</p>
                                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                                             {{ $announcement->published_at?->locale('id')->translatedFormat('d M Y') }}
@@ -128,7 +128,7 @@
                             <h2 class="text-lg font-heading font-black text-slate-900 dark:text-white mb-4">Potensi Kelurahan</h2>
                             <div class="divide-y divide-slate-100 dark:divide-slate-800">
                                 @foreach($results['potentials'] as $potential)
-                                    <a href="{{ route('potensi') }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition">
+                                    <a href="{{ route('potensi') }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
                                         <p class="font-bold text-slate-900 dark:text-slate-100">{{ $potential->title }}</p>
                                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">{{ $potential->category ?? 'Potensi Kelurahan' }}</p>
                                     </a>
@@ -142,7 +142,7 @@
                             <h2 class="text-lg font-heading font-black text-slate-900 dark:text-white mb-4">Tanya Jawab</h2>
                             <div class="divide-y divide-slate-100 dark:divide-slate-800">
                                 @foreach($results['faqs'] as $faq)
-                                    <a href="{{ route('faq.index') }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition">
+                                    <a href="{{ route('faq.index') }}" class="block py-3 hover:text-primary-700 dark:hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
                                         <p class="font-bold text-slate-900 dark:text-slate-100">{{ $faq['question'] }}</p>
                                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">{{ $faq['category'] }}</p>
                                     </a>

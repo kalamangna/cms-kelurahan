@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Peta Situs | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Daftar lengkap halaman dan layanan pada portal resmi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Indeks lengkap halaman publik, kanal informasi, dokumen transparansi, serta layanan daring pada portal Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -36,7 +36,8 @@
             'links' => [
                 ['label' => 'Berita Kelurahan', 'url' => url('/berita')],
                 ['label' => 'Pengumuman', 'url' => url('/pengumuman')],
-                ['label' => 'Galeri Foto', 'url' => url('/galeri')],
+                ['label' => 'Agenda Kegiatan', 'url' => url('/agenda')],
+                ['label' => 'Galeri Foto & Video', 'url' => url('/galeri')],
                 ['label' => 'Arsip Dokumen', 'url' => url('/dokumen')],
                 ['label' => 'PPID Pelaksana', 'url' => route('ppid.index')],
             ],
@@ -53,11 +54,11 @@
             'title' => 'Layanan dan Bantuan',
             'links' => [
                 ['label' => 'Layanan Mandiri', 'url' => url('/layanan')],
-                ['label' => 'Pengaduan Masyarakat', 'url' => url('/pengaduan')],
+                ['label' => 'Pengaduan Warga', 'url' => url('/pengaduan')],
                 ['label' => 'Survei Kepuasan', 'url' => route('survei.index')],
                 ['label' => 'Buku Tamu', 'url' => url('/buku-tamu')],
                 ['label' => 'Tanya Jawab', 'url' => route('faq.index')],
-                ['label' => 'Kontak Resmi', 'url' => url('/kontak')],
+                ['label' => 'Kontak Kami', 'url' => url('/kontak')],
                 ['label' => 'Kebijakan Privasi', 'url' => route('privacy-policy')],
                 ['label' => 'RSS Feed Berita', 'url' => route('feed')],
             ],
@@ -77,9 +78,9 @@
                         @foreach($section['links'] as $link)
                             <li>
                                 <a href="{{ $link['url'] }}"
-                                   class="flex items-center justify-between gap-2 min-h-10 px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-primary-50 dark:hover:bg-primary-950/40 hover:text-primary-700 dark:hover:text-primary-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                                   class="flex items-center justify-between gap-2 min-h-11 px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-primary-50 dark:hover:bg-primary-950/40 hover:text-primary-700 dark:hover:text-primary-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                                     <span>{{ $link['label'] }}</span>
-                                    <i class="fa-solid fa-arrow-right text-[11px] opacity-50"></i>
+                                    <i class="fa-solid fa-arrow-right text-[11px] opacity-50" aria-hidden="true"></i>
                                 </a>
                             </li>
                         @endforeach

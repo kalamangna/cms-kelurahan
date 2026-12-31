@@ -30,6 +30,7 @@
 
         $rawTitle = trim(html_entity_decode(strip_tags((string) $__env->yieldContent('title')), ENT_QUOTES, 'UTF-8'));
         $rawDescription = trim(html_entity_decode(strip_tags((string) $__env->yieldContent('meta_description')), ENT_QUOTES, 'UTF-8'));
+        $rawDescription = trim((string) preg_replace('/\s+/u', ' ', $rawDescription));
 
         $rawTitle = trim((string) preg_replace('/\bKelurahan\s+Kelurahan\s+/iu', 'Kelurahan ', $rawTitle));
         $rawDescription = trim((string) preg_replace('/\bKelurahan\s+Kelurahan\s+/iu', 'Kelurahan ', $rawDescription));
@@ -57,6 +58,9 @@
 
         $metaTitle       = $rawTitle !== '' ? $rawTitle : $defaultTitle;
         $metaDescription = $rawDescription !== '' ? $rawDescription : $defaultDescription;
+        if (mb_strlen($metaDescription) > 155) {
+            $metaDescription = \Illuminate\Support\Str::limit($metaDescription, 152, '...');
+        }
         $metaKeywords    = trim(html_entity_decode(strip_tags((string) $__env->yieldContent('meta_keywords')), ENT_QUOTES, 'UTF-8')) ?: implode(', ', $defaultKeywords);
         $metaAuthor      = $cleanVillage !== '' ? "Pemerintah Kelurahan {$cleanVillage}" : 'Pemerintah Kelurahan';
         $metaSiteName    = $cleanVillage !== '' ? "Kelurahan {$cleanVillage}" : 'Portal Resmi Kelurahan';
@@ -409,28 +413,28 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4 text-[11px] font-bold uppercase tracking-widest">
             <div class="flex gap-4 lg:gap-8 min-w-0">
                 <span class="flex items-center gap-2 min-w-0">
-                    <i class="fa-solid fa-location-dot text-primary-500 shrink-0"></i>
+                    <i class="fa-solid fa-location-dot text-primary-500 shrink-0" aria-hidden="true"></i>
                     <span class="truncate">{{ !empty($site_settings['village_address']) ? $site_settings['village_address'] : '-' }}</span>
                 </span>
                 <span class="flex items-center gap-2 shrink-0 whitespace-nowrap">
-                    <i class="fa-solid fa-phone text-primary-500 shrink-0"></i> {{ !empty($site_settings['village_phone']) ? $site_settings['village_phone'] : '-' }}
+                    <i class="fa-solid fa-phone text-primary-500 shrink-0" aria-hidden="true"></i> {{ !empty($site_settings['village_phone']) ? $site_settings['village_phone'] : '-' }}
                 </span>
             </div>
             <div class="flex gap-4 items-center shrink-0 whitespace-nowrap">
                 @auth
                 <a href="/admin" target="_blank" rel="noopener noreferrer" class="hover:text-primary-400 transition flex items-center gap-1.5 active:scale-95">
-                    <i class="fa-solid fa-gauge text-[9px]"></i> Dasbor
+                    <i class="fa-solid fa-gauge text-[9px]" aria-hidden="true"></i> Dasbor
                 </a>
                 <span class="opacity-30">|</span>
                 <form method="POST" action="/admin/logout" class="inline">
                     @csrf
                     <button type="submit" class="hover:text-rose-400 transition-all duration-200 flex items-center gap-1.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 rounded-sm">
-                        <i class="fa-solid fa-right-from-bracket text-[9px]"></i> Keluar
+                        <i class="fa-solid fa-right-from-bracket text-[9px]" aria-hidden="true"></i> Keluar
                     </button>
                 </form>
                 @else
                 <a href="/admin/login" target="_blank" rel="noopener noreferrer" class="hover:text-primary-400 transition flex items-center gap-1.5 active:scale-95">
-                    <i class="fa-solid fa-lock text-[9px]"></i> Masuk
+                    <i class="fa-solid fa-lock text-[9px]" aria-hidden="true"></i> Masuk
                 </a>
                 @endauth
             </div>
@@ -462,7 +466,7 @@
                 </div>
 
                 <!-- Desktop Menu -->
-                <div class="hidden lg:flex lg:items-center lg:space-x-5 xl:space-x-8 shrink-0" x-data="{ openMenu: null }" @click.outside="openMenu = null">
+                <div class="hidden lg:flex lg:items-center lg:space-x-5 xl:space-x-8 shrink-0" x-data="{ openMenu: null }" @click.outside="openMenu = null" @keydown.escape.window="openMenu = null">
                     <a href="/" {{ request()->is('/') ? 'aria-current="page"' : '' }} class="relative py-2 px-1 text-sm font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 rounded-lg {{ request()->is('/') ? 'text-primary-700 dark:text-primary-400' : 'text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400' }}">
                         Beranda
                         <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-700 dark:bg-primary-400 transition-all duration-300 origin-left {{ request()->is('/') ? 'scale-x-100' : 'scale-x-0' }}"></span>
@@ -471,7 +475,7 @@
                     <!-- Profil Dropdown -->
                     <div class="relative" @mouseenter="openMenu = 'profil'" @mouseleave="openMenu = null">
                         <button type="button" @click="openMenu = openMenu === 'profil' ? null : 'profil'" :aria-expanded="openMenu === 'profil'" class="relative py-2 px-1 text-sm font-bold whitespace-nowrap transition-all duration-300 flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 rounded-lg {{ request()->is('profil*') || request()->is('aparatur*') || request()->is('lembaga*') || request()->is('potensi*') ? 'text-primary-700 dark:text-primary-400' : 'text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400' }}">
-Profil <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
+Profil <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="true"></i>
                             <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-700 dark:bg-primary-400 transition-all duration-300 origin-left {{ request()->is('profil*') || request()->is('aparatur*') || request()->is('lembaga*') || request()->is('potensi*') ? 'scale-x-100' : 'scale-x-0' }}"></span>
                         </button>
                         <div x-show="openMenu === 'profil'"
@@ -492,7 +496,7 @@ Profil <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     <!-- Informasi Dropdown -->
                     <div class="relative" @mouseenter="openMenu = 'info'" @mouseleave="openMenu = null">
                         <button type="button" @click="openMenu = openMenu === 'info' ? null : 'info'" :aria-expanded="openMenu === 'info'" class="relative py-2 px-1 text-sm font-bold whitespace-nowrap transition-all duration-300 flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 rounded-lg {{ request()->is('berita*') || request()->is('pengumuman*') || request()->is('agenda*') || request()->is('galeri*') || request()->is('dokumen*') || request()->is('ppid*') ? 'text-primary-700 dark:text-primary-400' : 'text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400' }}">
-Informasi <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
+Informasi <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="true"></i>
                             <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-700 dark:bg-primary-400 transition-all duration-300 origin-left {{ request()->is('berita*') || request()->is('pengumuman*') || request()->is('agenda*') || request()->is('galeri*') || request()->is('dokumen*') || request()->is('ppid*') ? 'scale-x-100' : 'scale-x-0' }}"></span>
                         </button>
                         <div x-show="openMenu === 'info'"
@@ -515,7 +519,7 @@ Informasi <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     <!-- Transparansi Dropdown -->
                     <div class="relative" @mouseenter="openMenu = 'transparansi'" @mouseleave="openMenu = null">
                         <button type="button" @click="openMenu = openMenu === 'transparansi' ? null : 'transparansi'" :aria-expanded="openMenu === 'transparansi'" class="relative py-2 px-1 text-sm font-bold whitespace-nowrap transition-all duration-300 flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 rounded-lg {{ request()->is('statistik*') || request()->is('dataset*') || request()->is('publikasi*') ? 'text-primary-700 dark:text-primary-400' : 'text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400' }}">
-Transparansi <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
+Transparansi <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="true"></i>
                             <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-700 dark:bg-primary-400 transition-all duration-300 origin-left {{ request()->is('statistik*') || request()->is('dataset*') || request()->is('publikasi*') ? 'scale-x-100' : 'scale-x-0' }}"></span>
                         </button>
                         <div x-show="openMenu === 'transparansi'"
@@ -535,7 +539,7 @@ Transparansi <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     <!-- Layanan Dropdown -->
                     <div class="relative" @mouseenter="openMenu = 'layanan'" @mouseleave="openMenu = null">
                         <button type="button" @click="openMenu = openMenu === 'layanan' ? null : 'layanan'" :aria-expanded="openMenu === 'layanan'" class="relative py-2 px-1 text-sm font-bold whitespace-nowrap transition-all duration-300 flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 rounded-lg {{ request()->is('layanan*') || request()->is('kontak*') || request()->is('buku-tamu*') || request()->is('pengaduan*') || request()->is('survei*') || request()->is('faq*') ? 'text-primary-700 dark:text-primary-400' : 'text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400' }}">
-Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
+Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="true"></i>
                             <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-700 dark:bg-primary-400 transition-all duration-300 origin-left {{ request()->is('layanan*') || request()->is('kontak*') || request()->is('buku-tamu*') || request()->is('pengaduan*') || request()->is('survei*') || request()->is('faq*') ? 'scale-x-100' : 'scale-x-0' }}"></span>
                         </button>
                         <div x-show="openMenu === 'layanan'"
@@ -566,17 +570,17 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                        aria-label="Cari informasi kelurahan"
                        title="Cari Informasi"
                        class="h-11 w-11 inline-flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 active:scale-95 transition-all duration-200 {{ request()->is('cari*') ? 'text-primary-700 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40' : '' }}">
-                        <i class="fa-solid fa-magnifying-glass text-base"></i>
+                        <i class="fa-solid fa-magnifying-glass text-base" aria-hidden="true"></i>
                     </a>
 
                     <!-- Theme Toggle (Desktop) -->
                     <button type="button"
                         x-data="{ dark: document.documentElement.classList.contains('dark') }"
                         @click="dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', dark)"
-                        aria-label="Ganti mode gelap atau terang" title="Mode Gelap atau Terang"
+                        :aria-label="dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'" :title="dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
                         class="h-11 w-11 inline-flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 active:scale-95 transition-all duration-200">
-                        <i class="fa-solid fa-sun text-lg" x-show="!dark"></i>
-                        <i class="fa-solid fa-moon text-lg" x-show="dark" x-cloak></i>
+                        <i class="fa-solid fa-sun text-lg" x-show="!dark" aria-hidden="true"></i>
+                        <i class="fa-solid fa-moon text-lg" x-show="dark" x-cloak aria-hidden="true"></i>
                     </button>
                 </div>
 
@@ -587,28 +591,27 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                        aria-label="Cari informasi kelurahan"
                        title="Cari Informasi"
                        class="h-11 w-11 inline-flex items-center justify-center rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 active:scale-95 transition-all duration-200 {{ request()->is('cari*') ? 'text-primary-700 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/40' : '' }}">
-                        <i class="fa-solid fa-magnifying-glass text-base"></i>
+                        <i class="fa-solid fa-magnifying-glass text-base" aria-hidden="true"></i>
                     </a>
                     <!-- Theme Toggle (Mobile) -->
                     <button type="button"
                         x-data="{ dark: document.documentElement.classList.contains('dark') }"
                         @click="dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', dark)"
-                        aria-label="Ganti mode gelap atau terang" title="Mode Gelap atau Terang"
+                        :aria-label="dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'" :title="dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
                         class="h-11 w-11 inline-flex items-center justify-center rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 active:scale-95 transition-all duration-200">
-                        <i class="fa-solid fa-sun text-lg" x-show="!dark"></i>
-                        <i class="fa-solid fa-moon text-lg" x-show="dark" x-cloak></i>
+                        <i class="fa-solid fa-sun text-lg" x-show="!dark" aria-hidden="true"></i>
+                        <i class="fa-solid fa-moon text-lg" x-show="dark" x-cloak aria-hidden="true"></i>
                     </button>
                     <button type="button"
                         @click="mobileMenuOpen = !mobileMenuOpen"
                         :aria-expanded="mobileMenuOpen"
                         aria-controls="mobile-navigation-drawer"
-                        aria-label="Menu Utama"
-                        title="Menu Utama"
+                        :aria-label="mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'"
+                        :title="mobileMenuOpen ? 'Tutup menu' : 'Buka menu'"
                         class="text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 h-11 w-11 inline-flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95 rounded-md transition-all duration-200"
                         :class="mobileMenuOpen ? 'rotate-90' : ''">
-                        <span class="sr-only">Menu Utama Navigasi</span>
-                        <i class="fa-solid fa-bars text-xl" x-show="!mobileMenuOpen"></i>
-                        <i class="fa-solid fa-xmark text-xl" x-show="mobileMenuOpen" x-cloak></i>
+                        <i class="fa-solid fa-bars text-xl" x-show="!mobileMenuOpen" aria-hidden="true"></i>
+                        <i class="fa-solid fa-xmark text-xl" x-show="mobileMenuOpen" x-cloak aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -640,7 +643,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-6 min-h-full flex flex-col justify-between gap-6">
                 <div class="space-y-2 md:space-y-5">
                 <!-- Home Link -->
-                <a href="/" class="flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold {{ request()->is('/') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">
+                <a href="/" {{ request()->is('/') ? 'aria-current="page"' : '' }} class="flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold {{ request()->is('/') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">
                     <span>Beranda</span>
                 </a>
 
@@ -652,7 +655,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             :aria-expanded="activeGroup === 'profil'"
                             class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                             <span>Profil</span>
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'profil' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'profil' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''" aria-hidden="true"></i>
                         </button>
                         <span class="hidden md:block px-4 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Profil</span>
                         <div class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out md:grid-rows-[1fr]! md:opacity-100! md:visible!"
@@ -675,7 +678,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             :aria-expanded="activeGroup === 'info'"
                             class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                             <span>Informasi</span>
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'info' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'info' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''" aria-hidden="true"></i>
                         </button>
                         <span class="hidden md:block px-4 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Informasi</span>
                         <div class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out md:grid-rows-[1fr]! md:opacity-100! md:visible!"
@@ -700,7 +703,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             :aria-expanded="activeGroup === 'transparansi'"
                             class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                             <span>Transparansi</span>
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'transparansi' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'transparansi' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''" aria-hidden="true"></i>
                         </button>
                         <span class="hidden md:block px-4 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Transparansi</span>
                         <div class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out md:grid-rows-[1fr]! md:opacity-100! md:visible!"
@@ -722,7 +725,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                             :aria-expanded="activeGroup === 'layanan'"
                             class="w-full md:hidden flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                             <span>Layanan</span>
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'layanan' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''"></i>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="activeGroup === 'layanan' ? 'rotate-180 text-primary-600 dark:text-primary-400' : ''" aria-hidden="true"></i>
                         </button>
                         <span class="hidden md:block px-4 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Layanan</span>
                         <div class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out md:grid-rows-[1fr]! md:opacity-100! md:visible!"
@@ -741,7 +744,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     </div>
                 </div>
 
-                <a href="/peta" class="flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold {{ request()->is('peta*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">
+                <a href="/peta" {{ request()->is('peta*') ? 'aria-current="page"' : '' }} class="flex items-center justify-between px-4 min-h-11 py-2.5 rounded-2xl text-sm font-bold {{ request()->is('peta*') ? 'text-primary-700 bg-primary-50 dark:text-primary-400 dark:bg-primary-950/40' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }} transition">
                     <span>Peta Spasial</span>
                 </a>
                 </div>
@@ -750,20 +753,20 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     @auth
                     <div class="flex flex-col sm:flex-row gap-3">
                         <a href="/admin" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 px-4 min-h-12 py-3 rounded-2xl text-sm font-bold bg-primary-600 text-white text-center shadow-sm">
-                            <i class="fa-solid fa-gauge"></i>
+                            <i class="fa-solid fa-gauge" aria-hidden="true"></i>
                             Dasbor
                         </a>
                         <form method="POST" action="/admin/logout" class="flex-1">
                             @csrf
                             <button type="submit" class="w-full flex items-center justify-center gap-2 px-4 min-h-12 py-3 rounded-2xl text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-600 transition-all duration-200">
-                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
                                 Keluar
                             </button>
                         </form>
                     </div>
                     @else
                     <a href="/admin/login" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 min-h-12 py-3 rounded-2xl text-sm font-bold bg-slate-900 dark:bg-slate-800 text-white dark:border dark:border-slate-700 text-center shadow-sm hover:bg-slate-800 dark:hover:bg-slate-700 active:scale-95 transition-all duration-200">
-                        <i class="fa-solid fa-lock"></i>
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
                         Masuk
                     </a>
                     @endauth
@@ -802,41 +805,41 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     <div class="flex gap-3">
                         @if(!empty($site_settings['social_facebook']))
                         <a href="{{ $site_settings['social_facebook'] }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook resmi kelurahan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-500 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-200 active:scale-95" title="Facebook">
-                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                            <i class="fa-brands fa-facebook-f text-sm" aria-hidden="true"></i>
                         </a>
                         @else
-                        <span class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="Facebook belum diatur">
-                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="Facebook belum diatur">
+                            <i class="fa-brands fa-facebook-f text-sm" aria-hidden="true"></i>
                         </span>
                         @endif
 
                         @if(!empty($site_settings['social_instagram']))
                         <a href="{{ $site_settings['social_instagram'] }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram resmi kelurahan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-pink-500 hover:bg-pink-600 hover:border-pink-600 hover:text-white transition-all duration-200 active:scale-95" title="Instagram">
-                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i>
                         </a>
                         @else
-                        <span class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="Instagram belum diatur">
-                            <i class="fa-brands fa-instagram text-sm"></i>
+                        <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="Instagram belum diatur">
+                            <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i>
                         </span>
                         @endif
 
                         @if(!empty($site_settings['social_youtube']))
                         <a href="{{ $site_settings['social_youtube'] }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube resmi kelurahan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-red-500 hover:bg-red-600 hover:border-red-600 hover:text-white transition-all duration-200 active:scale-95" title="YouTube">
-                            <i class="fa-brands fa-youtube text-sm"></i>
+                            <i class="fa-brands fa-youtube text-sm" aria-hidden="true"></i>
                         </a>
                         @else
-                        <span class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="YouTube belum diatur">
-                            <i class="fa-brands fa-youtube text-sm"></i>
+                        <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="YouTube belum diatur">
+                            <i class="fa-brands fa-youtube text-sm" aria-hidden="true"></i>
                         </span>
                         @endif
 
                         @if(!empty($site_settings['social_tiktok']))
                         <a href="{{ $site_settings['social_tiktok'] }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok resmi kelurahan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200 hover:bg-slate-800 hover:border-slate-700 hover:text-white transition-all duration-200 active:scale-95" title="TikTok">
-                            <i class="fa-brands fa-tiktok text-sm"></i>
+                            <i class="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
                         </a>
                         @else
-                        <span class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="TikTok belum diatur">
-                            <i class="fa-brands fa-tiktok text-sm"></i>
+                        <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="TikTok belum diatur">
+                            <i class="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
                         </span>
                         @endif
 
@@ -849,26 +852,26 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     <ul class="space-y-4 text-sm text-slate-300 font-medium">
                         <li class="flex items-center gap-3">
                             <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-location-dot text-primary-400 text-xs"></i>
+                                <i class="fa-solid fa-location-dot text-primary-400 text-xs" aria-hidden="true"></i>
                             </span>
                             <span>{{ $site_settings['village_address'] ?? '-' }}</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-envelope text-primary-400 text-xs"></i>
+                                <i class="fa-solid fa-envelope text-primary-400 text-xs" aria-hidden="true"></i>
                             </span>
                             <span class="truncate">{{ $site_settings['village_email'] ?? '-' }}</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-phone text-primary-400 text-xs"></i>
+                                <i class="fa-solid fa-phone text-primary-400 text-xs" aria-hidden="true"></i>
                             </span>
                             <span>{{ $site_settings['village_phone'] ?? '-' }}</span>
                         </li>
                         <li class="mt-5 pt-5 border-t border-white/5">
                             <div class="flex items-start gap-3">
                                 <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                    <i class="fa-regular fa-clock text-primary-400 text-xs"></i>
+                                    <i class="fa-regular fa-clock text-primary-400 text-xs" aria-hidden="true"></i>
                                 </span>
                                 <div>
                                     <span class="block text-xs font-black uppercase tracking-widest text-primary-400 mb-1">Jam Operasional</span>
@@ -887,25 +890,25 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                         <li>
                             <a href="https://sinjaikab.go.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>Pemkab Sinjai</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li>
                             <a href="https://humas.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>Humas Sinjai</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li>
                             <a href="https://ppidkab.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>PPID Sinjai</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li>
                             <a href="https://satudata.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
                                 <span>Satu Data Sinjai</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60" aria-hidden="true"></i>
                             </a>
                         </li>
                     </ul>
@@ -918,25 +921,25 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                     <ul class="space-y-4 text-sm text-slate-300 font-medium">
                         <li class="flex items-center gap-3">
                             <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-users text-primary-500 text-xs animate-pulse"></i>
+                                <i class="fa-solid fa-users text-primary-500 text-xs animate-pulse" aria-hidden="true"></i>
                             </span>
                             <span>Hari Ini: <strong class="text-white">{{ number_format($visitor_stats['today'], 0, ',', '.') }}</strong></span>
                         </li>
                         <li class="flex items-center gap-3">
                             <span class="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-user-clock text-slate-400 text-xs"></i>
+                                <i class="fa-solid fa-user-clock text-slate-400 text-xs" aria-hidden="true"></i>
                             </span>
                             <span>Kemarin: <strong class="text-slate-300">{{ number_format($visitor_stats['yesterday'], 0, ',', '.') }}</strong></span>
                         </li>
                         <li class="flex items-center gap-3">
                             <span class="w-7 h-7 rounded-lg bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-chart-line text-primary-500 text-xs"></i>
+                                <i class="fa-solid fa-chart-line text-primary-500 text-xs" aria-hidden="true"></i>
                             </span>
                             <span>Total Pengunjung: <strong class="text-primary-500">{{ number_format($visitor_stats['total'], 0, ',', '.') }}</strong></span>
                         </li>
                     </ul>
                     @else
-                    <p class="text-xs text-slate-500 italic">Data tidak tersedia</p>
+                    <p class="text-xs text-slate-400 italic">Data tidak tersedia</p>
                     @endif
                 </div>
 
@@ -961,7 +964,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
 
     <!-- Widget Aksesibilitas Sinjai (a11y-sinjaikab) -->
     <script
-        src="https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js"
+        src="https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@34e27e2fa7a8aee93c9bafe207ffcd534f8af24b/dist/widget.min.js"
         data-position="bottom-left"
         data-lang="id"
         defer>

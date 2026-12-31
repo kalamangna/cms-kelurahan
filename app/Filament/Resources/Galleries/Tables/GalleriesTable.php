@@ -20,7 +20,7 @@ class GalleriesTable
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                ImageColumn::make('image')->label('Visual')
+                ImageColumn::make('image')->label('Pratinjau')
                     ->defaultImageUrl(asset('img/meta.webp'))
                     ->square()
                     ->size(50),

@@ -20,15 +20,13 @@ class GalleryForm
             ->components([
                 Section::make('Informasi Galeri')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('title')->label('Judul')
                                     ->placeholder('Pelaksanaan Kerja Bakti Lingkungan')
-                                    ->helperText('Judul atau nama kegiatan galeri.')
                                     ->required(),
                                 Select::make('type')->label('Tipe Galeri')
                                     ->placeholder('Pilih Tipe Galeri')
-                                    ->helperText('Tipe media galeri kegiatan.')
                                     ->options([
                                         'foto' => 'Foto',
                                         'video' => 'Video',
@@ -39,7 +37,7 @@ class GalleryForm
                             ])
                             ->columnSpanFull(),
                         TextInput::make('youtube_url')->label('Tautan Video')
-                            ->placeholder('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
+                            ->placeholder('https://www.youtube.com/watch?v=CONTOH_ID')
                             ->helperText('Mendukung tautan YouTube, YouTube Shorts, dan video Facebook.')
                             ->url()
                             ->rules([
@@ -53,10 +51,10 @@ class GalleryForm
                             ->required(fn ($get) => $get('type') === 'video')
                             ->columnSpanFull(),
                         FileUpload::make('image')
-                            ->label(fn ($get): string => $get('type') === 'video' ? 'Thumbnail Video Opsional' : 'Foto')
+                            ->label(fn ($get): string => $get('type') === 'video' ? 'Thumbnail Video (opsional)' : 'Foto')
                             ->helperText(fn ($get): string => $get('type') === 'video'
-                                ? 'Opsional untuk video Facebook agar tampilan sampul tetap rapi. Maksimal 2 MB.'
-                                : 'Unggah foto dokumentasi kegiatan. Maksimal 2 MB.')
+                                ? 'Opsional untuk sampul video Facebook. JPG, PNG, atau WebP, maks. 2 MB.'
+                                : 'JPG, PNG, atau WebP, maks. 2 MB.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
@@ -68,7 +66,6 @@ class GalleryForm
                             ->columnSpanFull(),
                         Textarea::make('description')->label('Deskripsi')
                             ->placeholder('Dokumentasi kegiatan warga kelurahan')
-                            ->helperText('Keterangan singkat mengenai dokumentasi ini.')
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),

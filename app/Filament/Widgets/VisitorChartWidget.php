@@ -7,7 +7,7 @@ use Filament\Widgets\ChartWidget;
 
 class VisitorChartWidget extends ChartWidget
 {
-    protected ?string $heading = 'Statistik Pengunjung Website';
+    protected ?string $heading = 'Tren Kunjungan Harian';
 
     protected static bool $isDiscovered = false;
 

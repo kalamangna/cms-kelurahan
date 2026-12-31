@@ -18,16 +18,15 @@ class InstitutionForm
             ->components([
                 Section::make('Informasi Lembaga')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Lembaga')
                                     ->placeholder('Lembaga Pemberdayaan Masyarakat Kelurahan')
-                                    ->helperText('Nama resmi lembaga kemasyarakatan kelurahan.')
                                     ->required(),
                                 FileUpload::make('logo')
                                     ->label('Logo Lembaga')
-                                    ->helperText('Unggah logo resmi lembaga. Maksimal 2 MB.')
+                                    ->helperText('Unggah logo format JPG, PNG, atau WebP. Maksimal 2 MB.')
                                     ->disk('public')
                                     ->image()
                                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
@@ -39,14 +38,12 @@ class InstitutionForm
                             ->columnSpanFull(),
                         RichEditor::make('description')
                             ->label('Profil Lembaga')
-                            ->helperText('Jelaskan profil, visi, misi, atau peran lembaga ini di kelurahan.')
                             ->nullable()
                             ->columnSpanFull(),
                         Repeater::make('management')
                             ->label('Struktur Pengurus')
-                            ->helperText('Daftar pengurus lembaga.')
                             ->schema([
-                                Grid::make(2)
+                                Grid::make(['default' => 1, 'md' => 2])
                                     ->schema([
                                         TextInput::make('position')
                                             ->label('Jabatan')

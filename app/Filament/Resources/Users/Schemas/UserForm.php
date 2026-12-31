@@ -16,23 +16,20 @@ class UserForm
             ->components([
                 Section::make('Informasi Pengguna')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')->label('Nama Lengkap')
                                     ->placeholder('Administrator Utama')
-                                    ->helperText('Nama pengelola akun.')
                                     ->required(),
                                 TextInput::make('username')->label('Username')
-                                    ->placeholder('admin')
-                                    ->helperText('Nama pengguna untuk masuk sistem.')
+                                    ->placeholder('operator_kelurahan')
                                     ->required(),
                             ])
                             ->columnSpanFull(),
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 Select::make('roles')->label('Peran')
                                     ->placeholder('Pilih Peran')
-                                    ->helperText('Hak akses pengguna.')
                                     ->relationship('roles', 'name')
                                     ->multiple()
                                     ->preload()

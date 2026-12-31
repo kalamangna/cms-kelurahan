@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Potensi Kelurahan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Sektor unggulan, komoditas lokal, pariwisata, dan budaya Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Sektor unggulan pariwisata, perdagangan, UMKM, jasa, serta seni budaya lokal yang berkembang di wilayah Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -45,17 +45,21 @@
         activeCategory: 'Semua',
         selectedPotential: null,
         modalOpen: false,
-        categoriesWithData: {{ json_encode(array_values(array_intersect(array_keys(\App\Models\KelurahanPotential::CATEGORIES), $potentials->pluck('category')->unique()->all()))) }},
-        openModal(potential) {
+        previouslyFocused: null,
+        categoriesWithData: @js(array_values(array_intersect(array_keys(\App\Models\KelurahanPotential::CATEGORIES), $potentials->pluck('category')->unique()->all()))),
+        openModal(potential, trigger = null) {
+            this.previouslyFocused = trigger || document.activeElement;
             this.selectedPotential = potential;
             this.modalOpen = true;
-            document.body.classList.add('overflow-hidden');
+            this.$nextTick(() => this.$refs.modalCloseBtn?.focus());
         },
         closeModal() {
+            if (!this.modalOpen) return;
             this.modalOpen = false;
-            document.body.classList.remove('overflow-hidden');
+            this.$nextTick(() => this.previouslyFocused?.focus?.());
         }
-     }">
+     }"
+     x-effect="document.body.classList.toggle('overflow-hidden', modalOpen)">
      
      <!-- Category Tabs Filter -->
      <div x-show="categoriesWithData.length > 0" class="flex flex-wrap items-center justify-center gap-2 mb-12">
@@ -63,7 +67,7 @@
             <button type="button"
                     @click="activeCategory = cat"
                     :class="activeCategory === cat ? 'bg-primary-600 text-white shadow-xl shadow-primary-600/20' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'"
-                    class="px-4 sm:px-5 py-2.5 min-h-10 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+                    class="px-4 sm:px-5 py-2.5 min-h-11 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
                     x-text="cat">
             </button>
         </template>
@@ -99,20 +103,21 @@
                             {{ $pot->title }}
                         </h3>
                         <div class="text-slate-500 dark:text-slate-400 text-xs font-medium leading-relaxed mt-2.5 line-clamp-3">
-                            {!! strip_tags($pot->description) !!}
+                            {{ trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $pot->description), ENT_QUOTES, 'UTF-8'))) }}
                         </div>
                     </div>
 
                     <!-- Action Button -->
                     <button type="button"
                             @click="openModal({
-                                title: {{ json_encode($pot->title) }},
-                                category: {{ json_encode($pot->category) }},
-                                image: {{ json_encode($pot->image ? asset('storage/' . $pot->image) : asset('img/meta.webp')) }},
-                                description: {{ json_encode($pot->description) }}
-                            })"
-                            class="w-full inline-flex items-center justify-center gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-primary-950/40 text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400 py-3.5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:border-primary-100 dark:hover:border-primary-900 transition-all duration-300 cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950">
-                        <i class="fa-solid fa-circle-info"></i> Selengkapnya
+                                title: @js($pot->title),
+                                category: @js($pot->category),
+                                badgeClass: @js(\App\Models\KelurahanPotential::badgeClasses($pot->category)),
+                                image: @js($pot->image ? asset('storage/' . $pot->image) : asset('img/meta.webp')),
+                                description: @js($pot->description)
+                            }, $el)"
+                            class="w-full min-h-11 inline-flex items-center justify-center gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-primary-950/40 text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-400 py-3 rounded-2xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:border-primary-100 dark:hover:border-primary-900 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Lihat Detail
                     </button>
                  </div>
             </div>
@@ -136,67 +141,72 @@
          </div>
      </div>
 
-     <!-- ===================== DETAIL MODAL (Dark Lightbox Style) ===================== -->
+     <!-- ===================== DETAIL MODAL ===================== -->
      <div x-show="modalOpen"
           x-cloak
-          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter="transition ease-out duration-200"
           x-transition:enter-start="opacity-0"
           x-transition:enter-end="opacity-100"
-          x-transition:leave="transition ease-in duration-200"
+          x-transition:leave="transition ease-in duration-150"
           x-transition:leave-start="opacity-100"
           x-transition:leave-end="opacity-0"
           @keydown.escape.window="closeModal()"
-          @click="closeModal()"
-          x-effect="document.body.classList.toggle('overflow-hidden', selectedPotential !== null)"
+          @click.self="closeModal()"
           class="fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-10 cursor-pointer"
           role="dialog"
-          aria-modal="true">
-          
+          aria-modal="true"
+          aria-labelledby="potential-modal-title">
+
           <!-- Modal Box -->
-          <div class="relative w-full max-w-2xl lg:max-w-3xl bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90dvh] cursor-default"
-               x-show="selectedPotential !== null"
+          <div class="relative w-full max-w-2xl lg:max-w-3xl bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90dvh] flex flex-col cursor-default"
+               x-show="modalOpen"
                @click.stop
-               x-transition:enter="transition ease-out duration-300"
-               x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+               x-transition:enter="transition ease-out duration-200"
+               x-transition:enter-start="opacity-0 scale-95 translate-y-2"
                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-               x-transition:leave="transition ease-in duration-200"
+               x-transition:leave="transition ease-in duration-150"
                x-transition:leave-start="opacity-100 scale-100 translate-y-0"
-               x-transition:leave-end="opacity-0 scale-95 translate-y-4">
+               x-transition:leave-end="opacity-0 scale-95 translate-y-2">
 
                <button
                    type="button"
+                   x-ref="modalCloseBtn"
                    @click.stop="closeModal()"
                    aria-label="Tutup detail potensi"
-                   class="absolute top-3 right-3 z-20 text-white bg-slate-900/75 hover:bg-slate-900 w-11 h-11 rounded-full flex items-center justify-center transition backdrop-blur-md border border-white/20 shadow-lg cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500">
-                   <i class="fa-solid fa-xmark text-base"></i>
+                   class="absolute top-3 right-3 z-20 text-white bg-slate-900/75 hover:bg-slate-900 w-11 h-11 rounded-full flex items-center justify-center transition-colors backdrop-blur-md border border-white/20 shadow-lg cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                   <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
                </button>
 
-               <!-- Modal Image -->
-               <div class="relative w-full h-40 sm:h-56 lg:h-72 bg-slate-100 dark:bg-slate-800 flex-shrink-0 flex items-center justify-center overflow-hidden">
-                   <img :src="selectedPotential?.image"
-                        :alt="selectedPotential?.title"
-                        loading="lazy"
-                        class="w-full h-full object-cover">
-               </div>
+               <!-- Scrollable Area (image + content scroll together on short/landscape screens) -->
+               <div class="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+                   <!-- Modal Image -->
+                   <div class="relative w-full aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                       <img :src="selectedPotential?.image || @js(asset('img/meta.webp'))"
+                            :alt="selectedPotential?.title || 'Foto potensi kelurahan'"
+                            onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'"
+                            class="w-full h-full object-cover">
+                   </div>
 
-               <!-- Modal Content -->
-               <div class="flex-1 min-h-0 p-5 sm:p-8 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 overflow-y-auto custom-scrollbar">
-                   <span class="inline-flex items-center text-[11px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border mb-4"
-                         :class="{
-                            'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900': selectedPotential?.category === 'Pariwisata',
-                            'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900': selectedPotential?.category === 'Pertanian & Perkebunan',
-                            'bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border-amber-100 dark:border-amber-900': selectedPotential?.category === 'Peternakan',
-                            'bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border-cyan-100 dark:border-cyan-900': selectedPotential?.category === 'Perikanan & Kelautan',
-                            'bg-orange-50 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border-orange-100 dark:border-orange-900': selectedPotential?.category === 'UMKM & Ekonomi Kreatif',
-                            'bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-100 dark:border-rose-900': !['Pariwisata', 'Pertanian & Perkebunan', 'Peternakan', 'Perikanan & Kelautan', 'UMKM & Ekonomi Kreatif'].includes(selectedPotential?.category)
-                         }"
-                         x-text="selectedPotential?.category">
-                   </span>
-                   <h2 class="text-xl sm:text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mb-4 sm:mb-5 leading-tight break-words"
-                       x-text="selectedPotential?.title"></h2>
+                   <!-- Modal Content -->
+                   <div class="p-5 sm:p-8 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+                       <span class="inline-flex items-center text-[11px] font-black uppercase tracking-wider px-3 py-1.5 rounded-xl border mb-4"
+                             :class="selectedPotential?.badgeClass"
+                             x-text="selectedPotential?.category">
+                       </span>
+                       <h2 id="potential-modal-title" class="text-xl sm:text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mb-4 sm:mb-5 leading-tight break-words"
+                           x-text="selectedPotential?.title"></h2>
 
-                   <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 leading-relaxed break-words"
-                        x-html="selectedPotential?.description">
+                       <div class="prose prose-sm sm:prose-base prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 leading-relaxed break-words"
+                            x-html="selectedPotential?.description">
+                       </div>
+
+                       <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                           <button type="button"
+                                   @click="closeModal()"
+                                   class="w-full sm:w-auto min-h-11 px-6 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-sm font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                               Tutup
+                           </button>
+                       </div>
                    </div>
                </div>
           </div>

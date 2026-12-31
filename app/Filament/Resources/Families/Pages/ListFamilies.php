@@ -52,7 +52,7 @@ class ListFamilies extends ListRecords
                         ->directory('temp'),
                     Toggle::make('keep_existing_on_blank')
                         ->label('Pertahankan data lama jika kolom kosong')
-                        ->helperText('Saat memperbarui No KK yang sudah ada, kolom yang tidak tersedia atau kosong di Excel tidak akan menimpa data yang sudah terisi.')
+                        ->helperText('Kolom kosong di Excel tidak menimpa data No KK yang sudah ada.')
                         ->default(true),
                 ])
                 ->action(function (array $data) {
@@ -117,7 +117,7 @@ class ListFamilies extends ListRecords
                     if ($isCitizenSheet || ! $isFamilySheet) {
                         Notification::make()
                             ->title('Berkas Import Tidak Sesuai')
-                            ->body('Berkas yang diunggah bukan format data keluarga. Unggah berkas Excel data keluarga yang sesuai templat.')
+                            ->body('Format berkas tidak sesuai. Unggah Excel data keluarga sesuai templat.')
                             ->danger()
                             ->persistent()
                             ->send();
@@ -199,7 +199,7 @@ class ListFamilies extends ListRecords
                     $colNotes = $this->findColumnIndex($header, ['catatan']);
 
                     if ($colKkNumber === false) {
-                        Notification::make()->title('Format file salah.')->body('Nomor KK (Kolom 103) wajib ditemukan.')->danger()->send();
+                        Notification::make()->title('Format file salah.')->body('Kolom 103 (Nomor KK) tidak ditemukan.')->danger()->send();
 
                         return;
                     }
@@ -411,7 +411,7 @@ class ListFamilies extends ListRecords
 
                         Notification::make()
                             ->title('Import Data Keluarga Gagal')
-                            ->body("Terjadi kesalahan pada Baris #{$rowNumber}: {$errorMessage}. Seluruh transaksi dibatalkan.")
+                            ->body("Gagal pada baris #{$rowNumber}: {$errorMessage}. Impor dibatalkan.")
                             ->danger()
                             ->persistent()
                             ->send();
@@ -423,7 +423,7 @@ class ListFamilies extends ListRecords
 
                     Notification::make()
                         ->title('Import Sukses!')
-                        ->body("Berhasil mengimpor/memperbarui $rowCount profil keluarga.")
+                        ->body("$rowCount profil keluarga diimpor atau diperbarui.")
                         ->success()
                         ->send();
                 }),

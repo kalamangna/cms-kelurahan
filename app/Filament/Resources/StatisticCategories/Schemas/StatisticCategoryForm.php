@@ -18,19 +18,16 @@ class StatisticCategoryForm
         return $schema
             ->components([
                 Section::make('Informasi Kategori')
-                    ->description('Pengaturan nama, sumber data, kolom pemetaan, dan deskripsi.')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Kategori')
                                     ->required()
-                                    ->placeholder('Pendidikan atau Pekerjaan')
-                                    ->helperText('Nama unik kategori statistik kelurahan.'),
+                                    ->placeholder('Pendidikan atau Pekerjaan'),
                                 Select::make('mapping_table')
                                     ->label('Sumber Data Kuesioner')
                                     ->placeholder('Pilih Sumber Data')
-                                    ->helperText('Tabel sumber data kuesioner.')
                                     ->options([
                                         'citizens' => 'Data Penduduk',
                                         'families' => 'Data Keluarga',
@@ -40,7 +37,6 @@ class StatisticCategoryForm
                             ]),
                         CheckboxList::make('mapping_column')
                             ->label('Kolom Pemetaan')
-                            ->helperText('Centang kolom kuesioner untuk statistik.')
                             ->options(function (callable $get) {
                                 $table = $get('mapping_table');
                                 if (! $table) {
@@ -96,12 +92,11 @@ class StatisticCategoryForm
                                 return $options;
                             })
                             ->reactive()
-                            ->columns(3)
+                            ->columns(['default' => 1, 'sm' => 2, 'md' => 3])
                             ->required()
                             ->minItems(1),
                         CheckboxList::make('secondary_columns')
                             ->label('Opsi Pembanding Grafik dan Tabel')
-                            ->helperText('Centang kolom pembanding untuk grafik.')
                             ->options(function (callable $get) {
                                 $table = $get('mapping_table');
                                 if ($table === 'citizens') {
@@ -128,11 +123,10 @@ class StatisticCategoryForm
                                 return [];
                             })
                             ->reactive()
-                            ->columns(3),
+                            ->columns(['default' => 1, 'sm' => 2, 'md' => 3]),
                         Textarea::make('description')
                             ->label('Deskripsi')
                             ->placeholder('Data demografi penduduk berdasarkan kelompok umur dan jenis kelamin')
-                            ->helperText('Keterangan tambahan mengenai kategori ini.')
                             ->rows(3),
                     ])
                     ->columns(1)

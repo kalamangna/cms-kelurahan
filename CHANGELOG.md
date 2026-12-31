@@ -2,6 +2,21 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.7.5] - 2026-12-31
+
+### Diubah
+- **Penyesuaian Tampilan & Kejelasan Halaman Publik (`resources/views/`)**: Menyeragamkan target sentuh minimal `44px`, kontras WCAG AA `4.5:1`, angka `tabular-nums`, viewport `dvh`, meta description, breadcrumb, serta teks tombol, tab, dan empty state di seluruh halaman publik.
+- **Panel Admin Filament (`app/Filament/`, `AdminPanelProvider`, `resources/views/filament/`)**: Menjadikan grid, tab, dan `CheckboxList` responsif di ponsel, menambahkan `tel()` dan `inputmode`, menghapus `helperText` dan deskripsi section redundan, menerjemahkan event `AuditLogResource`, serta menyeragamkan label `Draf`, `Username`, `Alamat IP`, `RT/RW`, dan badge ketersediaan berkas `Dataset`.
+- **Komponen Reusable**: Memperbarui `page-header`, `empty-state`, `success-modal`, `public-info-widget`, `agendas/partials/card`, `attachments-list`, dan `tte-status` untuk semantik heading, fokus keyboard, pengumuman `aria-live`, dan prosa yang lebih ringkas.
+- **Pembersihan Prosa**: Menghapus filler, kalimat pasif, dan em-dash pada teks antarmuka publik dan admin.
+
+### Diperbaiki
+- **Bug Scroll-Lock & Fokus Modal (`potensi`, `institutions`, `officials`, `galleries`, `home`, `pages/layanan`)**: Mengikat kunci scroll ke `modalOpen`, memulihkan fokus saat dialog ditutup, memakai rasio `aspect-video` murni di modal potensi, memperbaiki typo kelas `shadow-2xl-all` dan `object-contain` di lightbox aparatur, serta melonggarkan batas tinggi video di layar landscape.
+- **Ikon & Tautan Rusak di Admin (`FamilyForm`, `ServiceRequestForm`, `ComplaintForm`, `InformationRequestForm`)**: Mengganti tag Blade `<x-filament::icon>` mentah dan ikon Font Awesome yang tidak dimuat di Filament dengan `renderPhotoLink()` serta gaya `color-mix` / `light-dark` ramah mode gelap dengan `rel="noopener noreferrer"`.
+- **Default Tingkat Jabatan & Publikasi (`OfficialForm`, `PublicationForm`)**: Menghapus `default(4)` pada `Tingkat Jabatan` dan memperbaiki placeholder `Kecamatan Dalam Angka 2026` menjadi `Kelurahan Dalam Angka 2026`.
+- **Keamanan Login & Sesi Idle (`Login`, `AdminPanelProvider`)**: Menghapus `tabindex="1"` positif, mengganti placeholder `admin`, menambahkan `autocomplete="username"`, menampilkan peringatan `?timeout=1` saat logout idle, dan mencegah duplikasi awalan `Kelurahan `.
+- **Aset Tidak Terpakai & Gerakan Hover**: Menghapus `public/img/bupati_wakil_sinjai.png` dan `public/img/meta.png`, menghapus efek gerak hover pada tombol dan tautan, serta mengunci SHA commit skrip `a11y-sinjaikab`.
+
 ## [1.7.4] - 2026-12-30
 
 ### Ditambahkan

@@ -117,7 +117,7 @@ class ServiceRequestsTable
                                 Notification::make()
                                     ->danger()
                                     ->title('Permohonan bertanda tangan TTE tidak dapat dihapus')
-                                    ->body('Cabut surat TTE terlebih dahulu sebelum menghapus permohonan.')
+                                    ->body('Cabut surat TTE sebelum menghapus permohonan.')
                                     ->send();
 
                                 $action->cancel();

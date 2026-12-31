@@ -17,13 +17,11 @@ class AgendaForm
         return $schema
             ->components([
                 Section::make('Informasi Agenda')
-                    ->description('Judul, jadwal pelaksanaan, dan lokasi kegiatan.')
-                    ->columns(2)
+                    ->columns(['default' => 1, 'md' => 2])
                     ->schema([
                         TextInput::make('title')
                             ->label('Judul')
                             ->placeholder('Musyawarah Kelurahan Perencanaan Pembangunan')
-                            ->helperText('Judul ringkas kegiatan yang akan ditampilkan di kalender dan beranda.')
                             ->required()
                             ->maxLength(255)
                             ->columnSpanFull(),
@@ -43,18 +41,15 @@ class AgendaForm
                         TextInput::make('location')
                             ->label('Lokasi')
                             ->placeholder('Aula Kantor Kelurahan / Lingkungan I')
-                            ->helperText('Tempat pelaksanaan kegiatan.')
                             ->maxLength(255),
                         TextInput::make('organizer')
                             ->label('Penyelenggara')
                             ->placeholder('Pemerintah Kelurahan / LPMK / PKK')
-                            ->helperText('Pihak atau lembaga pelaksana kegiatan.')
                             ->maxLength(255),
                         Textarea::make('description')
                             ->label('Keterangan')
                             ->rows(4)
                             ->placeholder('Ringkasan agenda, peserta yang diundang, atau catatan penting lainnya.')
-                            ->helperText('Uraian singkat kegiatan untuk warga.')
                             ->columnSpanFull(),
                         Toggle::make('is_annual')
                             ->label('Agenda Tahunan')
@@ -62,7 +57,7 @@ class AgendaForm
                             ->default(false),
                         Toggle::make('is_published')
                             ->label('Tayang')
-                            ->helperText('Tampilkan agenda ini di halaman publik dan beranda.')
+                            ->helperText('Tampil di halaman publik dan beranda.')
                             ->default(true),
                     ])
                     ->columnSpanFull(),

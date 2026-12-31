@@ -24,8 +24,8 @@ class ComplaintForm
                             ->label('Nomor Tiket')
                             ->visible(fn ($record): bool => $record !== null)
                             ->content(fn ($record) => $record?->ticket_number ? new HtmlString(
-                                "<div style='display: inline-flex; align-items: center; gap: 8px; background-color: #ecfdf5; border: 1px solid #a7f3d0; padding: 8px 16px; border-radius: 10px; font-family: monospace; font-size: 16px; font-weight: 800; color: #047857; letter-spacing: 1px;'>"
-                                ."<i class='fa-solid fa-ticket' style='font-size: 15px; color: #10b981;'></i> {$record->ticket_number}"
+                                "<div style='display: inline-flex; align-items: center; background-color: color-mix(in srgb, var(--primary-500) 14%, transparent); border: 1px solid color-mix(in srgb, var(--primary-500) 35%, transparent); padding: 8px 16px; border-radius: 10px; font-family: monospace; font-size: 16px; font-weight: 800; color: light-dark(var(--primary-700), var(--primary-300)); letter-spacing: 1px;'>"
+                                .e($record->ticket_number)
                                 .'</div>'
                             ) : '-')
                             ->columnSpanFull(),
@@ -40,6 +40,7 @@ class ComplaintForm
                                 TextInput::make('phone')
                                     ->label('WhatsApp')
                                     ->placeholder('081234567890')
+                                    ->tel()
                                     ->required()
                                     ->columnSpan(1),
                             ]),

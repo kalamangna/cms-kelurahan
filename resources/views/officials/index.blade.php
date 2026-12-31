@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Aparatur Kelurahan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Susunan Lurah dan perangkat Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Susunan struktur organisasi, lurah, perangkat pemerintahan, serta kepala lingkungan yang melayani warga Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -32,12 +32,12 @@
 
     /* ─── SOTK Modal ─── */
     .sotk-modal-backdrop { position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .sotk-modal { background: #fff; border-radius: 28px; box-shadow: 0 40px 100px rgba(15,23,42,0.3); width: 100%; max-width: min(92vw, 1440px); height: 90vh; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
-    .sotk-modal:fullscreen, .sotk-modal:-webkit-full-screen { border-radius: 0; max-width: none; max-height: 100vh; height: 100vh; }
+    .sotk-modal { background: #fff; border-radius: 28px; box-shadow: 0 40px 100px rgba(15,23,42,0.3); width: 100%; max-width: min(92vw, 1440px); height: 90dvh; max-height: 90dvh; display: flex; flex-direction: column; overflow: hidden; }
+    .sotk-modal:fullscreen, .sotk-modal:-webkit-full-screen { border-radius: 0; max-width: none; max-height: 100dvh; height: 100dvh; }
     .sotk-modal-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #e2e8f0; flex-shrink: 0; background: #fff; border-radius: 28px 28px 0 0; }
     .sotk-modal:fullscreen .sotk-modal-header, .sotk-modal:-webkit-full-screen .sotk-modal-header { border-radius: 0; }
     .sotk-modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .sotk-modal-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #64748b; font-size: 13px; flex-shrink: 0; transition: background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.1s; }
+    .sotk-modal-btn { width: 44px; height: 44px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #64748b; font-size: 13px; flex-shrink: 0; transition: background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.1s; }
     .sotk-modal-btn:hover { background: color-mix(in srgb, var(--color-primary-50) 100%, transparent); color: var(--color-primary-600); border-color: var(--color-primary-300); box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary-600) 15%, transparent); }
     .sotk-modal-btn:active { transform: scale(0.92); }
     .sotk-modal-btn.btn-close:hover { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
@@ -50,12 +50,12 @@
         .sotk-modal-body { padding: 12px 14px 14px; }
         .sotk-zoom-wrapper { padding: 12px; border-radius: 12px; }
     }
-    .sotk-hint { font-size: 11px; color: #94a3b8; font-weight: 500; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sotk-hint { font-size: 11px; color: #64748b; font-weight: 500; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .sotk-zoom-wrapper { flex: 1; min-height: 0; overflow: auto; border: 1px solid #e2e8f0; border-radius: 16px; background: #f8fafc; display: flex; padding: 20px 16px; cursor: grab; -webkit-overflow-scrolling: touch; }
 
     .sotk-zoom-wrapper:active { cursor: grabbing; }
     .sotk-zoom-content { width: max-content; margin: auto; transform-origin: top center; transition: transform 0.15s ease; }
-    .sotk-trigger-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--color-primary-600); font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 999px; border: 1.5px solid var(--color-primary-600); cursor: pointer; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
+    .sotk-trigger-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; background: #fff; color: var(--color-primary-600); font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 999px; border: 1.5px solid var(--color-primary-600); cursor: pointer; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
     .sotk-trigger-btn:hover { background: var(--color-primary-600); color: #fff; box-shadow: 0 4px 16px color-mix(in srgb, var(--color-primary-600) 25%, transparent); }
     .sotk-trigger-btn:active { transform: scale(0.97); }
     body.sotk-modal-open { overflow: hidden; }
@@ -66,8 +66,9 @@
     .dark .sotk-modal { background: #0f172a; box-shadow: 0 40px 100px rgba(2,6,23,0.6); }
     .dark .sotk-modal-header { background: #0f172a; border-bottom-color: #1e293b; }
     .dark .sotk-modal-btn { background: #1e293b; border-color: #334155; color: #94a3b8; }
+    .dark .sotk-modal-btn:hover { background: color-mix(in srgb, var(--color-primary-500) 18%, #1e293b); color: var(--color-primary-300); border-color: var(--color-primary-500); box-shadow: none; }
     .dark .sotk-modal-btn.btn-close:hover { background: #4c0519; color: #fda4af; border-color: #9f1239; }
-    .dark .sotk-hint { color: #64748b; }
+    .dark .sotk-hint { color: #94a3b8; }
     .dark .sotk-zoom-wrapper { background: #1e293b; border-color: #334155; }
     .dark .sotk-trigger-btn { background: #0f172a; }
 
@@ -217,14 +218,19 @@
         get currentOfficial() {
             return this.officialItems[this.currentIndex] || {};
         },
-        openPreviewByIndex(index) {
+        previouslyFocused: null,
+        openPreviewByIndex(index, trigger = null) {
+            this.previouslyFocused = trigger || document.activeElement;
             this.currentIndex = index;
             this.previewOpen = true;
             document.body.classList.add('overflow-hidden');
+            this.$nextTick(() => this.$refs.lightboxCloseBtn?.focus());
         },
         closePreview() {
+            if (!this.previewOpen) return;
             this.previewOpen = false;
             document.body.classList.remove('overflow-hidden');
+            this.$nextTick(() => this.previouslyFocused?.focus?.());
         },
         nextSlide() {
             if (this.officialItems.length === 0) return;
@@ -255,13 +261,13 @@
         @php
             $photoUrl = $official->photo ? asset('storage/' . $official->photo) : asset('img/meta.webp');
         @endphp
-        <button type="button" @click="openPreviewByIndex({{ $idx }})" class="group cursor-pointer flex flex-col w-full text-left bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-2xl hover:shadow-slate-300/60 dark:hover:shadow-slate-950/80 hover:-translate-y-1.5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950 transition-all duration-300">
+        <button type="button" @click="openPreviewByIndex({{ $idx }}, $el)" class="group cursor-pointer flex flex-col w-full text-left bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-2xl hover:shadow-slate-300/60 dark:hover:shadow-slate-950/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 transition-shadow duration-200">
             <div class="relative w-full aspect-[4/5] overflow-hidden bg-slate-100 dark:bg-slate-800">
                 <div class="w-full h-full block relative group/btn">
-                    <img src="{{ $photoUrl }}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700" alt="{{ $official->name }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
+                    <img src="{{ $photoUrl }}" class="w-full h-full object-cover object-top" alt="{{ $official->name }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300 flex items-end justify-center p-3 sm:p-4 text-white">
                         <span class="inline-flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold shadow-lg">
-                            <i class="fa-solid fa-expand text-[10px]"></i> <span class="hidden sm:inline">Perbesar Foto</span><span class="sm:hidden">Perbesar</span>
+                            <i class="fa-solid fa-expand text-[10px]" aria-hidden="true"></i> <span class="hidden sm:inline">Perbesar Foto</span><span class="sm:hidden">Perbesar</span>
                         </span>
                     </div>
                 </div>
@@ -318,21 +324,22 @@
         {{-- Tombol Tutup (Di Luar Modal, Kanan Atas Layar) --}}
         <button
             type="button"
+            x-ref="lightboxCloseBtn"
             @click.stop="closePreview()"
             aria-label="Tutup foto aparatur"
-            class="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 text-white/80 hover:text-white bg-slate-900/80 hover:bg-slate-900 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 text-white/80 hover:text-white bg-slate-900/80 hover:bg-slate-900 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             title="Tutup"
         >
-            <i class="fa-solid fa-xmark text-base sm:text-lg md:text-xl"></i>
+            <i class="fa-solid fa-xmark text-base sm:text-lg md:text-xl" aria-hidden="true"></i>
         </button>
 
         {{-- Tombol Navigasi Panah Kiri (Di Luar Modal, Kiri Layar) --}}
         <template x-if="officialItems.length > 1">
             <button type="button" @click.stop="prevSlide()" 
                     aria-label="Foto sebelumnya"
-                    class="fixed left-3 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="fixed left-3 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     title="Sebelumnya">
-                <i class="fa-solid fa-chevron-left text-xs sm:text-sm md:text-base"></i>
+                <i class="fa-solid fa-chevron-left text-xs sm:text-sm md:text-base" aria-hidden="true"></i>
             </button>
         </template>
 
@@ -340,9 +347,9 @@
         <template x-if="officialItems.length > 1">
             <button type="button" @click.stop="nextSlide()" 
                     aria-label="Foto berikutnya"
-                    class="fixed right-3 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="fixed right-3 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     title="Selanjutnya">
-                <i class="fa-solid fa-chevron-right text-xs sm:text-sm md:text-base"></i>
+                <i class="fa-solid fa-chevron-right text-xs sm:text-sm md:text-base" aria-hidden="true"></i>
             </button>
         </template>
 
@@ -353,7 +360,7 @@
                 @foreach($officialItems as $index => $item)
                 <div class="w-full h-full flex-shrink-0 flex items-center justify-center px-12 pt-16 pb-20 sm:px-20 sm:pt-20 sm:pb-28 md:px-24 md:pt-20 md:pb-32 relative">
                     <img src="{{ $item['photo'] }}" 
-                         class="max-w-full max-h-full aspect-[4/5] w-auto h-auto object-cover object-top rounded-2xl shadow-2xl transition-all duration-300 select-none"
+                         class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl select-none"
                          alt="{{ $item['name'] ?? 'Aparatur Kelurahan' }}"
                          loading="lazy"
                          decoding="async"
@@ -366,7 +373,7 @@
         {{-- Footer Info (Floating at viewport bottom) --}}
         <div class="fixed bottom-0 inset-x-0 p-6 sm:p-8 md:p-12 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent flex flex-col items-center text-center pointer-events-none z-10">
             <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md" x-text="currentOfficial.position || ''"></span>
-            <h3 id="official-lightbox-title" class="text-base md:text-2xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-2 drop-shadow-xl max-w-3xl" x-text="currentOfficial.name || ''"></h3>
+            <h2 id="official-lightbox-title" class="text-base md:text-2xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-2 drop-shadow-xl max-w-3xl" x-text="currentOfficial.name || ''"></h2>
         </div>
     </div>
 
@@ -394,22 +401,22 @@
                 {{-- Header --}}
 
                 <div class="sotk-modal-header" @mousedown="isDragging = false">
-                    <h3 id="sotk-modal-title" class="font-heading font-bold text-base sm:text-lg text-slate-800 dark:text-slate-100 leading-snug">
+                    <h2 id="sotk-modal-title" class="font-heading font-bold text-base sm:text-lg text-slate-800 dark:text-slate-100 leading-snug">
                         Struktur Organisasi
-                    </h3>
+                    </h2>
                     <div class="sotk-modal-actions">
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums mr-1" x-text="Math.round(scale * 100) + '%'"></span>
-                        <button type="button" class="sotk-modal-btn focus:outline-none focus:ring-2 focus:ring-primary-500 active:scale-95 disabled:opacity-50" @click="zoomOut()" aria-label="Perkecil bagan" title="Perkecil"><i class="fa-solid fa-minus"></i></button>
-                        <button type="button" class="sotk-modal-btn focus:outline-none focus:ring-2 focus:ring-primary-500 active:scale-95 disabled:opacity-50" @click="zoomIn()" aria-label="Perbesar bagan" title="Perbesar"><i class="fa-solid fa-plus"></i></button>
-                        <button type="button" class="sotk-modal-btn focus:outline-none focus:ring-2 focus:ring-primary-500 active:scale-95 disabled:opacity-50" @click="resetZoom()" aria-label="Reset ukuran bagan" title="Reset ukuran"><i class="fa-solid fa-arrows-to-circle"></i></button>
-                        <button type="button" class="sotk-modal-btn focus:outline-none focus:ring-2 focus:ring-primary-500 active:scale-95 disabled:opacity-50" @click="toggleFullscreen()" aria-label="Layar penuh" title="Layar penuh">
-                            <i :class="isFullscreen ? 'fa-solid fa-compress' : 'fa-solid fa-expand'"></i>
+                        <button type="button" class="sotk-modal-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50" @click="zoomOut()" aria-label="Perkecil bagan" title="Perkecil"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+                        <button type="button" class="sotk-modal-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50" @click="zoomIn()" aria-label="Perbesar bagan" title="Perbesar"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+                        <button type="button" class="sotk-modal-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50" @click="resetZoom()" aria-label="Reset ukuran bagan" title="Reset ukuran"><i class="fa-solid fa-arrows-to-circle" aria-hidden="true"></i></button>
+                        <button type="button" class="sotk-modal-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50" @click="toggleFullscreen()" aria-label="Layar penuh" title="Layar penuh">
+                            <i :class="isFullscreen ? 'fa-solid fa-compress' : 'fa-solid fa-expand'" aria-hidden="true"></i>
                         </button>
                         <button type="button" class="sotk-modal-btn text-rose-600 hover:text-rose-700 hover:bg-rose-50 hover:border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-500 active:scale-95 disabled:opacity-50" :disabled="isExporting" @click="downloadChart()" aria-label="Unduh PDF struktur organisasi" title="Unduh PDF Struktur Organisasi">
-                            <i :class="isExporting ? 'fa-solid fa-spinner fa-spin text-sm' : 'fa-solid fa-file-pdf text-sm'"></i>
+                            <i :class="isExporting ? 'fa-solid fa-spinner fa-spin text-sm' : 'fa-solid fa-file-pdf text-sm'" aria-hidden="true"></i>
                         </button>
-                        <button type="button" class="sotk-modal-btn btn-close focus:outline-none focus:ring-2 focus:ring-rose-500 active:scale-95 disabled:opacity-50" @click="close()" aria-label="Tutup struktur organisasi" title="Tutup">
-                            <i class="fa-solid fa-xmark"></i>
+                        <button type="button" x-ref="sotkCloseBtn" class="sotk-modal-btn btn-close focus:outline-none focus:ring-2 focus:ring-rose-500 active:scale-95 disabled:opacity-50" @click="close()" aria-label="Tutup struktur organisasi" title="Tutup">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                         </button>
 
 
@@ -420,8 +427,8 @@
                 {{-- Body --}}
                 <div class="sotk-modal-body">
                     <p class="sotk-hint">
-                        <i class="fa-solid fa-hand-pointer"></i>
-                        <span>Geser untuk melihat &bull; +/&minus; untuk zoom</span>
+                        <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>
+                        <span>Geser atau gulir untuk melihat &bull; tombol +/&minus; untuk zoom</span>
                     </p>
                     <div x-ref="zoomWrapper" class="sotk-zoom-wrapper" @wheel.prevent="onWheel($event)" @mousedown="startDrag($event)" @mousemove.window="onDrag($event)" @mouseup.window="stopDrag()" @mouseleave="stopDrag()">
                         <div class="sotk-zoom-content" :style="'transform: scale(' + scale + ')'">
@@ -487,10 +494,12 @@ document.addEventListener('alpine:init', function () {
             villageWebsite: '{{ url("/") }}',
 
             open: function () {
+                this._previouslyFocused = document.activeElement;
                 this.isOpen = true;
                 document.body.classList.add('sotk-modal-open');
                 var self = this;
                 this.$nextTick(function () {
+                    if (self.$refs.sotkCloseBtn) self.$refs.sotkCloseBtn.focus();
                     if (!window._ocRendered) {
                         window.renderOcTree();
                         window._ocRendered = true;
@@ -501,9 +510,14 @@ document.addEventListener('alpine:init', function () {
                 });
             },
             close: function () {
+                if (!this.isOpen) return;
                 this.isOpen = false;
                 document.body.classList.remove('sotk-modal-open');
                 if (this.isFullscreen) this.exitFullscreen();
+                var prev = this._previouslyFocused;
+                this.$nextTick(function () {
+                    if (prev && typeof prev.focus === 'function') prev.focus();
+                });
             },
             zoomIn: function () { this.scale = Math.min(+(this.scale + 0.15).toFixed(2), 3); },
             zoomOut: function () { this.scale = Math.max(+(this.scale - 0.15).toFixed(2), 0.2); },
@@ -558,7 +572,7 @@ document.addEventListener('alpine:init', function () {
 
                 var pdfWindow = window.open('', '_blank');
                 if (pdfWindow) {
-                    pdfWindow.document.write('<title>Generating PDF...</title><body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#f8fafc;font-family:sans-serif;color:#64748b;"><div style="text-align:center;"><div style="border: 4px solid #e2e8f0; border-top: 4px solid #f43f5e; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 16px;"></div><p style="font-size:14px;font-weight:600;">Membuat dokumen PDF...</p></div><style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style></body>');
+                    pdfWindow.document.write('<title>Membuat Dokumen PDF...</title><body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#f8fafc;font-family:sans-serif;color:#64748b;"><div style="text-align:center;"><div style="border: 4px solid #e2e8f0; border-top: 4px solid #f43f5e; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 16px;"></div><p style="font-size:14px;font-weight:600;">Membuat dokumen PDF...</p></div><style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style></body>');
                 }
 
                 // Kita menggunakan dom-to-image-more, yang sangat stabil dan tidak crash pada oklch.
@@ -803,7 +817,7 @@ document.addEventListener('alpine:init', function () {
                     this.isExporting = false;
                     
                     console.error('Gagal membuat PDF:', err);
-                    alert('Gagal mendownload PDF bagan SOTK. ' + (err.message || err));
+                    alert('Gagal mengunduh PDF struktur organisasi. ' + (err.message || err));
                 }.bind(this));
                 }.bind(this)).catch(function(err) {
                     detachedSheets.forEach(function (item) {

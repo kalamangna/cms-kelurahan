@@ -17,15 +17,13 @@ class PublicFacilityForm
             ->components([
                 Section::make('Informasi Fasilitas Umum')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')->label('Nama Fasilitas')
                                     ->placeholder('Puskesmas Pembantu Lingkungan Selatan')
-                                    ->helperText('Nama resmi fasilitas umum kelurahan.')
                                     ->required(),
                                 Select::make('type')->label('Kategori Fasilitas')
                                     ->placeholder('Pilih Kategori')
-                                    ->helperText('Jenis fasilitas sarana dan prasarana.')
                                     ->options([
                                         'Pendidikan' => 'Pendidikan',
                                         'Ibadah' => 'Ibadah',
@@ -36,7 +34,7 @@ class PublicFacilityForm
                                     ->required(),
                             ])
                             ->columnSpanFull(),
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('latitude')
                                     ->label('Latitude')
@@ -71,7 +69,7 @@ class PublicFacilityForm
                                         'min_value' => 'Latitude tidak boleh kurang dari -90.',
                                         'max_value' => 'Latitude tidak boleh lebih dari 90.',
                                     ])
-                                    ->helperText('-5.1010335. Bisa tempel link Maps.'),
+                                    ->helperText('Contoh: -5.1010335. Bisa tempel koordinat (lat, lng) atau tautan Google Maps.'),
                                 TextInput::make('longitude')
                                     ->label('Longitude')
                                     ->placeholder('120.2567890')
@@ -96,20 +94,18 @@ class PublicFacilityForm
                                     ->rules(['numeric', 'regex:/^-?\d+(\.\d+)?$/'])
                                     ->validationMessages([
                                         'numeric' => 'Longitude harus berupa angka.',
-                                        'regex' => 'Format Longitude harus menggunakan tanda titik (.) desimal (contoh: 120.0967011).',
+                                        'regex' => 'Format Longitude harus menggunakan tanda titik (.) desimal (contoh: 120.2567890).',
                                         'min_value' => 'Longitude tidak boleh kurang dari -180.',
                                         'max_value' => 'Longitude tidak boleh lebih dari 180.',
                                     ])
-                                    ->helperText('120.0967011'),
+                                    ->helperText('Contoh: 120.2567890. Gunakan titik (.) sebagai desimal.'),
                             ])
                             ->columnSpanFull(),
                         TextInput::make('address')->label('Alamat')
                             ->placeholder('Lingkungan Selatan, RT 003 RW 001')
-                            ->helperText('Alamat lengkap lokasi fasilitas.')
                             ->columnSpanFull(),
                         Textarea::make('description')->label('Catatan Fasilitas')
                             ->placeholder('Gedung dua lantai, beroperasi setiap hari kerja')
-                            ->helperText('Catatan atau keterangan tambahan fasilitas.')
                             ->rows(3)
                             ->columnSpanFull(),
                     ])

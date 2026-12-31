@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Lembaga Kelurahan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Daftar lembaga kemasyarakatan mitra pembangunan Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Daftar lembaga kemasyarakatan, pengurus aktif, tugas, peran, serta mitra pembangunan dan pemberdayaan warga Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -45,16 +45,20 @@
      x-data="{ 
         selectedInstitution: null,
         modalOpen: false,
-        openModal(institution) {
+        previouslyFocused: null,
+        openModal(institution, trigger = null) {
+            this.previouslyFocused = trigger || document.activeElement;
             this.selectedInstitution = institution;
             this.modalOpen = true;
-            document.body.classList.add('overflow-hidden');
+            this.$nextTick(() => this.$refs.modalCloseBtn?.focus());
         },
         closeModal() {
+            if (!this.modalOpen) return;
             this.modalOpen = false;
-            document.body.classList.remove('overflow-hidden');
+            this.$nextTick(() => this.previouslyFocused?.focus?.());
         }
-     }">
+     }"
+     x-effect="document.body.classList.toggle('overflow-hidden', modalOpen)">
 
     @if($institutions->isEmpty())
     <x-empty-state
@@ -85,7 +89,7 @@
                     <h3 class="text-xl md:text-2xl font-heading font-extrabold tracking-tight text-slate-900 dark:text-slate-100 mb-3 break-words">{{ $institution->name }}</h3>
                     @if($institution->description)
                     <div class="prose prose-sm prose-slate dark:prose-invert max-w-none text-slate-500 dark:text-slate-400 text-sm leading-relaxed line-clamp-3">
-                        {!! strip_tags($institution->description) !!}
+                        {{ trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $institution->description), ENT_QUOTES, 'UTF-8'))) }}
                     </div>
                     @endif
                 </div>
@@ -93,13 +97,13 @@
                 {{-- Action Button --}}
                 <button type="button"
                         @click="openModal({
-                            name: {{ json_encode($institution->name) }},
-                            logo: {{ json_encode($institution->logo ? asset('storage/' . $institution->logo) : asset('img/meta.webp')) }},
-                            description: {{ json_encode($institution->description) }},
-                            management: {{ json_encode($institution->management ?? []) }}
-                        })"
-                        class="w-full sm:w-auto mt-auto inline-flex items-center justify-center gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-primary-950/40 text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-300 py-3 px-5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:border-primary-100 dark:hover:border-primary-900/50 transition-all duration-300 cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900">
-                    <i class="fa-solid fa-sitemap"></i> Lihat Detail
+                            name: @js($institution->name),
+                            logo: @js($institution->logo ? asset('storage/' . $institution->logo) : asset('img/meta.webp')),
+                            description: @js($institution->description),
+                            management: @js($institution->management ?? [])
+                        }, $el)"
+                        class="w-full sm:w-auto mt-auto inline-flex items-center justify-center gap-2 min-h-11 bg-slate-50 dark:bg-slate-800 hover:bg-primary-50 dark:hover:bg-primary-950/40 text-slate-600 dark:text-slate-300 hover:text-primary-700 dark:hover:text-primary-300 py-3 px-5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:border-primary-100 dark:hover:border-primary-900/50 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
+                    <i class="fa-solid fa-sitemap" aria-hidden="true"></i> Lihat Detail &amp; Pengurus
                 </button>
             </div>
         </div>
@@ -116,8 +120,7 @@
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
          @keydown.escape.window="closeModal()"
-         @click="closeModal()"
-         x-effect="document.body.classList.toggle('overflow-hidden', selectedInstitution !== null)"
+         @click.self="closeModal()"
          class="fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-10 cursor-pointer"
          role="dialog"
          aria-modal="true"
@@ -125,7 +128,7 @@
          
          <!-- Modal Box -->
          <div class="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90dvh] cursor-default"
-              x-show="selectedInstitution !== null"
+              x-show="modalOpen"
               @click.stop
               x-transition:enter="transition ease-out duration-300"
               x-transition:enter-start="opacity-0 scale-95 translate-y-4"
@@ -136,18 +139,19 @@
 
               <button
                   type="button"
+                  x-ref="modalCloseBtn"
                   @click.stop="closeModal()"
                   aria-label="Tutup detail lembaga"
-                  class="absolute top-3 right-3 z-20 text-slate-500 hover:text-slate-800 dark:text-slate-300 dark:hover:text-white bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 w-11 h-11 rounded-full flex items-center justify-center transition border border-slate-200 dark:border-slate-700 shadow-sm cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500">
-                  <i class="fa-solid fa-xmark text-base"></i>
+                  class="absolute top-3 right-3 z-20 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 w-11 h-11 rounded-full flex items-center justify-center transition-colors border border-slate-200 dark:border-slate-700 shadow-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                  <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
               </button>
 
               <!-- Modal Header (Logo + Title) -->
-              <div class="p-5 sm:p-8 bg-slate-50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-4 sm:gap-8 flex-shrink-0">
+              <div class="p-5 sm:p-8 pr-16 sm:pr-20 bg-slate-50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-4 sm:gap-8 flex-shrink-0">
                   <div class="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-4 ring-white dark:ring-slate-800 shadow-lg flex-shrink-0 bg-white dark:bg-slate-900">
-                      <img :src="selectedInstitution?.logo"
-                           :alt="selectedInstitution?.name"
-                           loading="lazy"
+                      <img :src="selectedInstitution?.logo || @js(asset('img/meta.webp'))"
+                           :alt="selectedInstitution?.name || 'Logo lembaga'"
+                           onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'"
                            class="w-full h-full object-cover">
                   </div>
                   <div class="text-center sm:text-left flex-1 min-w-0">
@@ -164,9 +168,9 @@
 
                   <template x-if="selectedInstitution?.management && selectedInstitution.management.length > 0">
                       <div class="mt-10 border-t border-slate-200 dark:border-slate-800 pt-8">
-                          <h4 class="text-sm font-black uppercase tracking-widest text-primary-600 dark:text-primary-400 mb-6">
+                          <h3 class="text-sm font-black uppercase tracking-widest text-primary-700 dark:text-primary-400 mb-5 sm:mb-6">
                               Struktur Pengurus
-                          </h4>
+                          </h3>
                           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <template x-for="member in selectedInstitution.management" :key="member.name + member.position">
                                   <div class="flex flex-col p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
@@ -177,6 +181,14 @@
                           </div>
                       </div>
                   </template>
+
+                  <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                      <button type="button"
+                              @click="closeModal()"
+                              class="w-full sm:w-auto min-h-11 px-6 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-sm font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                          Tutup
+                      </button>
+                  </div>
               </div>
          </div>
     </div>

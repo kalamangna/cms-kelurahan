@@ -47,19 +47,22 @@ class DatasetsTable
                 // ── Ketersediaan berkas (ikon ceklis) ────────────────────────────
                 TextColumn::make('file_csv')
                     ->label('CSV')
-                    ->formatStateUsing(fn ($state) => empty($state) ? '—' : '✓')
+                    ->badge()
+                    ->formatStateUsing(fn ($state) => empty($state) ? 'Tidak Ada' : 'Ada')
                     ->color(fn ($state) => empty($state) ? 'gray' : 'success')
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('file_xlsx')
                     ->label('XLSX')
-                    ->formatStateUsing(fn ($state) => empty($state) ? '—' : '✓')
+                    ->badge()
+                    ->formatStateUsing(fn ($state) => empty($state) ? 'Tidak Ada' : 'Ada')
                     ->color(fn ($state) => empty($state) ? 'gray' : 'success')
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('file_pdf')
                     ->label('PDF')
-                    ->formatStateUsing(fn ($state) => empty($state) ? '—' : '✓')
+                    ->badge()
+                    ->formatStateUsing(fn ($state) => empty($state) ? 'Tidak Ada' : 'Ada')
                     ->color(fn ($state) => empty($state) ? 'gray' : 'success')
                     ->toggleable(isToggledHiddenByDefault: true),
 

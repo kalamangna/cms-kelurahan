@@ -12,20 +12,20 @@
 
             <x-filament::modal id="backup-option" width="lg">
                 <x-slot name="heading">
-                    <h3 class="text-xl">{{ __('filament-spatie-backup::backup.pages.backups.modal.label') }}</h3>
+                    {{ __('filament-spatie-backup::backup.pages.backups.modal.label') }}
                 </x-slot>
 
                 <x-slot name="footer">
-                    <div class="fsb-flex fsb-gap-x-2 fsb-justify-between">
-                        <x-filament::button wire:click="create('only-db')" color="primary" class="fsb-w-full">
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%;">
+                        <x-filament::button wire:click="create('only-db')" color="primary" style="flex: 1 1 140px;">
                             {{ __('filament-spatie-backup::backup.pages.backups.modal.buttons.only_db') }}
                         </x-filament::button>
 
-                        <x-filament::button wire:click="create('only-files')" color="info" class="fsb-w-full">
+                        <x-filament::button wire:click="create('only-files')" color="info" style="flex: 1 1 140px;">
                             {{ __('filament-spatie-backup::backup.pages.backups.modal.buttons.only_files') }}
                         </x-filament::button>
 
-                        <x-filament::button wire:click="create()" color="success" class="fsb-w-full">
+                        <x-filament::button wire:click="create()" color="success" style="flex: 1 1 140px;">
                             {{ __('filament-spatie-backup::backup.pages.backups.modal.buttons.db_and_files') }}
                         </x-filament::button>
                     </div>

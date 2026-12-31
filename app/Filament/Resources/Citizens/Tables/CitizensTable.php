@@ -62,7 +62,7 @@ class CitizensTable
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('date_of_birth')
-                    ->label('Tgl. Lahir')
+                    ->label('Tanggal Lahir')
                     ->date('d/m/Y')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -75,7 +75,7 @@ class CitizensTable
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('family_relation')
-                    ->label('Hub. Keluarga')
+                    ->label('Hubungan Keluarga')
                     ->searchable()
                     ->placeholder('-')
                     ->toggleable(isToggledHiddenByDefault: true),

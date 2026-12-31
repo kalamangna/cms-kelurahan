@@ -28,51 +28,43 @@ class CitizenForm
                             ->schema([
                                 Section::make('Data Kartu Keluarga')
                                     ->contained(false)
-                                    ->description('Keterkaitan warga dengan Kartu Keluarga')
                                     ->schema([
-                                        Grid::make(3)
+                                        Grid::make(['default' => 1, 'sm' => 2, 'lg' => 3])
                                             ->schema([
                                                 TextInput::make('nik')->label('NIK')
                                                     ->placeholder('16 digit NIK')
-                                                    ->helperText('Nomor Induk Kependudukan 16 digit.')
+                                                    ->extraInputAttributes(['inputmode' => 'numeric'])
                                                     ->required()
                                                     ->unique(ignoreRecord: true),
                                                 Select::make('family_id')->label('Kartu Keluarga')
                                                     ->placeholder('Pilih Kartu Keluarga')
                                                     ->relationship('family', 'kk_number')
                                                     ->searchable()
-                                                    ->preload()
-                                                    ->helperText('Hubungkan dengan database KK.'),
+                                                    ->preload(),
                                                 TextInput::make('kk_order')->label('Nomor Urut Anggota')
                                                     ->placeholder('1')
-                                                    ->helperText('Nomor urut posisi warga di KK.')
                                                     ->numeric(),
                                             ]),
                                     ]),
 
                                 Section::make('Data Pribadi')
                                     ->contained(false)
-                                    ->description('Informasi dasar kependudukan warga')
                                     ->schema([
-                                        Grid::make(2)
+                                        Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
                                                 TextInput::make('name')->label('Nama Lengkap')
                                                     ->placeholder('Andi Muhammad')
-                                                    ->helperText('Nama lengkap warga sesuai dokumen kependudukan.')
                                                     ->required(),
                                                 Select::make('gender')->label('Jenis Kelamin')
                                                     ->placeholder('Pilih Jenis Kelamin')
-                                                    ->helperText('Jenis kelamin warga.')
                                                     ->options([
                                                         'Laki-laki' => 'Laki-laki',
                                                         'Perempuan' => 'Perempuan',
                                                     ]),
                                                 DatePicker::make('date_of_birth')->label('Tanggal Lahir')
-                                                    ->placeholder('Pilih Tanggal Lahir')
-                                                    ->helperText('Tanggal lahir warga.'),
+                                                    ->placeholder('Pilih Tanggal Lahir'),
                                                 Select::make('marital_status')->label('Status Perkawinan')
                                                     ->placeholder('Pilih Status Perkawinan')
-                                                    ->helperText('Status hubungan perkawinan saat ini.')
                                                     ->options([
                                                         'Belum Kawin' => 'Belum Kawin',
                                                         'Kawin' => 'Kawin',
@@ -81,7 +73,6 @@ class CitizenForm
                                                     ]),
                                                 Select::make('family_relation')->label('Hubungan dengan Kepala Keluarga')
                                                     ->placeholder('Pilih Hubungan Keluarga')
-                                                    ->helperText('Status posisi hubungan dalam susunan KK.')
                                                     ->options([
                                                         'Kepala Keluarga' => 'Kepala Keluarga',
                                                         'Istri' => 'Istri',
@@ -103,13 +94,11 @@ class CitizenForm
                             ->schema([
                                 Section::make('Pendidikan')
                                     ->contained(false)
-                                    ->description('Riwayat dan capaian pendidikan')
                                     ->schema([
-                                        Grid::make(2)
+                                        Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
                                                 Select::make('school_participation')->label('Partisipasi Sekolah')
                                                     ->placeholder('Pilih Partisipasi Sekolah')
-                                                    ->helperText('Status keikutsertaan dalam pendidikan formal.')
                                                     ->options([
                                                         'Tidak / Belum Pernah Sekolah' => 'Tidak / Belum Pernah Sekolah',
                                                         'Masih Sekolah' => 'Masih Sekolah',
@@ -117,7 +106,6 @@ class CitizenForm
                                                     ]),
                                                 Select::make('education_level')->label('Ijazah Tertinggi yang Dimiliki')
                                                     ->placeholder('Pilih Ijazah Tertinggi')
-                                                    ->helperText('Tingkat ijazah resmi terakhir.')
                                                     ->options([
                                                         'Tidak Punya Ijazah SD' => 'Tidak Punya Ijazah SD',
                                                         'SD / Sederajat' => 'SD / Sederajat',
@@ -133,16 +121,13 @@ class CitizenForm
 
                                 Section::make('Pekerjaan')
                                     ->contained(false)
-                                    ->description('Informasi pekerjaan utama')
                                     ->schema([
-                                        Grid::make(2)
+                                        Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
                                                 TextInput::make('job')->label('Profesi Pekerjaan Utama')
-                                                    ->placeholder('Petani, Pedagang, atau PNS')
-                                                    ->helperText('Profesi atau mata pencaharian utama.'),
+                                                    ->placeholder('Petani, Pedagang, atau PNS'),
                                                 Select::make('job_status')->label('Kedudukan dalam Pekerjaan Utama')
                                                     ->placeholder('Pilih Kedudukan Pekerjaan')
-                                                    ->helperText('Status hubungan kerja dalam profesi utama.')
                                                     ->options([
                                                         'Tidak Bekerja / Lainnya' => 'Tidak Bekerja / Lainnya',
                                                         'Berusaha Sendiri' => 'Berusaha Sendiri',
@@ -163,17 +148,14 @@ class CitizenForm
                             ->schema([
                                 Section::make('Status Pendapatan & Keuangan')
                                     ->contained(false)
-                                    ->description('Informasi umum keuangan warga')
                                     ->schema([
-                                        Grid::make(2)
+                                        Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
                                                 Select::make('has_income')->label('Apakah Memiliki Pendapatan?')
                                                     ->placeholder('Pilih Kepemilikan Pendapatan')
-                                                    ->helperText('Apakah warga memiliki sumber penghasilan rutin.')
                                                     ->options([1 => 'Ya', 0 => 'Tidak']),
                                                 Select::make('has_digital_wallet')->label('Rekening atau Dompet Digital Aktif')
                                                     ->placeholder('Pilih Akses Perbankan')
-                                                    ->helperText('Kepemilikan rekening bank atau dompet digital.')
                                                     ->options([
                                                         'Tidak ada' => 'Tidak Ada',
                                                         'Ya untuk pribadi' => 'Ya untuk Pribadi',
@@ -185,41 +167,34 @@ class CitizenForm
 
                                 Section::make('Rincian Pendapatan Sebulan')
                                     ->contained(false)
-                                    ->description('Sumber pendapatan per bulan dalam rupiah.')
+                                    ->description('Nilai per bulan dalam rupiah.')
                                     ->schema([
-                                        Grid::make(4)
+                                        Grid::make(['default' => 1, 'sm' => 2, 'lg' => 4])
                                             ->schema([
                                                 TextInput::make('income_salary')->label('Gaji atau Upah')
                                                     ->placeholder('2500000')
-                                                    ->helperText('Penghasilan rutin per bulan.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_allowance')->label('Tunjangan')
                                                     ->placeholder('500000')
-                                                    ->helperText('Tunjangan pekerjaan.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_food')->label('Uang Makan')
                                                     ->placeholder('300000')
-                                                    ->helperText('Uang konsumsi makan.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_honor')->label('Honor')
                                                     ->placeholder('200000')
-                                                    ->helperText('Honorarium kegiatan.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_overtime')->label('Lembur')
                                                     ->placeholder('150000')
-                                                    ->helperText('Upah kerja lembur.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_business')->label('Pendapatan Usaha')
                                                     ->placeholder('1000000')
-                                                    ->helperText('Keuntungan usaha mandiri.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
-                                                TextInput::make('income_passive')->label('Passive Income')
+                                                TextInput::make('income_passive')->label('Pendapatan Pasif')
                                                     ->placeholder('0')
                                                     ->helperText('Hasil sewa dan investasi.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                                 TextInput::make('income_other')->label('Pendapatan Lainnya')
                                                     ->placeholder('0')
-                                                    ->helperText('Sumber pendapatan lain.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                             ]),
                                     ]),
@@ -230,13 +205,11 @@ class CitizenForm
                             ->schema([
                                 Section::make('Jaminan Kesehatan & Bantuan')
                                     ->contained(false)
-                                    ->description('Status kepesertaan jaminan sosial')
                                     ->schema([
-                                        Grid::make(2)
+                                        Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
-                                                Select::make('bpjs_status')->label('Kepesertaan JKN KIS')
+                                                Select::make('bpjs_status')->label('Kepesertaan JKN/KIS (BPJS Kesehatan)')
                                                     ->placeholder('Pilih Status BPJS')
-                                                    ->helperText('Jenis kepesertaan jaminan kesehatan nasional.')
                                                     ->options([
                                                         'BPJS PBI Pemda' => 'BPJS PBI Pemda',
                                                         'BPJS Mandiri' => 'BPJS Mandiri',
@@ -246,18 +219,15 @@ class CitizenForm
                                                     ->searchable(),
                                                 Select::make('pip_status')->label('Menerima Bantuan PIP?')
                                                     ->placeholder('Pilih Status PIP')
-                                                    ->helperText('Status kepesertaan Program Indonesia Pintar.')
                                                     ->options([1 => 'Ya', 0 => 'Tidak']),
                                             ]),
                                     ]),
 
                                 Section::make('Disabilitas')
                                     ->contained(false)
-                                    ->description('Ragam disabilitas warga apabila ada.')
                                     ->schema([
                                         CheckboxList::make('disabilities')
                                             ->label('Ragam Penyandang Disabilitas')
-                                            ->helperText('Centang ragam disabilitas yang sesuai.')
                                             ->options([
                                                 'physical' => 'Disabilitas Fisik',
                                                 'mental' => 'Disabilitas Mental',
@@ -295,33 +265,32 @@ class CitizenForm
                                             ->dehydrateStateUsing(function ($state, $record) {
                                                 // Handling dehydration directly in mutator or via form state logic if needed
                                             })
-                                            ->columns(3)
+                                            ->columns(['default' => 1, 'sm' => 2, 'md' => 3])
                                             ->columnSpanFull(),
                                     ]),
 
                                 Section::make('Keluhan Penyakit Kronis')
                                     ->contained(false)
-                                    ->description('Penyakit kronis yang diderita warga.')
                                     ->schema([
-                                        Grid::make(3)
+                                        Grid::make(['default' => 1, 'sm' => 2, 'lg' => 3])
                                             ->schema([
-                                                Select::make('illness_hypertension')->label('Hipertensi')->placeholder('Pilih Status')->helperText('Tekanan darah tinggi.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_rheumatic')->label('Rematik')->placeholder('Pilih Status')->helperText('Rematik dan nyeri sendi.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_asthma')->label('Asma')->placeholder('Pilih Status')->helperText('Sesak napas dan asma.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_heart')->label('Masalah Jantung')->placeholder('Pilih Status')->helperText('Penyakit jantung.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_diabetes')->label('Diabetes')->placeholder('Pilih Status')->helperText('Gula darah dan kencing manis.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_tbc')->label('TBC')->placeholder('Pilih Status')->helperText('Tuberkulosis.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_stroke')->label('Stroke')->placeholder('Pilih Status')->helperText('Penyakit stroke.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_cancer')->label('Kanker')->placeholder('Pilih Status')->helperText('Penyakit kanker dan tumor.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_kidney')->label('Gagal Ginjal')->placeholder('Pilih Status')->helperText('Gangguan ginjal kronis.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_hemophilia')->label('Hemofilia')->placeholder('Pilih Status')->helperText('Kelainan pembekuan darah.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_hiv')->label('HIV AIDS')->placeholder('Pilih Status')->helperText('Infeksi HIV dan AIDS.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_cholesterol')->label('Kolesterol')->placeholder('Pilih Status')->helperText('Kadar kolesterol tinggi.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_liver')->label('Sirosis Hati')->placeholder('Pilih Status')->helperText('Gangguan fungsi hati.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_thalassemia')->label('Talasemia')->placeholder('Pilih Status')->helperText('Kelainan sel darah merah.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_leukemia')->label('Leukemia')->placeholder('Pilih Status')->helperText('Kanker darah.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_alzheimer')->label('Alzheimer')->placeholder('Pilih Status')->helperText('Penurunan fungsi otak dan pikun.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
-                                                Select::make('illness_other')->label('Penyakit Kronis Lainnya')->placeholder('Pilih Status')->helperText('Penyakit menahun lainnya.')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_hypertension')->label('Hipertensi')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_rheumatic')->label('Rematik')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_asthma')->label('Asma')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_heart')->label('Masalah Jantung')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_diabetes')->label('Diabetes')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_tbc')->label('TBC')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_stroke')->label('Stroke')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_cancer')->label('Kanker')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_kidney')->label('Gagal Ginjal')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_hemophilia')->label('Hemofilia')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_hiv')->label('HIV AIDS')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_cholesterol')->label('Kolesterol')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_liver')->label('Sirosis Hati')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_thalassemia')->label('Talasemia')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_leukemia')->label('Leukemia')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_alzheimer')->label('Alzheimer')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
+                                                Select::make('illness_other')->label('Penyakit Kronis Lainnya')->placeholder('Pilih Status')->options([1 => 'Ya', 0 => 'Tidak'])->default(0),
                                             ]),
                                     ]),
                             ]),
@@ -331,25 +300,20 @@ class CitizenForm
                             ->schema([
                                 Section::make('Lokasi Domisili')
                                     ->contained(false)
-                                    ->description('Tempat tinggal warga saat ini')
                                     ->schema([
-                                        Grid::make(4)
+                                        Grid::make(['default' => 1, 'sm' => 2, 'lg' => 4])
                                             ->schema([
                                                 Select::make('lingkungan_id')->label('Lingkungan')
                                                     ->placeholder('Pilih Lingkungan')
-                                                    ->helperText('Wilayah lingkungan domisili.')
                                                     ->relationship('lingkungan', 'name')
                                                     ->searchable()
                                                     ->preload(),
                                                 TextInput::make('rt')->label('RT')
-                                                    ->placeholder('001')
-                                                    ->helperText('Nomor RT.'),
+                                                    ->placeholder('001'),
                                                 TextInput::make('rw')->label('RW')
-                                                    ->placeholder('002')
-                                                    ->helperText('Nomor RW.'),
+                                                    ->placeholder('002'),
                                                 Select::make('domicile_address_type')->label('Status Kecocokan Domisili')
                                                     ->placeholder('Pilih Kesesuaian Domisili')
-                                                    ->helperText('Kesesuaian alamat domisili dengan KK dan KTP.')
                                                     ->options([
                                                         'Sesuai KK dan KTP' => 'Sesuai KK dan KTP',
                                                         'Hanya sesuai KK' => 'Hanya sesuai KK',
@@ -359,19 +323,16 @@ class CitizenForm
                                             ]),
                                         Textarea::make('address')->label('Alamat Domisili')
                                             ->placeholder('Jl. Poros Kelurahan No. 12, Lingkungan Selatan')
-                                            ->helperText('Alamat domisili lengkap warga saat ini.')
                                             ->columnSpanFull(),
                                     ]),
 
                                 Section::make('Status Kependudukan')
                                     ->contained(false)
-                                    ->description('Status keberadaan dan keaktifan warga')
                                     ->schema([
-                                        Grid::make(2)
+                                        Grid::make(['default' => 1, 'md' => 2])
                                             ->schema([
                                                 Select::make('citizenship_status')->label('Keberadaan Anggota Keluarga')
                                                     ->placeholder('Pilih Keberadaan Warga')
-                                                    ->helperText('Status tempat tinggal fisik anggota keluarga.')
                                                     ->options([
                                                         'Tinggal di Rumah Ini' => 'Tinggal di Rumah Ini',
                                                         'Sudah Pisah KK' => 'Sudah Pisah KK',
@@ -383,7 +344,6 @@ class CitizenForm
                                                     ->searchable(),
                                                 Select::make('status')->label('Status Keaktifan')
                                                     ->placeholder('Pilih Status Keaktifan')
-                                                    ->helperText('Status keaktifan dalam database kelurahan.')
                                                     ->options([
                                                         'Aktif' => 'Aktif',
                                                         'Pindah' => 'Pindah',

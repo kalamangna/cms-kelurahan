@@ -44,7 +44,7 @@ class AgendasTable
                     ->sortable(),
                 TextColumn::make('is_published')
                     ->label('Status')
-                    ->state(fn (Agenda $record): string => $record->is_published ? 'Tayang' : 'Draft')
+                    ->state(fn (Agenda $record): string => $record->is_published ? 'Tayang' : 'Draf')
                     ->badge()
                     ->color(fn (string $state): string => $state === 'Tayang' ? 'success' : 'gray')
                     ->sortable(),

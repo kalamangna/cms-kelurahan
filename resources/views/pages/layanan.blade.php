@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Layanan Mandiri | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Panduan persyaratan dan pengajuan surat administrasi warga Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Panduan syarat, formulir pengajuan surat mandiri daring, pelacakan tiket, dan verifikasi surat Kelurahan ' . ($site_settings['village_name'] ?? '') . ' secara daring.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -128,7 +128,9 @@
             }
             return this.servicesMap[this.applyServiceId].requirements || [];
         },
-        openApplyModal(serviceId) {
+        previouslyFocused: null,
+        openApplyModal(serviceId, trigger = null) {
+            this.previouslyFocused = trigger || document.activeElement;
             this.applyServiceId = serviceId;
             this.applyServiceTitle = this.servicesMap[serviceId]?.title || '';
             this.fileStates = {};
@@ -137,6 +139,12 @@
             this.formDataValues = {};
             this.submitting = false;
             this.showApplyModal = true;
+            this.$nextTick(() => this.$refs.applyModalCloseBtn?.focus());
+        },
+        closeApplyModal() {
+            if (this.submitting || !this.showApplyModal) return;
+            this.showApplyModal = false;
+            this.$nextTick(() => this.previouslyFocused?.focus?.());
         },
         handleFileSelect(reqId, event) {
             const input = event.target;
@@ -160,7 +168,7 @@
 
             if (file.size > maxBytes) {
                 input.value = '';
-                this.fileStates[reqId] = { name: '', sizeText: '', error: 'Ukuran berkas melebihi batas maksimal 2 MB.' };
+                this.fileStates[reqId] = { name: '', sizeText: '', error: 'Ukuran berkas melebihi 2 MB.' };
                 return;
             }
 
@@ -220,22 +228,24 @@
 
             {{-- Tabs Navigation --}}
             <div class="flex justify-start sm:justify-center mb-8 sm:mb-12 md:mb-16">
-                <div class="flex gap-4 sm:gap-8 border-b border-slate-200 dark:border-slate-800 overflow-x-auto max-w-full">
+                <div class="flex gap-4 sm:gap-8 border-b border-slate-200 dark:border-slate-800 overflow-x-auto max-w-full" role="tablist" aria-label="Menu Layanan Mandiri">
                     <button
                         type="button"
+                        role="tab"
+                        :aria-selected="!showLacak"
                         @click="showLacak = false"
                         :class="!showLacak ? 'border-primary-600 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 font-semibold'"
                         class="py-3 min-h-11 px-1.5 sm:px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer shrink-0"
                     >
-                        <i class="fa-solid fa-list-check"></i> Daftar Layanan
+                        <i class="fa-solid fa-list-check" aria-hidden="true"></i> Daftar Layanan
                     </button>
                     <button
                         type="button"
-                        @click="showLacak = true"
+                        role="tab" :aria-selected="showLacak" @click="showLacak = true"
                         :class="showLacak ? 'border-primary-600 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 font-semibold'"
                         class="py-3 min-h-11 px-1.5 sm:px-2 text-sm whitespace-nowrap border-b-2 transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer shrink-0"
                     >
-                        <i class="fa-solid fa-magnifying-glass"></i> Lacak Pengajuan
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Lacak Pengajuan
                     </button>
                 </div>
             </div>
@@ -243,7 +253,7 @@
             {{-- PANEL: DAFTAR LAYANAN --}}
             <div x-show="!showLacak" class="space-y-6">
                 <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/50 p-4 sm:p-5 flex items-start gap-3">
-                    <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0"></i>
+                    <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" aria-hidden="true"></i>
                     <div class="text-sm text-emerald-950 dark:text-emerald-100">
                         <p class="font-bold">Seluruh layanan administrasi kelurahan tidak dipungut biaya.</p>
                         <p class="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">Waktu penyelesaian dihitung setelah berkas lengkap.</p>
@@ -254,14 +264,14 @@
                         <button type="button"
                                 @click="activeCategory = 'Semua'"
                                 :class="activeCategory === 'Semua' ? 'bg-primary-600 text-white border-primary-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary-400'"
-                                class="min-h-10 px-4 py-2 rounded-xl border text-xs font-bold transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 cursor-pointer">
+                                class="min-h-11 px-4 py-2 rounded-xl border text-xs font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 cursor-pointer">
                             Semua
                         </button>
                         @foreach($serviceCategories as $category)
                             <button type="button"
                                     @click="activeCategory = @js($category)"
                                     :class="activeCategory === @js($category) ? 'bg-primary-600 text-white border-primary-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary-400'"
-                                    class="min-h-10 px-4 py-2 rounded-xl border text-xs font-bold transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 cursor-pointer">
+                                    class="min-h-11 px-4 py-2 rounded-xl border text-xs font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 cursor-pointer">
                                 {{ $category }}
                             </button>
                         @endforeach
@@ -277,7 +287,7 @@
                     <div class="p-6 xl:p-8 flex-1">
                         {{-- Icon --}}
                         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/50 text-primary-600 dark:text-primary-400 flex items-center justify-center text-lg sm:text-xl mb-5 sm:mb-8 shadow-xs">
-                            <i class="fa-solid {{ $service->icon }}"></i>
+                            <i class="fa-solid {{ $service->icon }}" aria-hidden="true"></i>
                         </div>
 
                         {{-- Title --}}
@@ -290,7 +300,7 @@
 
                         <div class="flex flex-wrap items-center gap-2 mb-5 text-xs font-semibold">
                             <span class="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1">
-                                <i class="fa-regular fa-clock text-xs text-primary-600 dark:text-primary-400"></i>
+                                <i class="fa-regular fa-clock text-xs text-primary-600 dark:text-primary-400" aria-hidden="true"></i>
                                 {{ $service->estimated_time ?: '1 hari kerja' }}
                             </span>
                             <span class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-2.5 py-1">
@@ -303,12 +313,15 @@
                             <button
                                 type="button"
                                 @click="open = !open"
-                                class="flex items-center gap-2 text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest hover:text-primary-600 dark:hover:text-primary-400 transition mb-0 cursor-pointer">
-                                <i class="fa-solid fa-list-ul text-xs"></i>
+                                :aria-expanded="open"
+                                aria-controls="req-preview-{{ $service->id }}"
+                                class="flex items-center gap-2 min-h-10 text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest hover:text-primary-600 dark:hover:text-primary-400 transition mb-0 cursor-pointer">
+                                <i class="fa-solid fa-list-ul text-xs" aria-hidden="true"></i>
                                 Persyaratan
-                                <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" :class="open ? 'rotate-180' : ''" aria-hidden="true"></i>
                             </button>
                             <div
+                                id="req-preview-{{ $service->id }}"
                                 x-show="open"
                                 x-transition:enter="transition ease-out duration-200"
                                 x-transition:enter-start="opacity-0 -translate-y-2"
@@ -353,9 +366,9 @@
                     <div class="border-t border-slate-100 dark:border-slate-800 px-6 xl:px-8 py-4 sm:py-5 flex items-center justify-center bg-slate-50/50 dark:bg-slate-950/40">
                         <button
                             type="button"
-                            @click="openApplyModal({{ $service->id }})"
-                            class="w-full min-h-11 h-11 inline-flex items-center justify-center gap-2 bg-primary-600 text-white px-5 rounded-xl font-bold text-sm hover:bg-primary-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-all duration-200 shadow-xs cursor-pointer">
-                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                            @click="openApplyModal({{ $service->id }}, $el)"
+                            class="w-full min-h-11 h-11 inline-flex items-center justify-center gap-2 bg-primary-600 text-white px-5 rounded-xl font-bold text-sm hover:bg-primary-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-all duration-200 shadow-xs cursor-pointer">
+                            <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
                             Ajukan Layanan
                         </button>
                     </div>
@@ -414,15 +427,16 @@
                     </div>
                     <form @submit.prevent="fetchStatus()" class="flex flex-col sm:flex-row gap-3 sm:gap-4">
                         <div class="flex-grow relative">
-                            <input type="text" x-model="ticket" placeholder="SRV-20261123-A1B2C3" required
+                            <label for="track_service_ticket" class="sr-only">Nomor Tiket Pengajuan</label>
+                            <input id="track_service_ticket" type="text" x-model="ticket" placeholder="SRV-20261123-A1B2C3" required
                                    class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition text-base sm:text-sm">
                         </div>
-                        <button type="submit" :disabled="loading" class="min-h-11 h-11 bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 rounded-xl font-bold transition flex items-center justify-center gap-2 text-sm cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 shadow-xs">
+                        <button type="submit" :disabled="loading" class="min-h-11 h-11 bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 rounded-xl font-bold transition flex items-center justify-center gap-2 text-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 shadow-xs">
                             <template x-if="loading">
-                                <i class="fa-solid fa-spinner animate-spin"></i>
+                                <i class="fa-solid fa-spinner animate-spin" aria-hidden="true"></i>
                             </template>
                             <template x-if="!loading">
-                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                             </template>
                             <span x-text="loading ? 'Memuat...' : 'Lacak Tiket'"></span>
                         </button>
@@ -430,7 +444,7 @@
                 </div>
 
                 {{-- Tracking Results (Real-time Rendered) --}}
-                <div x-show="searched" x-transition:enter="transition ease-out duration-300">
+                <div x-show="searched" aria-live="polite" x-transition:enter="transition ease-out duration-300">
                     <template x-if="result && result.found">
                         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 p-5 sm:p-8 md:p-10 space-y-6 max-w-4xl mx-auto">
                             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
@@ -485,7 +499,7 @@
                                     <ul class="flex flex-wrap gap-2">
                                         <template x-for="(itemName, idx) in result.attachments" :key="idx">
                                             <li class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                                                <i class="fa-solid fa-file-circle-check text-emerald-500 text-xs"></i>
+                                                <i class="fa-solid fa-file-circle-check text-emerald-500 text-xs" aria-hidden="true"></i>
                                                 <span x-text="itemName"></span>
                                             </li>
                                         </template>
@@ -502,7 +516,7 @@
                                         </div>
                                         <template x-if="result.verification_url">
                                             <a :href="result.verification_url" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-primary-600 dark:text-primary-400 hover:underline">
-                                                Verifikasi Surat
+                                                Verifikasi Surat<span class="sr-only"> (buka di tab baru)</span>
                                             </a>
                                         </template>
                                     </div>
@@ -515,8 +529,10 @@
                                         @csrf
                                         <input type="hidden" name="ticket_number" :value="result.ticket_number">
                                         <div class="flex-1">
-                                            <input type="text"
-                                                   name="download_nik"
+                                            <label for="download_nik" class="sr-only">16 digit NIK pemohon</label>
+                                            <input id="download_nik"
+                                                   type="text"
+                                                   name="download_nik" @error('download_nik') aria-invalid="true" aria-describedby="err-download_nik" @enderror
                                                    value="{{ old('download_nik') }}"
                                                    maxlength="16"
                                                    inputmode="numeric"
@@ -524,13 +540,13 @@
                                                    required
                                                    class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('download_nik') ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 text-base sm:text-sm font-mono font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500">
                                             @error('download_nik')
-                                                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                                                <p id="err-download_nik" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                                             @enderror
                                         </div>
                                         <button type="submit"
                                                 :disabled="downloading"
                                                 class="h-11 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed active:scale-95 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
-                                            <i class="fa-solid" :class="downloading ? 'fa-spinner fa-spin' : 'fa-download'"></i>
+                                            <i class="fa-solid" :class="downloading ? 'fa-spinner fa-spin' : 'fa-download'" aria-hidden="true"></i>
                                             <span x-text="downloading ? 'Mengunduh...' : 'Unduh Surat PDF'"></span>
                                         </button>
                                     </form>
@@ -545,7 +561,7 @@
                                     </div>
                                     <template x-if="result.verification_url">
                                         <a :href="result.verification_url" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-rose-700 dark:text-rose-400 hover:underline">
-                                            Verifikasi Surat
+                                            Verifikasi Surat<span class="sr-only"> (buka di tab baru)</span>
                                         </a>
                                     </template>
                                 </div>
@@ -562,7 +578,7 @@
 
                     <template x-if="!loading && searched && (!result || !result.found)">
                         <div class="text-center py-12 max-w-4xl mx-auto animate-in fade-in duration-300">
-                            <i class="fa-solid fa-circle-xmark text-rose-400 text-3xl mb-3 block"></i>
+                            <i class="fa-solid fa-circle-xmark text-rose-400 text-3xl mb-3 block" aria-hidden="true"></i>
                             <h3 class="text-slate-700 dark:text-slate-200 font-bold text-sm">Nomor tiket tidak ditemukan</h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Periksa kembali nomor tiket yang dimasukkan, contoh SRV-20261123-A1B2C3.</p>
                         </div>
@@ -587,8 +603,8 @@
          role="dialog"
          aria-modal="true"
          aria-labelledby="apply-service-modal-title"
-         @keydown.escape.window="if (!submitting) showApplyModal = false"
-         @click="if (!submitting) showApplyModal = false">
+         @keydown.escape.window="closeApplyModal()"
+         @click.self="closeApplyModal()">
 
         <div x-show="showApplyModal"
              @click.stop
@@ -603,20 +619,21 @@
             <div class="flex items-start justify-between gap-4 mb-6">
                 <div class="min-w-0">
                     <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Pengajuan Layanan</span>
-                    <h3 id="apply-service-modal-title" class="text-lg sm:text-xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mt-1 break-words" x-text="applyServiceTitle"></h3>
+                    <h2 id="apply-service-modal-title" class="text-lg sm:text-xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mt-1 break-words" x-text="applyServiceTitle"></h2>
                 </div>
                 <button
                     type="button"
-                    @click.stop="if (!submitting) showApplyModal = false"
+                    x-ref="applyModalCloseBtn"
+                    @click.stop="closeApplyModal()"
                     aria-label="Tutup formulir pengajuan"
-                    class="shrink-0 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 w-11 h-11 rounded-full flex items-center justify-center transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500">
-                    <i class="fa-solid fa-xmark text-base"></i>
+                    class="shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 w-11 h-11 rounded-full flex items-center justify-center transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
                 </button>
             </div>
 
             @error('form_error')
-                <div class="mb-5 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 rounded-2xl p-4 flex gap-3 items-start text-rose-700 dark:text-rose-300 text-xs font-medium">
-                    <i class="fa-solid fa-circle-exclamation mt-0.5"></i>
+                <div role="alert" class="mb-5 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 rounded-2xl p-4 flex gap-3 items-start text-rose-700 dark:text-rose-300 text-xs font-medium">
+                    <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
                     <span>{{ $message }}</span>
                 </div>
             @enderror
@@ -634,7 +651,7 @@
                     <label for="apply-nik" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 ml-1">NIK <span class="text-rose-500">*</span></label>
                     <input type="text"
                            id="apply-nik"
-                           name="nik"
+                           name="nik" @error('nik') aria-invalid="true" aria-describedby="err-nik" @enderror
                            value="{{ old('nik') }}"
                            maxlength="16"
                            inputmode="numeric"
@@ -642,7 +659,7 @@
                            required
                            class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('nik') ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
                     @error('nik')
-                        <p class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                        <p id="err-nik" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -650,13 +667,13 @@
                     <label for="apply-name" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 ml-1">Nama <span class="text-rose-500">*</span></label>
                     <input type="text"
                            id="apply-name"
-                           name="name"
+                           name="name" @error('name') aria-invalid="true" aria-describedby="err-name" @enderror
                            value="{{ old('name') }}"
                            placeholder="Budi Santoso"
                            required
                            class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('name') ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
                     @error('name')
-                        <p class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                        <p id="err-name" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -664,13 +681,13 @@
                     <label for="apply-phone" class="block text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 ml-1">Nomor WhatsApp <span class="text-rose-500">*</span></label>
                     <input type="tel"
                            id="apply-phone"
-                           name="phone"
+                           name="phone" @error('phone') aria-invalid="true" aria-describedby="err-phone" @enderror
                            value="{{ old('phone') }}"
                            placeholder="081234567890"
                            required
                            class="w-full h-12 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border {{ $errors->has('phone') ? 'border-rose-500 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700' }} focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
                     @error('phone')
-                        <p class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                        <p id="err-phone" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -712,7 +729,7 @@
                                 </template>
 
                                 <template x-if="serverFormDataErrors[field.key]">
-                                    <p class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400" x-text="serverFormDataErrors[field.key]"></p>
+                                    <p :id="'err-fd-' + field.key" role="alert" class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400" x-text="serverFormDataErrors[field.key]"></p>
                                 </template>
                             </div>
                         </template>
@@ -752,14 +769,14 @@
 
                                 <template x-if="fileStates[req.id] && fileStates[req.id].name && !getAttachmentError(req.id)">
                                     <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-circle-check"></i>
+                                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
                                         <span class="truncate" x-text="fileStates[req.id].name"></span>
                                         <span class="shrink-0 text-slate-500 dark:text-slate-400" x-text="fileStates[req.id].sizeText"></span>
                                     </p>
                                 </template>
 
                                 <template x-if="getAttachmentError(req.id)">
-                                    <p class="text-xs font-medium text-rose-600 dark:text-rose-400" x-text="getAttachmentError(req.id)"></p>
+                                    <p :id="'err-att-' + req.id" role="alert" class="text-xs font-medium text-rose-600 dark:text-rose-400" x-text="getAttachmentError(req.id)"></p>
                                 </template>
                             </div>
                         </template>
@@ -779,12 +796,12 @@
                     </button>
                     <button type="submit"
                             :disabled="submitting"
-                            class="w-full sm:flex-1 min-h-11 flex items-center justify-center gap-2 bg-primary-600 text-white px-4 py-3 rounded-xl font-bold text-sm hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-all duration-200 shadow-xs cursor-pointer">
+                            class="w-full sm:flex-1 min-h-11 flex items-center justify-center gap-2 bg-primary-600 text-white px-4 py-3 rounded-xl font-bold text-sm hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-all duration-200 shadow-xs cursor-pointer">
                         <template x-if="submitting">
-                            <i class="fa-solid fa-spinner animate-spin text-xs"></i>
+                            <i class="fa-solid fa-spinner animate-spin text-xs" aria-hidden="true"></i>
                         </template>
                         <template x-if="!submitting">
-                            <i class="fa-solid fa-circle-check text-xs"></i>
+                            <i class="fa-solid fa-circle-check text-xs" aria-hidden="true"></i>
                         </template>
                         <span x-text="submitting ? 'Mengirim...' : 'Kirim Pengajuan'"></span>
                     </button>

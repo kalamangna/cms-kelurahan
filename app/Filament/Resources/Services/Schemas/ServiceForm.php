@@ -85,7 +85,7 @@ class ServiceForm
 
                                         $status = ($state['is_required'] ?? true) ? 'Wajib' : 'Opsional';
 
-                                        return $state['name'].' — '.$status;
+                                        return $state['name'].' ('.$status.')';
                                     })
                                     ->schema([
                                         Grid::make(['default' => 1, 'md' => 12])
@@ -185,7 +185,7 @@ class ServiceForm
                                             ->content(function (): HtmlString {
                                                 $items = [];
                                                 foreach (LetterTemplatePresets::availablePlaceholders() as $token => $label) {
-                                                    $items[] = "<code style='background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:11px;'>{$token}</code> <span style='font-size:11px;color:#64748b;'>{$label}</span>";
+                                                    $items[] = "<span style='display:inline-flex;align-items:center;gap:4px;'><code style='background-color:color-mix(in srgb, var(--gray-500) 14%, transparent);color:light-dark(var(--gray-800), var(--gray-200));padding:2px 6px;border-radius:4px;font-size:11px;'>".e($token)."</code> <span style='font-size:12px;color:light-dark(var(--gray-600), var(--gray-400));'>".e($label).'</span></span>';
                                                 }
 
                                                 return new HtmlString('<div style="display:flex;flex-wrap:wrap;gap:6px 12px;">'.implode('', $items).'</div>');
@@ -207,7 +207,7 @@ class ServiceForm
 
                                         $status = ($state['is_required'] ?? true) ? 'Wajib' : 'Opsional';
 
-                                        return $state['label'].' — '.$status;
+                                        return $state['label'].' ('.$status.')';
                                     })
                                     ->schema([
                                         Grid::make(['default' => 1, 'md' => 2])

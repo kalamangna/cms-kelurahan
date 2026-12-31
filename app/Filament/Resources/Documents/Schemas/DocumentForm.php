@@ -23,13 +23,11 @@ class DocumentForm
                     ->schema([
                         TextInput::make('title')->label('Judul')
                             ->placeholder('Keputusan Lurah Nomor 3 Tahun 2026 tentang Standar Pelayanan')
-                            ->helperText('Nama resmi dokumen arsip kelurahan.')
                             ->required()
                             ->columnSpanFull(),
                         Select::make('category')->label('Jenis Dokumen')
                             ->options(Document::CATEGORY_OPTIONS)
                             ->placeholder('Pilih jenis dokumen')
-                            ->helperText('Kategori produk hukum atau arsip administrasi kelurahan.')
                             ->live()
                             ->afterStateUpdated(function (?string $state, Set $set): void {
                                 if (blank($state)) {
@@ -47,10 +45,10 @@ class DocumentForm
                             ->default('setiap_saat')
                             ->live()
                             ->helperText(fn (Get $get): string => match ($get('information_classification')) {
-                                'berkala' => 'Informasi rutin yang diumumkan berkala tanpa permohonan, seperti dokumen perencanaan, laporan tahunan, dan ringkasan anggaran.',
-                                'serta_merta' => 'Informasi mendesak yang wajib diumumkan segera karena menyangkut hajat hidup orang banyak, seperti peringatan bencana, wabah, atau gangguan layanan.',
+                                'berkala' => 'Rutin diumumkan tanpa permohonan (perencanaan, laporan tahunan, ringkasan anggaran).',
+                                'serta_merta' => 'Diumumkan segera karena menyangkut keselamatan warga (bencana, wabah, gangguan layanan).',
                                 'setiap_saat' => 'Informasi arsip yang tersedia kapan saja saat diminta warga, seperti keputusan lurah, surat edaran, dan standar pelayanan.',
-                                default => 'Pilih klasifikasi sesuai sifat pengumuman dokumen publik.',
+                                default => 'Pilih sesuai sifat pengumuman dokumen.',
                             }),
                         TextInput::make('document_number')->label('Nomor Dokumen')
                             ->placeholder('03 Tahun 2026')
@@ -63,7 +61,7 @@ class DocumentForm
                         DatePicker::make('published_date')->label('Tanggal Penetapan')
                             ->columnSpanFull(),
                         FileUpload::make('file')->label('Berkas')
-                            ->helperText('Unggah berkas PDF, Word, atau Excel maksimal 10 MB. Pastikan berkas tidak memuat NIK atau data pribadi warga.')
+                            ->helperText('PDF, Word, atau Excel maks. 10 MB. Jangan unggah berkas berisi NIK atau data pribadi warga.')
                             ->disk('public')
                             ->directory('documents')
                             ->maxSize(10240)
@@ -72,7 +70,6 @@ class DocumentForm
                             ->columnSpanFull(),
                         Textarea::make('description')->label('Deskripsi')
                             ->placeholder('Ringkasan pokok aturan atau isi dokumen resmi kelurahan')
-                            ->helperText('Ringkasan isi dokumen publik ini.')
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),

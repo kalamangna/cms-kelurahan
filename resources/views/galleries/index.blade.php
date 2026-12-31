@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Galeri Kegiatan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Dokumentasi kegiatan, pembangunan, dan agenda Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Dokumentasi foto dan video kegiatan pemerintahan, pembangunan fisik, serta acara kemasyarakatan di wilayah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -45,14 +45,19 @@
         get currentItem() {
             return this.filteredItems[this.currentIndex] || {};
         },
-        openLightboxByIndex(index) {
+        previouslyFocused: null,
+        openLightboxByIndex(index, trigger = null) {
+            this.previouslyFocused = trigger || document.activeElement;
             this.currentIndex = index;
             this.lightboxOpen = true;
             document.body.classList.add('overflow-hidden');
+            this.$nextTick(() => this.$refs.lightboxCloseBtn?.focus());
         },
         closeLightbox() {
+            if (!this.lightboxOpen) return;
             this.lightboxOpen = false;
             document.body.classList.remove('overflow-hidden');
+            this.$nextTick(() => this.previouslyFocused?.focus?.());
         },
         nextSlide() {
             if (this.filteredItems.length === 0) return;
@@ -82,23 +87,23 @@
     <div class="flex items-center justify-center gap-3 mb-12 flex-wrap">
         <a
             href="{{ route('galleries.index') }}"
-            class="inline-flex items-center justify-center gap-2 px-6 min-h-11 rounded-xl text-sm font-bold border transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 {{ $activeType === '' ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs' }}"
+            class="inline-flex items-center justify-center gap-2 px-6 min-h-11 rounded-xl text-sm font-bold border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 {{ $activeType === '' ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs' }}"
         >
-            <i class="fa-solid fa-border-all text-xs"></i>
+            <i class="fa-solid fa-border-all text-xs" aria-hidden="true"></i>
             <span>Semua</span>
         </a>
         <a
             href="{{ route('galleries.index', ['type' => 'foto']) }}"
-            class="inline-flex items-center justify-center gap-2 px-6 min-h-11 rounded-xl text-sm font-bold border transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 {{ $activeType === 'foto' ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs' }}"
+            class="inline-flex items-center justify-center gap-2 px-6 min-h-11 rounded-xl text-sm font-bold border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 {{ $activeType === 'foto' ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs' }}"
         >
-            <i class="fa-solid fa-camera text-xs"></i>
+            <i class="fa-solid fa-camera text-xs" aria-hidden="true"></i>
             <span>Foto</span>
         </a>
         <a
             href="{{ route('galleries.index', ['type' => 'video']) }}"
-            class="inline-flex items-center justify-center gap-2 px-6 min-h-11 rounded-xl text-sm font-bold border transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 {{ $activeType === 'video' ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs' }}"
+            class="inline-flex items-center justify-center gap-2 px-6 min-h-11 rounded-xl text-sm font-bold border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 {{ $activeType === 'video' ? 'bg-primary-600 text-white shadow-md shadow-primary-600/20 border-transparent' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-xs' }}"
         >
-            <i class="fa-solid fa-circle-play text-xs"></i>
+            <i class="fa-solid fa-circle-play text-xs" aria-hidden="true"></i>
             <span>Video</span>
         </a>
     </div>
@@ -108,19 +113,24 @@
         <x-empty-state
             icon="fa-solid fa-images"
             :title="$activeType !== '' ? 'Belum ada galeri pada kategori ini' : 'Galeri foto dan video belum tersedia'"
-            :actionLabel="$activeType !== '' ? 'Reset' : null"
+            :actionLabel="$activeType !== '' ? 'Tampilkan Semua' : null"
             :actionHref="$activeType !== '' ? route('galleries.index') : null"
         />
     @else
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             @foreach($galleries as $index => $item)
-            <div class="group relative bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 aspect-video cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-300/60 dark:hover:shadow-slate-950/80"
+            <div class="group relative bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 aspect-video cursor-pointer transition-all duration-300 hover:shadow-2xl hover:shadow-slate-300/60 dark:hover:shadow-slate-950/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                role="button"
+                tabindex="0"
+                aria-label="Buka {{ $item->title }}"
                 @click="openLightboxByIndex({{ $index }})"
+                @keydown.enter="openLightboxByIndex({{ $index }})"
+                @keydown.space.prevent="openLightboxByIndex({{ $index }})"
             >
                 {{-- Foto Full Background --}}
                 <img
                     src="{{ $item->image_url ? $item->image_url : asset('img/meta.webp') }}"
-                    class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+                    class="w-full h-full object-cover object-center"
                     alt="{{ $item->title }}"
                     loading="lazy"
                     decoding="async"
@@ -131,7 +141,7 @@
                 @if($item->type === 'video')
                     <div class="absolute inset-0 bg-slate-950/30 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-300 pointer-events-none">
                         <div class="w-14 h-14 rounded-full {{ $item->video_platform === 'facebook' ? 'bg-blue-600 shadow-blue-950/40' : 'bg-red-600 shadow-red-950/40' }} flex items-center justify-center shadow-xl text-white text-lg">
-                            <i class="fa-solid fa-play ml-1"></i>
+                            <i class="fa-solid fa-play ml-1" aria-hidden="true"></i>
                         </div>
                     </div>
                 @endif
@@ -174,7 +184,7 @@
         @keydown.arrow-right.window="if(lightboxOpen) nextSlide()"
         @touchstart.passive="handleTouchStart($event)"
         @touchend.passive="handleTouchEnd($event)"
-        @click="closeLightbox()"
+        @click.self="closeLightbox()"
         x-effect="document.body.classList.toggle('overflow-hidden', lightboxOpen)"
         class="fixed inset-0 z-60 bg-slate-950/95 backdrop-blur-md flex flex-col justify-between pt-16 pb-4 px-3 sm:px-6 md:px-8 cursor-pointer select-none"
         role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-title"
@@ -189,21 +199,22 @@
         {{-- Tombol Tutup (Di Luar Modal, Kanan Atas Layar) --}}
         <button
             type="button"
+            x-ref="lightboxCloseBtn"
             @click.stop="closeLightbox()"
             aria-label="Tutup galeri"
-            class="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 text-white/80 hover:text-white bg-slate-900/80 hover:bg-slate-900 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 text-white/80 hover:text-white bg-slate-900/80 hover:bg-slate-900 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             title="Tutup"
         >
-            <i class="fa-solid fa-xmark text-base sm:text-lg md:text-xl"></i>
+            <i class="fa-solid fa-xmark text-base sm:text-lg md:text-xl" aria-hidden="true"></i>
         </button>
 
         {{-- Tombol Navigasi Panah Kiri (Di Luar Modal, Kiri Layar) --}}
         <template x-if="filteredItems.length > 1">
             <button type="button" @click.stop="prevSlide()" 
                     aria-label="Foto sebelumnya"
-                    class="fixed left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="fixed left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     title="Sebelumnya">
-                <i class="fa-solid fa-chevron-left text-xs sm:text-sm md:text-base"></i>
+                <i class="fa-solid fa-chevron-left text-xs sm:text-sm md:text-base" aria-hidden="true"></i>
             </button>
         </template>
 
@@ -211,9 +222,9 @@
         <template x-if="filteredItems.length > 1">
             <button type="button" @click.stop="nextSlide()" 
                     aria-label="Foto berikutnya"
-                    class="fixed right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="fixed right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     title="Selanjutnya">
-                <i class="fa-solid fa-chevron-right text-xs sm:text-sm md:text-base"></i>
+                <i class="fa-solid fa-chevron-right text-xs sm:text-sm md:text-base" aria-hidden="true"></i>
             </button>
         </template>
 
@@ -225,11 +236,12 @@
                     <div class="w-full h-full flex-shrink-0 min-w-full flex items-center justify-center px-10 sm:px-16 md:px-20 py-2 relative">
                         <template x-if="item.type === 'video'">
                             <div class="w-full max-w-5xl aspect-video max-h-full bg-black relative overflow-hidden rounded-2xl shadow-2xl flex items-center justify-center"
-                                 style="width: min(100%, calc((100vh - 15rem) * 16 / 9));">
+                                 style="width: min(100%, calc((100dvh - 11rem) * 16 / 9));">
                                 <template x-if="lightboxOpen && currentIndex === index">
                                     <iframe
                                         class="w-full h-full"
                                         :src="item.youtube_embed"
+                                        :title="item.title || 'Video galeri'"
                                         frameborder="0"
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                         allowfullscreen
@@ -239,7 +251,7 @@
                         </template>
                         <template x-if="item.type !== 'video'">
                             <img :src="item.image_url" 
-                                 class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl transition-all duration-300 select-none"
+                                 class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl-all duration-300 select-none"
                                  :alt="item.title || 'Galeri Kelurahan'"
                                  loading="lazy"
                                  onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">

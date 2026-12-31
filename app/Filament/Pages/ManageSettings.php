@@ -80,19 +80,18 @@ class ManageSettings extends Page implements HasForms
                     ->tabs([
                         Tabs\Tab::make('Identitas Kelurahan')
                             ->icon('heroicon-o-building-library')
-                            ->columns(2)
+                            ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 TextInput::make('village_name')
                                     ->label('Nama Kelurahan')
                                     ->placeholder('Mekarsari')
                                     ->helperText('Nama resmi kelurahan, tanpa kata "Kelurahan".')
                                     ->columnSpanFull(),
-                                Grid::make(3)
+                                Grid::make(['default' => 1, 'md' => 3])
                                     ->schema([
                                         Select::make('province_name')
                                             ->label('Provinsi')
                                             ->placeholder('Pilih Provinsi')
-                                            ->helperText('Pilih lokasi provinsi kelurahan.')
                                             ->options(function (Get $get) {
                                                 $opts = self::getProvinces();
                                                 if ($val = $get('province_name')) {
@@ -111,7 +110,6 @@ class ManageSettings extends Page implements HasForms
                                         Select::make('regency_name')
                                             ->label('Kabupaten atau Kota')
                                             ->placeholder('Pilih Kabupaten atau Kota')
-                                            ->helperText('Pilih kabupaten atau kota kelurahan.')
                                             ->options(function (Get $get) {
                                                 $opts = $get('province_name') ? self::getRegencies($get('province_name')) : [];
                                                 if ($val = $get('regency_name')) {
@@ -128,7 +126,6 @@ class ManageSettings extends Page implements HasForms
                                         Select::make('district_name')
                                             ->label('Kecamatan')
                                             ->placeholder('Pilih Kecamatan')
-                                            ->helperText('Pilih kecamatan kelurahan.')
                                             ->options(function (Get $get) {
                                                 $opts = $get('regency_name') && $get('province_name') ? self::getDistricts($get('province_name'), $get('regency_name')) : [];
                                                 if ($val = $get('district_name')) {
@@ -145,30 +142,27 @@ class ManageSettings extends Page implements HasForms
                             ]),
                         Tabs\Tab::make('Pemerintahan')
                             ->icon('heroicon-o-users')
-                            ->columns(2)
+                            ->columns(['default' => 1, 'md' => 2])
                             ->components([
-                                RichEditor::make('village_head_greeting')->label('Isi Sambutan Lurah')
+                                RichEditor::make('village_head_greeting')->label('Sambutan Lurah')
                                     ->placeholder('Selamat datang di portal resmi Kelurahan.')
-                                    ->helperText('Pesan Lurah kepada warga.')
                                     ->columnSpanFull(),
                             ]),
                         Tabs\Tab::make('Kontak & Lokasi')
                             ->icon('heroicon-o-map-pin')
-                            ->columns(2)
+                            ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 TextInput::make('village_email')
                                     ->label('Email Kelurahan')
                                     ->placeholder('kontak@kelurahan.go.id')
-                                    ->helperText('Email resmi kantor kelurahan.')
                                     ->email(),
                                 TextInput::make('village_phone')
                                     ->label('Nomor Telepon')
                                     ->placeholder('081234567890')
-                                    ->helperText('Nomor kontak resmi atau WhatsApp kantor kelurahan.'),
+                                    ->tel(),
                                 TextInput::make('village_address')
                                     ->label('Alamat Kantor')
                                     ->placeholder('Jl. Poros Kelurahan No. 1')
-                                    ->helperText('Alamat lengkap lokasi Kantor Kelurahan.')
                                     ->columnSpanFull(),
                             ]),
                         Tabs\Tab::make('Media Sosial')
@@ -176,21 +170,21 @@ class ManageSettings extends Page implements HasForms
                             ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 TextInput::make('social_facebook')
-                                    ->label('Facebook URL')
+                                    ->label('Tautan Facebook')
                                     ->placeholder('https://facebook.com/namakelurahan')
-                                    ->helperText('Tautan halaman Facebook resmi kelurahan.'),
+                                    ->extraInputAttributes(['inputmode' => 'url']),
                                 TextInput::make('social_instagram')
-                                    ->label('Instagram URL')
+                                    ->label('Tautan Instagram')
                                     ->placeholder('https://instagram.com/namakelurahan')
-                                    ->helperText('Tautan akun Instagram resmi kelurahan.'),
+                                    ->extraInputAttributes(['inputmode' => 'url']),
                                 TextInput::make('social_youtube')
-                                    ->label('YouTube URL')
+                                    ->label('Tautan YouTube')
                                     ->placeholder('https://youtube.com/@namakelurahan')
-                                    ->helperText('Tautan channel YouTube resmi kelurahan.'),
+                                    ->extraInputAttributes(['inputmode' => 'url']),
                                 TextInput::make('social_tiktok')
-                                    ->label('TikTok URL')
+                                    ->label('Tautan TikTok')
                                     ->placeholder('https://tiktok.com/@namakelurahan')
-                                    ->helperText('Tautan akun TikTok resmi kelurahan.'),
+                                    ->extraInputAttributes(['inputmode' => 'url']),
                             ]),
                         Tabs\Tab::make('Tema')
                             ->icon('heroicon-o-paint-brush')
@@ -198,34 +192,34 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 Radio::make('primary_color')
                                     ->label('Warna Primer Website')
+                                    ->columns(['default' => 2, 'sm' => 3, 'md' => 5])
                                     ->options([
-                                        '#3b82f6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #3b82f6;"></span> Royal Blue</span>'),
-                                        '#10b981' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #10b981;"></span> Emerald</span>'),
-                                        '#14b8a6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #14b8a6;"></span> Teal</span>'),
-                                        '#0ea5e9' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #0ea5e9;"></span> Sky Blue</span>'),
-                                        '#6366f1' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #6366f1;"></span> Indigo</span>'),
-                                        '#8b5cf6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #8b5cf6;"></span> Violet</span>'),
-                                        '#f43f5e' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #f43f5e;"></span> Rose</span>'),
-                                        '#f97316' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #f97316;"></span> Orange</span>'),
-                                        '#f59e0b' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #f59e0b;"></span> Amber</span>'),
-                                        '#475569' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #475569;"></span> Slate</span>'),
+                                        '#3b82f6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #3b82f6;"></span> Royal Blue</span>'),
+                                        '#10b981' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #10b981;"></span> Emerald</span>'),
+                                        '#14b8a6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #14b8a6;"></span> Teal</span>'),
+                                        '#0ea5e9' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #0ea5e9;"></span> Sky Blue</span>'),
+                                        '#6366f1' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #6366f1;"></span> Indigo</span>'),
+                                        '#8b5cf6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #8b5cf6;"></span> Violet</span>'),
+                                        '#f43f5e' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #f43f5e;"></span> Rose</span>'),
+                                        '#f97316' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #f97316;"></span> Orange</span>'),
+                                        '#f59e0b' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #f59e0b;"></span> Amber</span>'),
+                                        '#475569' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background-color: #475569;"></span> Slate</span>'),
                                     ])
                                     ->default('#3b82f6')
                                     ->required(),
                             ]),
                         Tabs\Tab::make('Surat dan TTE')
                             ->icon('heroicon-o-document-check')
-                            ->columns(2)
+                            ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 Placeholder::make('bsre_mock_warning')
                                     ->hiddenLabel()
                                     ->visible(fn (): bool => (bool) config('bsre.mock'))
-                                    ->content(new HtmlString('<div style="padding: 10px 14px; border-radius: 8px; background-color: #fef3c7; border: 1px solid #fcd34d; color: #92400e; font-size: 12px; font-weight: 500;">Mode simulasi BSrE sedang aktif. Nonaktifkan BSRE_MOCK pada berkas lingkungan sebelum menerbitkan surat resmi.</div>'))
+                                    ->content(new HtmlString('<div style="padding: 10px 14px; border-radius: 8px; background-color: color-mix(in srgb, var(--warning-500) 14%, transparent); border: 1px solid color-mix(in srgb, var(--warning-500) 40%, transparent); color: light-dark(var(--warning-800), var(--warning-300)); font-size: 13px; font-weight: 500; line-height: 1.5;">Mode simulasi BSrE sedang aktif. Surat yang diterbitkan belum menggunakan sertifikat elektronik resmi. Hubungi administrator server untuk menonaktifkannya.</div>'))
                                     ->columnSpanFull(),
                                 TextInput::make('tte_village_code')
                                     ->label('Kode Kelurahan pada Nomor Surat')
                                     ->placeholder('KLR')
-                                    ->helperText('Kode singkat kelurahan yang muncul di format nomor surat.')
                                     ->maxLength(30),
                                 TextInput::make('tte_letter_number_format')
                                     ->label('Format Nomor Surat')
@@ -261,7 +255,7 @@ class ManageSettings extends Page implements HasForms
                                                     Notification::make()
                                                         ->danger()
                                                         ->title('NIK penanda tangan tidak valid')
-                                                        ->body('Masukkan 16 digit NIK terlebih dahulu sebelum memeriksa status sertifikat.')
+                                                        ->body('Masukkan 16 digit NIK sebelum cek status sertifikat.')
                                                         ->send();
 
                                                     return;
@@ -286,17 +280,15 @@ class ManageSettings extends Page implements HasForms
                             ]),
                         Tabs\Tab::make('Integrasi SIMPEG')
                             ->icon('heroicon-o-users')
-                            ->columns(2)
+                            ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 TextInput::make('simpeg_unit_id')
                                     ->label('Kode Unit Kerja SIMPEG')
                                     ->placeholder('123401')
-                                    ->helperText('Kode unit_id kecamatan induk pada API SIMPEG Pemkab Sinjai.')
                                     ->maxLength(20),
                                 TextInput::make('simpeg_keyword')
                                     ->label('Kata Kunci Filter Kelurahan')
                                     ->placeholder('Opsional')
-                                    ->helperText('Kata kunci nama kelurahan pada kolom jabatan atau jabatan_grup di SIMPEG.')
                                     ->maxLength(100)
                                     ->suffixAction(
                                         Action::make('checkSimpegConnection')
@@ -391,7 +383,7 @@ class ManageSettings extends Page implements HasForms
 
         Notification::make()
             ->success()
-            ->title('Berhasil')
+            ->title('Pengaturan tersimpan')
             ->body('Pengaturan kelurahan berhasil disimpan.')
             ->send();
     }

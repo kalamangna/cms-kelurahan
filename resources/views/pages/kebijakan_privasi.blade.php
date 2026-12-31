@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kebijakan Privasi | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Standar perlindungan data pribadi warga Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Penjelasan pengumpulan, pemanfaatan, penyimpanan, dan perlindungan data pribadi warga pada portal layanan digital Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -33,7 +33,7 @@
             <ul class="space-y-2.5 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed list-disc pl-5">
                 <li>Data identitas dan berkas persyaratan pada formulir Layanan Mandiri.</li>
                 <li>Data pelapor dan rincian laporan pada Pengaduan serta isian Buku Tamu.</li>
-                <li>Statistik kunjungan portal secara agregat tanpa menyimpan identitas pribadi pengunjung.</li>
+                <li>Statistik kunjungan gabungan tanpa identitas pribadi pengunjung.</li>
             </ul>
         </section>
 
@@ -75,12 +75,12 @@
             <div class="flex flex-wrap gap-3">
                 <a href="{{ route('kontak') }}"
                    class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
-                    <i class="fa-solid fa-envelope text-xs"></i>
+                    <i class="fa-solid fa-envelope text-xs" aria-hidden="true"></i>
                     <span>Hubungi Pemerintah Kelurahan</span>
                 </a>
                 <a href="{{ route('complaints.index') }}"
                    class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">
-                    <i class="fa-solid fa-bullhorn text-xs"></i>
+                    <i class="fa-solid fa-bullhorn text-xs" aria-hidden="true"></i>
                     <span>Sampaikan Pengaduan</span>
                 </a>
             </div>

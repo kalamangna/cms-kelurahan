@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Publikasi Data | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Dokumen laporan berkala dan publikasi statistik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Laporan penyelenggaraan pemerintahan, publikasi statistik berkala, dan ringkasan kinerja pembangunan Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -31,7 +31,7 @@
             </div>
             <div class="flex-shrink-0 hidden sm:flex items-center gap-3.5 bg-primary-50 dark:bg-primary-950/40 border border-primary-100/80 dark:border-primary-900/50 rounded-2xl px-6 py-3.5 shadow-xs">
                 <div class="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center text-white shadow-xs">
-                    <i class="fa-solid fa-book-open text-sm"></i>
+                    <i class="fa-solid fa-book-open text-sm" aria-hidden="true"></i>
                 </div>
                 <div>
                     <div class="text-2xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ $publications->total() }}</div>
@@ -99,19 +99,19 @@
                     {{-- Footer card --}}
                     <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
                         <div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                            <i class="fa-solid fa-file-pdf text-rose-500 text-sm"></i>
+                            <i class="fa-solid fa-file-pdf text-rose-500 text-sm" aria-hidden="true"></i>
                             <span class="text-[11px] font-black uppercase tracking-widest">PDF</span>
                         </div>
 
                         {{-- Tombol Download PDF --}}
                         <a
                             href="{{ asset('storage/' . $pub->pdf_file) }}"
-                            class="group/dl inline-flex items-center gap-2 whitespace-nowrap bg-red-600 text-white text-[11px] font-black uppercase tracking-wider px-4 py-2.5 min-h-10 rounded-xl hover:bg-red-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 transition-all duration-200 shadow-xs cursor-pointer"
+                            class="group/dl inline-flex items-center gap-2 whitespace-nowrap bg-red-600 text-white text-[11px] font-black uppercase tracking-wider px-4 py-2.5 min-h-11 rounded-xl hover:bg-red-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 transition-all duration-200 shadow-xs cursor-pointer"
                             download
                             title="Unduh {{ $pub->title }}"
                         >
-                            <i class="fa-solid fa-download text-[11px]"></i>
-                            <span>Unduh PDF</span>
+                            <i class="fa-solid fa-download text-[11px]" aria-hidden="true"></i>
+                            <span>Unduh PDF</span><span class="sr-only"> {{ $pub->title }}</span>
                         </a>
                     </div>
                 </div>

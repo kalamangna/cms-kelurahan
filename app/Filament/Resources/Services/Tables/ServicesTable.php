@@ -44,7 +44,7 @@ class ServicesTable
                     ->label('Kategori')
                     ->options(Service::CATEGORIES),
                 TernaryFilter::make('is_active')
-                    ->label('Status Aktif'),
+                    ->label('Aktif'),
             ])
             ->recordActions([
                 EditAction::make(),

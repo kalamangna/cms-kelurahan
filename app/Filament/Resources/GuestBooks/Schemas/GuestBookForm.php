@@ -30,6 +30,7 @@ class GuestBookForm
                                 TextInput::make('phone')
                                     ->label('WhatsApp')
                                     ->placeholder('081234567890')
+                                    ->tel()
                                     ->required(),
                             ])
                             ->columnSpanFull(),

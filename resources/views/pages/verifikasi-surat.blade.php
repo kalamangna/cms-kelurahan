@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Verifikasi Surat | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Verifikasi keaslian surat elektronik Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Halaman pemeriksaan keaslian surat elektronik bertanda tangan digital resmi yang diterbitkan Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_robots', 'noindex, nofollow')
 
 @section('content')
@@ -9,13 +9,13 @@
     $isValid = $serviceRequest->tte_status === \App\Models\ServiceRequest::TTE_SIGNED;
 @endphp
 
-<div class="bg-slate-50 dark:bg-slate-950 py-10 sm:py-16 min-h-[70vh]">
+<div class="bg-slate-50 dark:bg-slate-950 py-10 sm:py-16 min-h-[70dvh]">
     <div class="max-w-xl mx-auto px-4 sm:px-6">
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
             <div class="px-6 py-6 border-b border-slate-100 dark:border-slate-800 {{ $isValid ? 'bg-emerald-50/60 dark:bg-emerald-950/30' : 'bg-rose-50/60 dark:bg-rose-950/30' }}">
                 <div class="flex items-center gap-3.5">
                     <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ $isValid ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white' }}">
-                        <i class="fa-solid {{ $isValid ? 'fa-check' : 'fa-ban' }} text-base"></i>
+                        <i class="fa-solid {{ $isValid ? 'fa-check' : 'fa-ban' }} text-base" aria-hidden="true"></i>
                     </div>
                     <div>
                         <h1 class="text-lg sm:text-xl font-heading font-bold {{ $isValid ? 'text-emerald-900 dark:text-emerald-100' : 'text-rose-900 dark:text-rose-100' }}">

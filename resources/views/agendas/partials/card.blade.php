@@ -1,6 +1,6 @@
 @props(['compact' => false])
 
-<article class="min-w-0 break-words flex flex-col justify-between gap-3.5 {{ $compact ? 'rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 p-4' : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300' }}">
+<article class="min-w-0 break-words flex flex-col justify-between gap-3.5 {{ $compact ? 'rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 p-4' : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow duration-200' }}">
     <div class="space-y-2.5">
         <div class="flex flex-wrap items-center gap-1.5">
             <span
@@ -17,15 +17,19 @@
             </template>
         </div>
 
-        <h4 class="{{ $compact ? 'text-base' : 'font-heading text-lg font-black' }} font-extrabold text-slate-900 dark:text-slate-100 leading-snug" x-text="item.title"></h4>
+        @if($compact)
+            <h4 class="text-base font-extrabold text-slate-900 dark:text-slate-100 leading-snug" x-text="item.title"></h4>
+        @else
+            <h3 class="font-heading text-lg font-extrabold text-slate-900 dark:text-slate-100 leading-snug" x-text="item.title"></h3>
+        @endif
 
-        <div class="{{ $compact ? 'text-xs' : 'text-xs sm:text-sm' }} text-slate-600 dark:text-slate-300 space-y-1">
-            <div><i class="fa-regular fa-clock w-4 text-primary-600 dark:text-primary-400"></i> <span x-text="item.schedule"></span></div>
+        <div class="{{ $compact ? 'text-xs' : 'text-xs sm:text-sm' }} text-slate-600 dark:text-slate-300 space-y-1.5">
+            <div class="flex items-start gap-2"><i class="fa-regular fa-clock w-4 mt-0.5 shrink-0 text-primary-600 dark:text-primary-400 text-center" aria-hidden="true"></i> <span class="tabular-nums" x-text="item.schedule"></span></div>
             <template x-if="item.location">
-                <div><i class="fa-solid fa-location-dot w-4 text-primary-600 dark:text-primary-400"></i> <span x-text="item.location"></span></div>
+                <div class="flex items-start gap-2"><i class="fa-solid fa-location-dot w-4 mt-0.5 shrink-0 text-primary-600 dark:text-primary-400 text-center" aria-hidden="true"></i> <span x-text="item.location"></span></div>
             </template>
             <template x-if="item.organizer">
-                <div><i class="fa-solid fa-users w-4 text-primary-600 dark:text-primary-400"></i> <span x-text="item.organizer"></span></div>
+                <div class="flex items-start gap-2"><i class="fa-solid fa-users w-4 mt-0.5 shrink-0 text-primary-600 dark:text-primary-400 text-center" aria-hidden="true"></i> <span x-text="item.organizer"></span></div>
             </template>
         </div>
 
@@ -35,14 +39,14 @@
     </div>
 
     <div class="{{ $compact ? 'pt-1' : 'pt-3 border-t border-slate-100 dark:border-slate-800' }} flex flex-wrap items-center gap-2">
-        <a :href="item.google_calendar_url" target="_blank" rel="noopener noreferrer" class="{{ $compact ? 'min-h-9 px-3 py-1.5' : 'min-h-10 px-3.5 py-2' }} rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-700 dark:hover:text-primary-300 inline-flex items-center gap-1.5 transition">
-            <i class="fa-regular fa-calendar-plus"></i> Google Calendar
+        <a :href="item.google_calendar_url" target="_blank" rel="noopener noreferrer" class="{{ $compact ? 'min-h-11 sm:min-h-10 px-3 py-1.5' : 'min-h-11 px-3.5 py-2' }} rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-700 dark:hover:text-primary-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 inline-flex items-center gap-1.5 transition-colors">
+            <i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> Google Calendar<span class="sr-only"> (buka di tab baru)</span>
         </a>
-        <a :href="item.ics_url" class="{{ $compact ? 'min-h-9 px-3 py-1.5' : 'min-h-10 px-3.5 py-2' }} rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-700 dark:hover:text-primary-300 inline-flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-download"></i> .ics
+        <a :href="item.ics_url" class="{{ $compact ? 'min-h-11 sm:min-h-10 px-3 py-1.5' : 'min-h-11 px-3.5 py-2' }} rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-700 dark:hover:text-primary-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 inline-flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-download" aria-hidden="true"></i> Simpan (.ics)
         </a>
-        <a :href="item.whatsapp_url" target="_blank" rel="noopener noreferrer" class="{{ $compact ? 'min-h-9 px-3 py-1.5' : 'min-h-10 px-3.5 py-2' }} rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 inline-flex items-center gap-1.5 transition">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        <a :href="item.whatsapp_url" target="_blank" rel="noopener noreferrer" class="{{ $compact ? 'min-h-11 sm:min-h-10 px-3 py-1.5' : 'min-h-11 px-3.5 py-2' }} rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 inline-flex items-center gap-1.5 transition-colors">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Bagikan<span class="sr-only"> agenda ke WhatsApp (buka di tab baru)</span>
         </a>
     </div>
 </article>

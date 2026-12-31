@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Open Data | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Katalog dataset terbuka untuk transparansi dan analisis publik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Katalog dataset terbuka dalam format tabel, CSV, dan Excel untuk mendukung transparansi dan analisis publik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -28,9 +28,9 @@
                     <p class="text-slate-500 dark:text-slate-400 font-medium text-sm mt-1">Total {{ $datasets->total() }} dataset.</p>
                 </div>
                 <form action="/dataset" method="GET" class="relative w-full md:w-72 lg:w-96 shrink-0">
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Data penduduk 2026" aria-label="Cari dataset" class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-700 dark:text-slate-100 dark:placeholder-slate-500 shadow-xs text-base sm:text-sm">
-                    <button type="submit" class="absolute left-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary-600 transition cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-xl" aria-label="Cari Dataset">
-                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Data penduduk 2026" aria-label="Cari dataset" class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-700 dark:text-slate-100 dark:placeholder-slate-400 shadow-xs text-base sm:text-sm">
+                    <button type="submit" class="absolute left-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary-600 transition cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-xl" aria-label="Cari Dataset">
+                        <i class="fa-solid fa-magnifying-glass text-sm" aria-hidden="true"></i>
                     </button>
                 </form>
             </div>
@@ -40,9 +40,9 @@
                 <table class="w-full text-left min-w-[600px] lg:min-w-0">
                     <thead>
                         <tr class="bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800">
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest">Dataset & Deskripsi</th>
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest">Tahun</th>
-                            <th class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest text-right">Unduh</th>
+                            <th scope="col" class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest">Dataset & Deskripsi</th>
+                            <th scope="col" class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest">Tahun</th>
+                            <th scope="col" class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-black text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest text-right">Unduh</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -69,13 +69,13 @@
                                             : route('datasets.download', ['type' => $key . '-xlsx']);
                                     @endphp
 
-                                    <a href="{{ $csvUrl }}" class="inline-flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 min-h-10 rounded-xl text-xs font-bold hover:bg-emerald-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-all duration-200 shadow-xs cursor-pointer" title="Unduh CSV">
-                                        <i class="fa-solid fa-download text-[11px]"></i>
-                                        CSV
+                                    <a href="{{ $csvUrl }}" class="inline-flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 min-h-11 rounded-xl text-xs font-bold hover:bg-emerald-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-all duration-200 shadow-xs cursor-pointer" title="Unduh CSV">
+                                        <i class="fa-solid fa-download text-[11px]" aria-hidden="true"></i>
+                                        CSV<span class="sr-only"> {{ $dataset->title }}</span>
                                     </a>
-                                    <a href="{{ $xlsxUrl }}" class="inline-flex items-center gap-2 bg-sky-600 text-white px-4 py-2.5 min-h-10 rounded-xl text-xs font-bold hover:bg-sky-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 transition-all duration-200 shadow-xs cursor-pointer" title="Unduh XLSX">
-                                        <i class="fa-solid fa-download text-[11px]"></i>
-                                        XLSX
+                                    <a href="{{ $xlsxUrl }}" class="inline-flex items-center gap-2 bg-sky-600 text-white px-4 py-2.5 min-h-11 rounded-xl text-xs font-bold hover:bg-sky-700 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 transition-all duration-200 shadow-xs cursor-pointer" title="Unduh XLSX">
+                                        <i class="fa-solid fa-download text-[11px]" aria-hidden="true"></i>
+                                        XLSX<span class="sr-only"> {{ $dataset->title }}</span>
                                     </a>
                                 </div>
                             </td>
@@ -85,7 +85,9 @@
                             <td colspan="3" class="py-6">
                                 <x-empty-state
                                     icon="fa-solid fa-database"
-                                    title="Belum Ada Dataset Publik"
+                                    :title="request()->filled('search') ? 'Dataset Tidak Ditemukan' : 'Belum Ada Dataset Publik'"
+                                    :actionLabel="request()->filled('search') ? 'Lihat Semua Dataset' : null"
+                                    :actionHref="request()->filled('search') ? url('/dataset') : null"
                                 />
                             </td>
                         </tr>

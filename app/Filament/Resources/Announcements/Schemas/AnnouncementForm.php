@@ -18,16 +18,13 @@ class AnnouncementForm
                     ->schema([
                         TextInput::make('title')->label('Judul')
                             ->placeholder('Himbauan Kebersihan Lingkungan dan Kerja Bakti Kelurahan')
-                            ->helperText('Judul ringkas pengumuman resmi.')
                             ->required()
                             ->columnSpanFull(),
-                        RichEditor::make('content')->label('Konten')
-                            ->helperText('Uraian isi pengumuman atau instruksi resmi.')
+                        RichEditor::make('content')->label('Isi Pengumuman')
                             ->required()
                             ->columnSpanFull(),
                         DateTimePicker::make('published_at')->label('Tanggal Publikasi')
                             ->placeholder('Kosongkan untuk terbit sekarang')
-                            ->helperText('Isi untuk menjadwalkan publikasi.')
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', (request('search') ? 'Hasil Pencarian: "' . request('search') . '"' : ($selectedCategory ? 'Kategori: ' . $selectedCategory->name : 'Berita Kelurahan')) . ' | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', request('search') ? 'Menampilkan hasil pencarian berita dengan kata kunci "' . request('search') . '" pada portal resmi Kelurahan ' . ($site_settings['village_name'] ?? '') . '.' : ($selectedCategory ? 'Kumpulan berita resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk kategori ' . $selectedCategory->name . '.' : 'Kabar kegiatan, pembangunan, dan informasi terkini Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'))
+@section('meta_description', request('search') ? 'Hasil pencarian berita pada portal resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '. Gunakan kata kunci spesifik untuk menemukan artikel.' : ($selectedCategory ? 'Kumpulan berita resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' kategori ' . $selectedCategory->name . '. Simak info terbaru.' : 'Kabar kegiatan pemerintahan, pembangunan, pemberdayaan warga, serta informasi resmi terbaru di Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'))
 @section('meta_image', asset('img/meta.webp'))
 @if(request()->filled('search'))
     @section('meta_robots', 'noindex, follow')
@@ -29,11 +29,11 @@
         <div class="mb-10 lg:hidden">
             <form action="/berita" method="GET">
                 <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-sm"></i>
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-sm" aria-hidden="true"></i>
                     <input type="text" name="search" value="{{ request('search') }}"
                            placeholder="Kegiatan kelurahan atau penyaluran bantuan"
                            aria-label="Cari berita"
-                           class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 shadow-sm text-base sm:text-sm">
+                           class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-400 shadow-sm text-base sm:text-sm">
                 </div>
             </form>
         </div>
@@ -43,7 +43,7 @@
             {{-- =========================================================
                  LEFT: Posts Grid
                  ========================================================= --}}
-            <main class="lg:w-2/3">
+            <div class="lg:w-2/3">
 
                 @forelse($posts as $index => $post)
 
@@ -54,7 +54,7 @@
                             {{-- Image --}}
                             <div class="aspect-[4/3] sm:aspect-video min-h-[260px] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
                                 <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : asset('img/meta.webp') }}"
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                     class="w-full h-full object-cover"
                                      alt="{{ $post->title }}"
                                      loading="eager"
                                      fetchpriority="high"
@@ -84,10 +84,10 @@
                                     {{ $post->title }}
                                 </h2>
                                 <p class="text-slate-300 text-sm leading-relaxed line-clamp-2 hidden md:block">
-                                    {{ Str::limit(strip_tags($post->content), 160) }}
+                                    {{ Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $post->content), ENT_QUOTES, 'UTF-8'))), 160) }}
                                 </p>
                                 <div class="mt-3 sm:mt-5 inline-flex items-center gap-2 text-primary-400 font-bold text-sm group-hover:gap-3 transition-all">
-                                    Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+                                    Baca Selengkapnya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                                 </div>
                             </div>
                         </div>
@@ -101,11 +101,11 @@
                     @endif
 
                     {{-- ─── Regular Post Card ────────────────────────────── --}}
-                    <a href="/berita/{{ $post->slug }}" class="group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-2xl hover:shadow-slate-300/60 dark:hover:shadow-slate-950 hover:-translate-y-1 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950 transition-all duration-300 flex flex-col">
+                    <a href="/berita/{{ $post->slug }}" class="group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-2xl hover:shadow-slate-300/60 dark:hover:shadow-slate-950 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950 transition-all duration-300 flex flex-col">
                         {{-- Thumbnail --}}
                         <div class="block relative overflow-hidden aspect-video bg-slate-100 dark:bg-slate-800 flex-shrink-0">
                             <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : asset('img/meta.webp') }}"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                 class="w-full h-full object-cover"
                                  alt="{{ $post->title }}"
                                  loading="lazy"
                                  decoding="async"
@@ -127,10 +127,10 @@
                                 {{ $post->title }}
                             </h2>
                             <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-2 mb-4">
-                                {{ Str::limit(strip_tags($post->content), 100) }}
+                                {{ Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $post->content), ENT_QUOTES, 'UTF-8'))), 100) }}
                             </p>
                             <div class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-primary-600 transition-colors group/link mt-auto">
-                                Baca <i class="fa-solid fa-arrow-right text-[9px] group-hover/link:translate-x-1 transition-transform"></i>
+                                Baca <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
                             </div>
                         </div>
                     </a>
@@ -146,7 +146,9 @@
                 {{-- Empty state --}}
                 <x-empty-state
                     icon="fa-solid fa-newspaper"
-                    title="Belum Ada Artikel Berita"
+                    :title="request()->filled('search') || request()->filled('category') ? 'Berita Tidak Ditemukan' : 'Belum Ada Artikel Berita'"
+                    :actionLabel="request()->filled('search') || request()->filled('category') ? 'Lihat Semua Berita' : null"
+                    :actionHref="request()->filled('search') || request()->filled('category') ? url('/berita') : null"
                 />
                 @endforelse
 
@@ -156,7 +158,7 @@
                     {{ $posts->links() }}
                 </div>
                 @endif
-            </main>
+            </div>
 
             {{-- =========================================================
                  RIGHT: Sidebar
@@ -166,7 +168,7 @@
                 {{-- Search (desktop) --}}
                 <div class="hidden lg:block bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 transition-all duration-300">
                     <h3 class="text-base font-heading font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-magnifying-glass text-primary-500 text-sm"></i> Cari Berita
+                        <i class="fa-solid fa-magnifying-glass text-primary-500 text-sm" aria-hidden="true"></i> Cari Berita
                     </h3>
                     <form action="/berita" method="GET">
                         <div class="relative">
@@ -174,7 +176,7 @@
                                    placeholder="Kegiatan kelurahan atau penyaluran bantuan"
                                    aria-label="Cari berita"
                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-700 dark:text-slate-300 text-base sm:text-sm">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs" aria-hidden="true"></i>
                         </div>
                     </form>
                 </div>
@@ -182,14 +184,14 @@
                 {{-- Categories --}}
                 <div class="bg-slate-900 rounded-3xl p-6 shadow-xl shadow-slate-900/15">
                     <h3 class="text-base font-heading font-bold text-primary-400 mb-5 flex items-center gap-2 pb-4 border-b border-white/10">
-                        <i class="fa-solid fa-tags text-sm"></i> Kategori
+                        <i class="fa-solid fa-tags text-sm" aria-hidden="true"></i> Kategori
                     </h3>
                     <ul class="space-y-2">
                         <li>
                             <a href="/berita"
-                               class="flex justify-between items-center py-2.5 min-h-10 px-3 rounded-xl {{ !request('category') ? 'bg-primary-500/20 text-primary-400' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all duration-200 group active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
+                               class="flex justify-between items-center py-2.5 min-h-11 px-3 rounded-xl {{ !request('category') ? 'bg-primary-500/20 text-primary-400' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all duration-200 group active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
                                 <span class="font-medium text-sm flex items-center gap-2">
-                                    <i class="fa-solid fa-layer-group text-[10px]"></i> Semua Berita
+                                    <i class="fa-solid fa-layer-group text-[10px]" aria-hidden="true"></i> Semua Berita
                                 </span>
                                 <span class="bg-white/10 text-[11px] font-black px-2 py-0.5 rounded-md group-hover:bg-primary-500 transition-colors">
                                     {{ $posts->total() }}
@@ -199,9 +201,9 @@
                         @foreach($categories as $category)
                         <li>
                             <a href="/berita?category={{ $category->slug }}"
-                               class="flex justify-between items-center py-2.5 min-h-10 px-3 rounded-xl {{ request('category') === $category->slug ? 'bg-primary-500/20 text-primary-400' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all duration-200 group active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
+                               class="flex justify-between items-center py-2.5 min-h-11 px-3 rounded-xl {{ request('category') === $category->slug ? 'bg-primary-500/20 text-primary-400' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all duration-200 group active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
                                 <span class="font-medium text-sm flex items-center gap-2">
-                                    <i class="fa-solid fa-circle text-[6px]"></i>
+                                    <i class="fa-solid fa-circle text-[6px]" aria-hidden="true"></i>
                                     {{ $category->name }}
                                 </span>
                                 <span class="bg-white/10 text-[11px] font-black px-2 py-0.5 rounded-md group-hover:bg-primary-500 transition-colors">
@@ -216,7 +218,7 @@
                 {{-- Info Box --}}
                 <div class="bg-gradient-to-br from-primary-500 to-primary-600 dark:from-slate-900 dark:to-slate-800 dark:border dark:border-slate-800 rounded-3xl p-6 text-white shadow-xl shadow-primary-500/20 dark:shadow-slate-950/50 transition-colors duration-300">
                     <div class="w-12 h-12 rounded-xl bg-white/20 dark:bg-primary-500/20 flex items-center justify-center mb-4 text-white dark:text-primary-400">
-                        <i class="fa-solid fa-bullhorn text-xl"></i>
+                        <i class="fa-solid fa-bullhorn text-xl" aria-hidden="true"></i>
                     </div>
                     <h3 class="font-heading font-extrabold text-lg mb-2 text-white dark:text-slate-100">Pengumuman Resmi</h3>
                     <p class="text-primary-100 dark:text-slate-400 text-sm leading-relaxed mb-4">
@@ -224,7 +226,7 @@
                     </p>
                     <a href="/pengumuman"
                        class="inline-flex items-center gap-2 bg-white dark:bg-primary-600 text-primary-700 dark:text-white font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-primary-50 dark:hover:bg-primary-500 transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white dark:focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-primary-500 dark:focus:ring-offset-slate-900">
-                        Lihat Pengumuman <i class="fa-solid fa-arrow-right text-xs"></i>
+                        Lihat Pengumuman <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                     </a>
                 </div>
 

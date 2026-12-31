@@ -31,7 +31,7 @@ class AnnouncementsTable
                 TextColumn::make('publish_status')
                     ->label('Status')
                     ->state(fn ($record): string => match (true) {
-                        blank($record->published_at) => 'Draft',
+                        blank($record->published_at) => 'Draf',
                         $record->published_at->isFuture() => 'Terjadwal',
                         default => 'Tayang',
                     })

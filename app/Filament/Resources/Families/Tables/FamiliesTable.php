@@ -40,7 +40,7 @@ class FamiliesTable
                     ->sortable(),
 
                 TextColumn::make('rt')
-                    ->label('RT dan RW')
+                    ->label('RT/RW')
                     ->formatStateUsing(fn ($state, Family $record) => "RT {$record->rt} RW {$record->rw}")
                     ->sortable(),
 

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Agenda Kegiatan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Kalender kegiatan dan agenda tahunan Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Kalender kegiatan bulanan, agenda tahunan, jadwal musyawarah, serta acara kemasyarakatan resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -28,11 +28,11 @@
                     <span class="font-semibold text-slate-700 dark:text-slate-200">Jadwal kegiatan kelurahan</span>
                 </div>
                 <div class="flex items-center gap-1.5 font-medium">
-                    <i class="fa-solid fa-calendar-check text-primary-600 dark:text-primary-400"></i>
+                    <i class="fa-solid fa-calendar-check text-primary-600 dark:text-primary-400" aria-hidden="true"></i>
                     <span class="font-bold text-slate-900 dark:text-slate-100">{{ $upcomingCount }}</span> akan datang
                 </div>
                 <div class="flex items-center gap-1.5 font-medium">
-                    <i class="fa-solid fa-rotate text-amber-500"></i>
+                    <i class="fa-solid fa-rotate text-amber-500" aria-hidden="true"></i>
                     <span class="font-bold text-slate-900 dark:text-slate-100">{{ $annualCount }}</span> tahunan
                 </div>
             </div>
@@ -43,10 +43,10 @@
                     role="tab"
                     :aria-selected="activeTab === 'kalender'"
                     @click="activeTab = 'kalender'"
-                    class="min-h-10 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-1.5 sm:gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="min-h-11 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-1.5 sm:gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     :class="activeTab === 'kalender' ? 'bg-primary-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'"
                 >
-                    <i class="fa-regular fa-calendar-days text-xs"></i>
+                    <i class="fa-regular fa-calendar-days text-xs" aria-hidden="true"></i>
                     <span>Kalender</span>
                 </button>
                 <button
@@ -54,10 +54,10 @@
                     role="tab"
                     :aria-selected="activeTab === 'daftar'"
                     @click="activeTab = 'daftar'"
-                    class="min-h-10 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-1.5 sm:gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="min-h-11 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-1.5 sm:gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     :class="activeTab === 'daftar' ? 'bg-primary-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'"
                 >
-                    <i class="fa-solid fa-list-ul text-xs"></i>
+                    <i class="fa-solid fa-list-ul text-xs" aria-hidden="true"></i>
                     <span>Daftar</span>
                 </button>
                 <button
@@ -65,10 +65,10 @@
                     role="tab"
                     :aria-selected="activeTab === 'tahunan'"
                     @click="activeTab = 'tahunan'"
-                    class="min-h-10 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-1.5 sm:gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="min-h-11 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold active:scale-95 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-1.5 sm:gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     :class="activeTab === 'tahunan' ? 'bg-primary-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'"
                 >
-                    <i class="fa-solid fa-star text-xs"></i>
+                    <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
                     <span>Tahunan</span>
                 </button>
             </div>
@@ -79,7 +79,7 @@
         {{-- Pencarian --}}
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 shadow-lg shadow-slate-200/40 dark:shadow-slate-950/40">
             <div class="relative w-full sm:w-80">
-                <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
                 <input
                     type="search"
                     x-model.trim="searchQuery"
@@ -100,14 +100,14 @@
                             type="button"
                             @click="prevMonth()"
                             aria-label="Bulan sebelumnya"
-                            class="min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-primary-950/40 cursor-pointer transition"
+                            class="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-primary-950/40 cursor-pointer transition"
                         >
-                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                            <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
                         </button>
                         <button
                             type="button"
                             @click="goToday()"
-                            class="min-h-10 px-2.5 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-primary-950/40 cursor-pointer whitespace-nowrap transition"
+                            class="min-h-11 px-2.5 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-primary-950/40 cursor-pointer whitespace-nowrap transition"
                         >
                             Hari Ini
                         </button>
@@ -115,14 +115,14 @@
                             type="button"
                             @click="nextMonth()"
                             aria-label="Bulan berikutnya"
-                            class="min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-primary-950/40 cursor-pointer transition"
+                            class="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-primary-950/40 cursor-pointer transition"
                         >
-                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                            <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[11px] sm:text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                     <div>Min</div>
                     <div>Sen</div>
                     <div>Sel</div>
@@ -170,7 +170,7 @@
                         type="button"
                         x-show="selectedDate"
                         @click="selectedDate = null"
-                        class="text-xs font-bold text-primary-700 dark:text-primary-400 hover:underline cursor-pointer"
+                        class="text-xs font-bold text-primary-700 dark:text-primary-400 hover:underline transition-colors duration-200 cursor-pointer"
                     >
                         Semua Bulan Ini
                     </button>
@@ -178,8 +178,8 @@
 
                 <template x-if="calendarPanelAgendas.length === 0">
                     <div class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
-                        <i class="fa-regular fa-calendar-xmark text-2xl mb-2 block text-slate-400"></i>
-                        Belum ada agenda.
+                        <i class="fa-regular fa-calendar-xmark text-2xl mb-2 block text-slate-400" aria-hidden="true"></i>
+                        <span x-text="searchQuery ? 'Tidak ada agenda yang cocok dengan pencarian.' : (selectedDate ? 'Tidak ada agenda pada tanggal ini.' : 'Belum ada agenda pada bulan ini.')"></span>
                     </div>
                 </template>
 
@@ -197,10 +197,10 @@
                 <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-8 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
                     <template x-if="searchQuery">
                         <div class="py-6">
-                            <i class="fa-solid fa-magnifying-glass text-2xl text-slate-400 mb-3 block"></i>
+                            <i class="fa-solid fa-magnifying-glass text-2xl text-slate-400 mb-3 block" aria-hidden="true"></i>
                             <h3 class="text-base font-heading font-bold text-slate-900 dark:text-slate-100">Agenda tidak ditemukan</h3>
                             <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-4">Coba gunakan kata kunci lain atau hapus pencarian.</p>
-                            <button type="button" @click="searchQuery = ''" class="inline-flex items-center justify-center min-h-10 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                            <button type="button" @click="searchQuery = ''" class="inline-flex items-center justify-center min-h-11 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
                                 Hapus Pencarian
                             </button>
                         </div>

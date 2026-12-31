@@ -42,8 +42,13 @@ class ServiceOverviewWidget extends BaseWidget
             $rejected = (int) ($counts['Ditolak'] ?? 0);
             $total = $pending + $processing + $completed + $rejected;
 
+            $desc = "{$pending} menunggu • {$processing} diproses • {$completed} selesai";
+            if ($rejected > 0) {
+                $desc .= " • {$rejected} ditolak";
+            }
+
             $stats[] = Stat::make('Permohonan Layanan', number_format($total, 0, ',', '.'))
-                ->description("{$pending} menunggu • {$processing} diproses • {$completed} selesai")
+                ->description($desc)
                 ->descriptionIcon('heroicon-m-clipboard-document-check')
                 ->color($pending > 0 ? 'warning' : 'success')
                 ->url(ServiceRequestResource::getUrl('index'));

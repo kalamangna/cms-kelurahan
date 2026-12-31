@@ -41,6 +41,7 @@
                     :href="route('admin.service-request-letters.preview', ['serviceRequest' => $record->id, 'type' => 'draft'])"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Lihat Draf (buka di tab baru)"
                     color="gray"
                     outlined
                     size="sm"
@@ -65,6 +66,7 @@
                     :href="route('admin.service-request-letters.preview', ['serviceRequest' => $record->id, 'type' => 'signed'])"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Lihat Surat (buka di tab baru)"
                     color="success"
                     outlined
                     size="sm"
@@ -86,27 +88,27 @@
     </div>
 
     @if(! ($record?->service?->is_tte_enabled ?? false))
-        <p style="margin: 0; font-size: 12px; font-weight: 500; opacity: 0.75;">
-            Layanan ini belum mengaktifkan fitur pembuatan surat TTE.
+        <p style="margin: 0; font-size: 13px; font-weight: 500; opacity: 0.78;">
+            TTE belum aktif untuk layanan ini.
         </p>
     @elseif(! ($isGlobalTteEnabled ?? false))
-        <p style="margin: 0; font-size: 12px; font-weight: 500; color: light-dark(var(--warning-700), var(--warning-400));">
-            Fitur TTE BSrE belum diaktifkan pada menu Pengaturan.
+        <p role="status" style="margin: 0; padding: 8px 12px; border-radius: 8px; background-color: color-mix(in srgb, var(--warning-500) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warning-500) 35%, transparent); font-size: 13px; font-weight: 500; line-height: 1.5; color: light-dark(var(--warning-800), var(--warning-300));">
+            TTE BSrE belum aktif di Pengaturan.
         </p>
     @elseif(($isGlobalTteEnabled ?? false) && config('bsre.mock'))
-        <p style="margin: 0; font-size: 12px; font-weight: 500; color: light-dark(var(--warning-700), var(--warning-400));">
-            Mode simulasi BSrE sedang aktif. Surat yang diterbitkan tidak menggunakan sertifikat elektronik nyata.
+        <p role="status" style="margin: 0; padding: 8px 12px; border-radius: 8px; background-color: color-mix(in srgb, var(--warning-500) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warning-500) 35%, transparent); font-size: 13px; font-weight: 500; line-height: 1.5; color: light-dark(var(--warning-800), var(--warning-300));">
+            Mode simulasi BSrE aktif. Surat terbitan belum memakai sertifikat elektronik resmi.
         </p>
     @endif
 
     @if($status === ServiceRequest::TTE_REVOKED && $record?->revocation_reason)
-        <p style="margin: 0; font-size: 12px; font-weight: 500; color: light-dark(var(--danger-700), var(--danger-400));">
+        <p role="alert" style="margin: 0; padding: 8px 12px; border-radius: 8px; background-color: color-mix(in srgb, var(--danger-500) 12%, transparent); border: 1px solid color-mix(in srgb, var(--danger-500) 35%, transparent); font-size: 13px; font-weight: 500; line-height: 1.5; color: light-dark(var(--danger-800), var(--danger-300));">
             Alasan pencabutan: {{ $record->revocation_reason }}
         </p>
     @endif
 
     @if($record?->signed_pdf_hash && $record->isTteSigned())
-        <p style="margin: 0; word-break: break-all; font-family: monospace; font-size: 11px; opacity: 0.7;">
+        <p style="margin: 0; word-break: break-all; font-family: monospace; font-size: 11px; opacity: 0.78;">
             SHA-256: {{ $record->signed_pdf_hash }}
         </p>
     @endif

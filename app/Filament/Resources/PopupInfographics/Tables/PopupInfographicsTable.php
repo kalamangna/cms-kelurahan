@@ -30,7 +30,7 @@ class PopupInfographicsTable
                     ->label('Urutan')
                     ->sortable(),
                 ToggleColumn::make('is_active')
-                    ->label('Status Aktif'),
+                    ->label('Aktif'),
                 TextColumn::make('created_at')
                     ->label('Tanggal Unggah')
                     ->dateTime('d/m/Y H:i')

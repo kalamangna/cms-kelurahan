@@ -81,7 +81,14 @@ class AuditLogResource extends Resource
                         'info' => 'login',
                         'gray' => 'logout',
                     ])
-                    ->formatStateUsing(fn (string $state): string => strtoupper($state)),
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'created' => 'Dibuat',
+                        'updated' => 'Diubah',
+                        'deleted' => 'Dihapus',
+                        'login' => 'Masuk',
+                        'logout' => 'Keluar',
+                        default => ucfirst($state),
+                    }),
 
                 Tables\Columns\TextColumn::make('description')
                     ->label('Deskripsi Log')
@@ -89,7 +96,7 @@ class AuditLogResource extends Resource
                     ->limit(60),
 
                 Tables\Columns\TextColumn::make('ip_address')
-                    ->label('IP Address')
+                    ->label('Alamat IP')
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('user_agent')

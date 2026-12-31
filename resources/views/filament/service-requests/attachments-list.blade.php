@@ -4,10 +4,10 @@
 
 @if($attachments->isEmpty())
     <p style="margin: 0; font-size: 13px; opacity: 0.7;">
-        Belum ada berkas persyaratan terlampir pada permohonan ini.
+        Belum ada berkas persyaratan pada permohonan ini.
     </p>
 @else
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px;">
         @foreach($attachments as $attachment)
             @php
                 $previewUrl = route('admin.service-request-attachments.preview', $attachment);

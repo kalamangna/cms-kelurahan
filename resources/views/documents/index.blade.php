@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Arsip Dokumen | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Produk hukum, peraturan, keputusan, dan informasi publik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Arsip produk hukum, peraturan, keputusan lurah, serta dokumen informasi publik resmi yang dapat diunduh dari Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -64,7 +64,7 @@
                             @endforeach
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                            <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
                         </div>
                     </div>
                 </div>
@@ -81,7 +81,7 @@
                             @endforeach
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                            <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
                         </div>
                     </div>
                 </div>
@@ -98,7 +98,7 @@
                             @endforeach
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                            <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
                         </div>
                     </div>
                 </div>
@@ -107,13 +107,13 @@
             <div class="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
                 <button type="submit"
                         class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 cursor-pointer">
-                    <i class="fa-solid fa-filter text-xs"></i>
+                    <i class="fa-solid fa-filter text-xs" aria-hidden="true"></i>
                     <span>Filter</span>
                 </button>
                 @if($hasActiveFilter)
                     <a href="{{ route('documents.index') }}"
                        class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">
-                        <i class="fa-solid fa-rotate-left text-xs"></i>
+                        <i class="fa-solid fa-rotate-left text-xs" aria-hidden="true"></i>
                         <span>Reset</span>
                     </a>
                 @endif
@@ -131,7 +131,7 @@
 
             {{-- Ikon file --}}
             <div class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl {{ $fileStyle['bg'] }} {{ $fileStyle['text'] }} flex items-center justify-center text-xl sm:text-2xl shadow-xs border border-black/5 dark:border-white/10">
-                <i class="fa-solid {{ $fileStyle['icon'] }}"></i>
+                <i class="fa-solid {{ $fileStyle['icon'] }}" aria-hidden="true"></i>
             </div>
 
             {{-- Konten tengah --}}
@@ -165,7 +165,7 @@
 
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400 text-xs font-medium">
                     <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-regular fa-calendar text-slate-500 dark:text-slate-400"></i>
+                        <i class="fa-regular fa-calendar text-slate-500 dark:text-slate-400" aria-hidden="true"></i>
                         @if($doc->published_date)
                             Ditetapkan {{ $doc->published_date->locale('id')->translatedFormat('d M Y') }}
                         @else
@@ -191,19 +191,19 @@
                     rel="noopener noreferrer"
                     class="inline-flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 px-4 py-2.5 min-h-11 rounded-xl text-xs font-bold transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 whitespace-nowrap"
                 >
-                    <i class="fa-regular fa-eye text-xs"></i>
-                    <span>Lihat</span>
+                    <i class="fa-regular fa-eye text-xs" aria-hidden="true"></i>
+                    <span>Lihat</span><span class="sr-only"> {{ $doc->title }}</span>
                 </a>
                 @endif
                 <a
                     href="{{ $fileUrl }}"
-                    class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-700 hover:bg-primary-600 dark:hover:bg-primary-500 text-white px-5 py-2.5 min-h-11 rounded-xl text-xs font-bold transition active:scale-95 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 whitespace-nowrap"
+                    class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-700 hover:bg-primary-600 dark:hover:bg-primary-600 text-white px-5 py-2.5 min-h-11 rounded-xl text-xs font-bold transition active:scale-95 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 whitespace-nowrap"
                     target="_blank"
                     rel="noopener noreferrer"
                     download
                 >
-                    <i class="fa-solid fa-download text-xs"></i>
-                    <span>Unduh</span>
+                    <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+                    <span>Unduh</span><span class="sr-only"> {{ $doc->title }}</span>
                 </a>
             </div>
             @endif
@@ -213,7 +213,7 @@
             <x-empty-state
                 icon="fa-solid fa-folder-open"
                 :title="$hasActiveFilter ? 'Dokumen tidak ditemukan' : 'Belum ada dokumen tersedia'"
-                :actionLabel="$hasActiveFilter ? 'Reset' : 'Ajukan Informasi'"
+                :actionLabel="$hasActiveFilter ? 'Hapus Filter' : 'Ajukan Informasi'"
                 :actionHref="$hasActiveFilter ? route('documents.index') : route('ppid.index')"
             />
         </div>
@@ -233,7 +233,7 @@
             </p>
             <a href="{{ route('ppid.index') }}"
                class="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 shrink-0">
-                <i class="fa-solid fa-file-signature text-xs"></i>
+                <i class="fa-solid fa-file-signature text-xs" aria-hidden="true"></i>
                 <span>Ajukan Informasi</span>
             </a>
         </div>

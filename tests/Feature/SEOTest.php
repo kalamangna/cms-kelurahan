@@ -33,7 +33,7 @@ class SEOTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Pemerintah Kelurahan</title>', false);
-        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Pemerintah Kelurahan.">', false);
+        $response->assertSee('<meta name="description" content="Portal resmi Pemerintah Kelurahan. Akses layanan surat, statistik warga, berita, dan dokumen publik.">', false);
         $response->assertSee('<meta property="og:title" content="Pemerintah Kelurahan">', false);
         $response->assertDontSee('&amp;amp;', false);
         $response->assertDontSee('Kelurahan  |', false);
@@ -50,7 +50,7 @@ class SEOTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Kelurahan Bongki | Kabupaten Sinjai</title>', false);
-        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Kelurahan Bongki, Kecamatan Sinjai Utara, Kabupaten Sinjai.">', false);
+        $response->assertSee('<meta name="description" content="Portal resmi Kelurahan Bongki, Kecamatan Sinjai Utara, Kabupaten Sinjai. Akses layanan surat, statistik warga, berita, dan dokumen publik.">', false);
         $response->assertDontSee('Kabupaten Kabupaten', false);
     }
 
@@ -69,7 +69,7 @@ class SEOTest extends TestCase
         $filledResponse = $this->get('/profil');
         $filledResponse->assertStatus(200);
         $filledResponse->assertSee('<title>Profil Kelurahan | Kelurahan Bongki</title>', false);
-        $filledResponse->assertSee('<meta name="description" content="Visi, misi, sejarah, dan gambaran umum wilayah Kelurahan Bongki.">', false);
+        $filledResponse->assertSee('<meta name="description" content="Visi, misi, sejarah, luas wilayah, serta gambaran umum pemerintahan dan kondisi geografis Kelurahan Bongki bagi seluruh warga.">', false);
         $filledResponse->assertSee('<meta property="og:title" content="Profil Kelurahan | Kelurahan Bongki">', false);
     }
 }

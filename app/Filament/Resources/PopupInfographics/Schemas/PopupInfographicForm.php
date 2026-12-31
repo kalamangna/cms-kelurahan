@@ -19,12 +19,11 @@ class PopupInfographicForm
                         TextInput::make('title')
                             ->label('Judul Poster')
                             ->placeholder('Poster Lomba HUT RI')
-                            ->helperText('Judul singkat poster atau infografis.')
                             ->nullable()
                             ->columnSpanFull(),
                         FileUpload::make('image')
                             ->label('Gambar Poster atau Infografis')
-                            ->helperText('Unggah gambar poster atau infografis. Maksimal 2 MB.')
+                            ->helperText('Unggah gambar format JPG, PNG, atau WebP. Maksimal 2 MB.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

@@ -12,7 +12,7 @@ class UserInfolist
         return $schema
             ->components([
                 TextEntry::make('name')->label('Nama'),
-                TextEntry::make('username')->label('Nama Pengguna'),
+                TextEntry::make('username')->label('Username'),
                 TextEntry::make('roles.name')->label('Peran')
                     ->badge(),
                 TextEntry::make('created_at')->label('Dibuat')

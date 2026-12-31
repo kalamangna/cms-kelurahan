@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Peta Spasial | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Peta interaktif batas lingkungan, fasilitas umum, dan sebaran penduduk Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Peta interaktif batas lingkungan, sebaran fasilitas umum, kantor pemerintahan, dan titik lokasi penting di wilayah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @php
@@ -94,13 +94,13 @@
             
             {{-- Map View (Main Area) --}}
             <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
-                <div class="bg-white dark:bg-slate-900 rounded-3xl p-2 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 relative overflow-hidden h-[360px] sm:h-[420px] md:h-[460px] lg:h-[min(600px,calc(100vh-8rem))] min-h-[320px] z-0">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-2 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 relative overflow-hidden h-[360px] sm:h-[420px] md:h-[460px] lg:h-[min(600px,calc(100dvh-8rem))] min-h-[320px] z-0">
                     <div id="spatialMap" class="w-full h-full rounded-2xl absolute inset-0 z-0"></div>
                     
                     {{-- Legend Overlay --}}
                     @if($mappedCount > 0)
                     <div class="absolute bottom-6 left-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 py-3 rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700 z-[1000] hidden sm:block max-w-[220px]">
-                        <p class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-2">Legenda Lingkungan</p>
+                        <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Legenda Lingkungan</p>
                         <div class="space-y-1.5">
                             @foreach($lingkungans as $lingkungan)
                                 @if($lingkungan->geojson)
@@ -123,19 +123,19 @@
                 {{-- Tabbed Selector Card --}}
                 <div class="w-full bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 xl:p-6 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col gap-4">
                     <!-- Tab Buttons -->
-                    <div class="flex border-b border-slate-100 dark:border-slate-800 pb-1">
+                    <div class="flex border-b border-slate-100 dark:border-slate-800 pb-1" role="tablist" aria-label="Layer Peta Spasial">
                         <button type="button"
-                                @click="activeTab = 'lingkungan'"
+                                role="tab" :aria-selected="activeTab === 'lingkungan'" @click="activeTab = 'lingkungan'"
                                 :class="activeTab === 'lingkungan' ? 'border-primary-600 dark:border-primary-500 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 font-semibold'"
                                 class="flex-1 py-3 min-h-11 px-2 whitespace-nowrap text-center border-b-2 text-xs transition-all duration-200 flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer">
-                            <i class="fa-solid fa-map-location-dot"></i>
+                            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
                             Wilayah
                         </button>
                         <button type="button"
-                                @click="activeTab = 'fasilitas'"
+                                role="tab" :aria-selected="activeTab === 'fasilitas'" @click="activeTab = 'fasilitas'"
                                 :class="activeTab === 'fasilitas' ? 'border-primary-600 dark:border-primary-500 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 font-semibold'"
                                 class="flex-1 py-3 min-h-11 px-2 whitespace-nowrap text-center border-b-2 text-xs transition-all duration-200 flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer">
-                            <i class="fa-solid fa-building-circle-check"></i>
+                            <i class="fa-solid fa-building-circle-check" aria-hidden="true"></i>
                             Fasilitas Umum
                         </button>
                     </div>
@@ -173,13 +173,13 @@
                             <!-- Search Input -->
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-[10px]"></i>
+                                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-[10px]" aria-hidden="true"></i>
                                 </span>
                                 <input type="text"
                                        x-model="searchQuery"
                                        placeholder="Kantor kelurahan atau puskesmas"
                                        aria-label="Cari fasilitas umum"
-                                       class="w-full pl-9 pr-3 py-2.5 min-h-10 text-base sm:text-xs font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition">
+                                       class="w-full pl-9 pr-3 py-2.5 min-h-11 text-base sm:text-xs font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition">
                             </div>
 
                             <!-- Category Pill Filter -->
@@ -188,8 +188,8 @@
                                     <button type="button"
                                             @click="selectedCategory = cat; filterMarkers();"
                                             :class="selectedCategory === cat ? 'bg-primary-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200/80 dark:hover:bg-slate-700/80'"
-                                            class="px-3 py-2 min-h-10 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer"
-                                            x-text="cat === 'Umum' ? 'Umum' : cat">
+                                            class="px-3 py-2 min-h-11 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer"
+                                            x-text="cat">
                                     </button>
                                 </template>
                             </div>
@@ -205,11 +205,11 @@
                                     <!-- Icon based on type -->
                                     <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-white shadow-xs text-[11px]"
                                          :class="getFacilityColorClass(facility.type)">
-                                        <i :class="getFacilityIconClass(facility.type)"></i>
+                                        <i :class="getFacilityIconClass(facility.type)" aria-hidden="true"></i>
                                     </div>
                                     <div class="min-w-0 flex-1">
                                         <p class="text-slate-900 dark:text-slate-100 font-bold text-xs truncate" x-text="facility.name"></p>
-                                        <p class="text-slate-400 text-[11px] truncate mt-0.5" x-show="facility.address" x-text="facility.address"></p>
+                                        <p class="text-slate-500 dark:text-slate-400 text-[11px] truncate mt-0.5" x-show="facility.address" x-text="facility.address"></p>
                                     </div>
                                 </button>
                             </template>
@@ -449,7 +449,7 @@
             }
 
             const customIcon = L.divIcon({
-                html: `<div class="flex items-center justify-center w-8 h-8 rounded-full border-2 shadow-lg ${colorClass}"><i class="${iconClass} text-xs"></i></div>`,
+                html: `<div class="flex items-center justify-center w-8 h-8 rounded-full border-2 shadow-lg ${colorClass}"><i class="${iconClass} text-xs" aria-hidden="true"></i></div>`,
                 className: 'custom-facility-marker',
                 iconSize: [32, 32],
                 iconAnchor: [16, 16]
@@ -458,10 +458,10 @@
             const marker = L.marker([facility.latitude, facility.longitude], { icon: customIcon })
                 .bindPopup(`
                     <div class="text-slate-800 dark:text-slate-200 font-sans min-w-44 space-y-1">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-slate-400 block">${facility.type}</span>
+                        <span class="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">${facility.type}</span>
                         <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100">${facility.name}</h5>
-                        ${facility.address ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-snug"><i class="fa-solid fa-location-dot text-slate-400"></i> ${facility.address}</p>` : ''}
-                        ${facility.description ? `<p class="text-xs text-slate-400 italic leading-snug pt-1 border-t border-slate-100 dark:border-slate-800">${facility.description}</p>` : ''}
+                        ${facility.address ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-snug"><i class="fa-solid fa-location-dot text-slate-400" aria-hidden="true"></i> ${facility.address}</p>` : ''}
+                        ${facility.description ? `<p class="text-xs text-slate-500 dark:text-slate-400 italic leading-snug pt-1 border-t border-slate-100 dark:border-slate-800">${facility.description}</p>` : ''}
                     </div>
                 `, { maxWidth: 260 });
 
@@ -500,7 +500,7 @@
             link.href = '#';
             link.title = 'Reset Zoom';
             link.setAttribute('aria-label', 'Reset zoom peta');
-            link.innerHTML = '<i class="fa-solid fa-expand text-xs"></i>';
+            link.innerHTML = '<i class="fa-solid fa-expand text-xs" aria-hidden="true"></i>';
             link.style.display = 'flex';
             link.style.alignItems = 'center';
             link.style.justifyContent = 'center';

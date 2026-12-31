@@ -18,15 +18,13 @@ class PublicationForm
                 Section::make('Informasi Publikasi')
                     ->schema([
                         TextInput::make('title')->label('Judul Publikasi')
-                            ->placeholder('Kecamatan Dalam Angka 2026')
-                            ->helperText('Nama resmi buku publikasi statistik.')
+                            ->placeholder('Kelurahan Dalam Angka 2026')
                             ->required()
                             ->columnSpanFull(),
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 Select::make('type')->label('Tipe Publikasi')
                                     ->placeholder('Pilih Tipe')
-                                    ->helperText('Kelompok tipe buku data.')
                                     ->options([
                                         'Kelurahan Dalam Angka' => 'Kelurahan Dalam Angka',
                                         'Profil Statistik Kelurahan' => 'Profil Statistik Kelurahan',
@@ -35,7 +33,6 @@ class PublicationForm
                                     ->required(),
                                 TextInput::make('year')->label('Tahun Diterbitkan')
                                     ->placeholder('2026')
-                                    ->helperText('Tahun rilis buku.')
                                     ->numeric()
                                     ->default(date('Y'))
                                     ->required(),
@@ -43,7 +40,7 @@ class PublicationForm
                             ->columnSpanFull(),
                         FileUpload::make('cover')
                             ->label('Sampul')
-                            ->helperText('Unggah gambar sampul buku. Maksimal 2 MB.')
+                            ->helperText('Unggah gambar sampul format JPG, PNG, atau WebP. Maksimal 2 MB.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
@@ -53,7 +50,6 @@ class PublicationForm
                             ->directory('publications/covers')
                             ->columnSpanFull(),
                         FileUpload::make('pdf_file')->label('File Buku PDF')
-                            ->helperText('Unggah berkas dokumen PDF publikasi.')
                             ->disk('public')
                             ->directory('publications/pdfs')
                             ->acceptedFileTypes(['application/pdf'])

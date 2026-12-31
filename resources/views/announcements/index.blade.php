@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Pengumuman Resmi | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Informasi dan edaran resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Informasi resmi, surat edaran, jadwal pelayanan, serta pemberitahuan penting Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk seluruh warga.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -51,10 +51,10 @@
         <div class="flex flex-wrap items-center gap-6 text-sm text-slate-600 dark:text-slate-300">
             <div class="flex items-center gap-2.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-                <span class="font-semibold text-slate-700 dark:text-slate-200">Diperbarui secara berkala</span>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Diperbarui berkala</span>
             </div>
             <div class="flex items-center gap-2 font-medium">
-                <i class="fa-solid fa-bullhorn text-amber-500"></i>
+                <i class="fa-solid fa-bullhorn text-amber-500" aria-hidden="true"></i>
                 Total <span class="font-bold text-slate-900 dark:text-slate-100">{{ $announcements->total() }}</span> pengumuman
             </div>
         </div>
@@ -89,11 +89,11 @@
 
             {{-- Icon dot --}}
             <div class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-100 dark:border-primary-900/50 flex items-center justify-center shadow-xs group-hover:bg-primary-600 group-hover:border-primary-600 transition-all duration-300 z-10">
-                <i class="fa-solid fa-bullhorn text-primary-600 dark:text-primary-400 group-hover:text-white transition-colors duration-300 text-sm sm:text-base md:text-lg"></i>
+                <i class="fa-solid fa-bullhorn text-primary-600 dark:text-primary-400 group-hover:text-white transition-colors duration-300 text-sm sm:text-base md:text-lg" aria-hidden="true"></i>
             </div>
 
             {{-- Card --}}
-            <div class="flex-1 min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-xl hover:shadow-slate-200 dark:hover:shadow-slate-950 hover:-translate-y-1 transition-all duration-300 overflow-hidden p-4 sm:p-6 md:p-7">
+            <div class="flex-1 min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-xl hover:shadow-slate-200 dark:hover:shadow-slate-950 transition-all duration-300 overflow-hidden p-4 sm:p-6 md:p-7">
                 
                 {{-- Meta Info: Date Badge --}}
                 <div class="mb-4">
@@ -117,17 +117,19 @@
                 <div x-data="{ open: false }" class="mt-2">
                     {{-- Toggle Button --}}
                     <div>
-                        <button @click="open = !open"
+                        <button type="button" @click="open = !open"
                                 :aria-expanded="open"
-                                class="inline-flex items-center justify-center gap-1.5 text-xs font-bold px-4 py-2.5 min-h-10 rounded-lg transition-all duration-200 bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-900/50 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                                aria-controls="ann-content-{{ $announcement->id }}"
+                                class="inline-flex items-center justify-center gap-1.5 text-xs font-bold px-4 py-2.5 min-h-11 rounded-lg transition-all duration-200 bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-900/50 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900">
                             <span x-text="open ? 'Tutup' : 'Baca Selengkapnya'"></span>
                             <i class="fa-solid transition-transform duration-200 text-[10px]"
-                               :class="open ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                               :class="open ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i>
                         </button>
                     </div>
 
                     {{-- Full Content --}}
-                    <div x-show="open"
+                    <div id="ann-content-{{ $announcement->id }}"
+                         x-show="open"
                          x-cloak
                          x-transition:enter="transition ease-out duration-200"
                          x-transition:enter-start="opacity-0 transform -translate-y-1"

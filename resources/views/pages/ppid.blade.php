@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'PPID Pelaksana | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Informasi layanan PPID Pelaksana dan klasifikasi informasi publik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Layanan PPID Pelaksana, klasifikasi informasi publik, serta permohonan dan pelacakan dokumen Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -56,10 +56,10 @@
                     </p>
                 </div>
 
-                <div class="flex gap-2 shrink-0">
+                <div class="flex gap-2 shrink-0" role="tablist" aria-label="Menu Permohonan Informasi">
                     <button
                         type="button"
-                        @click="activeTab = 'ajukan'"
+                        role="tab" :aria-selected="activeTab === 'ajukan'" @click="activeTab = 'ajukan'"
                         :class="activeTab === 'ajukan'
                             ? 'bg-primary-600 text-white shadow-sm'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'"
@@ -69,7 +69,7 @@
                     </button>
                     <button
                         type="button"
-                        @click="activeTab = 'lacak'"
+                        role="tab" :aria-selected="activeTab === 'lacak'" @click="activeTab = 'lacak'"
                         :class="activeTab === 'lacak'
                             ? 'bg-primary-600 text-white shadow-sm'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'"
@@ -91,7 +91,7 @@
             {{-- Tab 1: Ajukan Permohonan --}}
             <div x-show="activeTab === 'ajukan'" x-cloak class="space-y-5">
                 <div class="rounded-2xl border border-sky-200 dark:border-sky-900/60 bg-sky-50 dark:bg-sky-950/30 px-4 py-3 flex items-start sm:items-center gap-3 text-sm text-sky-900 dark:text-sky-200">
-                    <i class="fa-solid fa-circle-info text-sky-600 dark:text-sky-400 mt-0.5 sm:mt-0 shrink-0"></i>
+                    <i class="fa-solid fa-circle-info text-sky-600 dark:text-sky-400 mt-0.5 sm:mt-0 shrink-0" aria-hidden="true"></i>
                     <p>
                         Periksa
                         <a href="{{ route('documents.index') }}" class="font-bold underline hover:text-sky-700 dark:hover:text-sky-100">Arsip Dokumen</a>
@@ -100,8 +100,8 @@
                 </div>
 
                 @error('form_error')
-                    <div class="mb-6 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 rounded-2xl p-4 flex gap-3 items-start text-rose-700 dark:text-rose-300 text-xs font-medium">
-                        <i class="fa-solid fa-circle-exclamation mt-0.5"></i>
+                    <div role="alert" class="mb-6 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 rounded-2xl p-4 flex gap-3 items-start text-rose-700 dark:text-rose-300 text-xs font-medium">
+                        <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
                         <span>{{ $message }}</span>
                     </div>
                 @enderror
@@ -118,14 +118,14 @@
                             <input
                                 type="text"
                                 id="applicant_name"
-                                name="applicant_name"
+                                name="applicant_name" @error('applicant_name') aria-invalid="true" aria-describedby="err-applicant_name" @enderror
                                 value="{{ old('applicant_name') }}"
                                 placeholder="Budi Santoso"
                                 required
                                 class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_name') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
                             >
                             @error('applicant_name')
-                                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                                <p id="err-applicant_name" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -136,14 +136,14 @@
                             <input
                                 type="tel"
                                 id="applicant_phone"
-                                name="applicant_phone"
+                                name="applicant_phone" @error('applicant_phone') aria-invalid="true" aria-describedby="err-applicant_phone" @enderror
                                 value="{{ old('applicant_phone') }}"
                                 placeholder="081234567890"
                                 required
                                 class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_phone') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
                             >
                             @error('applicant_phone')
-                                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                                <p id="err-applicant_phone" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
@@ -158,14 +158,14 @@
                             <input
                                 type="email"
                                 id="applicant_email"
-                                name="applicant_email"
+                                name="applicant_email" @error('applicant_email') aria-invalid="true" aria-describedby="err-applicant_email" @enderror
                                 value="{{ old('applicant_email') }}"
                                 placeholder="nama@gmail.com"
                                 :required="deliveryMethod === 'Email'"
                                 class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_email') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
                             >
                             @error('applicant_email')
-                                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                                <p id="err-applicant_email" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -176,14 +176,14 @@
                             <input
                                 type="text"
                                 id="applicant_address"
-                                name="applicant_address"
+                                name="applicant_address" @error('applicant_address') aria-invalid="true" aria-describedby="err-applicant_address" @enderror
                                 value="{{ old('applicant_address') }}"
                                 placeholder="{{ ! empty($site_settings['village_name']) ? 'Lingkungan Selatan, Kelurahan ' . $site_settings['village_name'] : 'Lingkungan Selatan' }}"
                                 required
                                 class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('applicant_address') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
                             >
                             @error('applicant_address')
-                                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                                <p id="err-applicant_address" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
@@ -194,14 +194,14 @@
                         </label>
                         <textarea
                             id="information_requested"
-                            name="information_requested"
+                            name="information_requested" @error('information_requested') aria-invalid="true" aria-describedby="err-information_requested" @enderror
                             rows="3"
                             placeholder="Salinan dokumen rencana kerja dan anggaran kelurahan tahun 2026"
                             required
                             class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('information_requested') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
                         >{{ old('information_requested') }}</textarea>
                         @error('information_requested')
-                            <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                            <p id="err-information_requested" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                         @enderror
                     </div>
 
@@ -211,14 +211,14 @@
                         </label>
                         <textarea
                             id="purpose"
-                            name="purpose"
+                            name="purpose" @error('purpose') aria-invalid="true" aria-describedby="err-purpose" @enderror
                             rows="2"
                             placeholder="Bahan kajian dan pengawasan program kelurahan"
                             required
                             class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('purpose') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition text-base sm:text-sm"
                         >{{ old('purpose') }}</textarea>
                         @error('purpose')
-                            <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                            <p id="err-purpose" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                         @enderror
                     </div>
 
@@ -230,7 +230,7 @@
                             <div class="relative">
                                 <select
                                     id="delivery_format"
-                                    name="delivery_format"
+                                    name="delivery_format" @error('delivery_format') aria-invalid="true" aria-describedby="err-delivery_format" @enderror
                                     required
                                     class="w-full pl-4 pr-10 py-3.5 appearance-none rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('delivery_format') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 transition text-base sm:text-sm"
                                 >
@@ -238,10 +238,10 @@
                                         <option value="{{ $format }}" @selected(old('delivery_format', 'Digital') === $format)>{{ $format }}</option>
                                     @endforeach
                                 </select>
-                                <i class="fa-solid fa-chevron-down text-xs text-slate-500 dark:text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"></i>
+                                <i class="fa-solid fa-chevron-down text-xs text-slate-500 dark:text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
                             </div>
                             @error('delivery_format')
-                                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                                <p id="err-delivery_format" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -252,7 +252,7 @@
                             <div class="relative">
                                 <select
                                     id="delivery_method"
-                                    name="delivery_method"
+                                    name="delivery_method" @error('delivery_method') aria-invalid="true" aria-describedby="err-delivery_method" @enderror
                                     x-model="deliveryMethod"
                                     required
                                     class="w-full pl-4 pr-10 py-3.5 appearance-none rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('delivery_method') border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 transition text-base sm:text-sm"
@@ -261,10 +261,10 @@
                                         <option value="{{ $method }}" @selected(old('delivery_method', 'Email') === $method)>{{ $method }}</option>
                                     @endforeach
                                 </select>
-                                <i class="fa-solid fa-chevron-down text-xs text-slate-500 dark:text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"></i>
+                                <i class="fa-solid fa-chevron-down text-xs text-slate-500 dark:text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
                             </div>
                             @error('delivery_method')
-                                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                                <p id="err-delivery_method" role="alert" class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
@@ -280,11 +280,11 @@
                             class="w-full sm:w-auto min-h-11 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-bold transition inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 cursor-pointer"
                         >
                             <span x-show="!submitting" class="inline-flex items-center gap-2">
-                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                                <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
                                 <span>Kirim Permohonan</span>
                             </span>
                             <span x-show="submitting" x-cloak class="inline-flex items-center gap-2">
-                                <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+                                <i class="fa-solid fa-spinner fa-spin text-xs" aria-hidden="true"></i>
                                 <span>Mengirim...</span>
                             </span>
                         </button>
@@ -308,14 +308,14 @@
                         :disabled="loading"
                         class="min-h-11 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-bold transition inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 cursor-pointer shrink-0"
                     >
-                        <i class="fa-solid" :class="loading ? 'fa-spinner fa-spin' : 'fa-magnifying-glass'"></i>
+                        <i class="fa-solid" :class="loading ? 'fa-spinner fa-spin' : 'fa-magnifying-glass'" aria-hidden="true"></i>
                         <span>Cek Status</span>
                     </button>
                 </form>
 
                 <template x-if="searched && !loading && !result">
                     <div class="rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-5 text-sm text-rose-700 dark:text-rose-300 font-medium">
-                        Nomor tiket permohonan tidak ditemukan. Periksa kembali format tiket Anda.
+                        Nomor tiket tidak ditemukan. Pastikan formatnya seperti PPID-20261214-XXXXXX.
                     </div>
                 </template>
 
@@ -368,7 +368,7 @@
                                     :href="result.download_url"
                                     class="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                                 >
-                                    <i class="fa-solid fa-download text-xs"></i>
+                                    <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
                                     <span>Unduh Jawaban Informasi</span>
                                 </a>
                             </div>
@@ -395,9 +395,9 @@
                             Diumumkan berkala minimal enam bulan sekali, mencakup profil kelurahan, anggaran, dan laporan kegiatan.
                         </p>
                     </div>
-                    <a href="{{ route('documents.index', ['classification' => 'berkala']) }}" class="inline-flex items-center gap-2 min-h-10 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
+                    <a href="{{ route('documents.index', ['classification' => 'berkala']) }}" class="inline-flex items-center gap-2 min-h-11 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
                         <span>Lihat Informasi Berkala</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                     </a>
                 </div>
 
@@ -413,9 +413,9 @@
                             Informasi mendesak terkait keselamatan publik dan ketertiban umum, seperti peringatan bencana dan gangguan layanan.
                         </p>
                     </div>
-                    <a href="{{ route('documents.index', ['classification' => 'serta_merta']) }}" class="inline-flex items-center gap-2 min-h-10 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
+                    <a href="{{ route('documents.index', ['classification' => 'serta_merta']) }}" class="inline-flex items-center gap-2 min-h-11 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
                         <span>Lihat Informasi Serta-Merta</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                     </a>
                 </div>
 
@@ -431,9 +431,9 @@
                             Tersedia setiap saat bagi pemohon, mencakup regulasi kelurahan, keputusan lurah, statistik, dan rencana kerja.
                         </p>
                     </div>
-                    <a href="{{ route('documents.index', ['classification' => 'setiap_saat']) }}" class="inline-flex items-center gap-2 min-h-10 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
+                    <a href="{{ route('documents.index', ['classification' => 'setiap_saat']) }}" class="inline-flex items-center gap-2 min-h-11 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
                         <span>Lihat Informasi Setiap Saat</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                     </a>
                 </div>
 
@@ -449,9 +449,9 @@
                             Dikecualikan berdasarkan uji konsekuensi, mencakup NIK, nomor Kartu Keluarga, rekam medis, dan dokumen rahasia.
                         </p>
                     </div>
-                    <a href="{{ route('privacy-policy') }}" class="inline-flex items-center gap-2 min-h-10 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
+                    <a href="{{ route('privacy-policy') }}" class="inline-flex items-center gap-2 min-h-11 text-sm font-bold text-primary-700 dark:text-primary-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-md">
                         <span>Baca Kebijakan Privasi</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
@@ -476,7 +476,8 @@
                    rel="noopener noreferrer"
                    class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
                     <span>Portal PPID Sinjai</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+                    <span class="sr-only"> (buka di tab baru)</span>
                 </a>
                 <a href="{{ url('/pengaduan') }}"
                    class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
