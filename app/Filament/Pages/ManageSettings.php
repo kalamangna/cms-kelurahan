@@ -182,18 +182,30 @@ class ManageSettings extends Page implements HasForms
                                 TextInput::make('social_facebook')
                                     ->label('Tautan Facebook')
                                     ->placeholder('https://facebook.com/namakelurahan')
+                                    ->url()
+                                    ->rule('url:http,https')
+                                    ->maxLength(255)
                                     ->extraInputAttributes(['inputmode' => 'url']),
                                 TextInput::make('social_instagram')
                                     ->label('Tautan Instagram')
                                     ->placeholder('https://instagram.com/namakelurahan')
+                                    ->url()
+                                    ->rule('url:http,https')
+                                    ->maxLength(255)
                                     ->extraInputAttributes(['inputmode' => 'url']),
                                 TextInput::make('social_youtube')
                                     ->label('Tautan YouTube')
                                     ->placeholder('https://youtube.com/@namakelurahan')
+                                    ->url()
+                                    ->rule('url:http,https')
+                                    ->maxLength(255)
                                     ->extraInputAttributes(['inputmode' => 'url']),
                                 TextInput::make('social_tiktok')
                                     ->label('Tautan TikTok')
                                     ->placeholder('https://tiktok.com/@namakelurahan')
+                                    ->url()
+                                    ->rule('url:http,https')
+                                    ->maxLength(255)
                                     ->extraInputAttributes(['inputmode' => 'url']),
                             ]),
                         Tabs\Tab::make('Tema')

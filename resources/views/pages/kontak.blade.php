@@ -166,12 +166,7 @@
 
                 {{-- Social Media --}}
                 @php
-                    $activeSocials = array_values(array_filter([
-                        !empty($site_settings['social_facebook']) ? ['label' => 'Facebook', 'url' => $site_settings['social_facebook'], 'icon' => 'fa-facebook-f', 'classes' => 'bg-[#1877F2] hover:bg-[#0c59c2] border-[#1877F2]'] : null,
-                        !empty($site_settings['social_instagram']) ? ['label' => 'Instagram', 'url' => $site_settings['social_instagram'], 'icon' => 'fa-instagram', 'classes' => 'bg-[#E1306C] hover:bg-[#ba2255] border-[#E1306C]'] : null,
-                        !empty($site_settings['social_youtube']) ? ['label' => 'YouTube', 'url' => $site_settings['social_youtube'], 'icon' => 'fa-youtube', 'classes' => 'bg-[#FF0000] hover:bg-[#cc0000] border-[#FF0000]'] : null,
-                        !empty($site_settings['social_tiktok']) ? ['label' => 'TikTok', 'url' => $site_settings['social_tiktok'], 'icon' => 'fa-tiktok', 'classes' => 'bg-black hover:bg-slate-800 border-white/15'] : null,
-                    ]));
+                    $activeSocials = \App\Helpers\SocialLinkHelper::active($site_settings ?? []);
                 @endphp
                 @if($activeSocials !== [])
                 <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-slate-900/40">

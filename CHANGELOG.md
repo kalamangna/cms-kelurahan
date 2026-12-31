@@ -2,6 +2,15 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.9] - 2027-01-01
+
+### Ditambahkan
+- **Helper Media Sosial (`SocialLinkHelper`)**: Pusatkan daftar platform media sosial (`Facebook`, `Instagram`, `YouTube`, `TikTok`), validasi URL `http`/`https`, ikon, dan kelas warna brand untuk footer, halaman `/kontak`, serta JSON-LD `sameAs`.
+
+### Diubah
+- **Footer & Halaman Kontak (`layouts/app`, `kontak`)**: Sembunyikan ikon media sosial yang belum diatur pada footer, tampilkan kanal aktif lewat `@foreach` dengan `flex-wrap`, fokus keyboard `focus-visible:ring-2`, `aria-label` menyebut nama kelurahan dan `(buka di tab baru)`, warna ikon `text-slate-200` dengan hover warna brand resmi, serta hapus `mb-6` pada `<address>` saat tidak ada kanal aktif.
+- **Validasi Tautan Media Sosial (`ManageSettings`)**: Tambah validasi `->url()->rule('url:http,https')->maxLength(255)` pada input Facebook, Instagram, YouTube, dan TikTok.
+
 ## [1.11.8] - 2027-01-01
 
 ### Diubah
