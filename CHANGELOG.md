@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.9.1] - 2026-12-31
+
+### Diperbaiki
+- **Kedip Border & Shadow Saat Ganti Tema (`layouts/app.blade.php`)**: Menambahkan class sementara `html.theme-switching` (`transition: none !important`) selama pergantian tema di `toggleTheme()` dengan *reflow* dan pelepasan setelah 2 `requestAnimationFrame` agar warna latar, border, dan shadow berubah serentak tanpa animasi tertinggal.
+
 ## [1.9.0] - 2026-12-31
 
 ### Ditambahkan

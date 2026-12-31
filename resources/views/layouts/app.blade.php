@@ -380,6 +380,14 @@
             display: inline-block !important;
         }
 
+        /* Nonaktifkan transisi sementara saat ganti tema agar border dan shadow tidak berkedip */
+        html.theme-switching,
+        html.theme-switching *,
+        html.theme-switching *::before,
+        html.theme-switching *::after {
+            transition: none !important;
+        }
+
         html {
             scroll-behavior: smooth;
         }
@@ -458,9 +466,13 @@
             scrolled: false,
             dark: document.documentElement.classList.contains('dark'),
             toggleTheme() {
+                const root = document.documentElement;
                 this.dark = !this.dark;
+                root.classList.add('theme-switching');
                 try { localStorage.setItem('theme', this.dark ? 'dark' : 'light'); } catch (e) {}
-                document.documentElement.classList.toggle('dark', this.dark);
+                root.classList.toggle('dark', this.dark);
+                void root.offsetHeight;
+                requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
             },
             activeGroup: '{{ request()->is('profil*') || request()->is('aparatur*') || request()->is('lembaga*') || request()->is('potensi*') ? 'profil' : (request()->is('berita*') || request()->is('pengumuman*') || request()->is('agenda*') || request()->is('galeri*') || request()->is('dokumen*') || request()->is('ppid*') ? 'info' : (request()->is('statistik*') || request()->is('dataset*') || request()->is('publikasi*') ? 'transparansi' : (request()->is('layanan*') || request()->is('pengaduan*') || request()->is('survei*') || request()->is('buku-tamu*') || request()->is('kontak*') || request()->is('faq*') ? 'layanan' : ''))) }}'
         }"
