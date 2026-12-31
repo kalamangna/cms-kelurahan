@@ -370,6 +370,16 @@
             display: none !important;
         }
 
+        /* Tampilkan ikon tema via CSS agar tidak berkedip menunggu Alpine siap */
+        .theme-icon-dark,
+        html.dark .theme-icon-light {
+            display: none !important;
+        }
+
+        html.dark .theme-icon-dark {
+            display: inline-block !important;
+        }
+
         html {
             scroll-behavior: smooth;
         }
@@ -446,6 +456,12 @@
         x-data="{
             mobileMenuOpen: false,
             scrolled: false,
+            dark: document.documentElement.classList.contains('dark'),
+            toggleTheme() {
+                this.dark = !this.dark;
+                try { localStorage.setItem('theme', this.dark ? 'dark' : 'light'); } catch (e) {}
+                document.documentElement.classList.toggle('dark', this.dark);
+            },
             activeGroup: '{{ request()->is('profil*') || request()->is('aparatur*') || request()->is('lembaga*') || request()->is('potensi*') ? 'profil' : (request()->is('berita*') || request()->is('pengumuman*') || request()->is('agenda*') || request()->is('galeri*') || request()->is('dokumen*') || request()->is('ppid*') ? 'info' : (request()->is('statistik*') || request()->is('dataset*') || request()->is('publikasi*') ? 'transparansi' : (request()->is('layanan*') || request()->is('pengaduan*') || request()->is('survei*') || request()->is('buku-tamu*') || request()->is('kontak*') || request()->is('faq*') ? 'layanan' : ''))) }}'
         }"
         x-effect="document.body.classList.toggle('overflow-hidden', mobileMenuOpen)"
@@ -575,12 +591,11 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
 
                     <!-- Theme Toggle (Desktop) -->
                     <button type="button"
-                        x-data="{ dark: document.documentElement.classList.contains('dark') }"
-                        @click="dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', dark)"
+                        @click="toggleTheme()"
                         :aria-label="dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'" :title="dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
                         class="h-11 w-11 inline-flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 active:scale-95 transition-all duration-200">
-                        <i class="fa-solid fa-sun text-lg" x-show="!dark" aria-hidden="true"></i>
-                        <i class="fa-solid fa-moon text-lg" x-show="dark" x-cloak aria-hidden="true"></i>
+                        <i class="fa-solid fa-sun text-lg theme-icon-light" aria-hidden="true"></i>
+                        <i class="fa-solid fa-moon text-lg theme-icon-dark" aria-hidden="true"></i>
                     </button>
                 </div>
 
@@ -595,12 +610,11 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
                     </a>
                     <!-- Theme Toggle (Mobile) -->
                     <button type="button"
-                        x-data="{ dark: document.documentElement.classList.contains('dark') }"
-                        @click="dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', dark)"
+                        @click="toggleTheme()"
                         :aria-label="dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'" :title="dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
                         class="h-11 w-11 inline-flex items-center justify-center rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-400 active:scale-95 transition-all duration-200">
-                        <i class="fa-solid fa-sun text-lg" x-show="!dark" aria-hidden="true"></i>
-                        <i class="fa-solid fa-moon text-lg" x-show="dark" x-cloak aria-hidden="true"></i>
+                        <i class="fa-solid fa-sun text-lg theme-icon-light" aria-hidden="true"></i>
+                        <i class="fa-solid fa-moon text-lg theme-icon-dark" aria-hidden="true"></i>
                     </button>
                     <button type="button"
                         @click="mobileMenuOpen = !mobileMenuOpen"
