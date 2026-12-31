@@ -139,16 +139,23 @@
             background-color: #f8fafc;
             page-break-inside: avoid;
         }
+        .specimen-card.is-mock {
+            border-color: #b45309;
+            background-color: #fffbeb;
+        }
         .specimen-qr-cell {
-            width: 76px;
+            width: 80px;
             padding: 8px;
             vertical-align: middle;
             text-align: center;
             border-right: 1px solid #cbd5e1;
         }
+        .specimen-card.is-mock .specimen-qr-cell {
+            border-right-color: #fcd34d;
+        }
         .specimen-qr-cell img {
-            width: 68px;
-            height: 68px;
+            width: 72px;
+            height: 72px;
             display: block;
             margin: 0 auto;
         }
@@ -162,6 +169,10 @@
             font-size: 8pt;
             color: #475569;
             margin-bottom: 3px;
+        }
+        .specimen-card.is-mock .specimen-label {
+            color: #92400e;
+            font-weight: bold;
         }
         .specimen-position {
             font-size: 9pt;
@@ -187,13 +198,7 @@
             margin-top: 2px;
         }
         .draft-signature-space {
-            height: 60px;
-            padding-top: 20px;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 8.5pt;
-            line-height: 1.35;
-            color: #475569;
-            font-style: italic;
+            height: 58px;
         }
         .footer-note {
             position: fixed;
@@ -206,7 +211,17 @@
             font-size: 7.5pt;
             color: #475569;
             line-height: 1.35;
-            text-align: center;
+        }
+        .footer-note-mock {
+            color: #92400e;
+            font-weight: bold;
+        }
+        .footer-note-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .footer-note-table td:first-child {
+            padding-right: 96px;
         }
     </style>
 </head>
@@ -266,7 +281,7 @@
                 <td class="signature-box">
                     <div class="signature-date">{{ $resolvedVillage ?: 'Kelurahan' }}, {{ $letterDateFormatted }}</div>
                     @if($showTteVisual ?? false)
-                        <table class="specimen-card">
+                        <table class="specimen-card{{ ($isMockTte ?? false) ? ' is-mock' : '' }}">
                             <tr>
                                 @if(!empty($qrCodeDataUri))
                                     <td class="specimen-qr-cell">
@@ -280,7 +295,7 @@
                                     </td>
                                 @endif
                                 <td class="specimen-info-cell">
-                                    <div class="specimen-label">Ditandatangani secara elektronik oleh:</div>
+                                    <div class="specimen-label">{{ ($isMockTte ?? false) ? 'Simulasi TTE (uji coba):' : 'Ditandatangani secara elektronik oleh:' }}</div>
                                     @if(!empty($signerMandate))
                                         <div class="specimen-mandate">{{ $signerMandate }}</div>
                                     @endif
@@ -300,11 +315,7 @@
                             <div><strong>{{ $signerMandate }}</strong></div>
                         @endif
                         <div><strong>{{ $signerPosition }}</strong></div>
-                        <div class="draft-signature-space">
-                            @if($isGlobalTteEnabled ?? false)
-                                Draf belum bertanda tangan elektronik
-                            @endif
-                        </div>
+                        <div class="draft-signature-space"></div>
                         <div><strong><u>{{ $signerName }}</u></strong></div>
                         @if(!empty($signerRank))
                             <div style="font-size: 10.5pt;">{{ $signerRank }}</div>
@@ -318,10 +329,19 @@
         </table>
     </div>
 
-    @if($showTteVisual ?? false)
-        <div class="footer-note">
-            <div>{{ $footerText }}</div>
-        </div>
-    @endif
+    <div class="footer-note">
+        <table class="footer-note-table">
+            <tr>
+                <td>
+                    @if($showTteVisual ?? false)
+                        {{ $letterTitle }} &bull; Nomor: {{ $letterNumber }}<br>
+                        <span class="{{ ($isMockTte ?? false) ? 'footer-note-mock' : '' }}">{{ $footerText }}</span>
+                    @else
+                        {{ $letterTitle }} &bull; Nomor: {{ $letterNumber }}
+                    @endif
+                </td>
+            </tr>
+        </table>
+    </div>
 </body>
 </html>

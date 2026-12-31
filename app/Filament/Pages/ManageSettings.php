@@ -213,7 +213,7 @@ class ManageSettings extends Page implements HasForms
                                 Placeholder::make('bsre_mock_warning')
                                     ->hiddenLabel()
                                     ->visible(fn (): bool => (bool) config('bsre.mock'))
-                                    ->content(new HtmlString('<div style="padding: 10px 14px; border-radius: 8px; background-color: color-mix(in srgb, var(--warning-500) 14%, transparent); border: 1px solid color-mix(in srgb, var(--warning-500) 40%, transparent); color: light-dark(var(--warning-800), var(--warning-300)); font-size: 13px; font-weight: 500; line-height: 1.5;">Mode simulasi BSrE sedang aktif. Surat yang diterbitkan belum menggunakan sertifikat elektronik resmi. Hubungi administrator server untuk menonaktifkannya.</div>'))
+                                    ->content(new HtmlString('<div style="padding: 10px 14px; border-radius: 8px; background-color: color-mix(in srgb, var(--warning-500) 14%, transparent); border: 1px solid color-mix(in srgb, var(--warning-500) 40%, transparent); color: light-dark(var(--warning-800), var(--warning-300)); font-size: 13px; font-weight: 500; line-height: 1.5;">Mode simulasi BSrE aktif. Surat terbit tanpa sertifikat resmi.</div>'))
                                     ->columnSpanFull(),
                                 TextInput::make('tte_village_code')
                                     ->label('Kode Kelurahan pada Nomor Surat')

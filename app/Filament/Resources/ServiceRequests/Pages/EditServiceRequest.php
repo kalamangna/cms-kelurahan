@@ -6,13 +6,11 @@ use App\Exceptions\BsreException;
 use App\Filament\Resources\ServiceRequests\ServiceRequestResource;
 use App\Models\Citizen;
 use App\Models\Service;
-use App\Models\ServiceRequest;
 use App\Models\Setting;
 use App\Services\LetterDocumentService;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Forms\Components\Placeholder;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
@@ -65,7 +63,7 @@ class EditServiceRequest extends EditRecord
                     try {
                         $letterService->generateDraftPdf($this->record->fresh(), auth()->user());
                         $this->reloadRecord();
-                        $this->refreshFormData(['letter_number', 'letter_date', 'letter_payload', 'tte_status']);
+                        $this->refreshFormData(['letter_number', 'letter_date', 'letter_payload', 'status', 'tte_status']);
 
                         Notification::make()
                             ->success()
@@ -90,9 +88,13 @@ class EditServiceRequest extends EditRecord
                 ->modalSubmitActionLabel('Tandatangani')
                 ->form([
                     Placeholder::make('bsre_mock_notice')
-                        ->label('Mode Simulasi Aktif')
-                        ->content('Mode simulasi BSrE sedang aktif. PDF yang dihasilkan tidak memiliki tanda tangan digital kriptografis BSrE nyata.')
+                        ->label('Mode Simulasi')
+                        ->content('Aktif. Tanpa sertifikat resmi BSrE.')
                         ->visible(fn (): bool => (bool) config('bsre.mock')),
+                    Placeholder::make('manual_completed_notice')
+                        ->label('Perhatian Status')
+                        ->content('Permohonan ini sudah berstatus Selesai manual. Melanjutkan TTE akan menerbitkan surat elektronik resmi.')
+                        ->visible(fn (): bool => ($this->data['status'] ?? $this->record->status) === 'Selesai' && ! $this->record->isTteSigned()),
                     Placeholder::make('signer_info')
                         ->label('Pejabat Penanda Tangan')
                         ->content(function (LetterDocumentService $letterService): string {
@@ -148,53 +150,76 @@ class EditServiceRequest extends EditRecord
                             'tte_status',
                         ]);
 
+                        $previewUrl = route('admin.service-request-letters.preview', [
+                            'serviceRequest' => $this->record,
+                            'type' => 'signed',
+                        ]);
+
                         Notification::make()
                             ->success()
                             ->title('Surat berhasil ditandatangani melalui BSrE')
+                            ->actions([
+                                Action::make('openSignedPreview')
+                                    ->label('Lihat Surat')
+                                    ->url($previewUrl, shouldOpenInNewTab: true)
+                                    ->button(),
+                            ])
                             ->send();
+
+                        $this->js('window.open('.json_encode($previewUrl).', "_blank", "noopener,noreferrer")');
                     } catch (BsreException $e) {
-                        Notification::make()
+                        $this->reloadRecord();
+                        $this->refreshFormData([
+                            'letter_number',
+                            'letter_date',
+                            'letter_payload',
+                            'status',
+                            'tte_status',
+                        ]);
+
+                        $notification = Notification::make()
                             ->danger()
-                            ->title('Penandatanganan BSrE gagal')
-                            ->body($e->getMessage())
-                            ->send();
+                            ->title($e->isServerUnavailable ? 'Server BSrE sedang gangguan' : 'Penandatanganan BSrE gagal')
+                            ->body($e->getMessage());
+
+                        if ($e->isServerUnavailable && filled($this->record->draft_pdf_path)) {
+                            $notification
+                                ->persistent()
+                                ->actions([
+                                    Action::make('openDraftManual')
+                                        ->label('Buka Draf PDF')
+                                        ->url(route('admin.service-request-letters.preview', [
+                                            'serviceRequest' => $this->record,
+                                            'type' => 'draft',
+                                        ]), shouldOpenInNewTab: true)
+                                        ->button(),
+                                ]);
+                        }
+
+                        $notification->send();
                     } catch (Throwable $e) {
+                        report($e);
+
                         Notification::make()
                             ->danger()
                             ->title('Terjadi kendala saat memproses TTE')
-                            ->body($e->getMessage())
+                            ->body('Sistem tidak dapat menyelesaikan proses TTE. Coba lagi atau hubungi pengelola.')
                             ->send();
                     }
-                }),
-
-            Action::make('revokeTte')
-                ->label('Cabut TTE')
-                ->icon('heroicon-o-no-symbol')
-                ->color('danger')
-                ->visible(fn (): bool => $this->record->tte_status === ServiceRequest::TTE_SIGNED)
-                ->modalHeading('Cabut Keabsahan Surat TTE')
-                ->modalDescription('Cabut surat ini? QR Code menampilkan status dicabut dan warga tidak bisa mengunduh berkas.')
-                ->modalSubmitActionLabel('Cabut TTE')
-                ->form([
-                    Textarea::make('reason')
-                        ->label('Alasan Pencabutan')
-                        ->required()
-                        ->rows(3),
-                ])
-                ->action(function (array $data, LetterDocumentService $letterService): void {
-                    $letterService->revoke($this->record, (string) $data['reason'], auth()->user());
-                    $this->reloadRecord();
-                    $this->refreshFormData(['tte_status']);
-
-                    Notification::make()
-                        ->warning()
-                        ->title('Keabsahan surat TTE berhasil dicabut')
-                        ->send();
                 }),
 
             DeleteAction::make()
                 ->visible(fn (): bool => ! $this->record->isTteSigned()),
         ];
+    }
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        if ($this->record->isTteSigned()) {
+            $data['status'] = $this->record->status;
+        }
+
+        return $data;
     }
 
     protected function afterSave(): void

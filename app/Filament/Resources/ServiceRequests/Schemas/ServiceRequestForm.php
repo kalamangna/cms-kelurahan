@@ -197,12 +197,7 @@ class ServiceRequestForm
                                         Select::make('status')
                                             ->label('Status')
                                             ->placeholder('Pilih status')
-                                            ->options([
-                                                'Menunggu' => 'Menunggu',
-                                                'Diproses' => 'Diproses',
-                                                'Selesai' => 'Selesai',
-                                                'Ditolak' => 'Ditolak',
-                                            ])
+                                            ->options(ServiceRequest::STATUS_LABELS)
                                             ->default('Menunggu')
                                             ->live()
                                             ->required()
@@ -224,6 +219,10 @@ class ServiceRequestForm
                                     ->label('Catatan Petugas')
                                     ->rows(2)
                                     ->maxLength(1000)
+                                    ->required(fn (Get $get): bool => $get('status') === 'Ditolak')
+                                    ->validationMessages([
+                                        'required' => 'Alasan penolakan wajib diisi pada catatan petugas.',
+                                    ])
                                     ->live(onBlur: true)
                                     ->helperText('Ditampilkan kepada warga pada halaman pelacakan tiket.')
                                     ->columnSpanFull(),
@@ -254,18 +253,8 @@ class ServiceRequestForm
 
                         Tabs\Tab::make('Surat TTE')
                             ->icon('heroicon-o-document-check')
-                            ->badge(fn ($record): ?string => match ($record?->tte_status) {
-                                ServiceRequest::TTE_DRAFT => 'Draf',
-                                ServiceRequest::TTE_SIGNED => 'Sudah TTE',
-                                ServiceRequest::TTE_REVOKED => 'Dicabut',
-                                default => null,
-                            })
-                            ->badgeColor(fn ($record): string => match ($record?->tte_status) {
-                                ServiceRequest::TTE_DRAFT => 'warning',
-                                ServiceRequest::TTE_SIGNED => 'success',
-                                ServiceRequest::TTE_REVOKED => 'danger',
-                                default => 'gray',
-                            })
+                            ->badge(fn ($record): ?string => $record?->tte_status && $record->tte_status !== ServiceRequest::TTE_NONE ? ServiceRequest::tteStatusLabel($record->tte_status) : null)
+                            ->badgeColor(fn ($record): string => ServiceRequest::tteStatusColor($record?->tte_status))
                             ->visible(fn ($record): bool => $record !== null)
                             ->schema([
                                 View::make('filament.service-requests.tte-status')

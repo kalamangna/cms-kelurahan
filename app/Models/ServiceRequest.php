@@ -22,6 +22,47 @@ class ServiceRequest extends Model
 
     public const TTE_REVOKED = 'revoked';
 
+    public const STATUS_LABELS = [
+        'Menunggu' => 'Menunggu',
+        'Diproses' => 'Diproses',
+        'Selesai' => 'Selesai',
+        'Ditolak' => 'Ditolak',
+    ];
+
+    public const TTE_STATUS_LABELS = [
+        self::TTE_NONE => 'Belum Ada',
+        self::TTE_DRAFT => 'Draf',
+        self::TTE_SIGNED => 'Sudah TTE',
+        self::TTE_REVOKED => 'Dicabut',
+    ];
+
+    public static function statusColor(?string $status): string
+    {
+        return match ($status) {
+            'Diproses' => 'warning',
+            'Selesai' => 'success',
+            'Ditolak' => 'danger',
+            default => 'gray',
+        };
+    }
+
+    public static function tteStatusLabel(?string $status, string $noneLabel = 'Belum Ada'): string
+    {
+        return $status === null || $status === self::TTE_NONE
+            ? $noneLabel
+            : (self::TTE_STATUS_LABELS[$status] ?? $noneLabel);
+    }
+
+    public static function tteStatusColor(?string $status): string
+    {
+        return match ($status) {
+            self::TTE_DRAFT => 'warning',
+            self::TTE_SIGNED => 'success',
+            self::TTE_REVOKED => 'danger',
+            default => 'gray',
+        };
+    }
+
     protected $fillable = [
         'kelurahan_id', 'ticket_number',
         'nik',
@@ -149,7 +190,7 @@ class ServiceRequest extends Model
             $trackUrl = route('service-requests.track', ['ticket_number' => $this->ticket_number]);
             $message = "Halo {$this->name}, surat {$serviceName} Anda dengan Nomor Tiket {$this->ticket_number} telah selesai ditandatangani secara elektronik. Unduh surat PDF melalui tautan berikut dengan verifikasi NIK: {$trackUrl}";
             $color = '#25d366';
-        } elseif ($this->tte_status === self::TTE_REVOKED) {
+        } elseif ($this->tte_status === self::TTE_REVOKED && ! in_array($status, ['Diproses', 'Ditolak'], true)) {
             $message = "Halo {$this->name}, surat {$serviceName} Anda dengan Nomor Tiket {$this->ticket_number} telah DICABUT keabsahannya oleh Pemerintah Desa.";
             if (filled($this->revocation_reason)) {
                 $message .= ' Alasan: '.trim((string) $this->revocation_reason).'.';

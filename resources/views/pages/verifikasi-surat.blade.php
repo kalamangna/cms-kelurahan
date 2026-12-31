@@ -43,7 +43,7 @@
                     </p>
                 @elseif($isRecap && $recapDocument->is_mock)
                     <p role="status" class="mt-3 rounded-lg border border-amber-300/70 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">
-                        Mode simulasi BSrE. Dokumen uji coba ini tanpa sertifikat resmi.
+                        Simulasi BSrE. Tanpa sertifikat resmi.
                     </p>
                 @endif
             </div>

@@ -2,6 +2,24 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.10.4] - 2026-12-31
+
+### Ditambahkan
+- **Penanganan Gangguan Server BSrE (`BsreException`, `BsreService`, `EditServiceRequest`, `ServiceRecapAction`)**: Memisahkan kegagalan koneksi, batas waktu (`connectTimeout` maks. 10 detik), respons HTTP `>= 500`, dan respons non-PDF melalui penanda `isServerUnavailable`. Menampilkan notifikasi persisten berisi tombol `Buka Draf PDF` atau `Buka PDF Manual` agar petugas tetap dapat mencetak manual untuk tanda tangan basah, serta menyembunyikan teks HTML gateway mentah dan pesan `Throwable` internal.
+- **Pratinjau Otomatis Setelah TTE (`EditServiceRequest`)**: Membuka berkas `signed` di tab baru otomatis setelah penandatanganan surat berhasil dan menambahkan tombol `Lihat Surat` pada notifikasi sukses sebagai cadangan bila browser memblokir popup.
+
+### Diubah
+- **Penyeragaman Kop, Kartu Tanda Tangan, & Footer PDF (`service-letter`, `service-recap`, `statistics/index`)**: Menyelaraskan dimensi kartu spesimen (`80px` QR cell, `72×72px` gambar QR), atribut pejabat (`Plt.`, pangkat, NIP), gaya amber mode simulasi, margin bawah aman `1.0cm`, serta format ekspor `jsPDF` A4 Landscape tabel statistik agar mengikuti kop surat resmi kelurahan.
+- **Pembersihan Penanda Draf & Duplikasi Tanggal PDF**: Menghapus teks `Belum TTE` pada footer, menghapus teks `Draf belum bertanda tangan elektronik` agar ruang `58px` siap cetak tanda tangan basah, menghapus tanggal ganda di bawah nama penanda tangan, dan menghapus CSS mati pada `.draft-signature-space`.
+- **Peringkasan Copy Mode Simulasi BSrE**: Menyingkat peringatan simulasi di footer PDF (`SIMULASI TTE: Tanpa sertifikat resmi BSrE/BSSN.`), label kartu (`Simulasi TTE (uji coba):`), modal TTE/Rekap, tab `Surat TTE`, Pengaturan, dan halaman verifikasi rekap.
+- **Penghapusan Aksi `Cabut TTE` di UI (`EditServiceRequest`, `ServiceRequestsTable`, `LetterDocumentService`)**: Menghapus tombol `Cabut TTE` dari halaman edit permohonan dan menyesuaikan pesan penghapusan massal serta penandatanganan ganda (data historis `revoked` tetap terbaca).
+- **Pemusatan Helper Status & Guard Permohonan (`ServiceRequest`, `ServiceRequestsTable`, `ServiceRequestForm`, `tte-status`)**: Memusatkan `STATUS_LABELS`, `TTE_STATUS_LABELS`, `statusColor()`, `tteStatusLabel()`, dan `tteStatusColor()`; mewajibkan `admin_response` saat status `Ditolak`; mengunci `status` di server saat `isTteSigned()`; menambahkan peringatan status `Selesai` manual di modal `Tandatangani`.
+
+### Diperbaiki
+- **Nomor Halaman `Halaman 1 dari 0` & Alignment Footer (`LetterDocumentService::stampPageNumbers()`)**: Mengganti CSS `counter(pages)` pada `position: fixed` dengan `canvas->page_script()` dan menyelaraskan baseline vertikal nomor halaman (`- 9.75pt`) agar sejajar tepat dengan baris bawah footer pada surat maupun rekap.
+- **Tepi Kartu Ringkasan Rekap (`service-recap.blade.php`)**: Mengganti `border-spacing: 6px 0` dengan `border-collapse: collapse` dan `.summary-card-cell` agar tepi luar kartu `TOTAL` dan `SUDAH TTE` sejajar dengan tabel data.
+- **Transisi Status & Audit Nomor Surat (`LetterDocumentService`, `ServiceRequest`)**: Memajukan `status` `Menunggu` ke `Diproses` saat membuat draf, memakai `$freshRequest` pada `signWithBsre()` agar `AuditLog` mencatat nomor surat terbaru, dan mencegah pesan WA `DICABUT` menimpa status `Diproses`/`Ditolak` pada data historis `revoked`.
+
 ## [1.10.3] - 2026-12-31
 
 ### Diubah

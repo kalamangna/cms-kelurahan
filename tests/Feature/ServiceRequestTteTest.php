@@ -858,7 +858,7 @@ class ServiceRequestTteTest extends TestCase
         $letterService = app(LetterDocumentService::class);
 
         $tteDraftHtml = $letterService->renderHtml($serviceRequest, false);
-        $this->assertStringContainsString('Draf belum bertanda tangan elektronik', $tteDraftHtml);
+        $this->assertStringNotContainsString('Draf belum bertanda tangan elektronik', $tteDraftHtml);
     }
 
     public function test_track_endpoint_returns_rejected_status_and_admin_response(): void

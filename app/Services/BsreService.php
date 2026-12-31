@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Exceptions\BsreException;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -62,6 +63,7 @@ class BsreService
 
         try {
             $response = Http::withBasicAuth($username, $password)
+                ->connectTimeout(min(10, $timeout))
                 ->timeout($timeout)
                 ->withOptions(['verify' => $verifySsl])
                 ->attach('file', $pdfBinary, basename($absolutePdfPath), ['Content-Type' => 'application/pdf'])
@@ -70,25 +72,41 @@ class BsreService
                     'passphrase' => $passphrase,
                     'tampilan' => 'invisible',
                 ]);
+        } catch (ConnectionException $e) {
+            Log::warning('Server BSrE tidak merespons atau timeout.', [
+                'message' => $e->getMessage(),
+            ]);
+
+            throw new BsreException(
+                'Server BSrE tidak merespons atau melebihi batas waktu. Coba lagi nanti atau cetak PDF untuk tanda tangan manual.',
+                previous: $e,
+                isServerUnavailable: true,
+            );
         } catch (Throwable $e) {
             Log::warning('Koneksi ke server BSrE gagal.', [
                 'message' => $e->getMessage(),
             ]);
 
-            throw new BsreException('Gagal terhubung ke server BSrE. Periksa koneksi jaringan.');
+            throw new BsreException(
+                'Gagal terhubung ke server BSrE. Periksa koneksi jaringan atau cetak PDF untuk tanda tangan manual.',
+                previous: $e,
+                isServerUnavailable: true,
+            );
         }
 
         $body = $response->body();
 
         if (! $response->successful() || ! str_starts_with($body, '%PDF')) {
-            $errorDetail = $this->extractSafeErrorMessage($body, $response->status());
+            $status = $response->status();
+            $isUnavailable = $status >= 500 || ($response->successful() && ! str_starts_with($body, '%PDF'));
+            $errorDetail = $this->extractSafeErrorMessage($body, $status, $isUnavailable);
 
             Log::warning('Permintaan tanda tangan BSrE ditolak.', [
-                'status' => $response->status(),
+                'status' => $status,
                 'detail' => $errorDetail,
             ]);
 
-            throw new BsreException($errorDetail);
+            throw new BsreException($errorDetail, isServerUnavailable: $isUnavailable);
         }
 
         return [
@@ -127,16 +145,27 @@ class BsreService
 
         try {
             $response = Http::withBasicAuth($username, $password)
+                ->connectTimeout(10)
                 ->timeout(max(10, (int) config('bsre.timeout', 60)))
                 ->withOptions(['verify' => (bool) config('bsre.verify_ssl', true)])
                 ->get($baseUrl.'/api/user/status/'.$cleanNik);
         } catch (Throwable $e) {
-            throw new BsreException('Gagal memeriksa status sertifikat ke server BSrE.');
+            throw new BsreException(
+                'Server BSrE sedang tidak merespons. Coba periksa status sertifikat beberapa saat lagi.',
+                previous: $e,
+                isServerUnavailable: true,
+            );
         }
 
         $json = $response->json();
         if (! $response->successful() || ! is_array($json)) {
-            throw new BsreException($this->extractSafeErrorMessage($response->body(), $response->status()));
+            $status = $response->status();
+            $isUnavailable = $status >= 500 || ($response->successful() && ! is_array($json));
+
+            throw new BsreException(
+                $this->extractSafeErrorMessage($response->body(), $status, $isUnavailable),
+                isServerUnavailable: $isUnavailable,
+            );
         }
 
         $status = strtoupper((string) ($json['status'] ?? $json['data']['status'] ?? 'UNKNOWN'));
@@ -148,8 +177,14 @@ class BsreService
         ];
     }
 
-    private function extractSafeErrorMessage(string $body, int $status): string
+    private function extractSafeErrorMessage(string $body, int $status, bool $isUnavailable = false): string
     {
+        if ($isUnavailable) {
+            return $status >= 500
+                ? "Server BSrE sedang gangguan (kode {$status}). Coba lagi nanti atau cetak PDF untuk tanda tangan manual."
+                : 'Respons server BSrE tidak valid (kemungkinan sedang pemeliharaan). Coba lagi nanti atau cetak PDF untuk tanda tangan manual.';
+        }
+
         $decoded = json_decode($body, true);
         if (is_array($decoded)) {
             $message = $decoded['error'] ?? $decoded['message'] ?? null;
@@ -158,13 +193,16 @@ class BsreService
             }
         }
 
-        $plainText = trim(strip_tags($body));
-        if ($plainText !== '' && ! str_starts_with($plainText, '<')) {
-            return 'Penandatanganan BSrE gagal: '.mb_substr($plainText, 0, 200);
-        }
-
         if ($status === 401 || $status === 403) {
             return 'Autentikasi server BSrE ditolak. Periksa kredensial aplikasi.';
+        }
+
+        $trimmedBody = ltrim($body);
+        if ($trimmedBody !== '' && ! str_starts_with($trimmedBody, '<')) {
+            $plainText = trim(strip_tags($trimmedBody));
+            if ($plainText !== '') {
+                return 'Penandatanganan BSrE gagal: '.mb_substr($plainText, 0, 200);
+            }
         }
 
         return 'Penandatanganan BSrE gagal diproses dengan kode '.$status.'.';

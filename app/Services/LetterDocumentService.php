@@ -11,6 +11,7 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Support\LetterTemplatePresets;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Barryvdh\DomPDF\PDF as DompdfPdf;
 use chillerlan\QRCode\Common\EccLevel;
 use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
@@ -26,6 +27,8 @@ class LetterDocumentService
     public const BASE_DIRECTORY = 'service-requests';
 
     public const FOOTER_TEXT = 'Dokumen ini ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik BSSN.';
+
+    public const MOCK_FOOTER_TEXT = 'SIMULASI TTE: Tanpa sertifikat resmi BSrE/BSSN.';
 
     public function __construct(
         private readonly LetterNumberService $letterNumberService,
@@ -184,7 +187,8 @@ class LetterDocumentService
             'signerNip' => $signerNip,
             'signerRank' => $signerRank,
             'signerMandate' => $signerMandate,
-            'footerText' => self::FOOTER_TEXT,
+            'footerText' => ($includeTteVisual && (bool) config('bsre.mock')) ? self::MOCK_FOOTER_TEXT : self::FOOTER_TEXT,
+            'isMockTte' => $includeTteVisual && (bool) config('bsre.mock'),
             'websiteUrl' => $this->resolveWebsiteDomain(),
             'logoDataUri' => $logoDataUri,
             'qrCodeDataUri' => $qrCodeDataUri,
@@ -254,7 +258,9 @@ class LetterDocumentService
         }
 
         $html = $this->renderHtml($request, false, null, $previewLetterNumber);
-        $pdfBinary = Pdf::loadHTML($html)->setPaper('a4', 'portrait')->output();
+        $pdf = Pdf::loadHTML($html)->setPaper('a4', 'portrait');
+        self::stampPageNumbers($pdf, 2.2, 1.0);
+        $pdfBinary = $pdf->output();
 
         $tenantSlug = app(TenantContext::class)->slug();
         $relativePath = self::BASE_DIRECTORY.'/'.$tenantSlug.'/'.$request->id.'/draft.pdf';
@@ -263,6 +269,9 @@ class LetterDocumentService
         $request->draft_pdf_path = $relativePath;
         if (! $request->isTteSigned() && ! $request->isTteRevoked()) {
             $request->tte_status = ServiceRequest::TTE_DRAFT;
+            if ($request->status === 'Menunggu') {
+                $request->status = 'Diproses';
+            }
         }
         $request->save();
 
@@ -286,7 +295,7 @@ class LetterDocumentService
         $current = $request->fresh() ?? $request;
 
         if ($current->isTteSigned()) {
-            throw new BsreException('Surat ini sudah ditandatangani secara elektronik. Cabut surat terlebih dahulu untuk menandatangani ulang.');
+            throw new BsreException('Surat ini sudah ditandatangani secara elektronik.');
         }
 
         if ($current->status === 'Ditolak') {
@@ -316,9 +325,10 @@ class LetterDocumentService
 
         $tenantSlug = app(TenantContext::class)->slug();
         $toSignRelativePath = self::BASE_DIRECTORY.'/'.$tenantSlug.'/'.$current->id.'/to-sign.pdf';
-        $toSignPdfBinary = Pdf::loadHTML($this->renderHtml($renderTarget, true, $targetToken))
-            ->setPaper('a4', 'portrait')
-            ->output();
+        $toSignPdf = Pdf::loadHTML($this->renderHtml($renderTarget, true, $targetToken))
+            ->setPaper('a4', 'portrait');
+        self::stampPageNumbers($toSignPdf, 2.2, 1.0);
+        $toSignPdfBinary = $toSignPdf->output();
         Storage::disk(self::DISK)->put($toSignRelativePath, $toSignPdfBinary);
         $toSignAbsolutePath = Storage::disk(self::DISK)->path($toSignRelativePath);
 
@@ -344,7 +354,7 @@ class LetterDocumentService
             ? substr($cleanNik, 0, 6).'******'.substr($cleanNik, -4)
             : substr($cleanNik, 0, 4).'***';
 
-        $request->forceFill([
+        $freshRequest->forceFill([
             'verification_token' => $targetToken,
             'signer_official_id' => $signer->id,
             'signer_name' => $signer->name,
@@ -363,15 +373,15 @@ class LetterDocumentService
             'revocation_reason' => null,
         ])->save();
 
-        $this->recordAudit($request, 'tte_signed', 'Tanda tangan elektronik surat BSrE', $actor, [
-            'letter_number' => $request->letter_number,
+        $this->recordAudit($freshRequest, 'tte_signed', 'Tanda tangan elektronik surat BSrE', $actor, [
+            'letter_number' => $freshRequest->letter_number,
             'signer_name' => $signer->name,
             'signer_position' => $signer->position,
-            'signed_pdf_hash' => $request->signed_pdf_hash,
+            'signed_pdf_hash' => $freshRequest->signed_pdf_hash,
             'is_mock' => $result['is_mock'],
         ]);
 
-        return $request->fresh();
+        return $freshRequest->fresh();
     }
 
     /**
@@ -592,6 +602,35 @@ class LetterDocumentService
         return $segments !== [] ? implode(', ', $segments) : '-';
     }
 
+    /**
+     * Mencetak nomor halaman akurat via Dompdf page_script (CSS counter(pages) menghasilkan 0 pada position: fixed).
+     */
+    public static function stampPageNumbers(DompdfPdf $pdf, float $rightMarginCm, float $bottomCm = 1.0): void
+    {
+        $pdf->render();
+        $ptPerCm = 28.3465;
+        $rightMarginPt = $rightMarginCm * $ptPerCm;
+        $bottomPt = $bottomCm * $ptPerCm;
+
+        $pdf->getDomPDF()->getCanvas()->page_script(
+            function (int $pageNumber, int $pageCount, $canvas, $fontMetrics) use ($rightMarginPt, $bottomPt): void {
+                $text = "Halaman {$pageNumber} dari {$pageCount}";
+                $font = $fontMetrics->getFont('Helvetica', 'normal');
+                $size = 7.5;
+                $width = $fontMetrics->getTextWidth($text, $font, $size);
+
+                $canvas->text(
+                    $canvas->get_width() - $rightMarginPt - $width,
+                    $canvas->get_height() - $bottomPt - 9.75,
+                    $text,
+                    $font,
+                    $size,
+                    [71 / 255, 85 / 255, 105 / 255]
+                );
+            }
+        );
+    }
+
     public function resolveWebsiteDomain(): string
     {
         $rawUrl = (string) (url('/') ?: config('app.url'));
@@ -683,7 +722,7 @@ class LetterDocumentService
         }
     }
 
-    private function formatNip(?string $nip): ?string
+    public function formatNip(?string $nip): ?string
     {
         $clean = preg_replace('/\D/', '', (string) $nip);
         if (strlen($clean) === 18) {

@@ -51,27 +51,11 @@ class ServiceRequestsTable
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('status')->label('Status')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'Menunggu' => 'gray',
-                        'Diproses' => 'warning',
-                        'Selesai' => 'success',
-                        'Ditolak' => 'danger',
-                        default => 'gray',
-                    }),
+                    ->color(fn (?string $state): string => ServiceRequest::statusColor($state)),
                 TextColumn::make('tte_status')->label('Status TTE')
                     ->badge()
-                    ->formatStateUsing(fn (?string $state): string => match ($state) {
-                        ServiceRequest::TTE_DRAFT => 'Draf',
-                        ServiceRequest::TTE_SIGNED => 'Sudah TTE',
-                        ServiceRequest::TTE_REVOKED => 'Dicabut',
-                        default => 'Belum Ada',
-                    })
-                    ->color(fn (?string $state): string => match ($state) {
-                        ServiceRequest::TTE_DRAFT => 'warning',
-                        ServiceRequest::TTE_SIGNED => 'success',
-                        ServiceRequest::TTE_REVOKED => 'danger',
-                        default => 'gray',
-                    }),
+                    ->formatStateUsing(fn (?string $state): string => ServiceRequest::tteStatusLabel($state))
+                    ->color(fn (?string $state): string => ServiceRequest::tteStatusColor($state)),
                 TextColumn::make('created_at')->label('Diajukan Pada')
                     ->dateTime('d/m/Y H:i')
                     ->sortable()
@@ -81,20 +65,10 @@ class ServiceRequestsTable
             ->filters([
                 SelectFilter::make('status')
                     ->label('Status')
-                    ->options([
-                        'Menunggu' => 'Menunggu',
-                        'Diproses' => 'Diproses',
-                        'Selesai' => 'Selesai',
-                        'Ditolak' => 'Ditolak',
-                    ]),
+                    ->options(ServiceRequest::STATUS_LABELS),
                 SelectFilter::make('tte_status')
                     ->label('Status TTE')
-                    ->options([
-                        ServiceRequest::TTE_NONE => 'Belum Ada',
-                        ServiceRequest::TTE_DRAFT => 'Draf',
-                        ServiceRequest::TTE_SIGNED => 'Sudah TTE',
-                        ServiceRequest::TTE_REVOKED => 'Dicabut',
-                    ]),
+                    ->options(ServiceRequest::TTE_STATUS_LABELS),
                 SelectFilter::make('service_id')
                     ->label('Layanan')
                     ->relationship('service', 'title')
@@ -121,7 +95,7 @@ class ServiceRequestsTable
                                 Notification::make()
                                     ->danger()
                                     ->title('Permohonan bertanda tangan TTE tidak dapat dihapus')
-                                    ->body('Cabut surat TTE sebelum menghapus permohonan.')
+                                    ->body('Surat yang sudah ditandatangani TTE tidak dapat dihapus.')
                                     ->send();
 
                                 $action->cancel();

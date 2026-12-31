@@ -1210,6 +1210,40 @@ async function exportTableExcel(tableId, categoryName, villageName) {
     XLSX.writeFile(wb, generateExportFilename(categoryName, villageName, 'xlsx'));
 }
 
+@php
+    $pdfLetterhead = [
+        'regencyName' => trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', trim((string) ($site_settings['regency_name'] ?? '')))),
+        'districtName' => trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', trim((string) ($site_settings['district_name'] ?? '')))),
+        'villageName' => trim((string) preg_replace('/^(?:Desa|Kelurahan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? '')))),
+        'address' => trim((string) ($site_settings['village_address'] ?? '')),
+        'email' => trim((string) ($site_settings['village_email'] ?? '')),
+        'website' => (string) preg_replace('/^www\./i', '', (string) (parse_url(url('/'), PHP_URL_HOST) ?: '')),
+        'logoUrl' => file_exists(public_path('img/sinjai.png')) ? asset('img/sinjai.png') : (! empty($site_settings['site_logo']) ? asset('storage/' . ltrim((string) $site_settings['site_logo'], '/')) : null),
+        'unitLabel' => 'KELURAHAN',
+        'showDistrictLine' => true,
+    ];
+@endphp
+
+async function loadPdfLogoDataUrl(url) {
+    if (!url) return null;
+    try {
+        const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.crossOrigin = 'anonymous';
+            el.onload = () => resolve(el);
+            el.onerror = reject;
+            el.src = url;
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        return { dataUrl: canvas.toDataURL('image/png'), ratio: img.naturalWidth / Math.max(img.naturalHeight, 1) };
+    } catch (e) {
+        return null;
+    }
+}
+
 async function exportTablePDF(tableId, categoryName, villageName) {
     try {
         if (typeof window.jspdf === 'undefined') {
@@ -1222,47 +1256,105 @@ async function exportTablePDF(tableId, categoryName, villageName) {
         alert('Pustaka PDF gagal dimuat. Periksa koneksi internet lalu coba lagi.');
         return;
     }
+
+    const letterhead = @json($pdfLetterhead);
     const { jsPDF } = window.jspdf;
     const { headers, rows } = getTableData(tableId);
+    const logo = await loadPdfLogoDataUrl(letterhead.logoUrl);
 
     const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const marginX = 16;
+    const centerX = pageWidth / 2;
 
-    let currentY = 16;
-    if (villageName) {
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10);
-        doc.setTextColor(100, 116, 139);
-        doc.text('PEMERINTAH KELURAHAN ' + villageName.toUpperCase(), 14, currentY);
-        currentY += 6;
+    // Kop surat resmi terpusat (selaras dengan service-letter & service-recap)
+    let headerY = 17;
+    const headerStartY = 12;
+    if (logo) {
+        let logoW = 17;
+        let logoH = logoW / logo.ratio;
+        if (logoH > 20) {
+            logoH = 20;
+            logoW = logoH * logo.ratio;
+        }
+        doc.addImage(logo.dataUrl, 'PNG', marginX, headerStartY + 1, logoW, logoH);
     }
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(14);
-    doc.setTextColor(16, 185, 129);
-    doc.text(categoryName ? 'Tabel Statistik ' + categoryName : 'Data Statistik', 14, currentY);
-    currentY += 6;
+    doc.setTextColor(17, 24, 39);
+    if (letterhead.regencyName) {
+        doc.setFont('times', 'bold');
+        doc.setFontSize(11.5);
+        doc.text('PEMERINTAH KABUPATEN ' + letterhead.regencyName.toUpperCase(), centerX, headerY, { align: 'center' });
+        headerY += 5.2;
+    }
+    if (letterhead.showDistrictLine && letterhead.districtName) {
+        doc.setFont('times', 'bold');
+        doc.setFontSize(11.5);
+        doc.text('KECAMATAN ' + letterhead.districtName.toUpperCase(), centerX, headerY, { align: 'center' });
+        headerY += 5.2;
+    }
+    const cleanUnitName = (letterhead.villageName || villageName || 'Kelurahan').replace(/^(?:Desa|Kelurahan|Kecamatan)\s+/i, '').trim();
+    doc.setFont('times', 'bold');
+    doc.setFontSize(14.5);
+    doc.text(letterhead.unitLabel + ' ' + cleanUnitName.toUpperCase(), centerX, headerY + 0.8, { align: 'center' });
+    headerY += 5.6;
 
+    const contacts = [letterhead.address, letterhead.email, letterhead.website].filter(Boolean);
+    if (contacts.length > 0) {
+        doc.setFont('times', 'italic');
+        doc.setFontSize(9);
+        doc.setTextColor(55, 65, 81);
+        doc.text(contacts.join(' • '), centerX, headerY, { align: 'center' });
+        headerY += 4;
+    }
+
+    const dividerY = Math.max(headerY + 1.5, logo ? headerStartY + 23 : headerY + 1.5);
+    doc.setDrawColor(17, 24, 39);
+    doc.setLineWidth(0.75);
+    doc.line(marginX, dividerY, pageWidth - marginX, dividerY);
+    doc.setLineWidth(0.25);
+    doc.line(marginX, dividerY + 1.4, pageWidth - marginX, dividerY + 1.4);
+
+    // Blok judul dokumen terpusat
+    const titleText = categoryName ? 'Tabel Statistik ' + categoryName : 'Data Statistik';
+    const titleUpper = titleText.toUpperCase();
+    const titleY = dividerY + 8.5;
+    doc.setFont('times', 'bold');
+    doc.setFontSize(12);
+    doc.setTextColor(17, 24, 39);
+    doc.text(titleUpper, centerX, titleY, { align: 'center' });
+    const titleWidth = doc.getTextWidth(titleUpper);
+    doc.setDrawColor(17, 24, 39);
+    doc.setLineWidth(0.45);
+    doc.line(centerX - titleWidth / 2, titleY + 1.2, centerX + titleWidth / 2, titleY + 1.2);
+
+    const exportDate = new Date().toLocaleDateString('id-ID', { dateStyle: 'long' });
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(100, 116, 139);
-    doc.text('Diekspor: ' + new Date().toLocaleDateString('id-ID', { dateStyle: 'long' }), 14, currentY);
-    currentY += 5;
+    doc.setFontSize(8.5);
+    doc.setTextColor(55, 65, 81);
+    doc.text('Waktu ekspor: ' + exportDate, centerX, titleY + 6, { align: 'center' });
 
     doc.autoTable({
         head: [headers],
         body: rows,
-        startY: currentY,
+        startY: titleY + 10.5,
         styles: {
             font: 'helvetica',
-            fontSize: 9,
-            cellPadding: 3,
+            fontSize: 8.5,
+            cellPadding: 2.5,
             valign: 'middle',
+            textColor: [17, 24, 39],
+            lineColor: [203, 213, 225],
+            lineWidth: 0.2,
         },
         headStyles: {
-            fillColor: [16, 185, 129],
-            textColor: 255,
+            fillColor: [241, 245, 249],
+            textColor: [15, 23, 42],
             fontStyle: 'bold',
-            halign: 'center',
+            halign: 'left',
+            lineColor: [148, 163, 184],
+            lineWidth: 0.25,
         },
         columnStyles: { 0: { halign: 'left' } },
         alternateRowStyles: { fillColor: [248, 250, 252] },
@@ -1272,8 +1364,24 @@ async function exportTablePDF(tableId, categoryName, villageName) {
                 data.cell.styles.fillColor = [241, 245, 249];
             }
         },
-        margin: { left: 14, right: 14 },
+        margin: { top: 14, left: marginX, right: marginX, bottom: 22 },
     });
+
+    // Footer resmi di setiap halaman (selaras dengan service-letter & service-recap)
+    const totalPages = doc.internal.getNumberOfPages();
+    const footerLineY = pageHeight - 13.5;
+    const footerTextY = pageHeight - 9.5;
+    for (let i = 1; i <= totalPages; i++) {
+        doc.setPage(i);
+        doc.setDrawColor(203, 213, 225);
+        doc.setLineWidth(0.25);
+        doc.line(marginX, footerLineY, pageWidth - marginX, footerLineY);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text(titleText + ' • ' + exportDate, marginX, footerTextY);
+        doc.text('Halaman ' + i + ' dari ' + totalPages, pageWidth - marginX, footerTextY, { align: 'right' });
+    }
 
     doc.save(generateExportFilename(categoryName, villageName, 'pdf'));
 }

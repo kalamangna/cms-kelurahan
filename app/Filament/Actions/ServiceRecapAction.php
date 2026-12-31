@@ -84,11 +84,24 @@ class ServiceRecapAction
 
                         $livewire->js('window.open('.json_encode($url).', "_blank", "noopener,noreferrer")');
                     } catch (BsreException $e) {
-                        Notification::make()
+                        $notification = Notification::make()
                             ->danger()
-                            ->title('Penandatanganan BSrE gagal')
-                            ->body($e->getMessage())
-                            ->send();
+                            ->title($e->isServerUnavailable ? 'Server BSrE sedang gangguan' : 'Penandatanganan BSrE gagal')
+                            ->body($e->getMessage());
+
+                        if ($e->isServerUnavailable) {
+                            $manualUrl = route('admin.service-recap.preview', array_merge(['module' => $module], $filters));
+                            $notification
+                                ->persistent()
+                                ->actions([
+                                    Action::make('openManualRecap')
+                                        ->label('Buka PDF Manual')
+                                        ->url($manualUrl, shouldOpenInNewTab: true)
+                                        ->button(),
+                                ]);
+                        }
+
+                        $notification->send();
                     } catch (Throwable $e) {
                         report($e);
 
@@ -128,8 +141,8 @@ class ServiceRecapAction
                 ->default(false)
                 ->live(),
             Placeholder::make('bsre_mock_notice')
-                ->label('Mode Simulasi BSrE')
-                ->content('Mode simulasi BSrE aktif. Berkas ini tanpa sertifikat resmi.')
+                ->label('Mode Simulasi')
+                ->content('Aktif. Tanpa sertifikat resmi BSrE.')
                 ->visible(fn (Get $get): bool => (bool) $get('with_tte') && (bool) config('bsre.mock')),
             Placeholder::make('tte_signer_info')
                 ->label('Penanda Tangan')

@@ -2,19 +2,8 @@
     use App\Models\ServiceRequest;
 
     $status = $record?->tte_status ?? ServiceRequest::TTE_NONE;
-    $statusLabel = match ($status) {
-        ServiceRequest::TTE_DRAFT => 'Draf',
-        ServiceRequest::TTE_SIGNED => 'Sudah TTE',
-        ServiceRequest::TTE_REVOKED => 'Dicabut',
-        default => 'Belum Dibuat',
-    };
-
-    $badgeColor = match ($status) {
-        ServiceRequest::TTE_DRAFT => 'warning',
-        ServiceRequest::TTE_SIGNED => 'success',
-        ServiceRequest::TTE_REVOKED => 'danger',
-        default => 'gray',
-    };
+    $statusLabel = ServiceRequest::tteStatusLabel($status, 'Belum Dibuat');
+    $badgeColor = ServiceRequest::tteStatusColor($status);
 @endphp
 
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 16px 2px; border-bottom: 1px solid color-mix(in srgb, var(--gray-400) 28%, transparent);">
@@ -97,7 +86,7 @@
         </p>
     @elseif(($isGlobalTteEnabled ?? false) && config('bsre.mock'))
         <p role="status" style="margin: 0; padding: 8px 12px; border-radius: 8px; background-color: color-mix(in srgb, var(--warning-500) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warning-500) 35%, transparent); font-size: 13px; font-weight: 500; line-height: 1.5; color: light-dark(var(--warning-800), var(--warning-300));">
-            Mode simulasi BSrE aktif. Surat terbitan belum memakai sertifikat elektronik resmi.
+            Mode simulasi BSrE aktif. Tanpa sertifikat resmi.
         </p>
     @endif
 
