@@ -924,16 +924,9 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
                                 <span class="sr-only"> (buka di tab baru)</span>
                             </a>
                         </li>
-                        @php
-                            $footerPpidUrl = trim((string) ($site_settings['ppid_parent_portal_url'] ?? ''));
-                            $footerPpidUrl = ($footerPpidUrl !== '' && preg_match('#^https?://#i', $footerPpidUrl) === 1)
-                                ? $footerPpidUrl
-                                : 'https://ppidkab.sinjaikab.go.id/';
-                            $footerPpidLabel = trim((string) ($site_settings['ppid_parent_portal_label'] ?? '')) ?: 'PPID Sinjai';
-                        @endphp
                         <li>
-                            <a href="{{ $footerPpidUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
-                                <span>{{ $footerPpidLabel }}</span>
+                            <a href="https://ppidkab.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-10 sm:min-h-0 py-2 sm:py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                                <span>PPID Sinjai</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60" aria-hidden="true"></i>
                                 <span class="sr-only"> (buka di tab baru)</span>
                             </a>

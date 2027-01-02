@@ -98,7 +98,7 @@ class TrackVisitor
             return false;
         }
 
-        $botPattern = '/(bot|googlebot|bingbot|crawler|spider|slurp|facebookexternalhit|twitterbot|bytespider|yandex|curl|wget|python|httpclient)/i';
+        $botPattern = '/(bot|googlebot|bingbot|crawler|spider|slurp|facebookexternalhit|twitterbot|bytespider|yandex|curl|wget|python|httpclient|webmonsinjai|httpx)/i';
 
         return (bool) preg_match($botPattern, $userAgent);
     }

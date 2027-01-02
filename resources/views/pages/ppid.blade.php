@@ -525,11 +525,6 @@
             $ppidMaklumat = \App\Support\HtmlSanitizer::sanitize($site_settings['ppid_maklumat'] ?? null);
             $ppidSop = \App\Support\HtmlSanitizer::sanitize($site_settings['ppid_sop'] ?? null);
             $ppidExemptInfo = \App\Support\HtmlSanitizer::sanitize($site_settings['ppid_exempt_info'] ?? null);
-            $parentPortalUrl = trim((string) ($site_settings['ppid_parent_portal_url'] ?? ''));
-            $parentPortalUrl = ($parentPortalUrl !== '' && preg_match('#^https?://#i', $parentPortalUrl) === 1)
-                ? $parentPortalUrl
-                : 'https://ppidkab.sinjaikab.go.id/';
-            $parentPortalLabel = trim((string) ($site_settings['ppid_parent_portal_label'] ?? '')) ?: 'PPID Sinjai';
             $hasInstitutionalInfo = $ppidSkNumber !== '' || $hasSafeSkFile || $ppidStructure !== '' || $ppidMaklumat !== '' || $ppidSop !== '' || $ppidExemptInfo !== '';
         @endphp
 
@@ -602,11 +597,11 @@
             </div>
 
             <div class="flex flex-col sm:flex-row flex-wrap gap-3">
-                <a href="{{ $parentPortalUrl }}"
+                <a href="https://ppidkab.sinjaikab.go.id/"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
-                    <span>{{ $parentPortalLabel }}</span>
+                    <span>PPID Sinjai</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
                     <span class="sr-only"> (buka di tab baru)</span>
                 </a>

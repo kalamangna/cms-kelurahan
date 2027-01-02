@@ -172,7 +172,6 @@ Route::get('/init', function () {
         'officials' => ['photo'],
         'popup_infographics' => ['image'],
         'galleries' => ['image'],
-        'village_potentials' => ['image'],
         'kelurahan_potentials' => ['image'],
         'institutions' => ['logo'],
         'publications' => ['cover'],

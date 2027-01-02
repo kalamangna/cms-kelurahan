@@ -359,14 +359,11 @@ class ManageSettings extends Page implements HasForms
     public function save(): void
     {
         $data = $this->form->getState();
-        unset($data['tte_default_signer_official_id']);
 
         foreach ($data as $key => $value) {
             $valueToStore = is_array($value) ? json_encode($value) : $value;
             Setting::updateOrCreate(['key' => $key], ['value' => $valueToStore]);
         }
-
-        Setting::where('key', 'userway_widget_id')->delete();
 
         // Clear home page cache
         Cache::forget(app(TenantContext::class)->cacheKey('home_village_head'));

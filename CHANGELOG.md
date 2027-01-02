@@ -2,6 +2,15 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.12] - 2027-01-02
+
+### Diubah
+- **Filter Statistik Pengunjung (`TrackVisitor`)**: Saring User-Agent `webmonsinjai` dan `httpx` agar ping pemantauan serta pemindai otomatis tidak mencemari tabel `visitor_logs`.
+- **Tautan PPID Induk (`layouts/app`, `pages/ppid`)**: Arahkan tautan `PPID Sinjai` langsung ke `https://ppidkab.sinjaikab.go.id/` tanpa membaca key `ppid_parent_portal_url` dan `ppid_parent_portal_label`.
+
+### Dihapus
+- **Kode & Key Usang (`ManageSettings`, `InitKelurahanCommand`, `SettingSeeder`, `routes/web`)**: Hapus `unset($data['tte_default_signer_official_id'])`, penghapusan `userway_widget_id`, entri bawaan `village_area_unit`, serta referensi tabel `village_potentials` di rute `/init`.
+
 ## [1.11.11] - 2027-01-02
 
 ### Diubah
