@@ -6,6 +6,7 @@ use App\Http\Middleware\ResolveKelurahan;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\TrackVisitor;
 use App\Http\Middleware\VerifyMonitoringToken;
+use App\Http\Middleware\VerifyOfficialTransferToken;
 use App\Notifications\SystemMonitorNotification;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -43,6 +44,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'public.form.protect' => ProtectPublicForm::class,
             'monitoring.auth' => VerifyMonitoringToken::class,
+            'official_transfer.auth' => VerifyOfficialTransferToken::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

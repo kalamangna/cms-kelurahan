@@ -44,6 +44,7 @@ class InitKelurahanCommand extends Command
             return self::FAILURE;
         }
 
+        $spatialBySlug = $this->loadSpatialBySlug();
         $previousTenant = $tenantContext->get();
 
         try {
@@ -63,11 +64,42 @@ class InitKelurahanCommand extends Command
                     'tte_letter_number_format' => LetterNumberService::DEFAULT_FORMAT,
                 ];
 
+                if ($spatial = $spatialBySlug[$kelurahan->slug] ?? null) {
+                    $spatialDefaults = [
+                        'village_area' => $spatial['area_km2'] ?? null,
+                        'village_postal_code' => $spatial['postal_code'] ?? null,
+                        'village_latitude' => ($spatial['latitude'] ?? null) !== null ? (string) $spatial['latitude'] : null,
+                        'village_longitude' => ($spatial['longitude'] ?? null) !== null ? (string) $spatial['longitude'] : null,
+                        'village_geojson' => is_array($spatial['geojson'] ?? null)
+                            ? json_encode($spatial['geojson'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+                            : null,
+                    ];
+
+                    foreach ($spatialDefaults as $key => $value) {
+                        if ($value !== null && $value !== '') {
+                            $settings[$key] = $value;
+                        }
+                    }
+                }
+
                 foreach ($settings as $key => $value) {
-                    Setting::firstOrCreate(
-                        ['kelurahan_id' => $kelurahan->id, 'key' => $key],
-                        ['value' => $value]
-                    );
+                    $existing = Setting::where('kelurahan_id', $kelurahan->id)
+                        ->where('key', $key)
+                        ->first();
+
+                    if ($existing === null) {
+                        Setting::create([
+                            'kelurahan_id' => $kelurahan->id,
+                            'key' => $key,
+                            'value' => $value,
+                        ]);
+
+                        continue;
+                    }
+
+                    if (trim((string) $existing->value) === '') {
+                        $existing->update(['value' => $value]);
+                    }
                 }
 
                 foreach (['Berita Utama', 'Program Kelurahan'] as $catName) {
@@ -91,5 +123,27 @@ class InitKelurahanCommand extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /**
+     * @return array<string, array{latitude?: float|int|null, longitude?: float|int|null, area_km2?: ?string, postal_code?: ?string, geojson?: mixed}>
+     */
+    private function loadSpatialBySlug(): array
+    {
+        $path = database_path('data/spatial.json');
+        if (! is_file($path)) {
+            return [];
+        }
+
+        $decoded = json_decode((string) file_get_contents($path), true);
+        $bySlug = [];
+
+        foreach ($decoded['kelurahan'] ?? [] as $item) {
+            if (is_string($item['slug'] ?? null)) {
+                $bySlug[$item['slug']] = $item;
+            }
+        }
+
+        return $bySlug;
     }
 }

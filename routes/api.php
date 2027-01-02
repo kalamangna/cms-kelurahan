@@ -13,8 +13,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('monitoring.auth')->prefix('v1/internal')->group(function () {
-    Route::get('/telemetry', [TelemetryController::class, 'index']);
-    Route::post('/officials/transfer', [OfficialTransferController::class, 'transfer']);
-    Route::post('/officials/revoke', [OfficialTransferController::class, 'revoke']);
+Route::prefix('v1/internal')->group(function () {
+    Route::middleware('monitoring.auth')->get('/telemetry', [TelemetryController::class, 'index']);
+
+    Route::middleware('official_transfer.auth')->group(function () {
+        Route::post('/officials/transfer', [OfficialTransferController::class, 'transfer']);
+        Route::post('/officials/revoke', [OfficialTransferController::class, 'revoke']);
+    });
 });

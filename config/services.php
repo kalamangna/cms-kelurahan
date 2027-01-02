@@ -44,6 +44,11 @@ return [
         'token' => env('MONITORING_API_KEY'),
     ],
 
+    'official_transfer' => [
+        'token' => env('OFFICIAL_TRANSFER_TOKEN'),
+        'verify_ssl' => filter_var(env('OFFICIAL_TRANSFER_VERIFY_SSL', true), FILTER_VALIDATE_BOOLEAN),
+    ],
+
     'simpeg' => [
         'base_url' => env('SIMPEG_BASE_URL', 'https://apps.sinjaikab.go.id/api/pegawai'),
         'timeout' => (int) env('SIMPEG_TIMEOUT', 15),

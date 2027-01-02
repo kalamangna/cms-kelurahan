@@ -2,6 +2,19 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.12.0] - 2027-01-02
+
+### Ditambahkan
+- **Pemisahan Token Transfer Pegawai (`VerifyOfficialTransferToken`, `bootstrap/app`, `routes/api`, `config/services`, `.env.example`)**: Pindahkan rute `POST /api/v1/internal/officials/transfer` dan `/revoke` ke middleware `official_transfer.auth` memakai `OFFICIAL_TRANSFER_TOKEN` (tetap fallback sementara ke `MONITORING_API_KEY` sebelum token khusus dipasang di server).
+- **Berkas Data Spasial & Auto-Fill (`database/data/spatial.json`, `InitKelurahanCommand`)**: Simpan GeoJSON batas wilayah, koordinat titik pusat, luas wilayah, dan kode pos terverifikasi `13/13` kelurahan dalam satu berkas JSON kompak (`18,7 KB`), lalu isi otomatis nilai yang masih kosong saat menjalankan `kelurahan:init`.
+- **Pimpinan Kelurahan di Telemetri (`TelemetryController`)**: Sertakan field non-breaking `head_official` (`name`, `position` dari `Official` level 1) pada `GET /api/v1/internal/telemetry` untuk sinkronisasi direktori kecamatan.
+
+### Diubah
+- **Pengelolaan Lingkungan (`LingkunganForm`, `LingkungansTable`)**: Hapus input `geojson` dari formulir admin, tetap izinkan admin kelurahan mengelola data lingkungan, tambahkan validasi `maxLength(120)` serta `integer()->minValue(0)` pada jumlah RW/RT, urutkan nama secara bawaan, dan ringkas kueri status GeoJSON serta jumlah warga.
+
+### Diperbaiki
+- **Penghapusan Jabatan Kepala Lingkungan (`Lingkungan`)**: Perbaiki `removeSyncedHeadOfficial()` agar menerima jabatan lama (`?string $oldPosition`) dan gunakan helper `formatHeadPosition()`.
+
 ## [1.11.13] - 2027-01-02
 
 ### Diubah

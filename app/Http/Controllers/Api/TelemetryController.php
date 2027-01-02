@@ -7,6 +7,7 @@ use App\Models\Announcement;
 use App\Models\Citizen;
 use App\Models\Complaint;
 use App\Models\Family;
+use App\Models\Official;
 use App\Models\Post;
 use App\Models\ServiceRequest;
 use App\Models\Setting;
@@ -32,6 +33,7 @@ class TelemetryController extends Controller
             'backup' => $this->getBackupInfo(),
             'content_activity' => $this->getContentActivity(),
             'services_summary' => $this->getServicesSummary(),
+            'head_official' => $this->getHeadOfficial(),
             'system_health' => $this->getSystemHealth(),
         ]);
     }
@@ -166,6 +168,30 @@ class TelemetryController extends Controller
                 'total_citizens' => 0,
                 'total_families' => 0,
             ];
+        }
+    }
+
+    /**
+     * Pimpinan kelurahan aktif (level 1) untuk sinkronisasi direktori kecamatan.
+     *
+     * @return array{name: string, position: string}|null
+     */
+    protected function getHeadOfficial(): ?array
+    {
+        try {
+            $head = Official::where('level', 1)->orderBy('order')->first(['name', 'position']);
+            $name = trim((string) ($head?->name ?? ''));
+
+            if ($name === '') {
+                return null;
+            }
+
+            return [
+                'name' => $name,
+                'position' => trim((string) ($head?->position ?? '')),
+            ];
+        } catch (Throwable) {
+            return null;
         }
     }
 

@@ -46,14 +46,14 @@ class Lingkungan extends Model
     public function syncHeadToOfficial(): void
     {
         $headName = trim((string) ($this->head_name ?? ''));
-        $currentPosition = "Kepala Lingkungan {$this->name}";
+        $currentPosition = $this->formatHeadPosition($this->name);
         $originalName = $this->getOriginal('name');
         $oldPosition = is_string($originalName) && $originalName !== '' && $originalName !== $this->name
-            ? "Kepala Lingkungan {$originalName}"
+            ? $this->formatHeadPosition($originalName)
             : null;
 
         if ($headName === '') {
-            $this->removeSyncedHeadOfficial();
+            $this->removeSyncedHeadOfficial($oldPosition);
 
             return;
         }
@@ -107,14 +107,28 @@ class Lingkungan extends Model
     /**
      * Menghapus entri Kepala Lingkungan yang disinkronkan otomatis saat nama dikosongkan atau lingkungan dihapus.
      */
-    public function removeSyncedHeadOfficial(): void
+    public function removeSyncedHeadOfficial(?string $oldPosition = null): void
     {
+        $positions = array_filter([
+            $this->formatHeadPosition($this->name),
+            $oldPosition,
+        ]);
+
         Official::withoutGlobalScope('kelurahan')
             ->where('kelurahan_id', $this->kelurahan_id)
             ->where('level', 4)
             ->where('source', 'lingkungan')
-            ->where('position', "Kepala Lingkungan {$this->name}")
+            ->whereIn('position', $positions)
             ->delete();
+    }
+
+    private function formatHeadPosition(string $lingkunganName): string
+    {
+        $trimmed = trim($lingkunganName);
+
+        return str_starts_with(strtolower($trimmed), 'lingkungan ')
+            ? "Kepala {$trimmed}"
+            : "Kepala Lingkungan {$trimmed}";
     }
 
     public function citizens(): HasMany
