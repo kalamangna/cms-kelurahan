@@ -56,7 +56,7 @@ class ManageProfile extends Page implements HasForms
                                 RichEditor::make('village_mission')->label('Misi Kelurahan')
                                     ->columnSpanFull(),
                             ]),
-                        Tabs\Tab::make('Karakteristik & Wilayah')
+                        Tabs\Tab::make('Karakteristik Wilayah')
                             ->icon('heroicon-o-globe-asia-australia')
                             ->columns(['default' => 1, 'md' => 2])
                             ->components([

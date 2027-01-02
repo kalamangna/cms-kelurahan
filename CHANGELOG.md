@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.13] - 2027-01-02
+
+### Diubah
+- **Nama Tab Admin (`ManageProfile`, `ManageSettings`)**: Ubah tab `Karakteristik & Wilayah` menjadi `Karakteristik Wilayah`, ubah `Pemerintahan` menjadi `Sambutan Lurah`, serta seragamkan `Kontak & Alamat` dan `Surat & TTE`.
+
 ## [1.11.12] - 2027-01-02
 
 ### Diubah
