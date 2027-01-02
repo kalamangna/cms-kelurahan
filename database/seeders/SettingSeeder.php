@@ -16,7 +16,7 @@ class SettingSeeder extends Seeder
             // Wilayah administratif dasar
             ['key' => 'province_name', 'value' => 'Sulawesi Selatan'],
             ['key' => 'regency_name', 'value' => 'Kabupaten Sinjai'],
-            ['key' => 'village_area_unit', 'value' => 'Hektar'],
+            ['key' => 'village_area_unit', 'value' => 'km²'],
 
             // Tampilan bawaan
             ['key' => 'primary_color', 'value' => '#3b82f6'],

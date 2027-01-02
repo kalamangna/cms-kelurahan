@@ -301,7 +301,7 @@
             <div class="min-w-0 w-full">
                 <p class="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Luas Wilayah</p>
                 <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ $site_settings['village_area'] ?? '—' }}</p>
-                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">{{ $site_settings['village_area_unit'] ?? 'km²' }}</p>
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">km²</p>
             </div>
         </div>
 

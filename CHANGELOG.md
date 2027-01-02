@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.11.11] - 2027-01-02
+
+### Diubah
+- **Satuan Luas Wilayah (`ManageProfile`, `InitKelurahanCommand`, `SettingSeeder`, `home`, `pages/profil`)**: Tetapkan satuan luas wilayah menjadi `km²`, hapus dropdown `village_area_unit`, tambah validasi angka desimal dan konversi titik ke koma saat simpan, serta samakan default inisialisasi dan seeder ke `km²`.
+
 ## [1.11.10] - 2027-01-01
 
 ### Ditambahkan
