@@ -2,6 +2,11 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.12.2] - 2027-01-02
+
+### Ditambahkan
+- **Parameter Telemetri Ringan (`TelemetryController`)**: Tambahkan query `?light=1` pada `GET /api/v1/internal/telemetry` untuk melewati pengecekan cadangan Google Drive dan mengembalikan `backup: null`.
+
 ## [1.12.1] - 2027-01-02
 
 ### Ditambahkan
