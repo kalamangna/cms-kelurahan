@@ -13,97 +13,6 @@ class PublicWidgetService
     private const DEFAULT_PRAYER_CITY_ID = '2616';
 
     /**
-     * Peta statis kode wilayah Kemendagri (adm4) seluruh desa dan kelurahan di Kabupaten Sinjai.
-     *
-     * @var array<string, string>
-     */
-    private const SINJAI_ADM4_BY_DISTRICT_VILLAGE = [
-        'sinjai barat|tassililu' => '73.07.01.1001',
-        'sinjai barat|balakia' => '73.07.01.1002',
-        'sinjai barat|gunung perak' => '73.07.01.2003',
-        'sinjai barat|arabika' => '73.07.01.2004',
-        'sinjai barat|bonto salama' => '73.07.01.2005',
-        'sinjai barat|turungan baji' => '73.07.01.2006',
-        'sinjai barat|barania' => '73.07.01.2007',
-        'sinjai barat|boto lempangan' => '73.07.01.2008',
-        'sinjai barat|terasa' => '73.07.01.2009',
-        'sinjai selatan|sangiasseri' => '73.07.02.1001',
-        'sinjai selatan|sangianseri' => '73.07.02.1001',
-        'sinjai selatan|puncak' => '73.07.02.2002',
-        'sinjai selatan|songing' => '73.07.02.2003',
-        'sinjai selatan|aska' => '73.07.02.2004',
-        'sinjai selatan|talle' => '73.07.02.2005',
-        'sinjai selatan|palae' => '73.07.02.2006',
-        'sinjai selatan|bulu kamase' => '73.07.02.2007',
-        'sinjai selatan|palangka' => '73.07.02.2008',
-        'sinjai selatan|polewali' => '73.07.02.2009',
-        'sinjai selatan|gareccing' => '73.07.02.2010',
-        'sinjai selatan|alenangka' => '73.07.02.2011',
-        'sinjai timur|samataring' => '73.07.03.1001',
-        'sinjai timur|semataring' => '73.07.03.1001',
-        'sinjai timur|sanjai' => '73.07.03.2002',
-        'sinjai timur|pattalassang' => '73.07.03.2003',
-        'sinjai timur|panaikang' => '73.07.03.2004',
-        'sinjai timur|saukang' => '73.07.03.2005',
-        'sinjai timur|kampala' => '73.07.03.2006',
-        'sinjai timur|lasiai' => '73.07.03.2007',
-        'sinjai timur|biroro' => '73.07.03.2008',
-        'sinjai timur|kaloling' => '73.07.03.2009',
-        'sinjai timur|pasimarannu' => '73.07.03.2010',
-        'sinjai timur|tongke-tongke' => '73.07.03.2011',
-        'sinjai timur|salohe' => '73.07.03.2012',
-        'sinjai timur|bongki lengkese' => '73.07.03.2013',
-        'sinjai tengah|samaenre' => '73.07.04.1001',
-        'sinjai tengah|mattunreng tellue' => '73.07.04.2002',
-        'sinjai tengah|kompang' => '73.07.04.2003',
-        'sinjai tengah|baru' => '73.07.04.2004',
-        'sinjai tengah|pattongko' => '73.07.04.2005',
-        'sinjai tengah|saotengnga' => '73.07.04.2006',
-        'sinjai tengah|saohiring' => '73.07.04.2007',
-        'sinjai tengah|kanrung' => '73.07.04.2008',
-        'sinjai tengah|saotanre' => '73.07.04.2009',
-        'sinjai tengah|bonto' => '73.07.04.2010',
-        'sinjai tengah|gantarang' => '73.07.04.2011',
-        'sinjai utara|biringere' => '73.07.05.1001',
-        'sinjai utara|lamatti rilau' => '73.07.05.1002',
-        'sinjai utara|balangnipa' => '73.07.05.1003',
-        'sinjai utara|lappa' => '73.07.05.1004',
-        'sinjai utara|bongki' => '73.07.05.1005',
-        'sinjai utara|alehanuae' => '73.07.05.1006',
-        'bulupoddo|lamatti riattang' => '73.07.06.2001',
-        'bulupoddo|lamatti riaja' => '73.07.06.2002',
-        'bulupoddo|bulu tellue' => '73.07.06.2003',
-        'bulupoddo|duampanuae' => '73.07.06.2004',
-        'bulupoddo|tompobulu' => '73.07.06.2005',
-        'bulupoddo|lamatti riawang' => '73.07.06.2006',
-        'bulupoddo|lappacinrana' => '73.07.06.2007',
-        'bulupoddo|lappa cinrana' => '73.07.06.2007',
-        'sinjai borong|pasir putih' => '73.07.07.1001',
-        'sinjai borong|batu belerang' => '73.07.07.2002',
-        'sinjai borong|biji nangka' => '73.07.07.2003',
-        'sinjai borong|barambang' => '73.07.07.2004',
-        'sinjai borong|bonto sinala' => '73.07.07.2005',
-        'sinjai borong|kassi buleng' => '73.07.07.2006',
-        'sinjai borong|bonto katute' => '73.07.07.2007',
-        'sinjai borong|bonto tengnga' => '73.07.07.2008',
-        'tellu limpoe|mannanti' => '73.07.08.1001',
-        'tellu limpoe|saotengah' => '73.07.08.2002',
-        'tellu limpoe|kalobba' => '73.07.08.2003',
-        'tellu limpoe|tellu limpoe' => '73.07.08.2004',
-        'tellu limpoe|massaile' => '73.07.08.2005',
-        'tellu limpoe|lembang lohe' => '73.07.08.2006',
-        'tellu limpoe|pattongko' => '73.07.08.2007',
-        'tellu limpoe|bua' => '73.07.08.2008',
-        'tellu limpoe|suka maju' => '73.07.08.2009',
-        'tellu limpoe|era baru' => '73.07.08.2010',
-        'tellu limpoe|samaturue' => '73.07.08.2011',
-        'pulau sembilan|pulau harapan' => '73.07.09.2001',
-        'pulau sembilan|pulau buhung pitue' => '73.07.09.2002',
-        'pulau sembilan|pulau padaelo' => '73.07.09.2003',
-        'pulau sembilan|pulau persatuan' => '73.07.09.2004',
-    ];
-
-    /**
      * Peta statis kode wilayah ibu kota kecamatan di Kabupaten Sinjai.
      *
      * @var array<string, string>
@@ -121,27 +30,44 @@ class PublicWidgetService
     ];
 
     /**
-     * Tentukan kode wilayah BMKG (adm4) secara statis dari nama desa dan kecamatan.
+     * Tentukan kode wilayah BMKG (adm4) dari database/data/spatial.json.
      */
     public function resolveAdm4Code(?string $villageName = null, ?string $districtName = null): string
     {
-        $village = mb_strtolower(trim((string) $villageName));
-        $district = mb_strtolower(trim((string) $districtName));
-        $village = preg_replace('/^(desa|kelurahan)\s+/i', '', $village) ?? $village;
-        $district = preg_replace('/^kecamatan\s+/i', '', $district) ?? $district;
-        $district = str_replace('tellulimpoe', 'tellu limpoe', $district);
+        $villageKey = (string) preg_replace('/[^a-z0-9]/u', '', mb_strtolower((string) preg_replace('/^(desa|kelurahan)\s+/iu', '', trim((string) $villageName))));
+        $districtKey = (string) preg_replace('/[^a-z0-9]/u', '', mb_strtolower((string) preg_replace('/^kecamatan\s+/iu', '', trim((string) $districtName))));
 
-        if ($village !== '' && $district !== '' && isset(self::SINJAI_ADM4_BY_DISTRICT_VILLAGE["{$district}|{$village}"])) {
-            return self::SINJAI_ADM4_BY_DISTRICT_VILLAGE["{$district}|{$village}"];
-        }
+        $path = __DIR__.'/../../database/data/spatial.json';
+        if (is_file($path)) {
+            $decoded = json_decode((string) file_get_contents($path), true);
+            $fallback = null;
 
-        if ($village !== '') {
-            foreach (self::SINJAI_ADM4_BY_DISTRICT_VILLAGE as $key => $code) {
-                if (str_ends_with($key, "|{$village}")) {
-                    return $code;
+            foreach ($decoded['kelurahan'] ?? [] as $name => $item) {
+                $adm4 = $item['adm4_code'] ?? null;
+                if (! is_string($adm4) || $adm4 === '') {
+                    continue;
+                }
+
+                $itemVillage = (string) preg_replace('/[^a-z0-9]/u', '', mb_strtolower((string) $name));
+                $itemDistrict = (string) preg_replace('/[^a-z0-9]/u', '', mb_strtolower((string) ($item['district'] ?? '')));
+
+                if ($villageKey !== '' && $itemVillage === $villageKey) {
+                    if ($districtKey === '' || $itemDistrict === $districtKey) {
+                        return $adm4;
+                    }
+
+                    $fallback ??= $adm4;
                 }
             }
+
+            if ($fallback !== null) {
+                return $fallback;
+            }
         }
+
+        $district = mb_strtolower(trim((string) $districtName));
+        $district = preg_replace('/^kecamatan\s+/i', '', $district) ?? $district;
+        $district = str_replace('tellulimpoe', 'tellu limpoe', $district);
 
         if ($district !== '' && isset(self::SINJAI_ADM4_BY_DISTRICT_CAPITAL[$district])) {
             return self::SINJAI_ADM4_BY_DISTRICT_CAPITAL[$district];

@@ -2,6 +2,18 @@
 
 Seluruh perubahan penting pada proyek **CMS Kelurahan Kabupaten Sinjai** dicatat dalam berkas ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/).
 
+## [1.12.1] - 2027-01-02
+
+### Ditambahkan
+- **Metadata Statis Kelurahan di JSON (`database/data/spatial.json`)**: Satukan `adm4_code`, `domain`, `simpeg_unit_id`, dan `simpeg_keyword` untuk `13/13` kelurahan ke satu berkas JSON (`20 KB`).
+
+### Diubah
+- **Sumber Data Statis (`PublicWidgetService`, `KelurahanSeeder`)**: Hapus peta duplikat `SINJAI_ADM4_BY_DISTRICT_VILLAGE` dan array PHP kelurahan, lalu baca langsung dari `database/data/spatial.json`.
+- **Halaman Berita (`posts/index`)**: Selaraskan perbaikan aksesibilitas dan microcopy dengan `cms-kecamatan` (kontras dark mode `dark:text-primary-400`, `text-white` pada kartu pengumuman, `focus-visible:ring-2`, `min-h-11`, `aria-current="page"`, `tabular-nums`, placeholder pencarian, teks tautan `Baca berita`/`Baca selengkapnya`, dan deskripsi empty state).
+
+### Diperbaiki
+- **Hitungan `Semua Berita` (`posts/index`)**: Ganti `$posts->total()` menjadi `$categories->sum('posts_count')` agar jumlah total tidak menyusut saat kategori difilter.
+
 ## [1.12.0] - 2027-01-02
 
 ### Ditambahkan
